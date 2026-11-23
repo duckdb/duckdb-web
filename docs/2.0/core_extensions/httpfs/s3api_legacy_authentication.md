@@ -58,7 +58,7 @@ Alternatively, temporary S3 credentials are also supported. They require setting
 SET s3_session_token = '⟨aws_session_token⟩';
 ```
 
-The [`aws` extension]({% link docs/2.0/core_extensions/aws/aws.md %}) allows for loading AWS credentials.
+The [`aws` extension]({% link docs/2.0/aws_extensions/aws.md %}) allows for loading AWS credentials.
 
 ## Per-Request Configuration
 

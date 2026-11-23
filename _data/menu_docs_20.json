@@ -1354,31 +1354,6 @@
               "path": "/docs/2.0/core_extensions/avro"
             },
             {
-              "page": "AWS Extensions",
-              "subsubfolderitems": [
-                {
-                  "page": "Overview",
-                  "path": "/docs/2.0/core_extensions/aws/overview"
-                },
-                {
-                  "page": "AWS Extension",
-                  "path": "/docs/2.0/core_extensions/aws/aws"
-                },
-                {
-                  "page": "AWS Service Repository",
-                  "path": "/docs/2.0/core_extensions/aws/aws_service_repository"
-                },
-                {
-                  "page": "Athena Extension",
-                  "path": "/docs/2.0/core_extensions/aws/athena"
-                },
-                {
-                  "page": "Redshift Extension",
-                  "path": "/docs/2.0/core_extensions/aws/redshift"
-                }
-              ]
-            },
-            {
               "page": "Azure",
               "path": "/docs/2.0/core_extensions/azure"
             },
@@ -1588,6 +1563,31 @@
         {
           "page": "Community Extensions",
           "path": "/docs/2.0/extensions/community_extensions"
+        },
+        {
+          "page": "AWS Extensions",
+          "subfolderitems": [
+            {
+              "page": "Overview",
+              "path": "/docs/2.0/aws_extensions/overview"
+            },
+            {
+              "page": "AWS Extension",
+              "path": "/docs/2.0/aws_extensions/aws"
+            },
+            {
+              "page": "AWS Service Repository",
+              "path": "/docs/2.0/aws_extensions/aws_service_repository"
+            },
+            {
+              "page": "Athena Extension",
+              "path": "/docs/2.0/aws_extensions/athena"
+            },
+            {
+              "page": "Redshift Extension",
+              "path": "/docs/2.0/aws_extensions/redshift"
+            }
+          ]
         },
         {
           "page": "Building Extensions",

@@ -32,7 +32,7 @@ The following table shows which parts of the S3 API are required for each `httpf
 The preferred way to configure and authenticate to S3 endpoints is to use [secrets]({% link docs/2.0/sql/statements/create_secret.md %}). Multiple secret providers are available.
 
 To migrate from the [deprecated S3 API]({% link docs/2.0/core_extensions/httpfs/s3api_legacy_authentication.md %}), use a defined secret with a profile.
-See [Selecting a Profile]({% link docs/2.0/core_extensions/aws/aws.md %}#selecting-a-profile).
+See [Selecting a Profile]({% link docs/2.0/aws_extensions/aws.md %}#selecting-a-profile).
 
 ### `config` Provider
 
@@ -59,7 +59,7 @@ FROM 's3://⟨your-bucket⟩/⟨your_file⟩.parquet';
 
 ### `credential_chain` Provider
 
-The `credential_chain` provider automatically fetches credentials using the AWS SDK (profiles, SSO, assumed roles, web identities, instance metadata, and more). It is provided by the [`aws` extension]({% link docs/2.0/core_extensions/aws/aws.md %}). For example, to use the AWS SDK default provider:
+The `credential_chain` provider automatically fetches credentials using the AWS SDK (profiles, SSO, assumed roles, web identities, instance metadata, and more). It is provided by the [`aws` extension]({% link docs/2.0/aws_extensions/aws.md %}). For example, to use the AWS SDK default provider:
 
 ```sql
 CREATE OR REPLACE SECRET secret (
@@ -68,7 +68,7 @@ CREATE OR REPLACE SECRET secret (
 );
 ```
 
-For the full set of `credential_chain` options — `CHAIN` values, profile selection, assuming roles, SSO, web identity (IRSA), region resolution, validation, and auto-refresh — see the [AWS extension page]({% link docs/2.0/core_extensions/aws/aws.md %}#credential_chain-provider).
+For the full set of `credential_chain` options — `CHAIN` values, profile selection, assuming roles, SSO, web identity (IRSA), region resolution, validation, and auto-refresh — see the [AWS extension page]({% link docs/2.0/aws_extensions/aws.md %}#credential_chain-provider).
 
 ### Overview of S3 Secret Parameters
 
@@ -88,7 +88,7 @@ Below is a complete list of the supported parameters that can be used for both t
 | `ACCOUNT_ID`                  | The R2 account ID to use for generating the endpoint URL                              | `R2`              | `STRING`  | -                                           |
 | `KMS_KEY_ID`                  | AWS KMS (Key Management Service) key for Server Side Encryption S3                    | `S3`              | `STRING`  | -                                           |
 | `REQUESTER_PAYS`              | Allows use of “requester pays” S3 buckets                                             | `S3`              | `BOOLEAN` | `false`                                     |
-| `REFRESH`                     | Set to `auto` to periodically refresh credentials (see the [`aws` extension]({% link docs/2.0/core_extensions/aws/aws.md %}#auto-refresh)) | `S3`, `GCS`, `R2` | `STRING`  | -                                           |
+| `REFRESH`                     | Set to `auto` to periodically refresh credentials (see the [`aws` extension]({% link docs/2.0/aws_extensions/aws.md %}#auto-refresh)) | `S3`, `GCS`, `R2` | `STRING`  | -                                           |
 
 ### Automatic Credential Refresh
 

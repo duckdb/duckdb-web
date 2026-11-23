@@ -188,7 +188,7 @@ CALL load_aws_credentials();
 SELECT * FROM 's3://some-bucket/that/requires/authentication.parquet';
 ```
 
-[See the documentation for more information]({% link docs/2.0/core_extensions/aws/aws.md %}).
+[See the documentation for more information]({% link docs/2.0/aws_extensions/aws.md %}).
 
 [**Experimental Iceberg Extension**](https://github.com/duckdb/duckdb-iceberg). This release marks the launch of the DuckDB Iceberg extension. This extension adds support for reading tables stored in the [Iceberg format](https://iceberg.apache.org).
 

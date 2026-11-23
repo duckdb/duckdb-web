@@ -87,7 +87,7 @@ CREATE SECRET (
 );
 ```
 
-For the full range of credential options (assumed roles, SSO, web identity, and more), see the [aws extension]({% link docs/2.0/core_extensions/aws/aws.md %}#credential_chain-provider).
+For the full range of credential options (assumed roles, SSO, web identity, and more), see the [aws extension]({% link docs/2.0/aws_extensions/aws.md %}#credential_chain-provider).
 
 Then, connect to the catalog using your S3 Tables ARN (available in the AWS Management Console) and the `ENDPOINT_TYPE s3_tables` option:
 
@@ -129,7 +129,7 @@ CREATE SECRET (
 );
 ```
 
-In this example we use an STS token, but [other authentication methods are supported]({% link docs/2.0/core_extensions/aws/aws.md %}).
+In this example we use an STS token, but [other authentication methods are supported]({% link docs/2.0/aws_extensions/aws.md %}).
 
 Then, connect to the catalog:
 

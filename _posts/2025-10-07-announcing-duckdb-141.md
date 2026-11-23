@@ -38,7 +38,7 @@ The DuckDB [`iceberg` extension]({% link docs/2.0/core_extensions/iceberg/overvi
 ## AWS Improvements
 
 The `aws` extension received a number of changes, which makes it easier to configure and troubleshoot.
-See the [`aws` documentation page]({% link docs/2.0/core_extensions/aws/aws.md %}) for more details.
+See the [`aws` documentation page]({% link docs/2.0/aws_extensions/aws.md %}) for more details.
 
 ### Secret Validation
 

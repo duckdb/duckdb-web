@@ -14,7 +14,7 @@ DuckDB supports several data sources, including file formats, network protocols,
 Data sources that use extensions are documented under **Extensions → Core Extensions** in the sidebar.
 
 * [AWS S3 buckets and storage with S3-compatible API]({% link docs/2.0/core_extensions/httpfs/s3api.md %})
-* [AWS authentication]({% link docs/2.0/core_extensions/aws/aws.md %})
+* [AWS authentication]({% link docs/2.0/aws_extensions/aws.md %})
 * [Avro]({% link docs/2.0/core_extensions/avro.md %})
 * [Azure Blob Storage]({% link docs/2.0/core_extensions/azure.md %})
 * [Blob files]({% link docs/2.0/guides/file_formats/read_file.md %}#read_blob)

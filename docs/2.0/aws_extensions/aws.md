@@ -9,6 +9,7 @@ redirect_from:
 - /docs/lts/core_extensions/aws
 - /docs/preview/core_extensions/aws
 - /docs/2.0/core_extensions/aws
+- /docs/2.0/core_extensions/aws/aws
 title: AWS Extension
 ---
 
