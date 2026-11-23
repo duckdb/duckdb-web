@@ -1354,8 +1354,29 @@
               "path": "/docs/2.0/core_extensions/avro"
             },
             {
-              "page": "AWS",
-              "path": "/docs/2.0/core_extensions/aws"
+              "page": "AWS Extensions",
+              "subsubfolderitems": [
+                {
+                  "page": "Overview",
+                  "path": "/docs/2.0/core_extensions/aws/overview"
+                },
+                {
+                  "page": "AWS Extension",
+                  "path": "/docs/2.0/core_extensions/aws/aws"
+                },
+                {
+                  "page": "AWS Service Repository",
+                  "path": "/docs/2.0/core_extensions/aws/aws_service_repository"
+                },
+                {
+                  "page": "Athena Extension",
+                  "path": "/docs/2.0/core_extensions/aws/athena"
+                },
+                {
+                  "page": "Redshift Extension",
+                  "path": "/docs/2.0/core_extensions/aws/redshift"
+                }
+              ]
             },
             {
               "page": "Azure",

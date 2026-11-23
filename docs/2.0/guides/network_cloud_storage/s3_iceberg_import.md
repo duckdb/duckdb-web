@@ -41,7 +41,7 @@ CREATE SECRET (
 );
 ```
 
-To fetch credentials automatically instead — or to use a named profile, SSO, or an assumed role — see the [`aws` extension]({% link docs/2.0/core_extensions/aws.md %}#credential_chain-provider). The default looks like:
+To fetch credentials automatically instead — or to use a named profile, SSO, or an assumed role — see the [`aws` extension]({% link docs/2.0/core_extensions/aws/aws.md %}#credential_chain-provider). The default looks like:
 
 ```sql
 CREATE SECRET (

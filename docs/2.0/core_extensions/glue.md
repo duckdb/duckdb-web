@@ -29,7 +29,7 @@ The extension loads the `parquet` extension itself. The [`avro` extension]({% li
 
 ## Usage
 
-The `glue` extension uses an `s3` or `aws` [secret]({% link docs/2.0/configuration/secrets_manager.md %}) both to call the Glue API and to read and write the table files on S3. For example, to use the [`credential_chain` provider]({% link docs/2.0/core_extensions/aws.md %}#credential_chain-provider) of the `aws` extension, create a secret and attach the catalog:
+The `glue` extension uses an `s3` or `aws` [secret]({% link docs/2.0/configuration/secrets_manager.md %}) both to call the Glue API and to read and write the table files on S3. For example, to use the [`credential_chain` provider]({% link docs/2.0/core_extensions/aws/aws.md %}#credential_chain-provider) of the `aws` extension, create a secret and attach the catalog:
 
 ```sql
 CREATE SECRET (
