@@ -5,6 +5,7 @@ redirect_from:
 - /docs/current/core_extensions/glue
 - /docs/preview/core_extensions/glue
 - /docs/stable/core_extensions/glue
+- /docs/2.0/core_extensions/glue
 title: AWS Glue Extension
 ---
 
