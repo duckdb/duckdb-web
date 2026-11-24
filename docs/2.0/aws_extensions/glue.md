@@ -9,8 +9,6 @@ redirect_from:
 title: AWS Glue Extension
 ---
 
-> Warning The `glue` extension is experimental. Its features, settings, and behavior may change in future releases. Use its DDL and DML statements in production at your own risk: there is no guarantee that all incompatibilities between DuckDB and other engines (e.g., Trino and Spark) writing to Hive tables in Glue have been discovered.
-
 The `glue` extension attaches an [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html) as a DuckDB database. You can list, read, create, and insert into its Hive tables (Glue's native tables) stored as Parquet, CSV, JSON, or Avro files on S3. The extension also supports Hive-style partition management and Glue views.
 
 Tables of other formats that Glue registers (Iceberg, Delta Lake, Hudi, etc.) are listed with the columns Glue reports, but they cannot be read or written through the `glue` extension. To read and write Iceberg tables in Glue, use the [`iceberg` extension]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}#aws-glue-amazon-sagemaker-lakehouse).
