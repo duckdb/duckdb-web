@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "DuckDB Scales"
+title: "DuckDB Scales and DuckDB in Amazon Athena"
 authors:
   - The DuckDB team
-# thumb: "/images/blog/thumbs/duckdb-scales.svg"
-# image: "/images/blog/thumbs/duckdb-scales.png"
+thumb: "/images/blog/thumbs/duckdb-scales-and-amazon-athena.svg"
+image: "/images/blog/thumbs/duckdb-scales-and-amazon-athena.png"
 excerpt: ""
 tag: release
 ---
