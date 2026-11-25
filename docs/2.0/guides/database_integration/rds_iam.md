@@ -9,7 +9,7 @@ title: Amazon RDS with IAM Authentication
 how_to_topic: database-integration
 ---
 
-Managed PostgreSQL databases on [Amazon RDS and Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html) can authenticate with short-lived IAM tokens instead of a static password. DuckDB supports this through the [`postgres`]({% link docs/2.0/core_extensions/postgres/overview.md %}) and [`aws`]({% link docs/2.0/aws_extensions/aws.md %}) extensions: the `aws` extension generates the token from an AWS credential chain, and the `postgres` extension uses it as the connection password, refreshing it automatically.
+Managed PostgreSQL databases on [Amazon RDS and Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html) can authenticate with short-lived IAM tokens instead of a static password. DuckDB supports this through the [`postgres`]({% link docs/2.0/core_extensions/postgres/overview.md %}) and [`aws`]({% link docs/2.0/core_extensions/aws.md %}) extensions: the `aws` extension generates the token from an AWS credential chain, and the `postgres` extension uses it as the connection password, refreshing it automatically.
 
 ## Installation and Loading
 
@@ -22,7 +22,7 @@ LOAD aws;
 
 ## Creating the Secrets
 
-First, create a secret of type `rds`. It uses the [AWS credential chain]({% link docs/2.0/aws_extensions/aws.md %}#credential_chain-provider) to mint the IAM token:
+First, create a secret of type `rds`. It uses the [AWS credential chain]({% link docs/2.0/core_extensions/aws.md %}#credential_chain-provider) to mint the IAM token:
 
 ```sql
 CREATE SECRET aws_rds_secret (
@@ -62,4 +62,4 @@ SELECT * FROM rds_db.public.⟨tbl_name⟩;
 ## See Also
 
 * [Postgres extension secrets — AWS RDS IAM Authentication]({% link docs/2.0/core_extensions/postgres/secrets.md %}#aws-rds-iam-authentication) — the full reference, including verifying the setup with `psql` first.
-* [AWS extension]({% link docs/2.0/aws_extensions/aws.md %}#credential_chain-provider) — the credential chain options available to the `rds` secret.
+* [AWS extension]({% link docs/2.0/core_extensions/aws.md %}#credential_chain-provider) — the credential chain options available to the `rds` secret.

@@ -182,7 +182,7 @@ Authentication from the `postgres` extension uses the same logic as with `psql`:
   );
   ```
 
-The secret of type `rds` requires the `aws` extension to be installed and allows to configure AWS Credential Chain the same way as with the secret of type `s3`, see details in the [AWS extension documentation]({% link docs/2.0/aws_extensions/aws.md %}#credential_chain-provider).
+The secret of type `rds` requires the `aws` extension to be installed and allows to configure AWS Credential Chain the same way as with the secret of type `s3`, see details in the [AWS extension documentation]({% link docs/2.0/core_extensions/aws.md %}#credential_chain-provider).
 
 ## Storing Secrets inside a PostgreSQL Database
 

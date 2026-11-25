@@ -8,7 +8,7 @@ redirect_from:
 title: S3 and AWS Authentication
 ---
 
-This page is the entry point for authenticating to S3 and other AWS services from DuckDB. Authentication is configured using [secrets]({% link docs/2.0/sql/statements/create_secret.md %}), and the detailed reference material lives on the [S3 API Support]({% link docs/2.0/core_extensions/httpfs/s3api.md %}) and [AWS Extension]({% link docs/2.0/aws_extensions/aws.md %}) pages. The sections below explain which method to use and link to the relevant reference.
+This page is the entry point for authenticating to S3 and other AWS services from DuckDB. Authentication is configured using [secrets]({% link docs/2.0/sql/statements/create_secret.md %}), and the detailed reference material lives on the [S3 API Support]({% link docs/2.0/core_extensions/httpfs/s3api.md %}) and [AWS Extension]({% link docs/2.0/core_extensions/aws.md %}) pages. The sections below explain which method to use and link to the relevant reference.
 
 ## Choosing an Authentication Method
 
@@ -17,14 +17,14 @@ There are two S3 secret providers. Use the `config` provider when you have stati
 | Situation | Method | Reference |
 |---|---|---|
 | You have a static access key and secret | `config` provider | [`config` provider]({% link docs/2.0/core_extensions/httpfs/s3api.md %}#config-provider) |
-| Credentials come from `~/.aws/credentials` or `~/.aws/config` profiles | `credential_chain` with a profile | [Selecting a Profile]({% link docs/2.0/aws_extensions/aws.md %}#selecting-a-profile) |
-| You sign in with AWS IAM Identity Center (SSO) | `credential_chain` with the `sso` chain | [Single Sign-On (SSO)]({% link docs/2.0/aws_extensions/aws.md %}#single-sign-on-sso) |
-| You assume an IAM role via STS | `credential_chain` with the `sts` chain | [Assuming a Role (STS)]({% link docs/2.0/aws_extensions/aws.md %}#assuming-a-role-sts) |
-| You run on Amazon EKS with IAM Roles for Service Accounts (IRSA) | `credential_chain` with the `web_identity` chain | [Web Identity (IRSA)]({% link docs/2.0/aws_extensions/aws.md %}#web-identity-irsa) |
-| You run on an EC2 instance and want to use its instance profile | `credential_chain` with the `instance` chain | [`credential_chain` provider]({% link docs/2.0/aws_extensions/aws.md %}#credential_chain-provider) |
-| You connect to Amazon RDS or Aurora with IAM authentication | `rds` secret | [Amazon RDS (IAM Authentication)]({% link docs/2.0/aws_extensions/aws.md %}#amazon-rds-iam-authentication) |
+| Credentials come from `~/.aws/credentials` or `~/.aws/config` profiles | `credential_chain` with a profile | [Selecting a Profile]({% link docs/2.0/core_extensions/aws.md %}#selecting-a-profile) |
+| You sign in with AWS IAM Identity Center (SSO) | `credential_chain` with the `sso` chain | [Single Sign-On (SSO)]({% link docs/2.0/core_extensions/aws.md %}#single-sign-on-sso) |
+| You assume an IAM role via STS | `credential_chain` with the `sts` chain | [Assuming a Role (STS)]({% link docs/2.0/core_extensions/aws.md %}#assuming-a-role-sts) |
+| You run on Amazon EKS with IAM Roles for Service Accounts (IRSA) | `credential_chain` with the `web_identity` chain | [Web Identity (IRSA)]({% link docs/2.0/core_extensions/aws.md %}#web-identity-irsa) |
+| You run on an EC2 instance and want to use its instance profile | `credential_chain` with the `instance` chain | [`credential_chain` provider]({% link docs/2.0/core_extensions/aws.md %}#credential_chain-provider) |
+| You connect to Amazon RDS or Aurora with IAM authentication | `rds` secret | [Amazon RDS (IAM Authentication)]({% link docs/2.0/core_extensions/aws.md %}#amazon-rds-iam-authentication) |
 
-The `config` provider is part of the [`httpfs` extension]({% link docs/2.0/core_extensions/httpfs/overview.md %}) and works with any S3-compatible storage. The `credential_chain` provider is AWS-specific and is provided by the [`aws` extension]({% link docs/2.0/aws_extensions/aws.md %}), which is autoloaded on first use.
+The `config` provider is part of the [`httpfs` extension]({% link docs/2.0/core_extensions/httpfs/overview.md %}) and works with any S3-compatible storage. The `credential_chain` provider is AWS-specific and is provided by the [`aws` extension]({% link docs/2.0/core_extensions/aws.md %}), which is autoloaded on first use.
 
 ## Static Credentials: The `config` Provider
 
@@ -55,12 +55,12 @@ CREATE OR REPLACE SECRET secret (
 
 You can select a specific chain with the `CHAIN` keyword and refine the behavior for each method. The individual mechanisms are documented on the AWS Extension page:
 
-* [Selecting a Profile]({% link docs/2.0/aws_extensions/aws.md %}#selecting-a-profile)
-* [Assuming a Role (STS)]({% link docs/2.0/aws_extensions/aws.md %}#assuming-a-role-sts)
-* [Web Identity (IRSA)]({% link docs/2.0/aws_extensions/aws.md %}#web-identity-irsa)
-* [Single Sign-On (SSO)]({% link docs/2.0/aws_extensions/aws.md %}#single-sign-on-sso)
+* [Selecting a Profile]({% link docs/2.0/core_extensions/aws.md %}#selecting-a-profile)
+* [Assuming a Role (STS)]({% link docs/2.0/core_extensions/aws.md %}#assuming-a-role-sts)
+* [Web Identity (IRSA)]({% link docs/2.0/core_extensions/aws.md %}#web-identity-irsa)
+* [Single Sign-On (SSO)]({% link docs/2.0/core_extensions/aws.md %}#single-sign-on-sso)
 
-For behavior common to all `credential_chain` secrets, see [Region Resolution]({% link docs/2.0/aws_extensions/aws.md %}#region-resolution), [Validation]({% link docs/2.0/aws_extensions/aws.md %}#validation), and [Auto-Refresh]({% link docs/2.0/aws_extensions/aws.md %}#auto-refresh).
+For behavior common to all `credential_chain` secrets, see [Region Resolution]({% link docs/2.0/core_extensions/aws.md %}#region-resolution), [Validation]({% link docs/2.0/core_extensions/aws.md %}#validation), and [Auto-Refresh]({% link docs/2.0/core_extensions/aws.md %}#auto-refresh).
 
 ## Secret Parameters
 

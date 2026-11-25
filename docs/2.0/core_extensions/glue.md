@@ -2,10 +2,10 @@
 github_repository: https://github.com/duckdb/duckdb-aws-glue
 layout: docu
 redirect_from:
+- /docs/2.0/aws_extensions/glue
 - /docs/current/core_extensions/glue
 - /docs/preview/core_extensions/glue
 - /docs/stable/core_extensions/glue
-- /docs/2.0/core_extensions/glue
 title: AWS Glue Extension
 ---
 
@@ -28,7 +28,7 @@ The extension loads the `parquet` extension itself. The [`avro` extension]({% li
 
 ## Usage
 
-The `glue` extension uses an `s3` or `aws` [secret]({% link docs/2.0/configuration/secrets_manager.md %}) both to call the Glue API and to read and write the table files on S3. For example, to use the [`credential_chain` provider]({% link docs/2.0/aws_extensions/aws.md %}#credential_chain-provider) of the `aws` extension, create a secret and attach the catalog:
+The `glue` extension uses an `s3` or `aws` [secret]({% link docs/2.0/configuration/secrets_manager.md %}) both to call the Glue API and to read and write the table files on S3. For example, to use the [`credential_chain` provider]({% link docs/2.0/core_extensions/aws.md %}#credential_chain-provider) of the `aws` extension, create a secret and attach the catalog:
 
 ```sql
 CREATE SECRET (

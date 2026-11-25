@@ -1354,6 +1354,10 @@
               "path": "/docs/2.0/core_extensions/avro"
             },
             {
+              "page": "AWS",
+              "path": "/docs/2.0/core_extensions/aws"
+            },
+            {
               "page": "Azure",
               "path": "/docs/2.0/core_extensions/azure"
             },
@@ -1376,6 +1380,10 @@
             {
               "page": "Full Text Search",
               "path": "/docs/2.0/core_extensions/full_text_search"
+            },
+            {
+              "page": "Glue",
+              "path": "/docs/2.0/core_extensions/glue"
             },
             {
               "page": "httpfs (HTTP and S3)",
@@ -1561,31 +1569,24 @@
           "path": "/docs/2.0/extensions/community_extensions"
         },
         {
-          "page": "AWS Extensions",
+          "page": "Third-Party Extensions",
           "subfolderitems": [
             {
-              "page": "Overview",
-              "path": "/docs/2.0/aws_extensions/overview"
-            },
-            {
-              "page": "AWS Extension",
-              "path": "/docs/2.0/aws_extensions/aws"
-            },
-            {
-              "page": "AWS Service Repository",
-              "path": "/docs/2.0/aws_extensions/aws_service_repository"
-            },
-            {
-              "page": "Athena Extension",
-              "path": "/docs/2.0/aws_extensions/athena"
-            },
-            {
-              "page": "Glue Extension",
-              "path": "/docs/2.0/aws_extensions/glue"
-            },
-            {
-              "page": "Redshift Extension",
-              "path": "/docs/2.0/aws_extensions/redshift"
+              "page": "AWS Service Extensions",
+              "subsubfolderitems": [
+                {
+                  "page": "Overview",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/overview"
+                },
+                {
+                  "page": "Athena Extension",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/athena"
+                },
+                {
+                  "page": "Redshift Extension",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/redshift"
+                }
+              ]
             }
           ]
         },
