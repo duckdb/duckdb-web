@@ -91,6 +91,8 @@ permalink: /history/
     <div class="timeline-body">
       <h2 id="duckdb-reaches-20">DuckDB Reaches v2.0</h2>
       <p>On October 21, 2026, the team <a href="{% post_url 2026-10-21-announcing-duckdb-200 %}">released DuckDB 2.0.0 LTS</a>, the project's biggest feature release so far. It ships a polished version of the Quack protocol, asynchronous I/O, a first-class <code>VARIANT</code> type, triggers, and an extensible SQL parser.</p>
+      <h2 id="duckdb-scales">DuckDB Scales Out</h2>
+      <p>On December 1, 2026, DuckLabs <a href="https://ducklabs.com/news/2026/12/01/duckdb-scales">announced DuckDB Scales</a>, which runs DuckDB distributed across many machines. It scales out horizontally to handle workloads of 100 TB and beyond. DuckDB Scales is currently available in <a href="https://aws.amazon.com/athena/">Amazon Athena</a>, with the open-source release planned for the first half of 2027.</p>
     </div>
   </div>
 
