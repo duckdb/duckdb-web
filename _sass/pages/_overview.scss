@@ -5,6 +5,7 @@
 @use 'overview/box_lakehouse';
 @use 'overview/box_agent';
 @use 'overview/box_everywhere';
+@use 'overview/box_scales';
 
 /* ===========================================================================
    Overview page (“Ways to Run DuckDB”)
@@ -42,6 +43,25 @@ body.overview {
 		.pre-title {
 			margin: 0;
 			color: var(--quack-step-label-color);
+		}
+
+		/* Box number followed by an optional badge, e.g., “New” */
+		.overview-box-pre {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.overview-new-badge {
+			padding: 2px 8px;
+			border: 1px solid var(--interactive-installation-box-border, rgba(204, 189, 0, 0.6));
+			border-radius: var(--page-radius-pill);
+			background: var(--interactive-installation-box-background, rgba(241, 230, 94, 0.3));
+			font-family: $fontMono;
+			font-size: var(--type-label-3, 11px);
+			line-height: 1.4;
+			color: var(--main-text-primary-color, #0d0d0d);
+			white-space: nowrap;
 		}
 
 		h2 {

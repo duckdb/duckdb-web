@@ -1,0 +1,234 @@
+@use '../../abstracts/variables' as *;
+@use '../../abstracts/mixins' as *;
+
+/* ===========================================================================
+   Box: DuckDB Scales (distributed execution)
+   Illustration: a query card (DuckDB Scales logo, Amazon Athena badge) that
+   is distributed across a row of DuckDB nodes with a “scale out” arrow, which
+   read 100 TB+ of data from object storage. Reuses the Quack page's
+   .codecard / .connector-row / .connector-arrow styles.
+   =========================================================================== */
+
+body.overview #scales {
+
+	.sc-diagram {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		width: 100%;
+		max-width: 560px;
+		margin: 0 auto;
+	}
+
+	/* ----- Query card ----- */
+	.sc-query .codecard-header {
+		flex-wrap: wrap;
+		gap: 6px 12px;
+		padding: 10px 12px 10px 14px;
+	}
+
+	.sc-logo {
+		display: block;
+		flex-shrink: 0;
+		width: auto;
+		height: 22px;
+	}
+
+	.sc-badge {
+		margin-left: auto;
+		padding: 2px 8px;
+		border: 1px solid var(--interactive-installation-box-border, rgba(204, 189, 0, 0.6));
+		border-radius: var(--page-radius-pill);
+		background: var(--interactive-installation-box-background, rgba(241, 230, 94, 0.3));
+		font-family: $fontMono;
+		font-size: var(--type-label-3, 11px);
+		font-weight: normal;
+		line-height: 1.4;
+		color: var(--main-text-primary-color, #0d0d0d);
+		white-space: nowrap;
+	}
+
+	/* ----- Vertical connectors -----
+	   Same technique as the server box: the 58×22 double arrow is rotated by
+	   90 degrees and the negative margins match its rotated footprint. */
+	.sc-connector {
+		display: flex;
+		justify-content: center;
+		padding: 4px 0;
+
+		.connector-row {
+			position: relative;
+			flex-direction: row;
+			gap: 0;
+		}
+
+		.connector-arrow {
+			flex-shrink: 0;
+			margin: 18px -18px;
+			transform: rotate(90deg);
+		}
+
+		.connector-label {
+			position: absolute;
+			top: 50%;
+			left: calc(50% + 16px);
+			transform: translateY(-50%);
+			white-space: nowrap;
+		}
+	}
+
+	/* ----- Cluster of DuckDB nodes ----- */
+	.sc-cluster {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		padding: 16px;
+		background: var(--quack-codecard-bg);
+		border: 1px dashed var(--main-text-tertiary-color, #666666);
+		border-radius: var(--page-radius-box-inner);
+	}
+
+	.sc-nodes {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr)) auto minmax(0, 1fr);
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.sc-node {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		margin: 0;
+		padding: 10px 4px 8px;
+		background: var(--interactive-installation-box-background, rgba(241, 230, 94, 0.3));
+		border: 1px solid var(--interactive-installation-box-border, rgba(204, 189, 0, 0.6));
+		border-radius: var(--page-radius-box-inner);
+
+		&::before {
+			content: none;
+		}
+
+		.duckdb-logo {
+			width: 22px;
+			height: 22px;
+		}
+
+		span {
+			font-family: $fontMono;
+			font-size: var(--type-micro, 10px);
+			line-height: 1.2;
+			color: var(--main-text-primary-color, #0d0d0d);
+			white-space: nowrap;
+		}
+	}
+
+	.sc-more {
+		margin: 0;
+		padding: 0 2px;
+		font-weight: 600;
+		color: var(--main-text-tertiary-color, #666666);
+
+		&::before {
+			content: none;
+		}
+	}
+
+	/* Horizontal “scale out” arrow below the nodes */
+	.sc-scale {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-family: $fontMono;
+		font-size: var(--type-code-small, 12px);
+		line-height: 1;
+		color: var(--quack-text-secondary);
+	}
+
+	.sc-scale-label {
+		white-space: nowrap;
+	}
+
+	.sc-scale-arrow {
+		position: relative;
+		flex: 1;
+		height: 1px;
+		margin-right: 6px;
+		background: var(--main-text-tertiary-color, #666666);
+
+		&::after {
+			content: '';
+			position: absolute;
+			top: -3.5px;
+			right: -6px;
+			border-top: 4px solid transparent;
+			border-bottom: 4px solid transparent;
+			border-left: 7px solid var(--main-text-tertiary-color, #666666);
+		}
+	}
+
+	/* ----- Data ----- */
+	.codecard.sc-data {
+		flex-direction: row;
+		align-items: center;
+		gap: 12px;
+		padding: 14px;
+
+		img {
+			display: block;
+			flex-shrink: 0;
+			width: 40px;
+			height: auto;
+		}
+	}
+
+	.sc-data-text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.sc-data-size {
+		@include headline-3;
+		color: var(--main-text-primary-color-strong, #050505);
+	}
+
+	.sc-data-sub {
+		font-size: var(--type-label-3, 11px);
+		line-height: 1.3;
+		letter-spacing: 0.2px;
+		color: var(--quack-text-secondary);
+	}
+
+	/* ----- Responsive ----- */
+	@media only screen and (max-width: 480px) {
+		.overview-box-illustration {
+			padding: 20px 16px;
+		}
+
+		.codecard-body {
+			padding: 12px;
+
+			pre,
+			code,
+			figure.highlight,
+			div.highlight {
+				font-size: var(--type-label-3, 11px);
+			}
+		}
+
+		.sc-cluster {
+			padding: 12px;
+		}
+
+		/* The badge wraps below the logo */
+		.sc-badge {
+			margin-left: 0;
+		}
+	}
+}

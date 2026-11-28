@@ -1,0 +1,87 @@
+<section class="overview-box" id="scales">
+	<div class="wrap">
+		<div class="overview-box-card">
+			<div class="overview-box-text">
+				<div class="overview-box-pre">
+					<p class="pre-title">06</p>
+					<span class="overview-new-badge">New</span>
+				</div>
+				<h2>Distributed execution</h2>
+				<p>With DuckDB Scales, DuckDB runs distributed across many machines. It scales out horizontally to handle workloads of 100 TB and beyond.</p>
+				<p>DuckDB Scales is available in Amazon Athena, with the open-source release coming in the first half of 2027.</p>
+				<div class="overview-box-links">
+					<span class="works-with-label">Available in</span>
+					<a class="tag" href="https://aws.amazon.com/athena/">Amazon Athena</a>
+				</div>
+				<a class="overview-box-blog" href="https://ducklabs.com/news/2026/12/01/duckdb-scales">Read the announcement<svg class="icon"><use href="#arrow-right"></use></svg></a>
+			</div>
+			<div class="overview-box-illustration">
+				<div class="sc-diagram" role="img" aria-label="DuckDB Scales distributes a SQL query across many DuckDB nodes, which read 100 TB+ of data in parallel. Adding nodes scales out horizontally.">
+
+					<div class="codecard sc-query">
+						<div class="codecard-header">
+							<!-- DuckDB Scales logo (inline variant); fills follow the light/dark theme like #source-duckdb -->
+							<svg class="sc-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 72" aria-hidden="true">
+								<path fill="var(--main-highlight-yellow-background-color, #0D0D0D)" d="M36 72C16.1182 72 0 55.8819 0 36C0 16.1182 16.0364 0 36 0C55.9637 0 72 16.1182 72 36C72 55.8819 55.8818 72 36 72Z"/>
+								<path fill="var(--main-highlight-yellow-text-color, #FFF100)" d="M49.8966 36C49.8966 35.4941 49.8754 34.9937 49.8341 34.4987L58.2301 30.0118C59.5832 29.2889 60.0926 27.6047 59.3668 26.253C58.6432 24.9045 56.9643 24.3969 55.6144 25.1184L48.4472 28.9499C45.7161 22.621 39.4184 18.205 32.1016 18.205C22.2515 18.205 14.3066 26.1498 14.3066 36C14.3066 45.8501 22.2515 53.795 32.1016 53.795C39.4184 53.795 45.7161 49.3789 48.4475 43.0497L55.6148 46.8811C56.9643 47.6026 58.6432 47.095 59.3672 45.7466C60.0926 44.3948 59.5836 42.7106 58.2304 41.9876L49.8344 37.5008C49.8758 37.0061 49.897 36.5054 49.897 35.9996C49.897 35.9996 49.8966 36 49.8966 36ZM32.1016 48.4025C25.2353 48.4025 19.6991 42.8662 19.6991 36C19.6991 29.1336 25.2353 23.5974 32.1016 23.5974C38.968 23.5974 44.5042 29.1336 44.5042 36C44.5042 42.8663 38.932 48.4025 32.1016 48.4025Z"/>
+								<g fill="var(--main-text-primary-color, #0D0D0D)">
+									<path d="M223.027 35.3331H217.398C216.918 33.3693 215.172 31.9728 212.378 31.9728C210.153 31.9728 208.582 32.8019 208.582 34.2421C208.582 35.5077 209.499 36.4678 211.725 36.9479L214.866 37.6461C219.536 38.6935 223.507 39.8718 223.507 44.716C223.507 49.4293 218.663 52.3096 213.339 52.3096C207.578 52.3096 203.215 49.342 202.646 43.9741H208.451C208.8 46.2434 210.372 47.9455 213.514 47.9455C216.133 47.9455 217.746 46.9853 217.746 45.2833C217.746 43.5377 215.957 42.8831 213.906 42.403L210.416 41.6611C206.008 40.7446 203.083 38.9117 203.083 34.6349C203.083 30.4453 207.622 27.6523 212.684 27.6523C217.572 27.6523 222.198 29.9216 223.027 35.3331Z"/>
+									<path d="M200.187 41.6611H182.862C183.211 45.6761 185.917 47.64 188.797 47.64C190.673 47.64 192.506 46.9854 193.728 44.9342H199.925C198.66 48.4255 195.255 52.3096 188.84 52.3096C181.291 52.3096 176.883 46.6799 176.883 39.9155C176.883 32.9329 181.727 27.7396 188.666 27.7396C195.91 27.7396 200.405 33.3693 200.187 41.6611ZM188.622 32.1473C186.353 32.1473 183.429 33.5438 182.949 37.5152H194.077C193.946 33.5438 191.153 32.1473 188.622 32.1473Z"/>
+									<path d="M173.167 20.1024V51.7423H167.145V20.1024H173.167Z"/>
+									<path d="M162.97 28.2633V51.7423H156.947V48.7747C155.42 51.3931 152.758 52.3096 150.314 52.3096C144.728 52.3096 139.971 47.5091 139.971 40.0028C139.971 32.6274 144.597 27.7396 150.314 27.7396C153.281 27.7396 155.682 29.0488 156.947 31.2745V28.2633H162.97ZM151.667 47.6836C154.983 47.6836 157.165 44.8469 157.165 40.0028C157.165 35.2895 154.983 32.3655 151.667 32.3655C148.524 32.3655 146.299 35.4641 146.299 40.0464C146.299 44.6287 148.524 47.6836 151.667 47.6836Z"/>
+									<path d="M127.5 27.7396C132.431 27.7396 137.319 30.489 138.148 36.2932H132.388C131.908 34.0239 129.813 32.4092 127.5 32.4092C124.358 32.4092 121.87 35.0713 121.87 39.9591C121.87 44.8906 124.227 47.64 127.544 47.64C129.638 47.64 131.777 46.5489 132.606 43.7559H138.367C136.97 50.1712 132.126 52.3096 127.238 52.3096C120.212 52.3096 115.717 47.1599 115.717 40.0464C115.717 32.8892 120.474 27.7396 127.5 27.7396Z"/>
+									<path d="M100.41 38.6062L96.395 37.8643C91.2889 36.8169 86.9248 34.1984 86.9248 28.6996C86.9248 22.328 93.7329 19.535 99.5371 19.535C106.083 19.535 111.626 23.3754 111.975 29.4415H105.952C105.472 25.732 102.243 24.5101 99.2753 24.5101C96.3513 24.5101 93.1655 25.6011 93.1655 28.4378C93.1655 30.6635 94.9985 31.8855 97.5733 32.3655L101.719 33.1074C106.869 34.0675 112.542 36.0314 112.542 42.6212C112.542 49.1238 106.083 52.3096 99.7117 52.3096C91.9436 52.3096 86.7939 48.12 86.2266 41.312H92.2491C92.9473 45.9816 96.1768 47.3345 99.9299 47.3345C102.723 47.3345 106.258 46.2871 106.258 42.9267C106.258 40.2646 103.77 39.1735 100.41 38.6062Z"/>
+								</g>
+							</svg>
+							<span class="sc-badge">currently available in Amazon Athena</span>
+						</div>
+						<div class="codecard-body">
+{% highlight sql %}
+SELECT l_returnflag, sum(l_extendedprice)
+FROM lineitem
+GROUP BY ALL;
+{% endhighlight %}
+						</div>
+					</div>
+
+					<div class="sc-connector" aria-hidden="true">
+						<div class="connector-row">
+							<span class="connector-arrow"></span>
+							<span class="connector-label">distributes</span>
+						</div>
+					</div>
+
+					<div class="sc-cluster" aria-hidden="true">
+						<ul class="sc-nodes">
+							<li class="sc-node"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg><span>node 1</span></li>
+							<li class="sc-node"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg><span>node 2</span></li>
+							<li class="sc-node"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg><span>node 3</span></li>
+							<li class="sc-more">…</li>
+							<li class="sc-node"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg><span>node N</span></li>
+						</ul>
+						<div class="sc-scale">
+							<span class="sc-scale-label">scale out</span>
+							<span class="sc-scale-arrow"></span>
+						</div>
+					</div>
+
+					<div class="sc-connector" aria-hidden="true">
+						<div class="connector-row">
+							<span class="connector-arrow"></span>
+							<span class="connector-label">reads in parallel</span>
+						</div>
+					</div>
+
+					<div class="codecard sc-data" aria-hidden="true">
+						<img src="{{ site.baseurl }}/images/overview/bucket.svg" alt="" width="40" height="42">
+						<div class="sc-data-text">
+							<span class="sc-data-size">100 TB+</span>
+							<span class="sc-data-sub">data in object storage</span>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
