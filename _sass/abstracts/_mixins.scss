@@ -391,10 +391,6 @@
 		margin-block: 2.5rem 0;
 	}
 
-	#{$scope} :is(blockquote, figure.quote, table, .monospace_table, .highlighter-rouge, .highlight) + :is(h1, h2, h3, h4, h5, h6) {
-		margin-top: 2rem;
-	}
-
 	#{$scope} :is(h1, h2, h3, h4, h5, h6, .headlinebar) + :is(h1, h2, h3, h4, h5, h6) {
 		margin-top: 1rem;
 	}
@@ -420,6 +416,10 @@
 		:is(blockquote:not(.quote), div.highlighter-rouge, div.highlight) + p {
 			margin-top: 1.5rem;
 		}
+
+		p + blockquote:not(.quote) {
+			margin-top: 1rem;
+		}
 	}
 
 	:is(h1, h2, h3, h4, h5, h6) + :is(.highlighter-rouge, .download-btn) {
@@ -442,6 +442,10 @@
 @mixin content-blocks {
 	img {
 		margin: 20px 0;
+	}
+
+	figure.image img {
+		margin: 0;
 	}
 
 	table img {
@@ -470,6 +474,10 @@
 	li {
 		line-height: 1.65;
 		font-weight: 400;
+	}
+
+	li :is(table, .highlighter-rouge) {
+		line-height: 1.5;
 	}
 
 	ol {
@@ -664,9 +672,32 @@
 }
 
 @mixin toc-nav($margin-top: 0) {
+	position: relative;
 	list-style: none;
 	padding: 0 0 0 1px;
 	margin: $margin-top 0 0;
+
+	.toc-indicator {
+		position: absolute;
+		z-index: 1;
+		top: 0;
+		left: 0.5px;
+		width: 2px;
+		height: 0;
+		border-radius: 10px;
+		background: var(--main-text-primary-color, #0D0D0D);
+		opacity: 0;
+		pointer-events: none;
+		transition: transform .25s ease, height .25s ease, opacity .2s;
+
+		&.visible {
+			opacity: 1;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
 
 	li {
 		position: relative;
@@ -681,17 +712,9 @@
 		line-height: 1.3;
 	}
 
-	li.current {
-		@include nav-element-indicator(-0.5px);
-
-		&::before {
-			top: 7px;
-		}
-
-		> a {
-			font-weight: 600;
-			color: var(--main-text-primary-color, #0D0D0D);
-		}
+	li.current > a {
+		font-weight: 600;
+		color: var(--main-text-primary-color, #0D0D0D);
 	}
 
 	ul {

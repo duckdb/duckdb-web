@@ -7,7 +7,7 @@ excerpt: |
 
 extension:
   name: anofox_optimize
-  version: 2026.11.13
+  version: 2026.11.23
   description: Combinatorial decision algorithms as SQL — bin packing, knapsack, wave batching, sequencing, scheduling, assortment and portfolio selection
   language: C++
   build: cmake
@@ -25,8 +25,8 @@ extension:
 
 repo:
   github: DataZooDE/anofox-optimize
-  ref: 108c1cc5eeb9befd7631268c95f4d39c558bbc26
-  variegata: 108c1cc5eeb9befd7631268c95f4d39c558bbc26
+  ref: 06a575bf1f6af485a9b419378906a6efaed69401
+  variegata: 06a575bf1f6af485a9b419378906a6efaed69401
 
 docs:
   hello_world: |
@@ -131,8 +131,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 816
-extension_download_count_pretty: 816
+extension_download_count: 1097
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_optimize.png'
 layout: community_extension_doc
 ---

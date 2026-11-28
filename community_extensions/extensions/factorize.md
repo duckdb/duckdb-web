@@ -152,10 +152,10 @@ docs:
     than overstating it. DECISIONS.md carries each measurement with the date
     and method it was taken by.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 626
-extension_download_count_pretty: 626
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 784
+extension_download_count_pretty: 784
 image: '/images/community_extensions/social_preview/preview_community_extension_factorize.png'
 layout: community_extension_doc
 ---

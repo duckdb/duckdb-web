@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: CogitatorTech/infera
-  ref: d70d4f1f8df2a5aa76f2c68d0b4c4b719eb5a2ce
+  ref: 5b70c5c7bfb137b14874db5c642f5a534e0e1c14
 
 docs:
   hello_world: |
@@ -50,8 +50,8 @@ docs:
 
 extension_star_count: 138
 extension_star_count_pretty: 138
-extension_download_count: 834
-extension_download_count_pretty: 834
+extension_download_count: 1126
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_infera.png'
 layout: community_extension_doc
 ---

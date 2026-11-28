@@ -45,10 +45,10 @@ docs:
     are unauthenticated. See the [README](https://github.com/botan/duckdb-prometheus) for
     function signatures and limitations.
 
-extension_star_count: 8
-extension_star_count_pretty: 8
-extension_download_count: 779
-extension_download_count_pretty: 779
+extension_star_count: 9
+extension_star_count_pretty: 9
+extension_download_count: 1106
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_prometheus.png'
 layout: community_extension_doc
 ---

@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: erpl_tunnel
   description: Reach any TCP service from DuckDB through an SSH bastion, Tailscale or NetBird — and publish local ports back onto those networks.
-  version: 2026.10.20
+  version: 2026.11.24
   language: C++
   build: cmake
   license: BSL 1.1
@@ -24,15 +24,13 @@ extension:
 
 repo:
   github: DataZooDE/erpl-tunnel
-  ref: 470fa6499b689c50fc323f589fcf73c6a86518ef
-  # ref builds against DuckDB 2.0, variegata against v1.5.6; one commit
-  # serves both (and v1.4.5 via the ref fallback).
-  variegata: 470fa6499b689c50fc323f589fcf73c6a86518ef
+  ref: 58243c377011d256d3c242834a584f9b45bfb2af
+  variegata: 58243c377011d256d3c242834a584f9b45bfb2af
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 794
-extension_download_count_pretty: 794
+extension_download_count: 1048
+extension_download_count_pretty: 1.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_erpl_tunnel.png'
 layout: community_extension_doc
 ---

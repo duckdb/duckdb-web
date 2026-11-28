@@ -110,10 +110,10 @@ docs:
 
     Download OSM extracts from [Geofabrik](https://download.geofabrik.de/)
 
-extension_star_count: 10
-extension_star_count_pretty: 10
-extension_download_count: 861
-extension_download_count_pretty: 861
+extension_star_count: 11
+extension_star_count_pretty: 11
+extension_download_count: 1067
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_valhalla_routing.png'
 layout: community_extension_doc
 ---
