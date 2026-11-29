@@ -22,8 +22,8 @@ title: AWS Service Extensions
 
 AWS develops extensions that connect DuckDB to [Amazon Web Services (AWS)](https://aws.amazon.com/) services:
 
-* The [Athena extension]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena.md %}) connects DuckDB to [Amazon Athena](https://aws.amazon.com/athena/).
-* The [Redshift extension]({% link docs/2.0/extensions/thirdparty_extensions/aws/redshift.md %}) runs queries on [Amazon Redshift](https://aws.amazon.com/redshift/) and returns the results to DuckDB.
+* The [Athena extension]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena/overview.md %}) connects DuckDB to [Amazon Athena](https://aws.amazon.com/athena/).
+* The [Redshift extension]({% link docs/2.0/extensions/thirdparty_extensions/aws/redshift/overview.md %}) runs queries on [Amazon Redshift](https://aws.amazon.com/redshift/) and returns the results to DuckDB.
 
 ## AWS Service Repository
 
