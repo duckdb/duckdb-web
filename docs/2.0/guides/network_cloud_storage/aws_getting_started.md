@@ -21,8 +21,8 @@ DuckDB's AWS support is split across several extensions. You rarely have to inst
 | [`aws`]({% link docs/2.0/core_extensions/aws.md %}) | The `credential_chain` secret provider, which fetches credentials through the AWS SDK, and IAM authentication tokens for Amazon RDS | DuckDB team | Core extension, autoloaded |
 | [`glue`]({% link docs/2.0/core_extensions/glue.md %}) | Attaching an AWS Glue Data Catalog as a DuckDB database | DuckDB team | Core extension, autoloaded |
 | [`iceberg`]({% link docs/2.0/core_extensions/iceberg/overview.md %}) | Reading Iceberg tables, including those in AWS Glue and Amazon S3 Tables | DuckDB team | Core extension, autoloaded |
-| [`athena`]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena.md %}) | Connecting to Amazon Athena | AWS | [AWS service repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-service-repository) |
-| [`redshift`]({% link docs/2.0/extensions/thirdparty_extensions/aws/redshift.md %}) | Running queries on Amazon Redshift | AWS | [AWS service repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-service-repository) |
+| [`athena`]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena/overview.md %}) | Connecting to Amazon Athena | AWS | [AWS service repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-service-repository) |
+| [`redshift`]({% link docs/2.0/extensions/thirdparty_extensions/aws/redshift/overview.md %}) | Running queries on Amazon Redshift | AWS | [AWS service repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-service-repository) |
 
 ## Reading Public Data from S3
 
@@ -218,7 +218,7 @@ Extensions from the AWS service repository are not autoloaded. In later sessions
 LOAD redshift FROM aws.amazon.com;
 ```
 
-The [Athena extension]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena.md %}) connects DuckDB to [Amazon Athena](https://aws.amazon.com/athena/) and is installed from the same repository. For details on both extensions, see the [AWS Service Extensions page]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}).
+The [Athena extension]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena/overview.md %}) connects DuckDB to [Amazon Athena](https://aws.amazon.com/athena/) and is installed from the same repository. For details on both extensions, see the [AWS Service Extensions page]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}).
 
 ## See Also
 
