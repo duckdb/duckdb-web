@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: dax_sql
   description: A Power BI semantic model (.bim, TMDL or Apache Ossie YAML) as a semantic view, queried in plain SQL; its DAX measures are compiled to DuckDB SQL
-  version: "0.1.0"
+  version: "0.1.1"
   language: C++
   build: cmake
   license: MIT
@@ -18,25 +18,25 @@ extension:
 
 repo:
   github: djouallah/dax-sql-duckdb
-  ref: 56255236402dbf2c14b58a9d645b160e8511c6fe
+  ref: 7267fec4f040c7081531ca583bb2160b617d91bc
 
 docs:
   hello_world: |
     INSTALL dax_sql FROM community;
     LOAD dax_sql;
-    CREATE SECRET onelake (TYPE azure, PROVIDER credential_chain);
+    -- Not needed in a Fabric notebook; on a laptop (az login) or in CI with OIDC:
+    CREATE OR REPLACE SECRET onelake (TYPE azure, PROVIDER credential_chain);
 
-    -- A Direct Lake model: its lakehouse is attached through OneLake's Iceberg catalog.
-    CREATE SEMANTIC VIEW sales
-        FROM 'abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<lakehouse>/Files/model.bim';
+    -- A Fabric semantic view's Apache Ossie YAML: its lakehouse is attached through OneLake's Iceberg catalog.
+    CREATE OR REPLACE SEMANTIC VIEW nem
+        FROM 'abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<lakehouse>.Lakehouse/Context/Semantic Views/nem/ossie.yaml';
 
-    SHOW SEMANTIC METRICS IN sales;
+    DESCRIBE SEMANTIC VIEW nem;
 
-    SELECT Product.Color, AGG(Orders) AS orders, AGG("Sales Amount") AS amount
-    FROM sales
-    WHERE Customer.Country = 'France'
+    SELECT dim_region.Region, AGG("Registered units") AS units, AGG("Registered MW") AS mw
+    FROM nem
     GROUP BY ALL
-    ORDER BY amount DESC;
+    ORDER BY ALL;
   extended_description: |
     dax_sql reads a Power BI semantic model, as a TMSL .bim, TMDL files or Apache Ossie YAML
     (a Fabric semantic view's Context/Semantic Views/<view>/ folder), and makes it a semantic view.
@@ -47,10 +47,10 @@ docs:
     catalog, pinned to their snapshots until REFRESH SEMANTIC VIEW. Not built for wasm: OneLake
     is read through the azure extension, which has no wasm build.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 61
-extension_download_count_pretty: 61
+extension_star_count: 3
+extension_star_count_pretty: 3
+extension_download_count: 149
+extension_download_count_pretty: 149
 image: '/images/community_extensions/social_preview/preview_community_extension_dax_sql.png'
 layout: community_extension_doc
 ---
@@ -118,9 +118,10 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|           name            |                       description                       | input_type | scope  | aliases |   typed_value    |
-|---------------------------|---------------------------------------------------------|------------|--------|---------|------------------|
-| active_grammar_extensions | The grammar extensions used by the parser.              | VARCHAR[]  | LOCAL  | []      | [shell, dax_sql] |
-| temp_directory            | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp      |
+|              name               |                       description                       | input_type | scope  | aliases |   typed_value    |
+|---------------------------------|---------------------------------------------------------|------------|--------|---------|------------------|
+| active_grammar_extensions       | The grammar extensions used by the parser.              | VARCHAR[]  | LOCAL  | []      | [shell, dax_sql] |
+| allow_parser_override_extension | Allow extensions to override the current parser.        | VARCHAR    | GLOBAL | []      | fallback         |
+| temp_directory                  | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp      |
 
 

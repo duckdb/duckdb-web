@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: ducksmiles
   description: Cheminformatics and CPU numerical analytics for DuckDB - molecular formats, descriptors, fingerprints, similarity, regression, statistical inference, experimental design, time series, reliability and model evaluation from SQL
-  version: 0.8.1
+  version: 0.8.2
   language: C++
   build: cmake
   requires_toolchains: rust
@@ -20,7 +20,7 @@ extension:
 
 repo:
   github: nkwork9999/duckSMILES
-  ref: b0c03d368d0629793b474172732d3b7d785f3791
+  ref: 0507f28beb620b545ce2cecb43c790dc63561a37
 
 docs:
   hello_world: |
@@ -185,15 +185,21 @@ docs:
     reader.
 
     Use sdf_projected_properties_json(sdf, names) to read selected tags with original SDF record numbers.
-    The source repository also includes typed molecular search, versioned fingerprint indexes,
-    descriptor caching, and scaffold-based dataset splitting.
+    The community extension installs the native SQL functions, including
+    morgan_fp_bits and tanimoto_bit. The source repository also provides a
+    Python helper for typed molecular search, versioned fingerprint indexes,
+    descriptor caching, and scaffold-based dataset splitting. Its FingerprintIndex
+    computes the eligible popcount range once per query before exact Tanimoto
+    scoring. Set `use_segments=True` when constructing the index to try an
+    experimental bound over eight 256-bit segments of a 2048-bit fingerprint.
+    [Example and benchmark results](https://github.com/nkwork9999/duckSMILES#exact-molecular-similarity-search).
 
     [English project documentation](https://nkwork9999.github.io/duckSMILES/).
 
 extension_star_count: 4
 extension_star_count_pretty: 4
-extension_download_count: 1157
-extension_download_count_pretty: 1.2k
+extension_download_count: 1118
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_ducksmiles.png'
 layout: community_extension_doc
 ---
