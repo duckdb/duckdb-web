@@ -10,6 +10,8 @@ tag: podcast
 category: core
 excerpt: ""
 venue: "theCUBE"
+redirect_from:
+- /library/amazon-and-duckdb-built-the-iceberg-integration-customers-were-missing/
 ---
 
 |-------|-------|
