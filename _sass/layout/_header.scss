@@ -403,7 +403,9 @@ body.blog header .headerline .headercontent .landingmenu nav .search_icon {
 	}
 	
 	@media only screen and (max-width: 660px) {
-		padding: 15px 40px 15px 15px;
+		min-height: 61px;
+		padding: 8px 40px 8px 15px;
+		line-height: 1.4;
 		.close {
 			right: 10px;
 		}
