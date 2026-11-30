@@ -429,6 +429,7 @@ body.documentation .docs-label {
 		background: var(--main-body-background-color, #FCFCFC);
 		backdrop-filter: none;
 		visibility: hidden;
+		transition: opacity .2s, transform .2s, visibility .2s;
 
 		&.slidein {
 			max-height: none;
