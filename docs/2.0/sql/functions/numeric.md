@@ -25,9 +25,9 @@ The table below shows the available mathematical operators for [numeric types]({
 | `*`      | Multiplication            | `2 * 3`   | `6`   |
 | `/`      | Float division            | `5 / 2`   | `2.5` |
 | `//`     | Division                  | `5 // 2`  | `2`   |
-| `%`      | Modulo (remainder)        | `5 % 4`   | `1`   |
-| `**`     | Exponent                  | `3 ** 4`  | `81`  |
-| `^`      | Exponent (alias for `**`) | `3 ^ 4`   | `81`  |
+| `%`      | Modulo (remainder, truncated toward zero: the result has the sign of the dividend) | `5 % 4`   | `1`   |
+| `**`     | Exponent (always returns a `DOUBLE`) | `3 ** 4`  | `81.0`  |
+| `^`      | Exponent (alias for `**`, always returns a `DOUBLE`) | `3 ^ 4`   | `81.0`  |
 | `&`      | Bitwise AND               | `91 & 15` | `11`  |
 | `|`      | Bitwise OR                | `32 | 3`  | `35`  |
 | `<<`     | Bitwise shift left        | `1 << 4`  | `16`  |
@@ -40,10 +40,12 @@ The table below shows the available mathematical operators for [numeric types]({
 ### Division and Modulo Operators
 
 There are two division operators: `/` and `//`.
-They are equivalent when at least one of the operands is a `FLOAT` or a `DOUBLE`.
+They are equivalent when at least one of the operands is a `FLOAT` or a `DOUBLE`, except when the divisor is zero: there `/` returns `±inf` or `NaN`, while `//` raises an error.
 When both operands are integers, `/` performs floating points division (`5 / 2 = 2.5`) while `//` performs integer division (`5 // 2 = 2`).
 
-Integer division (`//`), modulo (`%`), and `INTERVAL / 0` throw an `Invalid Input Error` on division by zero instead of returning `NULL`. Wrap the expression in `TRY(...)` to return `NULL` for that expression, or `SET error_on_division_by_zero = false`{:.language-sql .highlight} to restore the old `NULL` result for all divisions by zero.
+Integer division (`//`), modulo (`%`) of integers and decimals, and `INTERVAL / 0` throw an `Invalid Input Error` on division by zero instead of returning `NULL`. Wrap the expression in `TRY(...)` to return `NULL` for that expression, or `SET error_on_division_by_zero = false`{:.language-sql .highlight} to restore the old `NULL` result for all divisions by zero.
+
+On `FLOAT` and `DOUBLE`, the modulo operator (`%`) and `/` follow the [`ieee_floating_point_ops`]({% link docs/2.0/configuration/overview.md %}#ieee_floating_point_ops) setting: by default (`true`), `%` and `/` by zero return `NaN` or `±inf` instead of raising. The modulo operator truncates toward zero, so the result has the sign of the dividend (`-7.5::DOUBLE % 2` is `-1.5`), unlike [`fmod`](#fmodx-y) which uses the floored definition (`fmod(-7.5, 2)` is `0.5`).
 
 ### Supported Types
 
@@ -222,9 +224,9 @@ The table below shows the available mathematical functions.
 
 <div class="nostroke_table"></div>
 
-| **Description** | Returns the cube root of the number. |
+| **Description** | Returns the cube root of the number. Always returns a `DOUBLE` value. |
 | **Example** | `cbrt(8)` |
-| **Result** | `2` |
+| **Result** | `2.0` |
 
 #### `ceil(x)`
 
@@ -490,17 +492,17 @@ The table below shows the available mathematical functions.
 
 <div class="nostroke_table"></div>
 
-| **Description** | Computes `x` to the power of `y`. |
+| **Description** | Computes `x` to the power of `y`. Always returns a `DOUBLE` value. |
 | **Example** | `pow(2, 3)` |
-| **Result** | `8` |
+| **Result** | `8.0` |
 
 #### `power(x, y)`
 
 <div class="nostroke_table"></div>
 
-| **Description** | Alias of `pow`. Computes `x` to the power of `y`. |
+| **Description** | Alias of `pow`. Computes `x` to the power of `y`. Always returns a `DOUBLE` value. |
 | **Example** | `power(2, 3)` |
-| **Result** | `8` |
+| **Result** | `8.0` |
 
 #### `radians(x)`
 
