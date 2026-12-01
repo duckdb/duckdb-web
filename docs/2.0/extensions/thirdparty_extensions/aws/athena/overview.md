@@ -220,7 +220,6 @@ When [`athena_enable_filter_pushdown`]({% link docs/2.0/extensions/thirdparty_ex
 
 ### Result Transfer
 
-<!-- TODO (open issue, revisit): the result transfer needs fuller documentation, probably in an architecture section of this overview. Per other docs the user has, the Arrow result stream is a new Athena feature built specifically for DuckDB; explain how it relates to the CSV/tab-delimited result file in S3 and to GetQueryResults, and when each is used. Source for the Arrow claim still to be added. -->
 Athena runs each query fragment and stores its result.
 The `athena` extension then transfers the result to DuckDB.
 It can do so in these ways:
@@ -249,8 +248,6 @@ A change of the setting applies from the next transaction.
 The [`athena_clear_cache` function]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena/functions.md %}#athena_clear_cache) clears the cache.
 
 ## Engine Versions
-
-<!-- TODO: to be clarified by the developers of the extension: how engine selection is supposed to work, which accounts and workgroups support the 'DuckDB' engine, and whether 'Athena engine version 3' is meant to be supported. Also: which of athena_query and athena_execute is meant for writes such as INSERT (athena_query accepts "one write that produces a count"), and what athena_execute returns. The text below describes observed behavior of v1.0.1209.0. -->
 
 > Warning How the `athena` extension selects the Athena engine is to be clarified by its developers.
 > This section describes the behavior observed with version `v1.0.1209.0`.

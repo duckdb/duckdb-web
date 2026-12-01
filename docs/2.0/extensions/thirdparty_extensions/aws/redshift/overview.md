@@ -240,13 +240,3 @@ To close the connection to Redshift, use [`DETACH`]({% link docs/2.0/sql/stateme
 ```sql
 DETACH rs;
 ```
-
-<!-- TODO (to be resolved with the developers):
-- duckdb_functions() reports params as the third positional parameter of redshift_query, but the binder only accepts it by name (params := [...]).
-- redshift_allow_query_in_duckdb_transaction can be SET and read with current_setting(), but is not listed by duckdb_settings().
-- What do the SCHEMA and ISOLATION_LEVEL connection options do?
-- Which Redshift types can be read, and how are they mapped to DuckDB types? Unsupported types raise an error that suggests a cast in the Redshift SQL.
-- What does redshift_query return for a SQL statement without a result set (DDL, INSERT)?
-- Is the "express configuration" workgroup reached by an ATTACH without a target a generally available Redshift feature?
-- Which environment variables does the driver read (the extension refuses to connect while some are set, and names a CA bundle variable)?
--->

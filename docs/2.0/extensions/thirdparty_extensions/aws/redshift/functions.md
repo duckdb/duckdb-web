@@ -36,8 +36,6 @@ The value for each parameter marker is given in `params`, as a list of strings.
 `handle` and `sql` are given by position.
 `params` is given by name, as in `params := ['a', 'b']`.
 
-<!-- TODO (to be resolved with the developers): duckdb_functions() lists params as a third positional parameter, but a third positional argument is refused. -->
-
 The following raise an error before anything is sent to Redshift:
 
 * `handle` or `sql` is `NULL` or the empty string.

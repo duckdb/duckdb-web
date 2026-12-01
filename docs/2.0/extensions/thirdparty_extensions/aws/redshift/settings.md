@@ -10,8 +10,6 @@ title: Redshift Extension Settings
 
 The `redshift` extension adds the following [setting]({% link docs/2.0/configuration/overview.md %}).
 
-<!-- TODO (to be resolved with the developers): the setting can be SET and read with current_setting(), but duckdb_settings() does not list it. -->
-
 ## Transactions
 
 ### `redshift_allow_query_in_duckdb_transaction`

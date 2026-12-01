@@ -34,7 +34,6 @@ CALL athena_clear_cache();
 ## `athena_execute(catalog, sql)`
 
 `athena_execute` sends a SQL statement that does not return a result set to Athena, through an attached Athena data catalog.
-<!-- TODO (to be resolved with the developers): writes and parameters. athena_execute takes exactly two arguments (duckdb_functions() reports no varargs), so it cannot pass statement parameter values. A parameterized INSERT or UPDATE can therefore only be run with athena_query, which accepts "one write that produces a count". Open: is athena_query the intended function for parameterized writes, which function is meant for writes without parameters, and what does athena_execute return? Once resolved, adjust the intro of both functions. -->
 <!-- unchecked: the CREATE VIEW example is assumed; needs an Athena workgroup that runs the 'DuckDB' engine -->
 Examples of such SQL statements are DDL statements, such as `CREATE VIEW`.
 For queries, or any other SQL statements that return a result set, use [`athena_query`](#athena_querycatalog-sql-parameter-values).
@@ -70,7 +69,6 @@ Because the SQL statement is sent as written, `athena_query` can be used to run 
 For SQL statements that do not return a result set, use [`athena_execute`](#athena_executecatalog-sql).
 
 `sql` must be one SQL statement that reads, or one write that produces a count.
-<!-- TODO (to be resolved with the developers): see the TODO at athena_execute on parameterized INSERT and UPDATE. -->
 A SQL statement that cannot be classified as either raises an error before it is sent.
 On an Athena workgroup that runs `Athena engine version 3`, `sql` is subject to an additional check, described in [Engine Versions]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena/overview.md %}#engine-versions).
 
