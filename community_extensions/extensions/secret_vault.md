@@ -68,8 +68,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 738
-extension_download_count_pretty: 738
+extension_download_count: 732
+extension_download_count_pretty: 732
 image: '/images/community_extensions/social_preview/preview_community_extension_secret_vault.png'
 layout: community_extension_doc
 ---

@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: gridpin_ext
   description: Geocode addresses inside DuckDB offline — forward and reverse geocoding from one country file, no server, no API key
-  version: 0.10.0
+  version: 0.11.0
   language: Rust
   build: cargo
   license: Apache-2.0
@@ -20,13 +20,13 @@ extension:
 
 repo:
   github: gridpin/duckdb-gridpin
-  variegata: b548065337b09a0ed9a2d34cc470563937be9e3b
-  ref: b548065337b09a0ed9a2d34cc470563937be9e3b
+  variegata: 9498aa54e2ed1ec3423d41e54b02b876c1f8bad7
+  ref: 9498aa54e2ed1ec3423d41e54b02b876c1f8bad7
 
 docs:
   hello_world: |
     -- Country data files are free downloads: https://gridpin.dev
-    -- (Australia, Brazil, Canada, France, Germany, Italy, Mexico, the Netherlands, New Zealand, Poland, Serbia, Spain and the United States today; one file per country.)
+    -- (Australia, Belgium, Brazil, Canada, France, Germany, Italy, Mexico, the Netherlands, New Zealand, Poland, Serbia, Spain and the United States today; one file per country.)
     LOAD gridpin_ext;
 
     -- Point the extension at a downloaded sheet. One sheet is loaded at a time.
@@ -70,7 +70,7 @@ docs:
     ### Data files
 
     Country sheets are free downloads at [gridpin.dev](https://gridpin.dev/docs#delivery) and in the [releases of
-    the main repository](https://github.com/gridpin/gridpin/releases): Australia, Brazil, Canada, France, Germany, Italy, Mexico, the Netherlands, New Zealand, Poland, Serbia, Spain and the United States.
+    the main repository](https://github.com/gridpin/gridpin/releases): Australia, Belgium, Brazil, Canada, France, Germany, Italy, Mexico, the Netherlands, New Zealand, Poland, Serbia, Spain and the United States.
     The sheets are built from Overture Maps addresses and national open address registers; each carries its own
     source licence, listed in [ATTRIBUTIONS.md](https://github.com/gridpin/gridpin/blob/main/ATTRIBUTIONS.md). What
     each country covers and where it is thin is on its page under [gridpin.dev/guides](https://gridpin.dev/guides).
@@ -85,7 +85,7 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 1103
+extension_download_count: 1099
 extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_gridpin_ext.png'
 layout: community_extension_doc

@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duckorch
   description: Asset-centric data orchestration with JSON ingestion, partitions, declarative automation sensor, Snowflake-compatible CREATE DYNAMIC ASSET, MCP server, lineage and OpenLineage emission — all on DuckDB
-  version: 0.3.1
+  version: 0.4.0
   language: C++
   build: cmake
   license: MIT
@@ -17,7 +17,7 @@ extension:
 
 repo:
   github: nkwork9999/duck-orch
-  ref: 2fdc68e6cb2a36a7ad18ee0b23e2e1f7d27f5ddd
+  ref: 9d3d69da9fd6845398e0260538d917bee08af64b
 
 docs:
   hello_world: |
@@ -156,10 +156,14 @@ docs:
 
     [English project documentation](https://nkwork9999.github.io/duck-orch/).
 
+    Version 0.4.0 adds 20 SQL table functions for run history, task readiness,
+    partition coverage, freshness, check results and schema changes.
+    [SQL reference and examples](https://github.com/nkwork9999/duck-orch/blob/9d3d69da9fd6845398e0260538d917bee08af64b/docs/run_insights.md).
+
 extension_star_count: 5
 extension_star_count_pretty: 5
-extension_download_count: 878
-extension_download_count_pretty: 878
+extension_download_count: 856
+extension_download_count_pretty: 856
 image: '/images/community_extensions/social_preview/preview_community_extension_duckorch.png'
 layout: community_extension_doc
 ---

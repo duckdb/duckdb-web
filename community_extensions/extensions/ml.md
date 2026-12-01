@@ -51,9 +51,9 @@ docs:
 
     **Install:** `INSTALL ml FROM community;`
 
-extension_star_count: 11
-extension_star_count_pretty: 11
-extension_download_count: 1070
+extension_star_count: 12
+extension_star_count_pretty: 12
+extension_download_count: 1071
 extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_ml.png'
 layout: community_extension_doc

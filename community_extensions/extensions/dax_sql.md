@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: dax_sql
   description: A Power BI semantic model (.bim, TMDL or Apache Ossie YAML) as a semantic view, queried in plain SQL; its DAX measures are compiled to DuckDB SQL
-  version: "0.1.1"
+  version: "0.1.2"
   language: C++
   build: cmake
   license: MIT
@@ -18,7 +18,7 @@ extension:
 
 repo:
   github: djouallah/dax-sql-duckdb
-  ref: 7267fec4f040c7081531ca583bb2160b617d91bc
+  ref: ed5191dcf0112f26bc394a65bd23989a1a192ede
 
 docs:
   hello_world: |
@@ -44,13 +44,14 @@ docs:
     dimension is Table.Column. The measures' DAX is compiled to DuckDB SQL at bind time by
     dax-sql (https://github.com/djouallah/dax-sql), embedded in the extension through QuickJS.
     A Direct Lake model's tables are read from its lakehouse through OneLake's Iceberg REST
-    catalog, pinned to their snapshots until REFRESH SEMANTIC VIEW. Not built for wasm: OneLake
+    catalog: CREATE reads no table, each table's metadata is loaded when a query first reads it and
+    kept for the session, and REFRESH SEMANTIC VIEW reads newer data. Not built for wasm: OneLake
     is read through the azure extension, which has no wasm build.
 
-extension_star_count: 3
-extension_star_count_pretty: 3
-extension_download_count: 149
-extension_download_count_pretty: 149
+extension_star_count: 5
+extension_star_count_pretty: 5
+extension_download_count: 339
+extension_download_count_pretty: 339
 image: '/images/community_extensions/social_preview/preview_community_extension_dax_sql.png'
 layout: community_extension_doc
 ---
@@ -90,17 +91,15 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|   function_name   | function_type | description | comment | examples |
-|-------------------|---------------|-------------|---------|----------|
-| dax_sql_create    | table         | NULL        | NULL    |          |
-| dax_sql_define    | table         | NULL        | NULL    |          |
-| dax_sql_drop      | table         | NULL        | NULL    |          |
-| dax_sql_facts     | scalar        | NULL        | NULL    |          |
-| dax_sql_refresh   | table         | NULL        | NULL    |          |
-| dax_sql_rewrite   | scalar        | NULL        | NULL    |          |
-| dax_sql_set_facts | scalar        | NULL        | NULL    |          |
-| dax_sql_show      | table         | NULL        | NULL    |          |
-| dax_sql_version   | scalar        | NULL        | NULL    |          |
+|  function_name  | function_type | description | comment | examples |
+|-----------------|---------------|-------------|---------|----------|
+| dax_sql_create  | table         | NULL        | NULL    |          |
+| dax_sql_define  | table         | NULL        | NULL    |          |
+| dax_sql_drop    | table         | NULL        | NULL    |          |
+| dax_sql_refresh | table         | NULL        | NULL    |          |
+| dax_sql_rewrite | scalar        | NULL        | NULL    |          |
+| dax_sql_show    | table         | NULL        | NULL    |          |
+| dax_sql_version | scalar        | NULL        | NULL    |          |
 
 ### Overloaded Functions
 
@@ -118,10 +117,11 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|              name               |                       description                       | input_type | scope  | aliases |   typed_value    |
-|---------------------------------|---------------------------------------------------------|------------|--------|---------|------------------|
-| active_grammar_extensions       | The grammar extensions used by the parser.              | VARCHAR[]  | LOCAL  | []      | [shell, dax_sql] |
-| allow_parser_override_extension | Allow extensions to override the current parser.        | VARCHAR    | GLOBAL | []      | fallback         |
-| temp_directory                  | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp      |
+|              name               |                                               description                                                | input_type | scope  | aliases |   typed_value    |
+|---------------------------------|----------------------------------------------------------------------------------------------------------|------------|--------|---------|------------------|
+| active_grammar_extensions       | The grammar extensions used by the parser.                                                               | VARCHAR[]  | LOCAL  | []      | [shell, dax_sql] |
+| allow_parser_override_extension | Allow extensions to override the current parser.                                                         | VARCHAR    | GLOBAL | []      | fallback         |
+| dax_sql_inline_keys             | Give a dimension's filter to the fact's join as its keys (constants the fact's scan can skip files with) | BOOLEAN    | GLOBAL | []      | true             |
+| temp_directory                  | Set the directory to which temporary files are written.                                                  | VARCHAR    | GLOBAL | []      | post.db.tmp      |
 
 

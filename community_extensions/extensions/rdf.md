@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: rdf
   description: Read and write RDF, query using SPARQL
-  version: 2.9.0
+  version: 2.9.1
   language: C++
   build: cmake
   license: MIT
@@ -17,8 +17,7 @@ extension:
 
 repo:
   github: nonodename/duck_rdf
-  variegata: de345a85c40ccb023d09509181a597ba99c28ffe
-  ref: badeb50fd12f0004528352bb879f72e055e4dd7b 
+  ref: 7306bf0861bbf2270084109ce3aa0f20684949e7 
 
 docs:
   hello_world: |
@@ -151,8 +150,8 @@ docs:
 
 extension_star_count: 48
 extension_star_count_pretty: 48
-extension_download_count: 1419
-extension_download_count_pretty: 1.4k
+extension_download_count: 1344
+extension_download_count_pretty: 1.3k
 image: '/images/community_extensions/social_preview/preview_community_extension_rdf.png'
 layout: community_extension_doc
 ---
