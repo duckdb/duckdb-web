@@ -127,17 +127,25 @@ body.overview {
 		.run-gap-12 { gap: 12px; }
 		.run-gap-16 { gap: 16px; }
 		.run-w-234 { flex-shrink: 0; width: 234px; }
-		.run-w-540 { flex-shrink: 0; width: 540px; }
 		.run-w-550 { flex-shrink: 0; width: 550px; }
 		.run-full { align-self: stretch; }
 		.run-center { align-self: center; }
 		.run-grow { flex: 1 1 0; min-width: 0; }
+		.diagram-edge.run-grow { min-width: var(--edge-length); }
+		.run-grow > .diagram-line { width: 100%; }
 		.run-start { align-items: flex-start; }
 		.run-stretch { align-items: stretch; }
 
 		.run-columns {
+			align-self: stretch;
 			gap: 24px;
 			align-items: stretch;
+
+			> .diagram-stack {
+				flex: 1 1 0;
+				min-width: 0;
+				align-items: stretch;
+			}
 
 			> .diagram-stack > .diagram-container {
 				flex: 1 1 auto;

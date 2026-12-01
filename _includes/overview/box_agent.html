@@ -10,27 +10,27 @@
 			</div>
 		</div>
 		<div class="diagram is-animated is-cycle-medium" role="img" aria-label="An AI agent runs the DuckDB CLI in agent mode. The CLI runs a query and returns the result as a compact table.">
-			<div class="diagram-row" aria-hidden="true">
+			<div class="diagram-row run-w-550" aria-hidden="true">
 				<div class="diagram-node is-title is-flash" style="--flow-delay: 0s">
 					<span class="diagram-title-row"><svg class="icon"><use href="#stars-02"></use></svg><span class="diagram-title">AI agent</span></span>
 				</div>
-				<div class="diagram-edge" style="--edge-length: 72px">
+				<div class="diagram-edge run-grow" style="--edge-length: 72px">
 					<span class="diagram-edge-label">runs</span>
 					<span class="diagram-line"><i class="diagram-dot" style="--flow-delay: 0.3s"></i></span>
 				</div>
 				<div class="diagram-container">
 					<div class="diagram-header"><svg class="icon"><use href="#duckdb"></use></svg><span class="diagram-title">DuckDB CLI</span><span class="diagram-caption">agent mode</span></div>
 					<div class="diagram-stack run-gap-8 run-start">
-<pre class="diagram-code run-full is-flash" style="--flow-delay: 0.8s">duckdb shop.duckdb -c "
+<pre class="diagram-code run-full is-flash" style="--flow-delay: 1.2s">duckdb shop.duckdb -c "
   SELECT region, sum(amount) AS rev
   FROM orders
   GROUP BY ALL
   ORDER BY rev DESC;"</pre>
 <pre class="diagram-code">| region:VARCHAR | rev:DECIMAL(38,2) |
 |---|---|
-<span class="is-reveal" style="--flow-delay: 1.4s">| EMEA | 48211.50 |</span>
-<span class="is-reveal" style="--flow-delay: 1.55s">| AMER | 39020.75 |</span>
-<span class="is-reveal" style="--flow-delay: 1.7s">| APAC | 27118.00 |</span></pre>
+<span class="is-reveal" style="--flow-delay: 1.7s">| EMEA | 48211.50 |</span>
+<span class="is-reveal" style="--flow-delay: 1.85s">| AMER | 39020.75 |</span>
+<span class="is-reveal" style="--flow-delay: 2s">| APAC | 27118.00 |</span></pre>
 					</div>
 				</div>
 			</div>

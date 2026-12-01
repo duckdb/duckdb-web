@@ -10,7 +10,7 @@
 			</div>
 		</div>
 		<div class="diagram is-animated is-cycle-short" role="img" aria-label="DuckDB Scales distributes a SQL query across many DuckDB nodes, which read data in object storage in parallel. Adding nodes scales out horizontally.">
-			<div class="diagram-stack run-w-540" aria-hidden="true">
+			<div class="diagram-stack run-w-550" aria-hidden="true">
 				<div class="diagram-container run-full">
 					<div class="diagram-header"><svg class="icon"><use href="#duckdb-scales"></use></svg><span class="diagram-title">DuckDB Scales</span><span class="diagram-caption">Amazon Athena</span></div>
 <pre class="diagram-code">SELECT l_returnflag, sum(l_extendedprice)
@@ -24,10 +24,10 @@ GROUP BY ALL;</pre>
 				<div class="diagram-container run-full">
 					<div class="diagram-header"><span class="diagram-title">Nodes</span><span class="diagram-caption">scale out</span></div>
 					<div class="diagram-row run-gap-12 run-fill">
-						<div class="diagram-node is-tile"><span class="diagram-badge is-pulse" style="--flow-delay: 0.5s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg></span><span class="diagram-title is-plain">Node 1</span></div>
-						<div class="diagram-node is-tile"><span class="diagram-badge is-pulse" style="--flow-delay: 0.58s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg></span><span class="diagram-title is-plain">Node 2</span></div>
-						<div class="diagram-node is-tile"><span class="diagram-badge is-pulse" style="--flow-delay: 0.66s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg></span><span class="diagram-title is-plain">Node 3</span></div>
-						<div class="diagram-node is-tile"><span class="diagram-badge is-pulse" style="--flow-delay: 0.74s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg></span><span class="diagram-title is-plain">Node 4</span></div>
+						<div class="diagram-node is-tile"><span class="diagram-badge is-pulse" style="--flow-delay: 0.42s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg></span><span class="diagram-title is-plain">Node 1</span></div>
+						<div class="diagram-node is-tile"><span class="diagram-badge is-pulse" style="--flow-delay: 0.5s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg></span><span class="diagram-title is-plain">Node 2</span></div>
+						<div class="diagram-node is-tile"><span class="diagram-badge is-pulse" style="--flow-delay: 0.58s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg></span><span class="diagram-title is-plain">Node 3</span></div>
+						<div class="diagram-node is-tile"><span class="diagram-badge is-pulse" style="--flow-delay: 0.66s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg></span><span class="diagram-title is-plain">Node 4</span></div>
 					</div>
 				</div>
 				<div class="diagram-edge is-vertical">
@@ -35,6 +35,7 @@ GROUP BY ALL;</pre>
 					<i class="diagram-dot" style="--flow-delay: 0.9s"></i>
 					<i class="diagram-dot" style="--flow-delay: 1.02s"></i>
 					<i class="diagram-dot" style="--flow-delay: 1.14s"></i>
+					<i class="diagram-dot" style="--flow-delay: 1.26s"></i>
 				</div>
 				<div class="diagram-container run-full">
 					<div class="diagram-node is-title">

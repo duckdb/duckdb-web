@@ -227,9 +227,10 @@
 	}
 
 	&.is-vertical {
-		--edge-length: 10px;
 		position: relative;
-		height: calc(2 * var(--edge-length) + 27px);
+		height: 50px;
+		overflow-x: visible;
+		overflow-y: clip;
 		padding-bottom: 0;
 
 		&::before {
@@ -265,6 +266,7 @@
 .diagram-line {
 	position: relative;
 	flex-shrink: 0;
+	overflow: clip;
 	width: var(--edge-length);
 	height: 8px;
 
@@ -281,7 +283,9 @@
 
 $flow-cycle: 8s;
 $flow-cycles: (short: 2.4s, medium: 4s);
-$flow-travel: 0.48s;
+$flow-pulse: 0.48s;
+$flow-reach: 200px;
+$flow-window: 1.6s;
 $flash-on: inset 0 0 0 999px var(--main-tooltip-background, #fffdcc);
 $flash-off: inset 0 0 0 999px transparent;
 
@@ -289,33 +293,19 @@ $flash-off: inset 0 0 0 999px transparent;
 	@return math.percentage(math.div($time, $cycle));
 }
 
+// Dots move $flow-reach in $flow-window (125px/s) and are clipped where their line ends,
+// so every line is travelled at the same speed regardless of its length.
 @mixin flow-keyframes($suffix, $cycle) {
-	$fade-in: flow-at(0.08s, $cycle);
-	$fade-out: flow-at($flow-travel - 0.08s, $cycle);
-	$end: flow-at($flow-travel, $cycle);
+	$arrive: flow-at($flow-window, $cycle);
+	$gone: flow-at($flow-window + 0.01s, $cycle);
+	$end: flow-at($flow-pulse, $cycle);
 
-	@keyframes diagram-dot-x#{$suffix} {
-		0% { left: 0; opacity: 0; }
-		#{$fade-in}, #{$fade-out} { opacity: 1; }
-		#{$end}, 100% { left: 100%; opacity: 0; }
-	}
-
-	@keyframes diagram-dot-x-reverse#{$suffix} {
-		0% { left: 100%; opacity: 0; }
-		#{$fade-in}, #{$fade-out} { opacity: 1; }
-		#{$end}, 100% { left: 0; opacity: 0; }
-	}
-
-	@keyframes diagram-dot-y#{$suffix} {
-		0% { top: 0; opacity: 0; }
-		#{$fade-in}, #{$fade-out} { opacity: 1; }
-		#{$end}, 100% { top: 100%; opacity: 0; }
-	}
-
-	@keyframes diagram-dot-y-up#{$suffix} {
-		0% { top: 100%; opacity: 0; }
-		#{$fade-in}, #{$fade-out} { opacity: 1; }
-		#{$end}, 100% { top: 0; opacity: 0; }
+	@each $name, $side in (x: left, x-reverse: right, y: top, y-up: bottom) {
+		@keyframes diagram-dot-#{$name}#{$suffix} {
+			0% { #{$side}: 0; opacity: 1; }
+			#{$arrive} { #{$side}: $flow-reach; opacity: 1; }
+			#{$gone}, 100% { #{$side}: $flow-reach; opacity: 0; }
+		}
 	}
 
 	@keyframes diagram-pulse#{$suffix} {
@@ -360,6 +350,9 @@ $flash-off: inset 0 0 0 999px transparent;
 	}
 
 	.diagram-line > &.is-reverse {
+		left: auto;
+		right: 0;
+		transform: translateX(50%);
 		animation-name: diagram-dot-x-reverse;
 	}
 
@@ -371,6 +364,9 @@ $flash-off: inset 0 0 0 999px transparent;
 	}
 
 	.diagram-edge.is-vertical > &.is-up {
+		top: auto;
+		bottom: 0;
+		transform: translate(-50%, 50%);
 		animation-name: diagram-dot-y-up;
 	}
 }
