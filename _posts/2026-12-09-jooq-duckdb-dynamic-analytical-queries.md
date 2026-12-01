@@ -30,7 +30,7 @@ Today jOOQ supports around 30 SQL dialects. Developers write against one API in 
 
 ## Adding DuckDB Early
 
-Lukas cannot remember whether anyone asked for DuckDB support. He thinks he may have added it simply because it was interesting. It looked like it would sit in the same space as SQLite, embedded and in-process, but built for analytics. He ran jOOQ's integration tests against it, most of them passed without much effort, and he decided to support it early, well before DuckDB gained widespread adoption.
+Lukas explored DuckDB and found it would sit in the same space as SQLite, embedded and in-process, but built for analytics. He ran jOOQ's integration tests against it, most of them passed without much effort, and he decided to support it early, well before DuckDB gained widespread adoption.
 
 **"Things have changed, and I'm glad I already have supported DuckDB for a long time,"** he says.
 
@@ -94,7 +94,7 @@ Every filter is optional, and the grouping column is chosen at runtime, but each
 
 Because jOOQ holds the whole query as an object model, it can also transform queries before they run. Lukas gives row-level security as an example. A developer writes what looks like a static query, and jOOQ adds the extra predicates behind the scenes. This is a commercial jOOQ feature, but it works on any database, DuckDB included.
 
-Lukas compares this with ORMs like Hibernate, the most popular persistence framework in Java. An ORM can help load data into an analytical database, he says, but it does little for querying it. For that you write SQL, either as static strings or, when the queries are dynamic, with a tool like jOOQ. The same pattern applies to other analytical databases. Many jOOQ users run it on Snowflake for the same reason.
+Lukas compares this with ORMs like Hibernate, the most popular persistence framework in Java. An ORM can help load data into an analytical database, he says, but traditional ORMs offer limited support for dynamic analytical queries. JPA's criteria API has historically been quite limited and not very intuitive for this specific use case. For dynamic analytical queries, you write SQL either as static strings or, when the queries change with every request, with a tool like jOOQ. The same pattern applies to other analytical databases. Many jOOQ users run it on Snowflake for the same reason.
 
 jOOQ runs anywhere on the JVM. Lukas notes that it is particularly popular with Kotlin developers.
 
@@ -110,7 +110,7 @@ To support a database, Lukas relies on jOOQ's test suite. **"There's a huge inte
 
 Not everything is covered yet. DuckDB's [`PIVOT` syntax]({% link docs/2.0/sql/statements/pivot.md %}) differs from Oracle's and SQL Server's, and jOOQ does not support it yet, because nobody has asked for it.
 
-Integrating DuckDB also gives Lukas ideas. He is considering [`ASOF JOIN`]({% link docs/2.0/guides/sql_features/asof_join.md %}), DuckDB's fuzzy temporal join, for jOOQ, and possibly emulating it on databases that lack it. An idea that starts with one database can end up as a feature for all of them.
+Integrating DuckDB also gives Lukas ideas. [`ASOF JOIN`]({% link docs/2.0/guides/sql_features/asof_join.md %}), DuckDB's fuzzy temporal join, will ship with jOOQ 3.22, and Lukas is also considering emulating it on databases that lack it. An idea that starts with one database can end up as a feature for all of them.
 
 ## What Comes Next
 
