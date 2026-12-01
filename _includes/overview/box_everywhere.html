@@ -9,35 +9,34 @@
 				<a href="{% post_url 2021-10-29-duckdb-wasm %}">Blog post<svg class="icon"><use href="#arrow-right"></use></svg></a>
 			</div>
 		</div>
-		<div class="diagram" role="img" aria-label="DuckDB-Wasm on shell.duckdb.org queries a remote Parquet file in the browser. DuckDB also runs on phones with iOS and Android, single-board computers such as the Raspberry Pi, laptops with macOS and Windows, and x86_64 and ARM64 servers.">
+		<div class="diagram is-animated is-cycle-medium" role="img" aria-label="DuckDB-Wasm on shell.duckdb.org queries a remote Parquet file in the browser. DuckDB also runs on phones with iOS and Android, single-board computers such as the Raspberry Pi, laptops with macOS and Windows, and x86_64 and ARM64 servers.">
 			<div class="diagram-stack run-w-540" aria-hidden="true">
 				<div class="diagram-container run-full">
 					<div class="diagram-header"><svg class="icon"><use href="#globe-01"></use></svg><span class="diagram-title">shell.duckdb.org</span><span class="diagram-caption">Wasm</span></div>
 					<div class="diagram-stack run-gap-8 run-stretch">
-<pre class="diagram-code">SELECT country, count(*) AS stations
+<pre class="diagram-code is-flash" style="--flow-delay: 0s">SELECT country, count(*) AS stations
 FROM 'https://blobs.duckdb.org/stations.parquet'
 GROUP BY country
 ORDER BY stations DESC LIMIT 3;</pre>
 <pre class="diagram-code">┌─────────┬──────────┐
 │ country │ stations │
 ├─────────┼──────────┤
-│ NL      │      397 │
-│ DE      │      105 │
-│ BE      │       48 │
+<span class="is-reveal" style="--flow-delay: 0.5s">│ NL      │      397 │</span>
+<span class="is-reveal" style="--flow-delay: 0.65s">│ DE      │      105 │</span>
+<span class="is-reveal" style="--flow-delay: 0.8s">│ BE      │       48 │</span>
 └─────────┴──────────┘</pre>
 					</div>
 				</div>
 				<div class="diagram-edge is-vertical">
-					<span class="diagram-arrow is-down is-plain"></span>
 					<span class="diagram-edge-label">runs on</span>
-					<span class="diagram-arrow is-down"></span>
+					<i class="diagram-dot" style="--flow-delay: 1.1s"></i>
 				</div>
 				<div class="diagram-container run-full">
 					<div class="diagram-row run-gap-12 run-fill">
-						<div class="diagram-node is-title"><span class="diagram-title-row"><svg class="icon"><use href="#phone-01"></use></svg><span class="diagram-title is-plain">Phones</span></span><span class="diagram-caption">iOS, Android</span></div>
-						<div class="diagram-node is-title"><span class="diagram-title-row"><svg class="icon"><use href="#cpu-chip-02"></use></svg><span class="diagram-title is-plain">Single-board</span></span><span class="diagram-caption">Raspberry Pi</span></div>
-						<div class="diagram-node is-title"><span class="diagram-title-row"><svg class="icon"><use href="#laptop-01"></use></svg><span class="diagram-title is-plain">Laptops</span></span><span class="diagram-caption">macOS, Windows</span></div>
-						<div class="diagram-node is-title"><span class="diagram-title-row"><svg class="icon"><use href="#server-01"></use></svg><span class="diagram-title is-plain">Servers</span></span><span class="diagram-caption">x86_64, ARM64</span></div>
+						<div class="diagram-node is-title is-flash" style="--flow-delay: 1.6s"><span class="diagram-title-row"><svg class="icon"><use href="#phone-01"></use></svg><span class="diagram-title is-plain">Phones</span></span><span class="diagram-caption">iOS, Android</span></div>
+						<div class="diagram-node is-title is-flash" style="--flow-delay: 1.72s"><span class="diagram-title-row"><svg class="icon"><use href="#cpu-chip-02"></use></svg><span class="diagram-title is-plain">Single-board</span></span><span class="diagram-caption">Raspberry Pi</span></div>
+						<div class="diagram-node is-title is-flash" style="--flow-delay: 1.84s"><span class="diagram-title-row"><svg class="icon"><use href="#laptop-01"></use></svg><span class="diagram-title is-plain">Laptops</span></span><span class="diagram-caption">macOS, Windows</span></div>
+						<div class="diagram-node is-title is-flash" style="--flow-delay: 1.96s"><span class="diagram-title-row"><svg class="icon"><use href="#server-01"></use></svg><span class="diagram-title is-plain">Servers</span></span><span class="diagram-caption">x86_64, ARM64</span></div>
 					</div>
 				</div>
 			</div>

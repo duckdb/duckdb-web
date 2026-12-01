@@ -9,7 +9,7 @@
 				<a href="{% post_url 2025-11-28-iceberg-writes-in-duckdb %}">Iceberg writes in DuckDB<svg class="icon"><use href="#arrow-right"></use></svg></a>
 			</div>
 		</div>
-		<div class="diagram" role="img" aria-label="Two DuckDB instances read from and write to the same lakehouse. Its catalog, such as DuckLake or an Iceberg REST catalog, handles transactions and snapshots and tracks the Parquet files in object storage such as S3 or GCS.">
+		<div class="diagram is-animated is-cycle-medium" role="img" aria-label="Two DuckDB instances read from and write to the same lakehouse. Its catalog, such as DuckLake or an Iceberg REST catalog, handles transactions and snapshots and tracks the Parquet files in object storage such as S3 or GCS.">
 			<div class="diagram-row" aria-hidden="true">
 				<div class="diagram-stack run-gap-16">
 					<div class="diagram-row">
@@ -18,8 +18,7 @@
 <pre class="diagram-code">FROM lake.orders;</pre>
 						</div>
 						<div class="diagram-edge is-plain" style="--edge-length: 56px">
-							<span class="diagram-arrow"></span>
-							<span class="diagram-arrow is-reverse"></span>
+							<span class="diagram-line"><i class="diagram-dot" style="--flow-delay: 0s"></i><i class="diagram-dot is-reverse" style="--flow-delay: 2.0s"></i></span>
 						</div>
 					</div>
 					<div class="diagram-row">
@@ -29,8 +28,7 @@
 VALUES (42, 'duck');</pre>
 						</div>
 						<div class="diagram-edge is-plain" style="--edge-length: 56px">
-							<span class="diagram-arrow"></span>
-							<span class="diagram-arrow is-reverse"></span>
+							<span class="diagram-line"><i class="diagram-dot" style="--flow-delay: 0.25s"></i><i class="diagram-dot is-reverse" style="--flow-delay: 2.25s"></i></span>
 						</div>
 					</div>
 				</div>
@@ -38,7 +36,7 @@ VALUES (42, 'duck');</pre>
 					<div class="diagram-header"><svg class="icon"><use href="#waves"></use></svg><span class="diagram-title">Lakehouse</span></div>
 					<div class="diagram-stack">
 						<div class="diagram-stack run-gap-8 run-full">
-							<div class="diagram-node is-title run-full">
+							<div class="diagram-node is-title run-full is-flash" style="--flow-delay: 0.5s">
 								<span class="diagram-title-row"><svg class="icon"><use href="#database-01"></use></svg><span class="diagram-title">Catalog</span></span>
 							</div>
 							<div class="diagram-items">
@@ -48,11 +46,10 @@ VALUES (42, 'duck');</pre>
 							</div>
 						</div>
 						<div class="diagram-edge is-vertical" style="--edge-length: 8px">
-							<span class="diagram-arrow is-down is-plain"></span>
 							<span class="diagram-edge-label">tracks files</span>
-							<span class="diagram-arrow is-down"></span>
+							<i class="diagram-dot" style="--flow-delay: 1.0s"></i>
 						</div>
-						<div class="diagram-node is-title is-dashed run-full">
+						<div class="diagram-node is-title is-dashed run-full is-flash" style="--flow-delay: 1.45s">
 							<span class="diagram-title-row"><svg class="icon"><use href="#cloud-01"></use></svg><span class="diagram-title">Object storage</span></span>
 						</div>
 					</div>
