@@ -11,11 +11,12 @@
  *                      .is-highlight for the subject, .is-dashed
  *  .diagram-badge      highlighted square around a logo
  *  .diagram-code       SQL statements and engine output
- *  .diagram-edge       connector with an optional .diagram-edge-label; .is-vertical puts the label beside the line
- *  .diagram-arrow      line with arrowhead; .is-reverse, .is-both (heads at both ends), .is-up, .is-down
+ *  .diagram-edge       connector with an optional .diagram-edge-label; holds a .diagram-line,
+ *                      or draws the line itself with .is-vertical (label beside the line)
+ *  .diagram-line       horizontal connector line
  *
  *  Animation (.diagram.is-animated, played by js/diagram.js while visible)
- *  .diagram-dot        travels along a .diagram-arrow or a vertical .diagram-edge; .is-reverse, .is-up
+ *  .diagram-dot        travels along a .diagram-line or a vertical .diagram-edge; .is-reverse, .is-up
  *  .is-pulse           short scale pulse on a highlighted node or badge
  *  .is-flash           short highlight on a neutral node, code block or container
  *  .is-reveal          fades a line in and out again, e.g. result rows wrapped in spans
@@ -228,7 +229,7 @@
 	&.is-vertical {
 		--edge-length: 10px;
 		position: relative;
-		gap: 19px;
+		height: calc(2 * var(--edge-length) + 27px);
 		padding-bottom: 0;
 
 		&::before {
@@ -261,10 +262,7 @@
 	white-space: nowrap;
 }
 
-.diagram-arrow {
-	$head-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' fill='none'%3E%3Cpath d='M4.5 8.5L8.5 4.5L4.5 0.5' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-	$head-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' fill='none'%3E%3Cpath d='M4.5 0.5L0.5 4.5L4.5 8.5' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-	$head-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' fill='none'%3E%3Cpath d='M8.5 4.5L4.5 8.5L0.5 4.5' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+.diagram-line {
 	position: relative;
 	flex-shrink: 0;
 	width: var(--edge-length);
@@ -278,65 +276,6 @@
 		right: 0;
 		height: 1px;
 		background: var(--diagram-connector);
-	}
-
-	&::after {
-		content: "";
-		position: absolute;
-		top: -0.5px;
-		right: -0.5px;
-		width: 9px;
-		height: 9px;
-		background: var(--diagram-connector);
-		-webkit-mask: $head-right center / 9px 9px no-repeat;
-		        mask: $head-right center / 9px 9px no-repeat;
-	}
-
-	&.is-reverse {
-		transform: scaleX(-1);
-	}
-
-	&.is-both::after {
-		left: -0.5px;
-		width: auto;
-		-webkit-mask: $head-left left center / 9px 9px no-repeat, $head-right right center / 9px 9px no-repeat;
-		        mask: $head-left left center / 9px 9px no-repeat, $head-right right center / 9px 9px no-repeat;
-	}
-
-	&.is-plain::after {
-		display: none;
-	}
-
-	&.is-down,
-	&.is-up {
-		width: 8px;
-		height: calc(var(--edge-length) + 8px);
-
-		&.is-plain {
-			height: var(--edge-length);
-		}
-
-		&::before {
-			top: 0;
-			bottom: 0;
-			left: 3.5px;
-			right: auto;
-			width: 1px;
-			height: auto;
-		}
-
-		&::after {
-			top: auto;
-			bottom: -0.5px;
-			left: -0.5px;
-			right: auto;
-			-webkit-mask-image: $head-down;
-			        mask-image: $head-down;
-		}
-	}
-
-	&.is-up {
-		transform: scaleY(-1);
 	}
 }
 
@@ -414,18 +353,16 @@ $flash-off: inset 0 0 0 999px transparent;
 	pointer-events: none;
 	animation: diagram-dot-x $flow-cycle linear var(--flow-delay, 0s) infinite;
 
-	.diagram-arrow > & {
+	.diagram-line > & {
 		top: 1.5px;
 		left: 0;
 		transform: translateX(-50%);
 	}
 
-	.diagram-arrow > &.is-reverse {
+	.diagram-line > &.is-reverse {
 		animation-name: diagram-dot-x-reverse;
 	}
 
-	.diagram-arrow.is-down > &,
-	.diagram-arrow.is-up > &,
 	.diagram-edge.is-vertical > & {
 		top: 0;
 		left: 50%;
@@ -460,12 +397,10 @@ $flash-off: inset 0 0 0 999px transparent;
 			animation-name: diagram-dot-x-#{$name};
 		}
 
-		.diagram-arrow > .diagram-dot.is-reverse {
+		.diagram-line > .diagram-dot.is-reverse {
 			animation-name: diagram-dot-x-reverse-#{$name};
 		}
 
-		.diagram-arrow.is-down > .diagram-dot,
-		.diagram-arrow.is-up > .diagram-dot,
 		.diagram-edge.is-vertical > .diagram-dot {
 			animation-name: diagram-dot-y-#{$name};
 		}
