@@ -52,10 +52,10 @@ docs:
     See the [extension guide](https://github.com/Redislabs-Solution-Architects/redis-adbc-duckdb/blob/055dfaa73bfc1c7f746e158c45a8da496605c734/README.md)
     for build instructions, prerequisites, limitations and verification.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 743
-extension_download_count_pretty: 743
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 740
+extension_download_count_pretty: 740
 image: '/images/community_extensions/social_preview/preview_community_extension_redis_adbc.png'
 layout: community_extension_doc
 ---

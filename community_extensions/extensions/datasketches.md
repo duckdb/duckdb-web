@@ -24,10 +24,10 @@ repo:
   ref: 2770b12cf880f88cab0e83848e0d37d29ee31733
   variegata: 414a4c145dfacecb66028f8d0148c44067630206
 
-extension_star_count: 57
-extension_star_count_pretty: 57
-extension_download_count: 14243
-extension_download_count_pretty: 14.2k
+extension_star_count: 58
+extension_star_count_pretty: 58
+extension_download_count: 13815
+extension_download_count_pretty: 13.8k
 image: '/images/community_extensions/social_preview/preview_community_extension_datasketches.png'
 layout: community_extension_doc
 ---

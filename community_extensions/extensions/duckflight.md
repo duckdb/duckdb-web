@@ -11,7 +11,7 @@ extension:
     Use DuckDB as your data warehouse. BI tools, psql, and other PostgreSQL or Arrow Flight SQL
     clients can connect and query your DuckDB tables and your Iceberg, DuckLake, or Parquet data.
     Authentication, TLS, and role-based access control are built in.
-  version: 0.2.1
+  version: 0.2.4
   language: Rust
   build: cargo
   license: MIT
@@ -23,7 +23,7 @@ extension:
 
 repo:
   github: sidequery/duckflight-extension
-  ref: 20171b6c62495f8cf5b3560e76497573533ec517
+  ref: c0de76268a2fe1a8f6c27fb632cc372b2e167dba
   variegata: d6646edb7877ab65f39ffa1cfe53b5d090f3694b
 
 docs:
@@ -116,7 +116,7 @@ docs:
 
 extension_star_count: 47
 extension_star_count_pretty: 47
-extension_download_count: 1074
+extension_download_count: 1062
 extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_duckflight.png'
 layout: community_extension_doc

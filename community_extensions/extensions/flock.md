@@ -62,9 +62,9 @@ docs:
 
     > *Note:* Flock is part of ongoing research by the [Data & AI Systems (DAIS) Laboratory @ Polytechnique Montréal](https://github.com/dais-labo). It is under active development, and some features may evolve. Feedback and contributions are welcome!
 
-extension_star_count: 366
-extension_star_count_pretty: 366
-extension_download_count: 1227
+extension_star_count: 365
+extension_star_count_pretty: 365
+extension_download_count: 1170
 extension_download_count_pretty: 1.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_flock.png'
 layout: community_extension_doc

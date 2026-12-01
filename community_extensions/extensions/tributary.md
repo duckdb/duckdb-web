@@ -25,7 +25,7 @@ repo:
 
 extension_star_count: 63
 extension_star_count_pretty: 63
-extension_download_count: 1089
+extension_download_count: 1087
 extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_tributary.png'
 layout: community_extension_doc
