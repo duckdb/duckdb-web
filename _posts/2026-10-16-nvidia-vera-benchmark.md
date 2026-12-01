@@ -29,7 +29,7 @@ What's more, Vera runs arm64 binaries – so it runs DuckDB's regular build with
 To see how this new hardware performs, we ran a benchmark derived from TPC-H that included both the power test and the throughput test on scale factor 1,000.
 As an x86 baseline, we also ran the benchmark on an Intel Xeon 6 machine.
 
-> Note This workload is derived from the TPC-H Benchmark and is not comparable to published TPC-H Benchmark results, as this implementation does not comply with all requirements of the TPC-H Benchmark.
+> This workload is derived from the TPC-H Benchmark and is not comparable to published TPC-H Benchmark results, as this implementation does not comply with all requirements of the TPC-H Benchmark. TPC Benchmark™, TPC-H, are trademarks of the [Transaction Processing Performance Council](www.tpc.org).
 
 ## Environment
 

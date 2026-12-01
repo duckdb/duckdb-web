@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Amazon and DuckDB on the Iceberg Integration and Single-Host Compute"
+title: "theCUBE Podcast with Hannes Mühleisen and Andy Warfield"
 authors:
   - Hannes Mühleisen
   - Andy Warfield
@@ -10,6 +10,8 @@ tag: podcast
 category: core
 excerpt: ""
 venue: "theCUBE"
+redirect_from:
+- /library/amazon-and-duckdb-built-the-iceberg-integration-customers-were-missing/
 ---
 
 |-------|-------|

@@ -439,16 +439,18 @@ Helpers.ready(function(){
 	const hamburgers = document.querySelectorAll('.hamburger');
 	const landingMenus = Array.from(document.querySelectorAll('.landingmenu nav'));
 	const sideNavigations = document.querySelectorAll('.sidenavigation');
-	const banners = Array.from(document.querySelectorAll('.banner')).filter(function (banner) {
-		return !banner.classList.contains('docversion');
-	});
-	let bannersHiddenByMenu = [];
+	function syncMobileMenuTop() {
+		var headerline = document.querySelector('header .headerline');
+		if (headerline) document.documentElement.style.setProperty('--mobile-menu-top', headerline.getBoundingClientRect().bottom + 'px');
+	}
 
 	if (hamburgers.length > 0) {
+		window.addEventListener('resize', syncMobileMenuTop);
 		hamburgers.forEach(function (hamburger) {
 			hamburger.addEventListener('click', function () {
 				this.classList.toggle('is-active');
 				this.setAttribute('aria-expanded', this.classList.contains('is-active'));
+				if (this.classList.contains('is-active')) syncMobileMenuTop();
 
 				if (landingMenus.length > 0) { // Menu 1: Landingmenu
 					landingMenus.forEach(function (nav) { nav.classList.toggle('slidein'); });
@@ -458,19 +460,6 @@ Helpers.ready(function(){
 				if (sideNavigations.length > 0) { // Menu 2: Sidenavigation
 					sideNavigations.forEach(function (nav) { nav.classList.toggle('slidein'); });
 					document.querySelectorAll('body.documentation main .wrap').forEach(function (wrap) { wrap.classList.toggle('inactive'); });
-				}
-
-				// Banner hide/show mobile menu, restoring only banners the menu hid
-				if (this.classList.contains('is-active')) {
-					bannersHiddenByMenu = banners.filter(Helpers.isVisible);
-					bannersHiddenByMenu.forEach(function (banner) {
-						Helpers.slideUp(banner, 250);
-					});
-				} else {
-					bannersHiddenByMenu.forEach(function (banner) {
-						Helpers.slideDown(banner, 250);
-					});
-					bannersHiddenByMenu = [];
 				}
 			});
 		});

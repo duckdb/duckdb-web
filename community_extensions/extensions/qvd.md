@@ -21,6 +21,7 @@ extension:
 repo:
   github: snouhaud/DuckDB-QVD-Extension
   variegata: 2aa71d2b35ffe0c27825504711dd54a9412dd214
+  # Rebuilt on DuckDB v2.0.1: the previous build of this ref ran before the v2.0.1 bump (7228ae2).
   ref: 3b7e8d55f20263dd3c398ec47bfe5bcb1a9c00cd
 
 docs:
@@ -53,7 +54,7 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 1113
+extension_download_count: 1084
 extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_qvd.png'
 layout: community_extension_doc

@@ -8,19 +8,18 @@ excerpt: |
 extension:
   name: ml
   description: "Lightweight, columnar-native ML for DuckDB — train + inference, 34 algorithms, zero Python deps"
-  version: 0.2.0
+  version: 0.2.1
   language: Rust
   build: cargo
   license: MIT
   requires_toolchains: rust
   maintainers:
     - alitrack
-  excluded_platforms: "wasm_eh;wasm_mvp;wasm_threads;windows_amd64_mingw;windows_amd64_rtools"
+  excluded_platforms: "linux_arm64;wasm_eh;wasm_mvp;wasm_threads;windows_amd64_mingw;windows_amd64_rtools"
 
 repo:
   github: alitrack/duckdb-ml
-  ref: fd705cb580e15e4087e72db9587b3ec7d5748fe0
-  ref_next: fd705cb580e15e4087e72db9587b3ec7d5748fe0
+  ref: refs/tags/v0.2.1
 
 docs:
   hello_world: |
@@ -29,7 +28,7 @@ docs:
       '[[1.0],[2.0],[3.0]]', '[[10.0],[20.0],[30.0]]', '{}');
 
     -- Predict
-    SELECT ml_predict('my_model', 2.5);
+    SELECT ml_predict('my_model', '[2.5]');
 
   extended_description: |
     ## ML — Machine Learning for DuckDB
@@ -52,9 +51,9 @@ docs:
 
     **Install:** `INSTALL ml FROM community;`
 
-extension_star_count: 11
-extension_star_count_pretty: 11
-extension_download_count: 1078
+extension_star_count: 12
+extension_star_count_pretty: 12
+extension_download_count: 1071
 extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_ml.png'
 layout: community_extension_doc

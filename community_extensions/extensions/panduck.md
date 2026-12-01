@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: panduck
   description: Read documents natively into the duck_block vocabulary -- DOCX, ODT, EPUB, RTF, LaTeX, Org, RST, ipynb, MediaWiki and Textile -- and write them back as Pandoc JSON, without linking Pandoc
-  version: 0.13.1
+  version: 0.14.0
   language: C++
   build: cmake
   license: MIT
@@ -20,7 +20,7 @@ extension:
   vcpkg_commit: 84bab45d415d22042bd0b9081aea57f362da3f35
 repo:
   github: teaguesterling/duckdb_panduck
-  ref: 42160e09801c504f7e402a182ef3151752b4a0bf
+  ref: 15e0a88c120d064cb8df4de9dfd787cbff583ac1
   # variegata pins the v1.5.6 track. scripts/build.py sends a v1.5.6 build here when
   # present and to `ref` otherwise, and unlike ref_next it has no skip branch -- so
   # once `ref` is 2.0-only a v1.5.6 build would fail rather than be skipped. Advance
@@ -53,7 +53,7 @@ repo:
   # look". panduck v0.2.0 merged that way, and the job has since caught two real defects.
   # A STALE ref_next is worse than an absent one: it validates the PREVIOUS release
   # against the next line while reporting green, so it moves with ref every release.
-  ref_next: 42160e09801c504f7e402a182ef3151752b4a0bf
+  ref_next: 15e0a88c120d064cb8df4de9dfd787cbff583ac1
 docs:
   hello_world: |
     LOAD panduck;
@@ -229,8 +229,8 @@ docs:
 
 extension_star_count: 5
 extension_star_count_pretty: 5
-extension_download_count: 1248
-extension_download_count_pretty: 1.2k
+extension_download_count: 1296
+extension_download_count_pretty: 1.3k
 image: '/images/community_extensions/social_preview/preview_community_extension_panduck.png'
 layout: community_extension_doc
 ---
@@ -280,6 +280,8 @@ LOAD {{ page.extension.name }};
 | doc_search_sections_blocks          | table_macro   | NULL                                                                                                                                                                                                                                                            | NULL    |                                                                                                                                          |
 | doc_section                         | table_macro   | NULL                                                                                                                                                                                                                                                            | NULL    |                                                                                                                                          |
 | doc_section_blocks                  | table_macro   | NULL                                                                                                                                                                                                                                                            | NULL    |                                                                                                                                          |
+| doc_table                           | table         | NULL                                                                                                                                                                                                                                                            | NULL    |                                                                                                                                          |
+| doc_tables                          | table         | List a document's tables: the same rows as ATTACH's r.tables (n, view, kind, title, columns, element_order, rows, id). src must be a constant path to one local document.                                                                                       | NULL    | [SELECT * FROM doc_tables('report.docx')]                                                                                                |
 | doc_toc                             | table_macro   | NULL                                                                                                                                                                                                                                                            | NULL    |                                                                                                                                          |
 | duck_blocks_inlines_to_pandoc       | scalar        | NULL                                                                                                                                                                                                                                                            | NULL    |                                                                                                                                          |
 | duck_blocks_to_pandoc_ast           | scalar        | Convert a list of duck_blocks into a Pandoc AST document struct.                                                                                                                                                                                                | NULL    | [duck_blocks_to_pandoc_ast(blocks)]                                                                                                      |

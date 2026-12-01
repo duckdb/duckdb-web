@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: dax_sql
   description: A Power BI semantic model (.bim, TMDL or Apache Ossie YAML) as a semantic view, queried in plain SQL; its DAX measures are compiled to DuckDB SQL
-  version: "0.1.0"
+  version: "0.1.2"
   language: C++
   build: cmake
   license: MIT
@@ -18,25 +18,25 @@ extension:
 
 repo:
   github: djouallah/dax-sql-duckdb
-  ref: 56255236402dbf2c14b58a9d645b160e8511c6fe
+  ref: ed5191dcf0112f26bc394a65bd23989a1a192ede
 
 docs:
   hello_world: |
     INSTALL dax_sql FROM community;
     LOAD dax_sql;
-    CREATE SECRET onelake (TYPE azure, PROVIDER credential_chain);
+    -- Not needed in a Fabric notebook; on a laptop (az login) or in CI with OIDC:
+    CREATE OR REPLACE SECRET onelake (TYPE azure, PROVIDER credential_chain);
 
-    -- A Direct Lake model: its lakehouse is attached through OneLake's Iceberg catalog.
-    CREATE SEMANTIC VIEW sales
-        FROM 'abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<lakehouse>/Files/model.bim';
+    -- A Fabric semantic view's Apache Ossie YAML: its lakehouse is attached through OneLake's Iceberg catalog.
+    CREATE OR REPLACE SEMANTIC VIEW nem
+        FROM 'abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<lakehouse>.Lakehouse/Context/Semantic Views/nem/ossie.yaml';
 
-    SHOW SEMANTIC METRICS IN sales;
+    DESCRIBE SEMANTIC VIEW nem;
 
-    SELECT Product.Color, AGG(Orders) AS orders, AGG("Sales Amount") AS amount
-    FROM sales
-    WHERE Customer.Country = 'France'
+    SELECT dim_region.Region, AGG("Registered units") AS units, AGG("Registered MW") AS mw
+    FROM nem
     GROUP BY ALL
-    ORDER BY amount DESC;
+    ORDER BY ALL;
   extended_description: |
     dax_sql reads a Power BI semantic model, as a TMSL .bim, TMDL files or Apache Ossie YAML
     (a Fabric semantic view's Context/Semantic Views/<view>/ folder), and makes it a semantic view.
@@ -44,13 +44,14 @@ docs:
     dimension is Table.Column. The measures' DAX is compiled to DuckDB SQL at bind time by
     dax-sql (https://github.com/djouallah/dax-sql), embedded in the extension through QuickJS.
     A Direct Lake model's tables are read from its lakehouse through OneLake's Iceberg REST
-    catalog, pinned to their snapshots until REFRESH SEMANTIC VIEW. Not built for wasm: OneLake
+    catalog: CREATE reads no table, each table's metadata is loaded when a query first reads it and
+    kept for the session, and REFRESH SEMANTIC VIEW reads newer data. Not built for wasm: OneLake
     is read through the azure extension, which has no wasm build.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 61
-extension_download_count_pretty: 61
+extension_star_count: 5
+extension_star_count_pretty: 5
+extension_download_count: 339
+extension_download_count_pretty: 339
 image: '/images/community_extensions/social_preview/preview_community_extension_dax_sql.png'
 layout: community_extension_doc
 ---
@@ -90,17 +91,15 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|   function_name   | function_type | description | comment | examples |
-|-------------------|---------------|-------------|---------|----------|
-| dax_sql_create    | table         | NULL        | NULL    |          |
-| dax_sql_define    | table         | NULL        | NULL    |          |
-| dax_sql_drop      | table         | NULL        | NULL    |          |
-| dax_sql_facts     | scalar        | NULL        | NULL    |          |
-| dax_sql_refresh   | table         | NULL        | NULL    |          |
-| dax_sql_rewrite   | scalar        | NULL        | NULL    |          |
-| dax_sql_set_facts | scalar        | NULL        | NULL    |          |
-| dax_sql_show      | table         | NULL        | NULL    |          |
-| dax_sql_version   | scalar        | NULL        | NULL    |          |
+|  function_name  | function_type | description | comment | examples |
+|-----------------|---------------|-------------|---------|----------|
+| dax_sql_create  | table         | NULL        | NULL    |          |
+| dax_sql_define  | table         | NULL        | NULL    |          |
+| dax_sql_drop    | table         | NULL        | NULL    |          |
+| dax_sql_refresh | table         | NULL        | NULL    |          |
+| dax_sql_rewrite | scalar        | NULL        | NULL    |          |
+| dax_sql_show    | table         | NULL        | NULL    |          |
+| dax_sql_version | scalar        | NULL        | NULL    |          |
 
 ### Overloaded Functions
 
@@ -118,9 +117,11 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|           name            |                       description                       | input_type | scope  | aliases |   typed_value    |
-|---------------------------|---------------------------------------------------------|------------|--------|---------|------------------|
-| active_grammar_extensions | The grammar extensions used by the parser.              | VARCHAR[]  | LOCAL  | []      | [shell, dax_sql] |
-| temp_directory            | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp      |
+|              name               |                                               description                                                | input_type | scope  | aliases |   typed_value    |
+|---------------------------------|----------------------------------------------------------------------------------------------------------|------------|--------|---------|------------------|
+| active_grammar_extensions       | The grammar extensions used by the parser.                                                               | VARCHAR[]  | LOCAL  | []      | [shell, dax_sql] |
+| allow_parser_override_extension | Allow extensions to override the current parser.                                                         | VARCHAR    | GLOBAL | []      | fallback         |
+| dax_sql_inline_keys             | Give a dimension's filter to the fact's join as its keys (constants the fact's scan can skip files with) | BOOLEAN    | GLOBAL | []      | true             |
+| temp_directory                  | Set the directory to which temporary files are written.                                                  | VARCHAR    | GLOBAL | []      | post.db.tmp      |
 
 

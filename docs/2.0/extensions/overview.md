@@ -1,6 +1,7 @@
 ---
 layout: docu
 redirect_from:
+- /extensions
 - /docs/extensions
 - /docs/extensions/overview
 - /docs/stable/extensions/overview
