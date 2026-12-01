@@ -46,7 +46,7 @@ Each new page requires at least 2 edits:
 
 The addition of a new guide requires one additional edit:
 
-* Add a link to the new page within the Guides landing page: `docs/guides/overview.md`
+* Add a link to the new page within the Guides landing page: `docs/2.0/guides/overview.md`
 
 Before creating a pull request, please perform the following steps:
 
