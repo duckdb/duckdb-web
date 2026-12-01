@@ -12,10 +12,10 @@
  *  .diagram-badge      highlighted square around a logo
  *  .diagram-code       SQL statements and engine output
  *  .diagram-edge       connector with an optional .diagram-edge-label; .is-vertical puts the label beside the line
- *  .diagram-arrow      line with arrowhead; .is-reverse, .is-up, .is-down
+ *  .diagram-arrow      line with arrowhead; .is-reverse, .is-both (heads at both ends), .is-up, .is-down
  *
  *  Animation (.diagram.is-animated, played by js/diagram.js while visible)
- *  .diagram-dot        travels along a .diagram-arrow or a vertical .diagram-edge; .is-up
+ *  .diagram-dot        travels along a .diagram-arrow or a vertical .diagram-edge; .is-reverse, .is-up
  *  .is-pulse           short scale pulse on a highlighted node or badge
  *  .is-flash           short highlight on a neutral node, code block or container
  *  .is-reveal          fades a line in and out again, e.g. result rows wrapped in spans
@@ -262,6 +262,7 @@
 
 .diagram-arrow {
 	$head-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' fill='none'%3E%3Cpath d='M4.5 8.5L8.5 4.5L4.5 0.5' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	$head-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' fill='none'%3E%3Cpath d='M4.5 0.5L0.5 4.5L4.5 8.5' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 	$head-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' fill='none'%3E%3Cpath d='M8.5 4.5L4.5 8.5L0.5 4.5' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 	position: relative;
 	flex-shrink: 0;
@@ -292,6 +293,13 @@
 
 	&.is-reverse {
 		transform: scaleX(-1);
+	}
+
+	&.is-both::after {
+		left: -0.5px;
+		width: auto;
+		-webkit-mask: $head-left left center / 9px 9px no-repeat, $head-right right center / 9px 9px no-repeat;
+		        mask: $head-left left center / 9px 9px no-repeat, $head-right right center / 9px 9px no-repeat;
 	}
 
 	&.is-plain::after {
@@ -352,6 +360,12 @@ $flash-off: inset 0 0 0 999px transparent;
 		#{$end}, 100% { left: 100%; opacity: 0; }
 	}
 
+	@keyframes diagram-dot-x-reverse#{$suffix} {
+		0% { left: 100%; opacity: 0; }
+		#{$fade-in}, #{$fade-out} { opacity: 1; }
+		#{$end}, 100% { left: 0; opacity: 0; }
+	}
+
 	@keyframes diagram-dot-y#{$suffix} {
 		0% { top: 0; opacity: 0; }
 		#{$fade-in}, #{$fade-out} { opacity: 1; }
@@ -405,6 +419,10 @@ $flash-off: inset 0 0 0 999px transparent;
 		transform: translateX(-50%);
 	}
 
+	.diagram-arrow > &.is-reverse {
+		animation-name: diagram-dot-x-reverse;
+	}
+
 	.diagram-arrow.is-down > &,
 	.diagram-arrow.is-up > &,
 	.diagram-edge.is-vertical > & {
@@ -439,6 +457,10 @@ $flash-off: inset 0 0 0 999px transparent;
 
 		.diagram-dot {
 			animation-name: diagram-dot-x-#{$name};
+		}
+
+		.diagram-arrow > .diagram-dot.is-reverse {
+			animation-name: diagram-dot-x-reverse-#{$name};
 		}
 
 		.diagram-arrow.is-down > .diagram-dot,
