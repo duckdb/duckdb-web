@@ -2,7 +2,7 @@
 layout: post
 title: "How Atlan Moved Its Data Platform from Spark and StarRocks to DuckDB on S3"
 authors:
-  - Mustafa Hasan Khan
+  - Mustafa Khan
   - Geertjan Wielenga
   - Tim Cox
 thumb: "/images/blog/thumbs/atlan.svg"
@@ -17,7 +17,7 @@ tag: case-study
 >
 > It almost seemed too good to be true: in-process, zero external dependencies, lightweight, and super fast.
 >
-> — Mustafa Hasan Khan, senior software engineer, Atlan
+> — Mustafa Khan, senior software engineer, Atlan
 {: .quote-large}
 
 ## What Atlan Does
@@ -34,7 +34,7 @@ Spark was not scaling with the workload. Costs grew with every customer, and the
 
 ## Moving to DuckDB
 
-Atlan had been following DuckDB since the 0.2 releases. For a team that wanted to process files in S3 without running a cluster, it fit well: it runs inside the Python process the pipeline already uses, it has no external dependencies, and it reads Parquet from object storage directly. **"It almost seemed too good to be true,"** says Mustafa, a senior software engineer who has been at Atlan for four years and led the migration together with an architect.
+Atlan had been following DuckDB since the 0.2 releases. For a team that wanted to process files in S3 without running a cluster, it fit well: it runs inside the Python process the pipeline already uses, it has no external dependencies, and it reads Parquet from object storage directly. **"It almost seemed too good to be true,"** says [Mustafa Khan](https://www.linkedin.com/in/mustafahasankhan), a senior software engineer who has been at Atlan for four years and led the migration together with an architect.
 
 The early builds crashed with segmentation faults, and the team filed a series of issues in 2024, some of which led to improvements in DuckDB's Parquet reader. The approach still suited Atlan: start with a small component running inside the existing process, and add infrastructure only when a workload needs it.
 
