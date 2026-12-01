@@ -1,0 +1,297 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+/** Diagram building blocks (Figma: “DuckDB diagram”)
+ *
+ *  .diagram            wrapper that holds one figure
+ *  .diagram-container  group with an optional .diagram-header; .is-dashed marks a logical boundary;
+ *                      .diagram-content keeps the minimum content height when a group holds one small item
+ *  .diagram-node       box; .is-title for icon + title + caption, .is-tile for .diagram-badge over a label,
+ *                      .is-highlight for the subject, .is-dashed
+ *  .diagram-badge      highlighted square around a logo
+ *  .diagram-code       SQL statements and engine output
+ *  .diagram-edge       connector with an optional .diagram-edge-label; .is-vertical
+ *  .diagram-arrow      line with arrowhead; .is-reverse, .is-up, .is-down
+ */
+
+.diagram {
+	--diagram-connector: var(--main-infographics-connector, #b3b3b3);
+	display: flex;
+	flex-direction: column;
+	align-items: safe center;
+	min-width: 0;
+	overflow-x: auto;
+	color: var(--text-secondary, #333333);
+	filter: drop-shadow(2px 2px 12px rgba(0, 0, 0, 0.03));
+
+	.icon {
+		flex-shrink: 0;
+		width: 14px;
+		height: 14px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.5;
+	}
+
+	.duckdb-logo {
+		flex-shrink: 0;
+		width: 16px;
+		height: 16px;
+	}
+}
+
+.diagram-row {
+	display: flex;
+	align-items: center;
+	justify-content: safe center;
+}
+
+.diagram-stack {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.diagram-items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.diagram-container {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	border: 1px solid var(--border-default, rgba(217, 217, 217, 0.6));
+	border-radius: 12px;
+	background: var(--surface-subtle, #fafafa);
+
+	&.is-dashed {
+		border-style: dashed;
+	}
+}
+
+.diagram-content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-height: 44px;
+}
+
+.diagram-header {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	white-space: nowrap;
+
+	.diagram-title {
+		@include headline-5;
+		color: var(--text-primary, #0D0D0D);
+	}
+
+	.diagram-caption {
+		@include label-3;
+		margin-left: 4px;
+		color: var(--text-tertiary, #666666);
+	}
+}
+
+.diagram-node {
+	@include label-2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 38px;
+	padding: 10px 12px;
+	border: 1px solid var(--border-default, rgba(217, 217, 217, 0.6));
+	border-radius: 8px;
+	background: var(--surface-raised, #FFFFFF);
+	color: var(--text-secondary, #333333);
+	white-space: nowrap;
+
+	&.is-title {
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		gap: 4px;
+	}
+
+	&.is-dashed {
+		border-style: dashed;
+		background: var(--surface-page, #fcfcfc);
+	}
+
+	&.is-highlight {
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		align-self: flex-start;
+		border-color: var(--main-tooltip-border, rgba(204, 189, 0, 0.6));
+		background: var(--main-tooltip-background, #fffdcc);
+
+		.diagram-title {
+			color: var(--main-text-primary-color, #0D0D0D);
+		}
+
+		.diagram-caption {
+			@include label-2;
+			color: var(--main-text-tertiary-color, #666666);
+		}
+	}
+
+	&.is-tile {
+		flex-direction: column;
+		gap: 12px;
+		padding: 12px 16px;
+	}
+
+	.diagram-title-row {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.diagram-title {
+		@include headline-5;
+		color: var(--text-primary, #0D0D0D);
+	}
+
+	.diagram-title.is-plain {
+		@include label-2;
+	}
+
+	.diagram-caption {
+		@include label-3;
+		color: var(--text-tertiary, #666666);
+	}
+}
+
+.diagram-badge {
+	display: flex;
+	padding: 6px;
+	border: 1px solid var(--main-tooltip-border, rgba(204, 189, 0, 0.6));
+	border-radius: 8px;
+	background: var(--main-tooltip-background, #fffdcc);
+
+	.duckdb-logo {
+		width: 29px;
+		height: 29px;
+	}
+}
+
+.diagram-code {
+	margin: 0;
+	padding: 12px 16px;
+	border: 1px solid var(--border-default, rgba(217, 217, 217, 0.6));
+	border-radius: 8px;
+	background: var(--surface-raised, #FFFFFF);
+	font-family: $fontMono;
+	font-size: var(--type-code-small, 12px);
+	line-height: 1.4;
+	color: var(--text-secondary, #333333);
+	white-space: pre;
+}
+
+.diagram-edge {
+	--edge-length: 64px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding-bottom: 16px;
+
+	&.is-plain {
+		padding-bottom: 0;
+	}
+
+	&.is-vertical {
+		--edge-length: 10px;
+		gap: 0;
+		padding-bottom: 0;
+
+		.diagram-edge-label {
+			padding: 4px;
+		}
+	}
+}
+
+.diagram-edge-label {
+	@include label-3;
+	padding: 0 4px;
+	background: var(--surface-page, #fcfcfc);
+	color: var(--text-tertiary, #666666);
+	white-space: nowrap;
+}
+
+.diagram-arrow {
+	$head-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' fill='none'%3E%3Cpath d='M4.5 8.5L8.5 4.5L4.5 0.5' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	$head-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' fill='none'%3E%3Cpath d='M8.5 4.5L4.5 8.5L0.5 4.5' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	position: relative;
+	flex-shrink: 0;
+	width: var(--edge-length);
+	height: 8px;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: 3.5px;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background: var(--diagram-connector);
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		top: -0.5px;
+		right: -0.5px;
+		width: 9px;
+		height: 9px;
+		background: var(--diagram-connector);
+		-webkit-mask: $head-right center / 9px 9px no-repeat;
+		        mask: $head-right center / 9px 9px no-repeat;
+	}
+
+	&.is-reverse {
+		transform: scaleX(-1);
+	}
+
+	&.is-plain::after {
+		display: none;
+	}
+
+	&.is-down,
+	&.is-up {
+		width: 8px;
+		height: calc(var(--edge-length) + 8px);
+
+		&.is-plain {
+			height: var(--edge-length);
+		}
+
+		&::before {
+			top: 0;
+			bottom: 0;
+			left: 3.5px;
+			right: auto;
+			width: 1px;
+			height: auto;
+		}
+
+		&::after {
+			top: auto;
+			bottom: -0.5px;
+			left: -0.5px;
+			right: auto;
+			-webkit-mask-image: $head-down;
+			        mask-image: $head-down;
+		}
+	}
+
+	&.is-up {
+		transform: scaleY(-1);
+	}
+}

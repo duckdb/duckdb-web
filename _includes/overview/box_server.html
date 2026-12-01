@@ -1,90 +1,62 @@
-<section class="overview-box" id="server">
+<section class="run-section" id="server">
 	<div class="wrap">
-		<div class="overview-box-card">
-			<div class="overview-box-text">
-				<p class="pre-title">02</p>
-				<h2>Server</h2>
-				<p>With the <a href="{% link quack/index.html %}">Quack remote protocol</a>, DuckDB runs as a server. Both the client and the server are DuckDB instances.</p>
-				<p>Quack unlocks multiple writers for DuckDB.</p>
-				<div class="overview-box-links">
-					<a class="tag" href="{% link docs/2.0/quack/overview.md %}">Quack overview</a>
-					<a class="tag" href="{% link docs/2.0/quack/setup/overview.md %}">Client-server setup</a>
-					<a class="tag" href="{% link docs/2.0/quack/security.md %}">Security</a>
-					<a class="tag" href="{% link docs/2.0/connect/concurrency.md %}">Concurrency</a>
-				</div>
-				<a class="overview-box-blog" href="{% post_url 2026-05-12-quack-remote-protocol %}">Read the blog post<svg class="icon"><use href="#arrow-right"></use></svg></a>
+		<div class="run-section-text">
+			<span class="run-section-number">02</span>
+			<h2>Server</h2>
+			<p>With the <a href="{% link quack/index.html %}">Quack remote protocol</a>, DuckDB runs as a server. Both the client and the server are DuckDB instances.</p>
+			<p>Quack unlocks multiple writers for DuckDB.</p>
+			<div class="run-section-links">
+				<a href="{% post_url 2026-05-12-quack-remote-protocol %}">Blog post<svg class="icon"><use href="#arrow-right"></use></svg></a>
 			</div>
-			<div class="overview-box-illustration">
-				<div class="architecture-board">
-
-					<div class="arch-col arch-clients">
-						<div class="arch-stack">
-							<div class="codecard">
-								<div class="codecard-header">
-									<span class="chip duckdb"><svg class="icon"><use href="#code-browser"></use></svg>DuckDB client</span>
-								</div>
-								<div class="codecard-body">
-{% highlight sql %}
-INSERT INTO orders
-    VALUES (3, 'tool', 29.99);
-{% endhighlight %}
-								</div>
-							</div>
-							<div class="codecard">
-								<div class="codecard-header">
-									<span class="chip duckdb"><svg class="icon"><use href="#code-browser"></use></svg>DuckDB client</span>
-								</div>
-								<div class="codecard-body">
-{% highlight sql %}
-UPDATE orders
-    SET total = 45.00 WHERE id = 1;
-{% endhighlight %}
-								</div>
-							</div>
+		</div>
+		<div class="diagram" role="img" aria-label="Two DuckDB clients send SQL statements over the Quack protocol to a DuckDB server, which reads from and writes to the database my_database.duckdb with tables, views, ACID transactions, primary keys, and indexes.">
+			<div class="diagram-stack run-w-550" aria-hidden="true">
+				<div class="diagram-row run-columns">
+					<div class="diagram-stack">
+						<div class="diagram-container">
+							<div class="diagram-header"><svg class="icon"><use href="#duckdb"></use></svg><span class="diagram-title">DuckDB client</span></div>
+<pre class="diagram-code">INSERT INTO orders
+VALUES (3, 'tool', 29.99);</pre>
+						</div>
+						<div class="diagram-edge is-vertical">
+							<span class="diagram-arrow is-down is-plain"></span>
+							<span class="diagram-edge-label">quack:</span>
+							<span class="diagram-arrow is-down"></span>
 						</div>
 					</div>
-
-					<div class="arch-connector arch-connector-quack">
-						<div class="connector-row">
-							<span class="connector-arrow"></span>
-							<span class="connector-label">quack:</span>
+					<div class="diagram-stack">
+						<div class="diagram-container">
+							<div class="diagram-header"><svg class="icon"><use href="#duckdb"></use></svg><span class="diagram-title">DuckDB client</span></div>
+<pre class="diagram-code">UPDATE orders
+SET total = 45.00
+WHERE id = 1;</pre>
 						</div>
-						<div class="connector-row">
-							<span class="connector-arrow"></span>
-							<span class="connector-label">quack:</span>
-						</div>
-					</div>
-
-					<div class="arch-col arch-server">
-						<div class="codecard">
-							<div class="codecard-header">
-								<span class="chip duckdb"><svg class="icon"><use href="#database-01"></use></svg>DuckDB server</span>
-							</div>
+						<div class="diagram-edge is-vertical">
+							<span class="diagram-arrow is-down is-plain"></span>
+							<span class="diagram-edge-label">quack:</span>
+							<span class="diagram-arrow is-down"></span>
 						</div>
 					</div>
-
-					<div class="arch-connector single">
-						<div class="connector-row">
-							<span class="connector-arrow"></span>
-							<span class="connector-label">read/write</span>
-						</div>
+				</div>
+				<div class="diagram-container run-full">
+					<div class="diagram-content">
+						<div class="diagram-node is-highlight run-center"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg><span class="diagram-title">DuckDB</span><span class="diagram-caption">server</span></div>
 					</div>
-
-					<div class="arch-col arch-storage">
-						<div class="codecard storage">
-							<div class="codecard-header">
-								<span class="chip"><svg class="icon"><use href="#hard-drive"></use></svg>my_database.duckdb</span>
-							</div>
-							<div class="storage-tags">
-								<a href="{% link docs/2.0/sql/statements/create_table.md %}"><span class="tag">TABLES</span></a>
-								<a href="{% link docs/2.0/sql/statements/create_view.md %}"><span class="tag">VIEWS</span></a>
-								<a href="{% link docs/2.0/sql/statements/transactions.md %}"><span class="tag">ACID TRANSACTIONS</span></a>
-								<a href="{% link docs/2.0/sql/constraints.md %}"><span class="tag">PRIMARY KEYS</span></a>
-								<a href="{% link docs/2.0/sql/indexes.md %}"><span class="tag">INDEXES</span></a>
-							</div>
-						</div>
+				</div>
+				<div class="diagram-edge is-vertical">
+					<span class="diagram-arrow is-up"></span>
+					<span class="diagram-edge-label">read/write</span>
+					<span class="diagram-arrow is-down"></span>
+				</div>
+				<div class="diagram-container is-dashed run-full">
+					<div class="diagram-header"><svg class="icon"><use href="#file-02"></use></svg><span class="diagram-title">my_database.duckdb</span></div>
+					<div class="diagram-items">
+						<span class="diagram-node">TABLES</span>
+						<span class="diagram-node">VIEWS</span>
+						<span class="diagram-node">TRANSACTIONS</span>
+						<span class="diagram-node">KEYS</span>
+						<span class="diagram-node">INDEXES</span>
 					</div>
-
 				</div>
 			</div>
 		</div>
