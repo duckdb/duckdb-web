@@ -197,6 +197,9 @@
 	{% if page.body_class contains "quack" %}
 	<script src="{{ '/js/quack.js' | fingerprint }}" defer></script>
 	{% endif %}
+	{% if content contains "diagram is-animated" %}
+	<script src="{{ '/js/diagram.js' | fingerprint }}" defer></script>
+	{% endif %}
 
 </body>
 </html>

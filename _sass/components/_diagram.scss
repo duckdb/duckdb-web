@@ -1,0 +1,434 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+@use 'sass:math';
+
+/** Diagram building blocks (Figma: “DuckDB diagram”)
+ *
+ *  .diagram            wrapper that holds one figure
+ *  .diagram-container  group with an optional .diagram-header; .is-dashed marks a logical boundary;
+ *                      .diagram-content keeps the minimum content height when a group holds one small item
+ *  .diagram-node       box; .is-title for icon + title + caption, .is-tile for .diagram-badge over a label,
+ *                      .is-highlight for the subject, .is-dashed
+ *  .diagram-badge      highlighted square around a logo
+ *  .diagram-code       SQL statements and engine output
+ *  .diagram-edge       connector with an optional .diagram-edge-label; holds a .diagram-line,
+ *                      or draws the line itself with .is-vertical (label beside the line)
+ *  .diagram-line       horizontal connector line
+ *
+ *  Animation (.diagram.is-animated, played by js/diagram.js while visible)
+ *  .diagram-dot        travels along a .diagram-line or a vertical .diagram-edge; .is-reverse, .is-up
+ *  .is-pulse           short scale pulse on a highlighted node or badge
+ *  .is-flash           short highlight on a neutral node, code block or container
+ *  .is-reveal          fades a line in and out again, e.g. result rows wrapped in spans
+ *  All run on one shared cycle (8s, or .is-cycle-short / .is-cycle-medium); --flow-delay sets the moment within it.
+ */
+
+.diagram {
+	--diagram-connector: var(--main-infographics-connector, #b3b3b3);
+	display: flex;
+	flex-direction: column;
+	align-items: safe center;
+	min-width: 0;
+	overflow-x: auto;
+	color: var(--text-secondary, #333333);
+	filter: drop-shadow(2px 2px 12px rgba(0, 0, 0, 0.03));
+
+	.icon {
+		flex-shrink: 0;
+		width: 14px;
+		height: 14px;
+		color: var(--text-secondary, #333333);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.5;
+	}
+
+	.duckdb-logo {
+		flex-shrink: 0;
+		align-self: center;
+		width: 16px;
+		height: 16px;
+	}
+}
+
+.diagram-row {
+	display: flex;
+	align-items: center;
+	justify-content: safe center;
+}
+
+.diagram-stack {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.diagram-items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.diagram-container {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	border: 1px solid var(--border-default, rgba(217, 217, 217, 0.6));
+	border-radius: 12px;
+	background: var(--surface-subtle, #fafafa);
+
+	&.is-dashed {
+		border-style: dashed;
+	}
+}
+
+.diagram-content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+}
+
+.diagram-header {
+	display: flex;
+	align-items: baseline;
+	gap: 4px;
+	white-space: nowrap;
+
+	.icon {
+		align-self: center;
+	}
+
+	.diagram-title {
+		@include headline-5;
+		color: var(--text-primary, #0D0D0D);
+	}
+
+	.diagram-caption {
+		@include label-3;
+		margin-left: 4px;
+		color: var(--text-tertiary, #666666);
+	}
+}
+
+.diagram-node {
+	@include label-2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 38px;
+	padding: 10px 12px;
+	border: 1px solid var(--border-default, rgba(217, 217, 217, 0.6));
+	border-radius: 8px;
+	background: var(--surface-raised, #FFFFFF);
+	color: var(--text-secondary, #333333);
+	white-space: nowrap;
+
+	&.is-title {
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		gap: 4px;
+	}
+
+	&.is-dashed {
+		border-style: dashed;
+		background: var(--surface-page, #fcfcfc);
+	}
+
+	&.is-highlight {
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		align-self: flex-start;
+		border-color: var(--main-tooltip-border, rgba(204, 189, 0, 0.6));
+		background: var(--main-tooltip-background, #fffdcc);
+
+		.diagram-title {
+			color: var(--main-text-primary-color, #0D0D0D);
+		}
+
+		.diagram-caption {
+			@include label-2;
+			color: var(--main-text-tertiary-color, #666666);
+		}
+
+		:is(.diagram-title, .diagram-caption) {
+			text-box: trim-both cap alphabetic;
+		}
+	}
+
+	&.is-tile {
+		flex-direction: column;
+		gap: 12px;
+		padding: 12px 16px;
+	}
+
+	.diagram-title-row {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.diagram-title {
+		@include headline-5;
+		color: var(--text-primary, #0D0D0D);
+	}
+
+	.diagram-title.is-plain {
+		@include label-2;
+	}
+
+	.diagram-caption {
+		@include label-3;
+		color: var(--text-tertiary, #666666);
+	}
+}
+
+.diagram-badge {
+	display: flex;
+	padding: 6px;
+	border: 1px solid var(--main-tooltip-border, rgba(204, 189, 0, 0.6));
+	border-radius: 8px;
+	background: var(--main-tooltip-background, #fffdcc);
+
+	.duckdb-logo {
+		width: 29px;
+		height: 29px;
+	}
+}
+
+.diagram-code {
+	margin: 0;
+	padding: 12px 16px;
+	border: 1px solid var(--border-default, rgba(217, 217, 217, 0.6));
+	border-radius: 8px;
+	background: var(--surface-raised, #FFFFFF);
+	font-family: $fontMono;
+	font-size: var(--type-code-small, 12px);
+	line-height: 1.4;
+	color: var(--text-secondary, #333333);
+	white-space: pre;
+}
+
+.diagram-edge {
+	--edge-length: 64px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding-bottom: 16px;
+
+	&.is-plain {
+		padding-bottom: 0;
+	}
+
+	&.is-vertical {
+		position: relative;
+		height: 50px;
+		overflow-x: visible;
+		overflow-y: clip;
+		padding-bottom: 0;
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 50%;
+			width: 1px;
+			margin-left: -0.5px;
+			background: var(--diagram-connector);
+		}
+
+		.diagram-edge-label {
+			position: absolute;
+			top: 50%;
+			left: calc(50% + 8px);
+			padding: 0;
+			background: none;
+			transform: translateY(-50%);
+		}
+	}
+}
+
+.diagram-edge-label {
+	@include label-3;
+	padding: 0 4px;
+	background: var(--surface-page, #fcfcfc);
+	color: var(--text-tertiary, #666666);
+	white-space: nowrap;
+}
+
+.diagram-line {
+	position: relative;
+	flex-shrink: 0;
+	overflow: clip;
+	width: var(--edge-length);
+	height: 8px;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: 3.5px;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background: var(--diagram-connector);
+	}
+}
+
+$flow-cycle: 8s;
+$flow-cycles: (short: 2.4s, medium: 4s);
+$flow-pulse: 0.48s;
+$flow-reach: 200px;
+$flow-window: 1.6s;
+$flash-on: inset 0 0 0 999px var(--main-tooltip-background, #fffdcc);
+$flash-off: inset 0 0 0 999px transparent;
+
+@function flow-at($time, $cycle) {
+	@return math.percentage(math.div($time, $cycle));
+}
+
+// Dots move $flow-reach in $flow-window (125px/s) and are clipped where their line ends,
+// so every line is travelled at the same speed regardless of its length.
+@mixin flow-keyframes($suffix, $cycle) {
+	$arrive: flow-at($flow-window, $cycle);
+	$gone: flow-at($flow-window + 0.01s, $cycle);
+	$end: flow-at($flow-pulse, $cycle);
+
+	@each $name, $side in (x: left, x-reverse: right, y: top, y-up: bottom) {
+		@keyframes diagram-dot-#{$name}#{$suffix} {
+			0% { #{$side}: 0; opacity: 1; }
+			#{$arrive} { #{$side}: $flow-reach; opacity: 1; }
+			#{$gone}, 100% { #{$side}: $flow-reach; opacity: 0; }
+		}
+	}
+
+	@keyframes diagram-pulse#{$suffix} {
+		0% { transform: scale(1); animation-timing-function: ease-out; }
+		#{flow-at(0.16s, $cycle)} { transform: scale(1.07); animation-timing-function: ease-in-out; }
+		#{$end}, 100% { transform: scale(1); }
+	}
+
+	@keyframes diagram-flash#{$suffix} {
+		0% { box-shadow: $flash-off; border-color: var(--border-default, rgba(217, 217, 217, 0.6)); }
+		#{flow-at(0.16s, $cycle)}, #{flow-at(0.6s, $cycle)} { box-shadow: $flash-on; border-color: var(--main-tooltip-border, rgba(204, 189, 0, 0.6)); }
+		#{flow-at(1s, $cycle)}, 100% { box-shadow: $flash-off; border-color: var(--border-default, rgba(217, 217, 217, 0.6)); }
+	}
+
+	@keyframes diagram-reveal#{$suffix} {
+		0% { opacity: 0; }
+		#{flow-at(0.2s, $cycle)}, 75% { opacity: 1; }
+		80%, 100% { opacity: 0; }
+	}
+}
+
+@include flow-keyframes('', $flow-cycle);
+
+@each $name, $cycle in $flow-cycles {
+	@include flow-keyframes('-#{$name}', $cycle);
+}
+
+.diagram-dot {
+	position: absolute;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--text-secondary, #333333);
+	opacity: 0;
+	pointer-events: none;
+	animation: diagram-dot-x $flow-cycle linear var(--flow-delay, 0s) infinite;
+
+	.diagram-line > & {
+		top: 1.5px;
+		left: 0;
+		transform: translateX(-50%);
+	}
+
+	.diagram-line > &.is-reverse {
+		left: auto;
+		right: 0;
+		transform: translateX(50%);
+		animation-name: diagram-dot-x-reverse;
+	}
+
+	.diagram-edge.is-vertical > & {
+		top: 0;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		animation-name: diagram-dot-y;
+	}
+
+	.diagram-edge.is-vertical > &.is-up {
+		top: auto;
+		bottom: 0;
+		transform: translate(-50%, 50%);
+		animation-name: diagram-dot-y-up;
+	}
+}
+
+.is-pulse {
+	animation: diagram-pulse $flow-cycle var(--flow-delay, 0s) infinite;
+}
+
+.is-flash {
+	animation: diagram-flash $flow-cycle var(--flow-delay, 0s) infinite;
+}
+
+.is-reveal {
+	animation: diagram-reveal $flow-cycle linear var(--flow-delay, 0s) infinite backwards;
+}
+
+@each $name, $cycle in $flow-cycles {
+	.diagram.is-cycle-#{$name} {
+		:is(.diagram-dot, .is-pulse, .is-flash, .is-reveal) {
+			animation-duration: $cycle;
+		}
+
+		.diagram-dot {
+			animation-name: diagram-dot-x-#{$name};
+		}
+
+		.diagram-line > .diagram-dot.is-reverse {
+			animation-name: diagram-dot-x-reverse-#{$name};
+		}
+
+		.diagram-edge.is-vertical > .diagram-dot {
+			animation-name: diagram-dot-y-#{$name};
+		}
+
+		.diagram-edge.is-vertical > .diagram-dot.is-up {
+			animation-name: diagram-dot-y-up-#{$name};
+		}
+
+		.is-pulse {
+			animation-name: diagram-pulse-#{$name};
+		}
+
+		.is-flash {
+			animation-name: diagram-flash-#{$name};
+		}
+
+		.is-reveal {
+			animation-name: diagram-reveal-#{$name};
+		}
+	}
+}
+
+.diagram.is-animated:not(.is-playing) :is(.diagram-dot, .is-pulse, .is-flash, .is-reveal) {
+	animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.diagram-dot {
+		display: none;
+	}
+
+	:is(.is-pulse, .is-flash, .is-reveal) {
+		animation: none;
+	}
+}

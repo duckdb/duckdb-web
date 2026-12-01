@@ -1585,6 +1585,44 @@
           "path": "/docs/2.0/extensions/community_extensions"
         },
         {
+          "page": "Third-Party Extensions",
+          "subfolderitems": [
+            {
+              "page": "AWS Service Extensions",
+              "subsubfolderitems": [
+                {
+                  "page": "Overview",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/overview"
+                },
+                {
+                  "page": "Athena Extension",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/athena/overview"
+                },
+                {
+                  "page": "Athena Functions",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/athena/functions"
+                },
+                {
+                  "page": "Athena Settings",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/athena/settings"
+                },
+                {
+                  "page": "Redshift Extension",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/redshift/overview"
+                },
+                {
+                  "page": "Redshift Functions",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/redshift/functions"
+                },
+                {
+                  "page": "Redshift Settings",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/redshift/settings"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "page": "Building Extensions",
           "subfolderitems": [
             {
