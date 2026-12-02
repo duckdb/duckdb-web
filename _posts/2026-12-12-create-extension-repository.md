@@ -27,21 +27,15 @@ The metadata file is the trust root. It tells users where the repository is and 
 }
 ```
 
-## The Two Registration Patterns
+## Registering Your Repository
 
-Users can register your repository in two ways:
+Users register your repository with a simple command:
 
 ```sql
--- By host (requires a public HTTPS domain)
 CREATE EXTENSION REPOSITORY extensions.example.org;
-
--- By prefix (works from anywhere: local paths, internal hosts, CDNs)
-CREATE EXTENSION REPOSITORY my_repo WITH PREFIX 'https://extensions.example.org';
 ```
 
-When registering by host, DuckDB reads `.well-known/duckdb-extension-repo.json` from that host and pins the keys it finds. This requires that your host has two or more dot-separated labels (a domain, not an IP address) and a valid HTTPS certificate. Host-based registration is available in DuckDB 2.0.1 and later.
-
-The prefix form is more flexible. Users provide the full path to your repository, and DuckDB reads the metadata file from there. This works for local paths, internal single-label hosts, and repositories served from CDNs, S3, or object storage that you do not fully control. When using HTTP (unencrypted), DuckDB only requests gzipped extension files (with `.duckdb_extension.gz` extension). Uncompressed files fall back only for HTTPS, S3, and file paths.
+DuckDB reads `.well-known/duckdb-extension-repo.json` from that host and pins the public keys it finds. This requires that your host has two or more dot-separated labels (a domain, not an IP address) and a valid HTTPS certificate.
 
 ## How DuckDB's Own Repository Works
 
