@@ -7,7 +7,9 @@ excerpt: "DuckDB 2.0 lets developers publish custom extension repositories and u
 tag: release
 ---
 
-DuckDB 2.0 added the ability to publish your own extension repositories. Users can register custom repositories with [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) and install extensions from them alongside the built-in ones. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher. Host-based registration (e.g., `CREATE EXTENSION REPOSITORY extensions.example.org;`) requires DuckDB 2.0.1; in 2.0.0, only the prefix form (`WITH PREFIX`) was supported.
+DuckDB 2.0 added the ability to publish your own extension repositories. Users can register custom repositories with [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) and install extensions from them alongside the built-in ones. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
+
+**Important:** Extensions must be built for the specific DuckDB version they will be installed on. Installing an extension built for a different version will fail with a version mismatch error.
 
 ## What You Need to Publish a Repository
 
@@ -39,9 +41,9 @@ CREATE EXTENSION REPOSITORY extensions.example.org;
 CREATE EXTENSION REPOSITORY my_repo WITH PREFIX 'https://extensions.example.org';
 ```
 
-When registering by host, DuckDB reads `.well-known/duckdb-extension-repo.json` from that host and pins the keys it finds. This requires that your host has two or more dot-separated labels (a domain, not an IP address) and a valid HTTPS certificate.
+When registering by host, DuckDB reads `.well-known/duckdb-extension-repo.json` from that host and pins the keys it finds. This requires that your host has two or more dot-separated labels (a domain, not an IP address) and a valid HTTPS certificate. Host-based registration is available in DuckDB 2.0.1 and later.
 
-The prefix form is more flexible. Users provide the full path to your repository, and DuckDB reads the metadata file from there. This works for local paths, internal single-label hosts, and repositories served from CDNs, S3, or object storage that you do not fully control. When using HTTP (unencrypted), DuckDB only requests gzipped extension files; uncompressed files fall back only for HTTPS, S3, and file paths.
+The prefix form is more flexible. Users provide the full path to your repository, and DuckDB reads the metadata file from there. This works for local paths, internal single-label hosts, and repositories served from CDNs, S3, or object storage that you do not fully control. When using HTTP (unencrypted), DuckDB only requests gzipped extension files (with `.duckdb_extension.gz` extension). Uncompressed files fall back only for HTTPS, S3, and file paths.
 
 ## How DuckDB's Own Repository Works
 
@@ -74,7 +76,7 @@ openssl pkeyutl -sign -in my_ext.hash -inkey signing_key.pem -pkeyopt digest:sha
 cat my_ext.unsigned my_ext.sig | gzip > repository/v2.0.0/linux_amd64/my_ext.duckdb_extension.gz
 ```
 
-The public key goes into the metadata file. Publish its fingerprint (the SHA-256 hash of the DER-encoded key) through a secondary channel—a website, a README, or a community post—so users can verify they are pinning the right key.
+The public key goes into the metadata file. Publish its fingerprint (the SHA-256 hash of the DER-encoded key) through a secondary channel such as your website, README, or community post. When users register your repository, DuckDB displays this fingerprint. They can verify it matches your announced key to confirm they are pinning the right key.
 
 ## Directory Structure
 
@@ -114,5 +116,11 @@ Signatures have no timestamp, so an older build signed with a pinned key remains
 The [`extension-template` repository](https://github.com/duckdb/extension-template/) is the starting point for building extensions. For setting up the repository itself, the [`extension-repository-template`](https://github.com/duckdb/extension-repository-template) provides the directory structure, scripts for signing and uploading extensions, and a template for the metadata file. DuckDB also provides utility scripts for computing extension hashes and verifying signatures.
 
 For a working example, see [carlopi's example DuckDB extension repository](https://carlopi.github.io/example-duckdb-extension-repository/), which demonstrates a complete setup with signing, hosting, and documentation.
+
+## Troubleshooting
+
+**Version mismatch errors:** The most common issue is building extensions with a different DuckDB version than the one where they will be installed. Extensions contain version information and will reject installation if versions do not match. Always build your extensions with the same DuckDB version you're targeting.
+
+**Signature verification failures:** This typically indicates the extension file was corrupted during download or the signing key in your metadata file does not match the key used to sign the extension. Verify that your metadata file contains the correct public key and that your files are being served over HTTPS.
 
 If you publish an extension repository, we'd like to hear about it. Email [geertjan@ducklabs.com](mailto:geertjan@ducklabs.com).
