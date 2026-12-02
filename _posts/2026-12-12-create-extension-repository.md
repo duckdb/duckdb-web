@@ -9,6 +9,8 @@ tag: release
 
 DuckDB 2.0 added the ability to publish your own extension repositories. Users can register custom repositories with [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) and install extensions from them alongside the built-in ones. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
 
+Previously, extending DuckDB meant either contributing to the core repository or submitting to the community extensions repository. Now you can publish your own repository, giving you full control over versioning, releases, and distribution of your extensions directly to your users.
+
 ## What You Need to Publish a Repository
 
 A custom extension repository consists of three components:
@@ -27,15 +29,23 @@ The metadata file is the trust root. It tells users where the repository is and 
 }
 ```
 
-## Registering Your Repository
+## How Users Install Extensions from Your Repository
 
-Users register your repository with a simple command:
+Once you publish your repository, users can discover and install your extensions in two simple steps:
 
 ```sql
+-- Register your repository once
 CREATE EXTENSION REPOSITORY extensions.example.org;
+
+-- Install any extension from your repository
+INSTALL my_extension FROM extensions.example.org;
+
+-- Load and use it
+LOAD my_extension FROM extensions.example.org;
+SELECT my_extension_function();
 ```
 
-DuckDB reads `.well-known/duckdb-extension-repo.json` from that host and pins the public keys it finds. This requires that your host has two or more dot-separated labels (a domain, not an IP address) and a valid HTTPS certificate.
+DuckDB reads `.well-known/duckdb-extension-repo.json` from your host and pins the public keys it finds. This requires that your host has two or more dot-separated labels (a domain, not an IP address) and a valid HTTPS certificate.
 
 ## How DuckDB's Own Repository Works
 
