@@ -1,0 +1,177 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+$bento-anim-duration: 700ms;
+$bento-anim-easing: cubic-bezier(0.32, 0.72, 0, 1);
+$duck-stack-lift: -78px;
+
+.bento-anim{
+	--bento-anim-fill: var(--main-body-background-color);
+	--bento-anim-line: var(--grey-80);
+	--bento-anim-line-strong: var(--grey-50);
+	--bento-anim-link: var(--grey-60);
+	--bento-anim-muted: var(--grey-70);
+	--bento-anim-accent: var(--grey-20);
+}
+
+html.darkmode .bento-anim{
+	--bento-anim-line: var(--grey-30);
+	--bento-anim-line-strong: var(--grey-70);
+	--bento-anim-link: var(--grey-70);
+	--bento-anim-muted: var(--grey-40);
+	--bento-anim-accent: var(--grey-70);
+}
+
+/** DUCK STACK **/
+.duck-stack{
+	.ds-slate{
+		transition: transform $bento-anim-duration $bento-anim-easing;
+	}
+
+	.ds-face{
+		fill: var(--bento-anim-fill);
+		stroke: var(--bento-anim-line);
+		stroke-width: 0.5;
+		transition: stroke $bento-anim-duration $bento-anim-easing;
+	}
+
+	.ds-crease{
+		stroke: var(--bento-anim-line);
+		stroke-width: 0.5;
+	}
+
+	.ds-disk{
+		fill: var(--bento-anim-fill);
+		stroke: var(--bento-anim-line);
+		stroke-width: 0.5;
+	}
+
+	.ds-mark{
+		fill: var(--bento-anim-accent);
+		transition: fill $bento-anim-duration $bento-anim-easing;
+	}
+
+	.ds-logo{
+		opacity: 0;
+		transition: opacity $bento-anim-duration $bento-anim-easing;
+	}
+
+	.ds-slate-1{
+		.ds-face{
+			stroke: var(--bento-anim-line-strong);
+		}
+		.ds-logo{
+			opacity: 1;
+		}
+	}
+
+	.ds-zone{
+		fill: transparent;
+	}
+}
+
+@media (hover: hover) and (pointer: fine){
+	.duck-stack .ds-zone{
+		pointer-events: all;
+	}
+
+	@for $zone from 2 through 4{
+		.duck-stack:has(.ds-zone-#{$zone}:hover){
+			@for $slate from 1 to $zone{
+				.ds-slate-#{$slate}{
+					transform: translateY($duck-stack-lift);
+				}
+			}
+			.ds-slate-1{
+				.ds-face{
+					stroke: var(--bento-anim-line);
+				}
+				.ds-mark{
+					fill: var(--bento-anim-muted);
+				}
+			}
+			.ds-slate-#{$zone}{
+				.ds-face{
+					stroke: var(--bento-anim-line-strong);
+				}
+				.ds-logo{
+					opacity: 1;
+				}
+			}
+		}
+	}
+}
+
+/** SCALES NETWORK **/
+.scales-network{
+	.sn-link{
+		stroke: var(--bento-anim-link);
+		stroke-width: 0.5;
+		stroke-dasharray: 3 3;
+		transition: opacity 300ms ease;
+
+		&.is-hidden{
+			opacity: 0;
+		}
+	}
+
+	.sn-face{
+		fill: var(--bento-anim-fill);
+		stroke: var(--bento-anim-line);
+		stroke-width: 0.5;
+		transition: stroke 300ms ease;
+	}
+
+	.sn-crease{
+		stroke: var(--bento-anim-line);
+		stroke-width: 0.5;
+	}
+
+	.sn-disk{
+		fill: var(--bento-anim-fill);
+		stroke: var(--bento-anim-line);
+		stroke-width: 0.5;
+	}
+
+	.sn-mark{
+		fill: var(--bento-anim-muted);
+		transition: fill 300ms ease;
+	}
+
+	.sn-node.is-active{
+		.sn-face{
+			stroke: var(--bento-anim-line-strong);
+		}
+		.sn-mark{
+			fill: var(--bento-anim-accent);
+		}
+	}
+
+	.sn-link-cursor,
+	.sn-node-cursor{
+		opacity: 0;
+		transition: opacity 300ms ease;
+	}
+
+	&.is-following{
+		.sn-link-cursor,
+		.sn-node-cursor{
+			opacity: 1;
+		}
+		.sn-node-a{
+			.sn-face{
+				stroke: var(--bento-anim-line);
+			}
+			.sn-mark{
+				fill: var(--bento-anim-muted);
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce){
+	.duck-stack *,
+	.scales-network *{
+		transition: none;
+	}
+}
