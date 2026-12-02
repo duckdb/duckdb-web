@@ -9,8 +9,6 @@ tag: release
 
 DuckDB 2.0 added the ability to publish your own extension repositories. Users can register custom repositories with [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) and install extensions from them alongside the built-in ones. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
 
-**Important:** Extensions must be built for the specific DuckDB version they will be installed on. Installing an extension built for a different version will fail with a version mismatch error.
-
 ## What You Need to Publish a Repository
 
 A custom extension repository consists of three components:
@@ -119,8 +117,8 @@ For a working example, see [carlopi's example DuckDB extension repository](https
 
 ## Troubleshooting
 
-**Version mismatch errors:** The most common issue is building extensions with a different DuckDB version than the one where they will be installed. Extensions contain version information and will reject installation if versions do not match. Always build your extensions with the same DuckDB version you're targeting.
+* **Version mismatch errors:** The most common issue is building extensions with a different DuckDB version than the one where they will be installed. Extensions contain version information and will reject installation if versions do not match. Always build your extensions with the same DuckDB version you're targeting.
 
-**Signature verification failures:** This typically indicates the extension file was corrupted during download or the signing key in your metadata file does not match the key used to sign the extension. Verify that your metadata file contains the correct public key and that your files are being served over HTTPS.
+* **Signature verification failures:** This typically indicates the extension file was corrupted during download or the signing key in your metadata file does not match the key used to sign the extension. Verify that your metadata file contains the correct public key and that your files are being served over HTTPS.
 
 If you publish an extension repository, we'd like to hear about it. Email [geertjan@ducklabs.com](mailto:geertjan@ducklabs.com).
