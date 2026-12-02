@@ -27,8 +27,8 @@ docs:
     See [README.md](https://github.com/coginiti-dev/QuackStore)
 extension_star_count: 119
 extension_star_count_pretty: 119
-extension_download_count: 865
-extension_download_count_pretty: 865
+extension_download_count: 845
+extension_download_count_pretty: 845
 image: '/images/community_extensions/social_preview/preview_community_extension_quackstore.png'
 layout: community_extension_doc
 ---

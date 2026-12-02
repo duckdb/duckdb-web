@@ -69,8 +69,8 @@ docs:
 
 extension_star_count: 19
 extension_star_count_pretty: 19
-extension_download_count: 895
-extension_download_count_pretty: 895
+extension_download_count: 879
+extension_download_count_pretty: 879
 image: '/images/community_extensions/social_preview/preview_community_extension_crawler.png'
 layout: community_extension_doc
 ---

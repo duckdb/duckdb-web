@@ -78,8 +78,8 @@ docs:
 
 extension_star_count: 106
 extension_star_count_pretty: 106
-extension_download_count: 921
-extension_download_count_pretty: 921
+extension_download_count: 903
+extension_download_count_pretty: 903
 image: '/images/community_extensions/social_preview/preview_community_extension_duckdb_object_storage.png'
 layout: community_extension_doc
 ---

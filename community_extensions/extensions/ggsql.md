@@ -33,8 +33,8 @@ docs:
 
 extension_star_count: 36
 extension_star_count_pretty: 36
-extension_download_count: 938
-extension_download_count_pretty: 938
+extension_download_count: 890
+extension_download_count_pretty: 890
 image: '/images/community_extensions/social_preview/preview_community_extension_ggsql.png'
 layout: community_extension_doc
 ---
