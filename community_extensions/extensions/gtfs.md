@@ -28,10 +28,10 @@ docs:
     PRAGMA gtfs_import('feed') reads a GTFS folder and builds every table. Spatial geometry functions need the
     spatial extension loaded. See https://github.com/gabrielAHN/gtfs-duckdb for the function reference.
 
-extension_star_count: 2
-extension_star_count_pretty: 2
-extension_download_count: 773
-extension_download_count_pretty: 773
+extension_star_count: 3
+extension_star_count_pretty: 3
+extension_download_count: 753
+extension_download_count_pretty: 753
 image: '/images/community_extensions/social_preview/preview_community_extension_gtfs.png'
 layout: community_extension_doc
 ---

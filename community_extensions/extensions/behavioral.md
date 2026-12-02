@@ -70,8 +70,8 @@ docs:
 
 extension_star_count: 18
 extension_star_count_pretty: 18
-extension_download_count: 19909
-extension_download_count_pretty: 19.9k
+extension_download_count: 9497
+extension_download_count_pretty: 9.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_behavioral.png'
 layout: community_extension_doc
 ---

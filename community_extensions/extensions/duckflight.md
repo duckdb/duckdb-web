@@ -114,10 +114,10 @@ docs:
     native functions in the tables above have no catalog descriptions, because the table-function
     C API they use does not provide a way to set them.
 
-extension_star_count: 47
-extension_star_count_pretty: 47
-extension_download_count: 1062
-extension_download_count_pretty: 1.1k
+extension_star_count: 48
+extension_star_count_pretty: 48
+extension_download_count: 1041
+extension_download_count_pretty: 1.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_duckflight.png'
 layout: community_extension_doc
 ---
