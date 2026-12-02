@@ -114,4 +114,12 @@ For a working example, see [carlopi's example DuckDB extension repository](https
 
 * **Signature verification failures:** This typically indicates the extension file was corrupted during download or the signing key in your metadata file does not match the key used to sign the extension. Verify that your metadata file contains the correct public key and that your files are being served over HTTPS.
 
+## Further Reading
+
+* [DuckDB Extension Documentation]({% link docs/2.0/extensions/overview.md %}) — Overview of DuckDB's extension system
+* [Extension Repositories Documentation]({% link docs/2.0/extensions/extension_repositories.md %}) — Detailed guide to registering and using custom repositories
+* [Extension Template](https://github.com/duckdb/extension-template) — Repository template for building extensions
+* [Extension Repository Template](https://github.com/duckdb/extension-repository-template) — Repository template for hosting extensions
+* [Extension Versioning]({% link docs/2.0/extensions/versioning_of_extensions.md %}) — Managing multiple extension versions
+
 If you publish an extension repository, we'd like to hear about it. Email [geertjan@ducklabs.com](mailto:geertjan@ducklabs.com).
