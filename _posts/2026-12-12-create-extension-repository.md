@@ -102,17 +102,6 @@ To support [installing specific versions]({% link docs/2.0/extensions/versioning
 repository/⟨extension_name⟩/⟨extension_version⟩/v⟨duckdb_version⟩/⟨platform⟩/⟨extension_name⟩.duckdb_extension.gz
 ```
 
-## Rotating Keys
-
-Since DuckDB pins the public keys when users register your repository, changing keys requires coordination. To rotate to a new key:
-
-1. Add the new key to `signature_keys` in your metadata file, while keeping the old one
-2. Announce the change and give users time to run `CREATE OR REPLACE EXTENSION REPOSITORY` to update their pinned keys
-3. Re-sign all published extensions with the new key
-4. Once users have upgraded, remove the old key from the metadata file
-
-Signatures have no timestamp, so an older build signed with a pinned key remains valid indefinitely. Protect write access to both your metadata file and your extension files as carefully as you protect your private key.
-
 ## Getting Started
 
 The [`extension-template` repository](https://github.com/duckdb/extension-template/) is the starting point for building extensions. For setting up the repository itself, the [`extension-repository-template`](https://github.com/duckdb/extension-repository-template) provides the directory structure, scripts for signing and uploading extensions, and a template for the metadata file. DuckDB also provides utility scripts for computing extension hashes and verifying signatures.
