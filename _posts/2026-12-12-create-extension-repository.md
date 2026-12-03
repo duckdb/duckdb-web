@@ -34,6 +34,9 @@ The metadata file is the trust root. It tells users where the repository is and 
 Once you publish your repository, users can discover and install your extensions in two simple steps:
 
 ```sql
+-- Enable custom repositories (once per session)
+SET allow_extension_repositories = 'allowed';
+
 -- Register your repository once
 CREATE EXTENSION REPOSITORY extensions.example.org;
 
