@@ -26,8 +26,8 @@ repo:
 
 extension_star_count: 58
 extension_star_count_pretty: 58
-extension_download_count: 12163
-extension_download_count_pretty: 12.2k
+extension_download_count: 11010
+extension_download_count_pretty: 11.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_datasketches.png'
 layout: community_extension_doc
 ---

@@ -8,18 +8,20 @@ excerpt: |
 extension:
   name: emeans
   description: "e-means clustering in SQL: mini-batch k-means with EMA updates and fitted scaling laws (Bessa et al. 2026), in memory or streamed from a query larger than memory."
-  version: "0.1.0"
+  version: "0.1.1"
   language: "C++"
   build: "cmake"
   license: "MIT"
   requires_toolchains: "python3"
+  # Every DuckDB 2.0 platform: the defaults plus the opt-in ones.
+  opt_in_platforms: "osx_amd64;windows_arm64;linux_amd64_musl;linux_arm64_musl"
   maintainers:
     - "oluies"
 
 repo:
   github: "hugr-lab/duck-emeans"
-  # v0.1.0 (the commit tag v0.1.0 points at), for DuckDB 2.0.0.
-  ref: eb6d27d9df570a1874c45925e92ba7a684dfbb2b
+  # v0.1.1 (the commit tag v0.1.1 points at), for DuckDB 2.0.
+  ref: a39a59fe787de375b7ac5976523f57f4d1a693a8
 
 docs:
   hello_world: |
@@ -63,10 +65,10 @@ docs:
 
     Documentation: https://hugr-lab.github.io/duck-emeans/
 
-extension_star_count: 1
-extension_star_count_pretty: 1
-extension_download_count: 749
-extension_download_count_pretty: 749
+extension_star_count: 2
+extension_star_count_pretty: 2
+extension_download_count: 712
+extension_download_count_pretty: 712
 image: '/images/community_extensions/social_preview/preview_community_extension_emeans.png'
 layout: community_extension_doc
 ---
@@ -80,10 +82,10 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 | :--- | :---: | :---: | :---: | :---: |
 | Linux AMD64 | ❌ | ❌ | ✅ | ✅ |
 | Linux ARM64 | ❌ | ❌ | ✅ | ✅ |
-| macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
+| macOS AMD64 | ❌ | ❌ | ❌ | ✅ |
 | macOS ARM64 | ❌ | ❌ | ✅ | ✅ |
 | Windows AMD64 | ❌ | ❌ | ✅ | ✅ |
-| Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
+| Windows ARM64 | ❌ | ❌ | ❌ | ✅ |
 | WebAssembly | ❌ | ❌ | ✅ | ✅ |
 
 ### Installing and Loading

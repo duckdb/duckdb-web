@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: fusion_scanner
   description: Query Oracle Fusion from DuckDB through BI Publisher, with SSO, an ATTACH-able catalog and cached metadata
-  version: 0.5.0
+  version: 0.6.0
   language: C++
   build: cmake
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: krokozyab/ofquack
-  ref: 66935648abd4c32554ae622a4399ce5aca4fcf8a
+  ref: 53aa84ab04d416d8b6e51d3b7927434987704ff1
   variegata: 6850e13b516756a3872714a0118dd380788ff7b9
 
 docs:
@@ -50,7 +50,9 @@ docs:
     That detour requires a report deployed on the Fusion side — `DM_ARB.xdm`
     and `RP_ARB.xdo`, taking a `p_sql` parameter. The extension cannot work
     against a stock instance. The repository's README links the catalog
-    archives, which live in the ofjdbc repository.
+    archives, which live in the ofjdbc repository. A second report,
+    `RP_ARB2_V3.xdo`, returns rows as JSON and is used when it is deployed
+    next to the first.
 
     Read-only by construction: BI Publisher cannot write.
 
@@ -59,7 +61,8 @@ docs:
     person sign in however their organisation requires, and collects the token
     Fusion issues to that session — no client secret, no registered
     application, and no password in the process. Tokens are kept in memory
-    only.
+    only. For jobs with nobody to sign in, `PROVIDER oauth` gets tokens for an
+    OAuth application with the client credentials grant.
 
     **ATTACH** exposes Fusion's tables as an ordinary read-only catalog, typed
     from Fusion's own dictionary. Attaching costs no request; resolving a table
@@ -71,10 +74,15 @@ docs:
     serialised: each `runReport` opens a BI Publisher session that the server
     holds on to, and a handful of parallel scans leaves hundreds behind.
 
+    **On an attached table**, filters, a join's keys and aggregates (count,
+    sum, min, max, GROUP BY) are sent to Oracle whenever Oracle computes them
+    exactly as DuckDB would, so the matching rows or the groups travel rather
+    than the table; what cannot be sent is applied by DuckDB.
+
 extension_star_count: 8
 extension_star_count_pretty: 8
-extension_download_count: 1024
-extension_download_count_pretty: 1.0k
+extension_download_count: 994
+extension_download_count_pretty: 994
 image: '/images/community_extensions/social_preview/preview_community_extension_fusion_scanner.png'
 layout: community_extension_doc
 ---
@@ -145,7 +153,8 @@ This extension does not add any types.
 
 |               name                |                                                                                                                                                description                                                                                                                                                 | input_type | scope  | aliases | typed_value |
 |-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
-| fusion_scanner_filter_pushdown    | Send WHERE predicates on an attached Oracle Fusion table to Fusion. Off by default: DuckDB removes a pushed filter from the plan, so a predicate that cannot be translated exactly must fail the query rather than be approximated.                                                                        | BOOLEAN    | GLOBAL | []      | false       |
+| fusion_scanner_aggregate_pushdown | Let Fusion compute COUNT, SUM, MIN, MAX and GROUP BY over an attached table when it computes them exactly as DuckDB would, so the groups travel and not the rows.                                                                                                                                          | BOOLEAN    | GLOBAL | []      | true        |
+| fusion_scanner_filter_pushdown    | Send WHERE predicates on an attached Oracle Fusion table to Fusion. What cannot be written exactly as Oracle SQL is applied by the scan to the rows that come back.                                                                                                                                        | BOOLEAN    | GLOBAL | []      | true        |
 | fusion_scanner_metadata_page_size | Rows per page when listing Oracle Fusion's dictionary. Lower it if a listing keeps stopping short of the instance's own table count.                                                                                                                                                                       | UBIGINT    | GLOBAL | []      | 2000        |
 | fusion_scanner_stable_paging      | Give a paged statement an order, so that its pages partition the result instead of sampling it: an attached table by its primary key (or ROWID), a query by every column it returns. On by default; turn it off only if Oracle refuses the ordering, and expect pages to repeat and skip rows when you do. | BOOLEAN    | GLOBAL | []      | true        |
 | temp_directory                    | Set the directory to which temporary files are written.                                                                                                                                                                                                                                                    | VARCHAR    | GLOBAL | []      | post.db.tmp |

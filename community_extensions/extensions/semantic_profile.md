@@ -122,8 +122,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 1017
-extension_download_count_pretty: 1.0k
+extension_download_count: 972
+extension_download_count_pretty: 972
 image: '/images/community_extensions/social_preview/preview_community_extension_semantic_profile.png'
 layout: community_extension_doc
 ---
