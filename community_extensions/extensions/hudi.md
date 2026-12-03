@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: alitrack/duckdb-hudi
-  ref: 942dfb3fbc173d3157ae6a9e240a81e4f800d8e1
+  ref: bdd19db0e383eda79bff42b11bc21bc5b5835a52
   variegata: c15d5e6c4960ba429d804653da60834cff2fbfb8
 
 docs:
@@ -71,8 +71,8 @@ docs:
 
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 998
-extension_download_count_pretty: 998
+extension_download_count: 985
+extension_download_count_pretty: 985
 image: '/images/community_extensions/social_preview/preview_community_extension_hudi.png'
 layout: community_extension_doc
 ---

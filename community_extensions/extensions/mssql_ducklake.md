@@ -51,8 +51,8 @@ docs:
 
 extension_star_count: 13
 extension_star_count_pretty: 13
-extension_download_count: 1031
-extension_download_count_pretty: 1.0k
+extension_download_count: 992
+extension_download_count_pretty: 992
 image: '/images/community_extensions/social_preview/preview_community_extension_mssql_ducklake.png'
 layout: community_extension_doc
 ---

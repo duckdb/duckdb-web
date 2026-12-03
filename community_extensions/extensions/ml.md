@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: ml
   description: "Lightweight, columnar-native ML for DuckDB — train + inference, 34 algorithms, zero Python deps"
-  version: 0.2.1
+  version: 0.2.2
   language: Rust
   build: cargo
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: alitrack/duckdb-ml
-  ref: refs/tags/v0.2.1
+  ref: 07db2b40a13d0f3ea4687cef895ab3cc4e57dfc8
 
 docs:
   hello_world: |
@@ -53,8 +53,8 @@ docs:
 
 extension_star_count: 12
 extension_star_count_pretty: 12
-extension_download_count: 1074
-extension_download_count_pretty: 1.1k
+extension_download_count: 1038
+extension_download_count_pretty: 1.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_ml.png'
 layout: community_extension_doc
 ---

@@ -24,8 +24,8 @@ repo:
 
 extension_star_count: 15
 extension_star_count_pretty: 15
-extension_download_count: 330104
-extension_download_count_pretty: 330.1k
+extension_download_count: 322791
+extension_download_count_pretty: 322.8k
 image: '/images/community_extensions/social_preview/preview_community_extension_hashfuncs.png'
 layout: community_extension_doc
 ---

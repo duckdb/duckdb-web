@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: lpts
   description: Optimized-plan inspection and cross-system SQL transpilation
-  version: 1.1.0
+  version: 1.2.1
   language: C++
   build: cmake
   license: MIT
@@ -17,7 +17,7 @@ extension:
 
 repo:
   github: cwida/lpts
-  ref: 6845654b3ce21922f83f226937abd3aa9a790a70
+  ref: 536f13ea468c072de82edf819376ccc60aa34f97
 
 docs:
   hello_world: |
@@ -233,8 +233,8 @@ docs:
 
 extension_star_count: 11
 extension_star_count_pretty: 11
-extension_download_count: 842
-extension_download_count_pretty: 842
+extension_download_count: 800
+extension_download_count_pretty: 800
 image: '/images/community_extensions/social_preview/preview_community_extension_lpts.png'
 layout: community_extension_doc
 ---
@@ -246,13 +246,13 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ❌ | ❌ |
-| Windows AMD64 | ✅ | ✅ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
-| WebAssembly | ✅ | ✅ | ❌ | ❌ |
+| WebAssembly | ✅ | ✅ | ❌ | ✅ |
 
 ### Installing and Loading
 ```sql
@@ -274,13 +274,16 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|    function_name     | function_type |                                          description                                           | comment |                                                     examples                                                     |
-|----------------------|---------------|------------------------------------------------------------------------------------------------|---------|------------------------------------------------------------------------------------------------------------------|
-| lpts                 | pragma        | Return the optimized logical plan for a query as equivalent CTE SQL.                           | NULL    | [PRAGMA lpts('SELECT name FROM users WHERE age > 25')]                                                           |
-| lpts_normalize_query | table         | Normalize SQL from lpts_input_dialect into DuckDB SQL without planning it.                     | NULL    | [SET lpts_input_dialect = 'mysql'; SELECT sql FROM lpts_normalize_query('SELECT `order` FROM users LIMIT 1, 2')] |
-| lpts_query           | table         | Table-function form of PRAGMA lpts. Returns the generated CTE SQL as a single sql column.      | NULL    | [SELECT sql FROM lpts_query('SELECT name FROM users WHERE age > 25')]                                            |
-| print_ast            | pragma        | Print the LPTS AST tree for a query to stdout.                                                 | NULL    | [PRAGMA print_ast('SELECT name FROM users WHERE age > 25')]                                                      |
-| print_ast_query      | table         | Table-function form of PRAGMA print_ast. Returns the rendered AST tree as a single ast column. | NULL    | [SELECT ast FROM print_ast_query('SELECT name FROM users WHERE age > 25')]                                       |
+|          function_name          | function_type |                                          description                                           | comment |                                                     examples                                                     |
+|---------------------------------|---------------|------------------------------------------------------------------------------------------------|---------|------------------------------------------------------------------------------------------------------------------|
+| add_months                      | scalar        | NULL                                                                                           | NULL    |                                                                                                                  |
+| lpts                            | pragma        | Return the optimized logical plan for a query as equivalent CTE SQL.                           | NULL    | [PRAGMA lpts('SELECT name FROM users WHERE age > 25')]                                                           |
+| lpts_internal_check_verdict     | scalar        | NULL                                                                                           | NULL    |                                                                                                                  |
+| lpts_internal_current_timestamp | scalar        | NULL                                                                                           | NULL    |                                                                                                                  |
+| lpts_normalize_query            | table         | Normalize SQL from lpts_input_dialect into DuckDB SQL without planning it.                     | NULL    | [SET lpts_input_dialect = 'mysql'; SELECT sql FROM lpts_normalize_query('SELECT `order` FROM users LIMIT 1, 2')] |
+| lpts_query                      | table         | Table-function form of PRAGMA lpts. Returns the generated CTE SQL as a single sql column.      | NULL    | [SELECT sql FROM lpts_query('SELECT name FROM users WHERE age > 25')]                                            |
+| print_ast                       | pragma        | Print the LPTS AST tree for a query to stdout.                                                 | NULL    | [PRAGMA print_ast('SELECT name FROM users WHERE age > 25')]                                                      |
+| print_ast_query                 | table         | Table-function form of PRAGMA print_ast. Returns the rendered AST tree as a single ast column. | NULL    | [SELECT ast FROM print_ast_query('SELECT name FROM users WHERE age > 25')]                                       |
 
 ### Overloaded Functions
 
@@ -298,12 +301,17 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|                 name                  |                                                                                                                                                                                                             description                                                                                                                                                                                                             | input_type | scope  | aliases |
-|---------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|
-| lpts_check                            | When true, transparently verify every top-level SELECT: the query returns its normal result, but LPTS rewrites it and, on a different result, raises 'LPTS check failed' (an unsupported query raises a specific 'LPTS check: unsupported' error). If the LPTS_CHECK_LOG environment variable points to a file, it instead logs one '<query#> OK\|WRONG\|UNSUPPORTED\|FAIL' line per SELECT and never raises (suite-coverage mode). | BOOLEAN    | GLOBAL | []      |
-| lpts_dialect                          | SQL dialect for lpts output. Valid values: 'duckdb' (default), 'postgres', 'spark', 'hive', 'trino', 'presto', 'snowflake', 'bigquery', 'redshift', 'mysql', 'mariadb'                                                                                                                                                                                                                                                              | VARCHAR    | GLOBAL | []      |
-| lpts_enable_data_dependent_optimizers | Enable LPTS planning optimizers that depend on current data, statistics, cardinality estimates, row groups, or runtime dynamic filters.                                                                                                                                                                                                                                                                                             | BOOLEAN    | GLOBAL | []      |
-| lpts_input_dialect                    | SQL dialect for lpts input normalization. Valid values: 'duckdb' (default), 'postgres', 'spark', 'hive', 'trino', 'presto', 'snowflake', 'bigquery', 'redshift', 'mysql', 'mariadb'                                                                                                                                                                                                                                                 | VARCHAR    | GLOBAL | []      |
-| lpts_merge_pipeline                   | Fuse chains of single-child pipeline operators (Limit/OrderBy/Project/Aggregate/Filter, and pushdown-free base-table scans) into one flat SELECT per query block instead of one CTE per operator.                                                                                                                                                                                                                                   | BOOLEAN    | GLOBAL | []      |
+|                 name                  |                                                                                                                                                                                                             description                                                                                                                                                                                                             | input_type | scope  | aliases | typed_value |
+|---------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| allow_parser_override_extension       | Allow extensions to override the current parser.                                                                                                                                                                                                                                                                                                                                                                                    | VARCHAR    | GLOBAL | []      | fallback    |
+| lpts_check                            | When true, transparently verify every top-level SELECT: the query returns its normal result, but LPTS rewrites it and, on a different result, raises 'LPTS check failed' (an unsupported query raises a specific 'LPTS check: unsupported' error). If the LPTS_CHECK_LOG environment variable points to a file, it instead logs one '<query#> OK\|WRONG\|UNSUPPORTED\|FAIL' line per SELECT and never raises (suite-coverage mode). | BOOLEAN    | GLOBAL | []      | false       |
+| lpts_dialect                          | SQL dialect for lpts output. Valid values: 'duckdb' (default), 'postgres', 'spark', 'hive', 'trino', 'presto', 'snowflake', 'bigquery', 'redshift', 'mysql', 'mariadb'                                                                                                                                                                                                                                                              | VARCHAR    | GLOBAL | []      | duckdb      |
+| lpts_enable_data_dependent_optimizers | Enable LPTS planning optimizers that depend on current data, statistics, cardinality estimates, row groups, or runtime dynamic filters.                                                                                                                                                                                                                                                                                             | BOOLEAN    | GLOBAL | []      | false       |
+| lpts_input_dialect                    | SQL dialect for lpts input normalization. Valid values: 'duckdb' (default), 'postgres', 'spark', 'hive', 'trino', 'presto', 'snowflake', 'bigquery', 'redshift', 'mysql', 'mariadb'                                                                                                                                                                                                                                                 | VARCHAR    | GLOBAL | []      | duckdb      |
+| lpts_merge_pipeline                   | Fuse chains of single-child pipeline operators (Limit/OrderBy/Project/Aggregate/Filter, and pushdown-free base-table scans) into one flat SELECT per query block instead of one CTE per operator.                                                                                                                                                                                                                                   | BOOLEAN    | GLOBAL | []      | true        |
+| lpts_output_catalog                   | Catalog name to qualify emitted table references with, replacing the catalog the query was planned against. Empty (default) keeps the planned catalog.                                                                                                                                                                                                                                                                              | VARCHAR    | GLOBAL | []      |             |
+| lpts_output_schema                    | Schema name to qualify emitted table references with, replacing the schema the query was planned against. Empty (default) keeps the planned schema.                                                                                                                                                                                                                                                                                 | VARCHAR    | GLOBAL | []      |             |
+| lpts_output_unqualified               | Emit table references with no catalog/schema qualification, so the destination resolves them through its own session default. Takes precedence over lpts_output_catalog / lpts_output_schema. Default false.                                                                                                                                                                                                                        | BOOLEAN    | GLOBAL | []      | false       |
+| temp_directory                        | Set the directory to which temporary files are written.                                                                                                                                                                                                                                                                                                                                                                             | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

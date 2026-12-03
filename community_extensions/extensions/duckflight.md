@@ -11,7 +11,7 @@ extension:
     Use DuckDB as your data warehouse. BI tools, psql, and other PostgreSQL or Arrow Flight SQL
     clients can connect and query your DuckDB tables and your Iceberg, DuckLake, or Parquet data.
     Authentication, TLS, and role-based access control are built in.
-  version: 0.2.4
+  version: 0.2.5
   language: Rust
   build: cargo
   license: MIT
@@ -23,7 +23,7 @@ extension:
 
 repo:
   github: sidequery/duckflight-extension
-  ref: c0de76268a2fe1a8f6c27fb632cc372b2e167dba
+  ref: 8ede301c298bb65d5e5c3d9da895674c810f7410
   variegata: d6646edb7877ab65f39ffa1cfe53b5d090f3694b
 
 docs:
@@ -114,10 +114,10 @@ docs:
     native functions in the tables above have no catalog descriptions, because the table-function
     C API they use does not provide a way to set them.
 
-extension_star_count: 48
-extension_star_count_pretty: 48
-extension_download_count: 1041
-extension_download_count_pretty: 1.0k
+extension_star_count: 51
+extension_star_count_pretty: 51
+extension_download_count: 978
+extension_download_count_pretty: 978
 image: '/images/community_extensions/social_preview/preview_community_extension_duckflight.png'
 layout: community_extension_doc
 ---
@@ -165,6 +165,7 @@ LOAD {{ page.extension.name }};
 | btrim                          | macro         | NULL        | PostgreSQL compatibility: Trims the specified characters from both ends of a string.                    |          |
 | cardinality                    | macro         | NULL        | PostgreSQL compatibility: Returns the length of the first array dimension.                              |          |
 | div                            | macro         | NULL        | PostgreSQL compatibility: Divides two numbers and truncates the result to an integer.                   |          |
+| duckflight_accounts            | table         | NULL        | NULL                                                                                                    |          |
 | duckflight_array_lower         | macro         | NULL        | NULL                                                                                                    |          |
 | duckflight_array_matches_first | macro         | NULL        | NULL                                                                                                    |          |
 | duckflight_array_upper         | macro         | NULL        | NULL                                                                                                    |          |
@@ -173,18 +174,19 @@ LOAD {{ page.extension.name }};
 | duckflight_current_database    | macro         | NULL        | Internal session helper: Supplies the PostgreSQL-facing database name for compatibility queries.        |          |
 | duckflight_current_user        | macro         | NULL        | Internal session helper: Supplies the PostgreSQL-facing user name for compatibility queries.            |          |
 | duckflight_database_oid        | macro         | NULL        | Internal catalog helper: Maps a database name to a PostgreSQL-compatible object identifier.             |          |
-| duckflight_flight_serve        | table         | NULL        | NULL                                                                                                    |          |
-| duckflight_http_serve          | table         | NULL        | NULL                                                                                                    |          |
+| duckflight_import              | table         | NULL        | NULL                                                                                                    |          |
+| duckflight_init                | table         | NULL        | NULL                                                                                                    |          |
 | duckflight_pg_generate_series  | table_macro   | NULL        | Internal query helper: Generates a series with PostgreSQL-compatible result typing.                     |          |
-| duckflight_pg_serve            | table         | NULL        | NULL                                                                                                    |          |
 | duckflight_pg_stat_activity    | table_macro   | NULL        | Internal catalog helper: Supplies PostgreSQL-compatible session activity rows.                          |          |
 | duckflight_pg_stat_ssl         | table_macro   | NULL        | Internal catalog helper: Supplies PostgreSQL-compatible session TLS metadata.                           |          |
-| duckflight_quack_serve         | table         | NULL        | NULL                                                                                                    |          |
 | duckflight_runtime_databases   | table_macro   | NULL        | Internal catalog helper: Supplies runtime database names for PostgreSQL catalog queries.                |          |
+| duckflight_serve               | table         | NULL        | NULL                                                                                                    |          |
 | duckflight_servers             | table         | NULL        | NULL                                                                                                    |          |
 | duckflight_session_pid         | macro         | NULL        | Internal session helper: Supplies the PostgreSQL session process identifier.                            |          |
 | duckflight_stop                | table         | NULL        | NULL                                                                                                    |          |
+| duckflight_token_add           | table         | NULL        | NULL                                                                                                    |          |
 | duckflight_token_create        | table         | NULL        | NULL                                                                                                    |          |
+| duckflight_user_add            | table         | NULL        | NULL                                                                                                    |          |
 | duckflight_user_create         | table         | NULL        | NULL                                                                                                    |          |
 | duckflight_visible_database    | macro         | NULL        | Internal session helper: Identifies the DuckDB database exposed by compatibility catalog views.         |          |
 | every                          | macro         | NULL        | PostgreSQL compatibility: Computes Boolean AND across input rows.                                       |          |
@@ -205,7 +207,6 @@ LOAD {{ page.extension.name }};
 | quote_nullable                 | macro         | NULL        | PostgreSQL compatibility: Quotes a value as an SQL literal or returns the text NULL.                    |          |
 | to_char                        | macro         | NULL        | PostgreSQL compatibility: Formats dates, timestamps, or numbers using supported format patterns.        |          |
 | to_date                        | macro         | NULL        | PostgreSQL compatibility: Parses a date using supported format patterns.                                |          |
-| to_json                        | macro         | NULL        | PostgreSQL compatibility: Converts a value to JSON.                                                     |          |
 | to_jsonb                       | macro         | NULL        | PostgreSQL compatibility: Converts a value to DuckDB JSON for PostgreSQL jsonb-style queries.           |          |
 | to_timestamp                   | macro         | NULL        | PostgreSQL compatibility: Parses a timestamp with time zone using supported format patterns.            |          |
 | width_bucket                   | macro         | NULL        | PostgreSQL compatibility: Assigns a number to an equal-width bucket, including out-of-range buckets.    |          |

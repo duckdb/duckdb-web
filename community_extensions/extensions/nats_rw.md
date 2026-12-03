@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: nats_rw
   description: Read and write NATS JetStream streams with SQL
-  version: 0.1.0
+  version: 0.2.0
   language: C++
   build: cmake
   license: BSL 1.1
@@ -20,7 +20,7 @@ extension:
 
 repo:
   github: robert-guangzhou/duckdb-nats-rw
-  ref: 34776855201e614ed4f94ab3a861c34285698569
+  ref: 8bbf2c96d0ebd21e91e371d387fc628ba27ca367
 
 docs:
   hello_world: |
@@ -37,26 +37,30 @@ docs:
         json_extract := ['device_id', 'location.zone']);
 
   extended_description: |
-    The nats_rw extension provides bidirectional NATS JetStream access from DuckDB:
+    The nats_rw extension provides bidirectional NATS access from DuckDB:
 
     - **Read**: `nats_rw_scan()` table function — bounded snapshot scan with
       subject filtering, sequence/time ranges, JSON field extraction, and
-      predicate pushdown (WHERE seq/ts_nats automatically narrows the scan range)
-    - **Write**: `COPY … TO '<stream>' (FORMAT nats_rw)` — publish query results
+      predicate pushdown
+    - **Write**: `COPY … TO '<stream>' (FORMAT nats_rw)` — JetStream publish
       with optional payload_column, subject_prefix, and auto stream creation
+    - **Publish**: `nats_rw_publish()` / `nats_rw_publish_batch()` — core NATS
+      fire-and-forget (v0.2.0), with optional PING/PONG confirm
+    - **Stats**: `nats_rw_publish_stats()` — per-URL published/errors counters
+      with atomic reset (v0.2.0)
     - **Auth**: `CREATE SECRET (TYPE nats_rw, …)` — user/password, token, nkey,
       or credentials file, with scope-based auto-matching
+    - **TLS**: four optional secret fields — TLS_ROOT_CERT, TLS_REQUIRED,
+      TLS_CLIENT_CERT + TLS_CLIENT_KEY (mTLS)
     - **Metadata**: `nats_rw_streams()` and `nats_rw_stream_info()` for inspection
-    - **Performance**: connection pooling (per-url cache) + predicate pushdown
-
-    Connections are cached per (url, auth) for efficient repeated queries.
+    - **Performance**: connection pooling + predicate pushdown
 
     Documentation: https://github.com/robert-guangzhou/duckdb-nats-rw
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 743
-extension_download_count_pretty: 743
+extension_download_count: 727
+extension_download_count_pretty: 727
 image: '/images/community_extensions/social_preview/preview_community_extension_nats_rw.png'
 layout: community_extension_doc
 ---
@@ -96,12 +100,15 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|    function_name    | function_type | description | comment | examples |
-|---------------------|---------------|-------------|---------|----------|
-| nats_rw_scan        | table         | NULL        | NULL    |          |
-| nats_rw_stream_info | table         | NULL        | NULL    |          |
-| nats_rw_streams     | table         | NULL        | NULL    |          |
-| nats_rw_version     | scalar        | NULL        | NULL    |          |
+|     function_name     | function_type | description | comment | examples |
+|-----------------------|---------------|-------------|---------|----------|
+| nats_rw_publish       | scalar        | NULL        | NULL    |          |
+| nats_rw_publish_batch | table         | NULL        | NULL    |          |
+| nats_rw_publish_stats | table         | NULL        | NULL    |          |
+| nats_rw_scan          | table         | NULL        | NULL    |          |
+| nats_rw_stream_info   | table         | NULL        | NULL    |          |
+| nats_rw_streams       | table         | NULL        | NULL    |          |
+| nats_rw_version       | scalar        | NULL        | NULL    |          |
 
 ### Overloaded Functions
 

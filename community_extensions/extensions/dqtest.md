@@ -136,10 +136,10 @@ extended_description: |
   - Enforce data contracts and expectations
   - Track data quality metrics over time
   - Catch data anomalies and schema changes early
-extension_star_count: 5
-extension_star_count_pretty: 5
-extension_download_count: 813
-extension_download_count_pretty: 813
+extension_star_count: 6
+extension_star_count_pretty: 6
+extension_download_count: 797
+extension_download_count_pretty: 797
 image: '/images/community_extensions/social_preview/preview_community_extension_dqtest.png'
 layout: community_extension_doc
 ---
