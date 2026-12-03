@@ -31,7 +31,16 @@ The metadata file is the trust root. It tells users where the repository is and 
 
 ## How Users Install Extensions from Your Repository
 
-Once you publish your repository, users can discover and install your extensions in two simple steps:
+**Requirement:** DuckDB 2.0.1 or later. If you're on an earlier version, upgrade using your package manager:
+
+```bash
+# macOS (Homebrew)
+brew upgrade duckdb
+
+# Or download from duckdb.org/download
+```
+
+Once you publish your repository, users can discover and install your extensions in a few simple steps:
 
 ```sql
 -- Enable custom repositories (once per session)
