@@ -108,6 +108,12 @@ The [`extension-template` repository](https://github.com/duckdb/extension-templa
 
 For a working example, see [carlopi's example DuckDB extension repository](https://carlopi.github.io/example-duckdb-extension-repository/), which demonstrates a complete setup with signing, hosting, and documentation.
 
+## Limitations
+
+Currently, extension repositories must be publicly accessible HTTP endpoints. DuckDB does not support authentication headers or private repositories. If you need to distribute extensions within a private organization, you can use a private endpoint that your team has access to, but DuckDB itself cannot authenticate requests.
+
+Support for authenticated private repositories is planned for a future release. If this is important for your use case, consider sharing your feedback in the [DuckDB discussions](https://github.com/duckdb/duckdb/discussions).
+
 ## Troubleshooting
 
 * **Version mismatch errors:** The most common issue is building extensions with a different DuckDB version than the one where they will be installed. Extensions contain version information and will reject installation if versions do not match. Always build your extensions with the same DuckDB version you're targeting.
