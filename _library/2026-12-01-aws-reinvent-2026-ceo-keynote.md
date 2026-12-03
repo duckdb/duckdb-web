@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "AWS re:Invent 2026 CEO Keynote with Matt Garman"
+title: "AWS re:Invent 2026 CEO Keynote"
 authors:
   - Matt Garman
   - Hannes Mühleisen
