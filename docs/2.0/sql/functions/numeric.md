@@ -26,8 +26,8 @@ The table below shows the available mathematical operators for [numeric types]({
 | `/`      | Float division            | `5 / 2`   | `2.5` |
 | `//`     | Division                  | `5 // 2`  | `2`   |
 | `%`      | Modulo (remainder)        | `5 % 4`   | `1`   |
-| `**`     | Exponent                  | `3 ** 4`  | `81`  |
-| `^`      | Exponent (alias for `**`) | `3 ^ 4`   | `81`  |
+| `**`     | Exponent (returns a `DOUBLE`) | `3 ** 4`  | `81.0` |
+| `^`      | Exponent (alias for `**`) | `3 ^ 4`   | `81.0` |
 | `&`      | Bitwise AND               | `91 & 15` | `11`  |
 | `|`      | Bitwise OR                | `32 | 3`  | `35`  |
 | `<<`     | Bitwise shift left        | `1 << 4`  | `16`  |
@@ -40,10 +40,14 @@ The table below shows the available mathematical operators for [numeric types]({
 ### Division and Modulo Operators
 
 There are two division operators: `/` and `//`.
-They are equivalent when at least one of the operands is a `FLOAT` or a `DOUBLE`.
-When both operands are integers, `/` performs floating points division (`5 / 2 = 2.5`) while `//` performs integer division (`5 // 2 = 2`).
+For nonzero divisors, they are equivalent when at least one of the operands is a `FLOAT` or a `DOUBLE`.
+When both operands are integers, `/` performs floating-point division by default (`5 / 2 = 2.5`) while `//` performs integer division (`5 // 2 = 2`).
 
-Integer division (`//`), modulo (`%`), and `INTERVAL / 0` throw an `Invalid Input Error` on division by zero instead of returning `NULL`. Wrap the expression in `TRY(...)` to return `NULL` for that expression, or `SET error_on_division_by_zero = false`{:.language-sql .highlight} to restore the old `NULL` result for all divisions by zero.
+With the default [`ieee_floating_point_ops = true`]({% link docs/2.0/configuration/overview.md %}#global-configuration-options), floating-point division (`/`) by zero returns positive or negative infinity or `NaN`, and floating-point modulo (`%`) by zero returns `NaN`. These results take precedence over `error_on_division_by_zero`.
+
+Division by zero raises an `Invalid Input Error` by default for `//`, integer or `DECIMAL` modulo (`%`), and interval division. Floating-point `/` and `%` follow the same rule when `ieee_floating_point_ops = false`. For operations that raise this error, wrap the expression in `TRY(...)` or run `SET error_on_division_by_zero = false`{:.language-sql .highlight} to return `NULL`.
+
+For finite operands and a nonzero remainder, `%` uses a truncated quotient, so the remainder has the sign of the dividend. [`fmod`](#fmodx-y) uses a floored quotient, so the remainder has the sign of the divisor. For example, `-7.5::DOUBLE % 2` returns `-1.5`, and `fmod(-7.5, 2)` returns `0.5`.
 
 ### Supported Types
 
@@ -101,7 +105,7 @@ The table below shows the available mathematical functions.
 | [`multiply(x, y)`](#multiplyx-y) | Alias for `x * y`. |
 | [`nextafter(x, y)`](#nextafterx-y) | Return the next floating point value after `x` in the direction of `y`. |
 | [`pi()`](#pi) | Returns the value of pi. |
-| [`pow(x, y)`](#powx-y) | Computes `x` to the power of `y`. |
+| [`pow(x, y)`](#powx-y) | Computes `x` to the power of `y`. Always returns a `DOUBLE` value. |
 | [`power(x, y)`](#powerx-y) | Alias of `pow`. Computes `x` to the power of `y`. |
 | [`radians(x)`](#radiansx) | Converts degrees to radians. |
 | [`random()`](#random) | Returns a random number `x` in the range `0.0 <= x < 1.0`. |
@@ -224,7 +228,7 @@ The table below shows the available mathematical functions.
 
 | **Description** | Returns the cube root of the number. |
 | **Example** | `cbrt(8)` |
-| **Result** | `2` |
+| **Result** | `2.0` |
 
 #### `ceil(x)`
 
@@ -490,9 +494,9 @@ The table below shows the available mathematical functions.
 
 <div class="nostroke_table"></div>
 
-| **Description** | Computes `x` to the power of `y`. |
+| **Description** | Computes `x` to the power of `y`. Always returns a `DOUBLE` value. |
 | **Example** | `pow(2, 3)` |
-| **Result** | `8` |
+| **Result** | `8.0` |
 
 #### `power(x, y)`
 
@@ -500,7 +504,7 @@ The table below shows the available mathematical functions.
 
 | **Description** | Alias of `pow`. Computes `x` to the power of `y`. |
 | **Example** | `power(2, 3)` |
-| **Result** | `8` |
+| **Result** | `8.0` |
 
 #### `radians(x)`
 
