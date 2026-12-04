@@ -71,8 +71,8 @@ docs:
 
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 985
-extension_download_count_pretty: 985
+extension_download_count: 764
+extension_download_count_pretty: 764
 image: '/images/community_extensions/social_preview/preview_community_extension_hudi.png'
 layout: community_extension_doc
 ---
@@ -112,14 +112,16 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-| function_name | function_type | description | comment | examples |
-|---------------|---------------|-------------|---------|----------|
-| hudi_commits  | table         | NULL        | NULL    |          |
-| hudi_files    | scalar        | NULL        | NULL    |          |
-| hudi_info     | scalar        | NULL        | NULL    |          |
-| hudi_mdt      | table         | NULL        | NULL    |          |
-| hudi_stats    | table         | NULL        | NULL    |          |
-| read_hudi     | table         | NULL        | NULL    |          |
+|  function_name   | function_type | description | comment | examples |
+|------------------|---------------|-------------|---------|----------|
+| hudi_commits     | table         | NULL        | NULL    |          |
+| hudi_files       | scalar        | NULL        | NULL    |          |
+| hudi_info        | scalar        | NULL        | NULL    |          |
+| hudi_mdt         | table         | NULL        | NULL    |          |
+| hudi_scan        | table         | NULL        | NULL    |          |
+| hudi_stats       | table         | NULL        | NULL    |          |
+| hudi_table_cache | table         | NULL        | NULL    |          |
+| read_hudi        | table         | NULL        | NULL    |          |
 
 ### Overloaded Functions
 
@@ -137,9 +139,13 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|       name        |                                                                               description                                                                                | input_type | scope  | aliases | typed_value |
-|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
-| hudi_row_estimate | Report the kernel's row count of the planned file slices as the estimated cardinality of a read_hudi scan (the count is size-based unless the metadata table records it) | BOOLEAN    | GLOBAL | []      | false       |
-| temp_directory    | Set the directory to which temporary files are written.                                                                                                                  | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|             name              |                                                                                                                     description                                                                                                                      | input_type | scope  | aliases | typed_value |
+|-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| hudi_duckdb_file_system       | Read the files of a Hudi table on s3://, s3a://, gs://, az:// or abfss:// through DuckDB's file system and its external file cache when a DuckDB secret matches the table and hudi_option sets no storage option; listing stays with the Hudi kernel | BOOLEAN    | GLOBAL | []      | true        |
+| hudi_duckdb_file_system_local | Testing only: also read local Hudi tables through DuckDB's file system                                                                                                                                                                               | BOOLEAN    | GLOBAL | []      | false       |
+| hudi_row_estimate             | Report the kernel's row count of the planned file slices as the estimated cardinality of a hudi_scan (an estimate extrapolated from file sizes, not an upper bound)                                                                                  | BOOLEAN    | GLOBAL | []      | true        |
+| hudi_slice_readahead          | Have each read_hudi scan thread open its next file slice in the background while it reads the current one                                                                                                                                            | BOOLEAN    | GLOBAL | []      | true        |
+| hudi_table_cache              | Keep the Hudi tables read_hudi opens, and their read plans, for the session, reopening a table when its timeline changes                                                                                                                             | BOOLEAN    | GLOBAL | []      | true        |
+| temp_directory                | Set the directory to which temporary files are written.                                                                                                                                                                                              | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

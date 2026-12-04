@@ -52,10 +52,10 @@ docs:
       TO 'out.835' (FORMAT edi835, sender_id 'ACMEPAYER', receiver_id 'SUNRISECLINIC',
                     date DATE '2024-01-10', time TIME '09:00');
 
-extension_star_count: 6
-extension_star_count_pretty: 6
-extension_download_count: 709
-extension_download_count_pretty: 709
+extension_star_count: 7
+extension_star_count_pretty: 7
+extension_download_count: 621
+extension_download_count_pretty: 621
 image: '/images/community_extensions/social_preview/preview_community_extension_oxedi.png'
 layout: community_extension_doc
 ---
