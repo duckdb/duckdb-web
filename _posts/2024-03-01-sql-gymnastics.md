@@ -200,6 +200,8 @@ Let's relax those two constraints!
 
 ### Creating Version 2 of the Macro
 
+> This example uses the table macro behavior available when this post was written. In DuckDB 1.4.1 and later, `FROM any_cte` can raise a catalog error when the macro is created because the CTE only exists when the macro is called. To pass a table or CTE by name at call time, take its name as a macro parameter and use `query_table` in the macro body. See the [table macro examples]({% link docs/2.0/sql/statements/create_macro.md %}#table-macros).
+
 This approach takes advantage of two key concepts:
 
 * Macros can be used to create temporary aggregate functions
