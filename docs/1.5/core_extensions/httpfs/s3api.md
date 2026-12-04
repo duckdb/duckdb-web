@@ -77,6 +77,7 @@ Below is a complete list of the supported parameters that can be used for both t
 | `USE_SSL`                     | Whether to use HTTPS or HTTP                                                          | `S3`, `GCS`, `R2` | `BOOLEAN` | `true`                                      |
 | `VERIFY_SSL`                  | Whether to verify the SSL certificate of the server                                   | `S3`, `GCS`, `R2` | `BOOLEAN` | `true`                                      |
 | `ACCOUNT_ID`                  | The R2 account ID to use for generating the endpoint URL                              | `R2`              | `STRING`  | -                                           |
+| `BEARER_TOKEN`                | An OAuth 2.0 access token to use instead of HMAC keys                                 | `GCS`             | `STRING`  | -                                           |
 | `KMS_KEY_ID`                  | AWS KMS (Key Management Service) key for Server Side Encryption S3                    | `S3`              | `STRING`  | -                                           |
 | `REQUESTER_PAYS`              | Allows use of “requester pays” S3 buckets                                             | `S3`              | `BOOLEAN` | `false`                                     |
 | `REFRESH`                     | Set to `auto` to periodically refresh credentials (see the [`aws` extension]({% link docs/1.5/core_extensions/aws.md %}#auto-refresh)) | `S3`, `GCS`, `R2` | `STRING`  | -                                           |
@@ -139,7 +140,7 @@ CREATE OR REPLACE SECRET secret (
 ```
 
 
-**Important**: The `KEY_ID` and `SECRET` values must be HMAC keys generated specifically for Google Cloud Storage interoperability. These are not the same as regular GCP service account keys or access tokens. You can create HMAC keys by following the [Google Cloud documentation for managing HMAC keys](https://cloud.google.com/storage/docs/authentication/managing-hmackeys).
+**Important**: The `KEY_ID` and `SECRET` values must be HMAC keys generated specifically for Google Cloud Storage interoperability. These are not the same as regular GCP service account keys. You can create HMAC keys by following the [Google Cloud documentation for managing HMAC keys](https://cloud.google.com/storage/docs/authentication/managing-hmackeys).
 
 Note that the above secret will automatically have the correct Google Cloud Storage endpoint configured. Also note that `GCS` Secrets can also use both the `CONFIG` and `credential_chain` providers. However, since DuckDB uses an AWS client internally, when using `credential_chain`, the client will search for AWS credentials in the standard AWS credential locations (environment variables, credential files, etc.). Therefore, your GCS HMAC keys must be made available as AWS environment variables (`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`) for the credential chain to work properly. Finally, `GCS` secrets are only available when using URLs starting with `gcs://` or `gs://`, for example:
 
@@ -147,6 +148,18 @@ Note that the above secret will automatically have the correct Google Cloud Stor
 SELECT *
 FROM read_parquet('gcs://⟨some/file/that/uses/a/gcs/secret⟩.parquet');
 ```
+
+Instead of HMAC keys, a `GCS` secret can hold an OAuth 2.0 access token, e.g., one printed by `gcloud auth print-access-token`. DuckDB then sends the token in an `Authorization: Bearer` header instead of signing the requests with HMAC keys:
+
+```sql
+CREATE OR REPLACE SECRET secret (
+    TYPE gcs,
+    BEARER_TOKEN '⟨oauth_access_token⟩'
+);
+```
+
+* If a secret has both a `BEARER_TOKEN` and `KEY_ID`/`SECRET`, the bearer token is used.
+* DuckDB does not refresh the token. When it expires, replace the secret.
 
 ## Reading
 
