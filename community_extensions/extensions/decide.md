@@ -99,8 +99,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 755
-extension_download_count_pretty: 755
+extension_download_count: 668
+extension_download_count_pretty: 668
 image: '/images/community_extensions/social_preview/preview_community_extension_decide.png'
 layout: community_extension_doc
 ---
@@ -140,16 +140,22 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|     function_name      | function_type | description | comment | examples |
-|------------------------|---------------|-------------|---------|----------|
-| decision               | scalar        | NULL        | NULL    |          |
-| decision_answers       | scalar        | NULL        | NULL    |          |
-| decision_choice        | scalar        | NULL        | NULL    |          |
-| decision_choice_detail | scalar        | NULL        | NULL    |          |
-| decision_prob          | scalar        | NULL        | NULL    |          |
-| decision_providers     | table         | NULL        | NULL    |          |
-| decision_score         | scalar        | NULL        | NULL    |          |
-| decision_score_detail  | scalar        | NULL        | NULL    |          |
+|      function_name      | function_type | description | comment | examples |
+|-------------------------|---------------|-------------|---------|----------|
+| decision                | scalar        | NULL        | NULL    |          |
+| decision_answers        | scalar        | NULL        | NULL    |          |
+| decision_answers_detail | scalar        | NULL        | NULL    |          |
+| decision_choice         | scalar        | NULL        | NULL    |          |
+| decision_choice_detail  | scalar        | NULL        | NULL    |          |
+| decision_dry_run        | table         | NULL        | NULL    |          |
+| decision_errors         | table         | NULL        | NULL    |          |
+| decision_eval_binary    | aggregate     | NULL        | NULL    |          |
+| decision_eval_choice    | aggregate     | NULL        | NULL    |          |
+| decision_eval_score     | aggregate     | NULL        | NULL    |          |
+| decision_prob           | scalar        | NULL        | NULL    |          |
+| decision_providers      | table         | NULL        | NULL    |          |
+| decision_score          | scalar        | NULL        | NULL    |          |
+| decision_score_detail   | scalar        | NULL        | NULL    |          |
 
 ### Overloaded Functions
 
@@ -167,13 +173,14 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|         name          |                                 description                                  | input_type | scope  | aliases | typed_value |
-|-----------------------|------------------------------------------------------------------------------|------------|--------|---------|-------------|
-| decisions_batch_size  | Rows per request for typed functions (1 to 128)                              | UBIGINT    | GLOBAL | []      | 20          |
-| decisions_concurrency | Requests in flight at once per chunk (1 to 32); 1 sends them one at a time   | UBIGINT    | GLOBAL | []      | 4           |
-| decisions_endpoint    | Empty for the provider's URL; a loopback http://127.0.0.1 URL for mock tests | VARCHAR    | GLOBAL | []      |             |
-| decisions_model       | Model id; empty for the provider's default_model                             | VARCHAR    | GLOBAL | []      |             |
-| decisions_provider    | Decision provider: cloudflare, jev, openai; see decision_providers()         | VARCHAR    | GLOBAL | []      | openai      |
-| temp_directory        | Set the directory to which temporary files are written.                      | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|         name          |                                                       description                                                        | input_type | scope  | aliases | typed_value |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| decisions_batch_size  | Rows per request for typed functions (1 to 128)                                                                          | UBIGINT    | GLOBAL | []      | 20          |
+| decisions_concurrency | Requests in flight at once per chunk (1 to 32); 1 sends them one at a time                                               | UBIGINT    | GLOBAL | []      | 4           |
+| decisions_endpoint    | Empty for the provider's URL; a loopback http://127.0.0.1 URL for mock tests                                             | VARCHAR    | GLOBAL | []      |             |
+| decisions_model       | Model id; empty for the provider's default_model                                                                         | VARCHAR    | GLOBAL | []      |             |
+| decisions_on_error    | 'fail' stops the query at the first failed row; 'null' returns NULL for failed rows and records why in decision_errors() | VARCHAR    | GLOBAL | []      | fail        |
+| decisions_provider    | Decision provider: cloudflare, jev, openai; see decision_providers()                                                     | VARCHAR    | GLOBAL | []      | openai      |
+| temp_directory        | Set the directory to which temporary files are written.                                                                  | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

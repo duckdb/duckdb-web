@@ -28,10 +28,10 @@ docs:
 
     Check the [documentation](https://github.com/hatamiarash7/duckdb-netquack) for more details and examples on each function.
 
-extension_star_count: 43
-extension_star_count_pretty: 43
-extension_download_count: 3439
-extension_download_count_pretty: 3.4k
+extension_star_count: 45
+extension_star_count_pretty: 45
+extension_download_count: 3328
+extension_download_count_pretty: 3.3k
 image: '/images/community_extensions/social_preview/preview_community_extension_netquack.png'
 layout: community_extension_doc
 ---

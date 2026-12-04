@@ -59,8 +59,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 933
-extension_download_count_pretty: 933
+extension_download_count: 745
+extension_download_count_pretty: 745
 image: '/images/community_extensions/social_preview/preview_community_extension_lakemon.png'
 layout: community_extension_doc
 ---

@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 111
 extension_star_count_pretty: 111
-extension_download_count: 1103
-extension_download_count_pretty: 1.1k
+extension_download_count: 890
+extension_download_count_pretty: 890
 image: '/images/community_extensions/social_preview/preview_community_extension_psql.png'
 layout: community_extension_doc
 ---

@@ -50,8 +50,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 460
-extension_download_count_pretty: 460
+extension_download_count: 544
+extension_download_count_pretty: 544
 image: '/images/community_extensions/social_preview/preview_community_extension_dax_sql.png'
 layout: community_extension_doc
 ---

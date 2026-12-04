@@ -37,8 +37,8 @@ docs:
 
 extension_star_count: 32
 extension_star_count_pretty: 32
-extension_download_count: 93050
-extension_download_count_pretty: 93.0k
+extension_download_count: 98660
+extension_download_count_pretty: 98.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_gcs.png'
 layout: community_extension_doc
 ---
