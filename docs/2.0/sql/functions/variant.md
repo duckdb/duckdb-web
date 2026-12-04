@@ -17,6 +17,7 @@ This section describes functions that operate on the [`VARIANT` type]({% link do
 | Name | Description |
 |:--|:-------|
 | [`variant_typeof(v)`](#variant_typeofv) | Returns the detailed type of a `VARIANT` value, including object keys and array lengths. |
+| [`variant_structure(v)`](#variant_structurev) | Returns the nested structure of a `VARIANT` value (DuckDB 2.1). |
 | [`variant_type(v[, path])`](#variant_typev-path) | Returns the top-level type category of a `VARIANT` value or of the value at `path`. |
 | [`variant_keys(v[, path])`](#variant_keysv-path) | Returns the keys of a `VARIANT` object, or of the object at `path`, as a list. |
 | [`variant_extract(v, field)`](#variant_extractv-field) | Returns the value of an object field or a list element as a `VARIANT`. |
@@ -40,6 +41,18 @@ The functions `variant_type`, `variant_keys`, `variant_extract_string`, `variant
 | **Result** | `OBJECT(a, b, c)` |
 | **Example 2** | `variant_typeof([1, 2, 3]::VARIANT)` |
 | **Result** | `ARRAY(3)` |
+
+#### `variant_structure(v)`
+
+> New Available in DuckDB 2.1 development builds.
+
+<div class="nostroke_table"></div>
+
+| **Description** | Returns a `VARIANT` that describes the input's nested structure. Object keys and array nesting are preserved, and scalar values are replaced by their type names. Array elements are combined into a single element type. If the element types have no common type, the array is described as `[VARIANT]`. A SQL `NULL` input returns `NULL`. |
+| **Example 1** | `variant_structure({'city': 'Segovia', 'scores': [10, 20]}::VARIANT)` |
+| **Result** | `{'city': VARCHAR, 'scores': [INTEGER]}` |
+| **Example 2** | `variant_structure([10::VARIANT, 'unknown'::VARIANT]::VARIANT)` |
+| **Result** | `[VARIANT]` |
 
 #### `variant_type(v[, path])`
 
