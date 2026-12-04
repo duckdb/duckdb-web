@@ -59,6 +59,7 @@
       "columns": [
         [
           { "label": "Why DuckDB", "url": "/why_duckdb" },
+          { "label": "Ways to Run DuckDB", "url": "/overview" },
           { "label": "Events", "url": "/events" },
           { "label": "Community Extensions", "url": "/community_extensions/" },
           { "label": "Roadmap", "url": "/roadmap" }
