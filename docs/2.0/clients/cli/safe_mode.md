@@ -33,6 +33,7 @@ This has the following effects:
     * `.read`
     * `.sh`
     * `.system`
+* The [`!` shortcut]({% link docs/2.0/clients/cli/dot_commands.md %}#running-system-shell-commands) for running system shell commands is disabled.
 * Auto-complete no longer scans the file system for files to suggest as auto-complete targets.
 * The [`getenv` function]({% link docs/2.0/clients/cli/overview.md %}#reading-environment-variables) is disabled.
 * The [`enable_external_access` option]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is set to `false`. This implies that:
