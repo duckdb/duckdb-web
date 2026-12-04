@@ -87,6 +87,7 @@ Below is a complete list of the supported parameters that can be used for both t
 | `VERIFY_SSL`                  | Whether to verify the SSL certificate of the server                                   | `S3`, `GCS`, `R2` | `BOOLEAN` | `true`                                      |
 | `ACCOUNT_ID`                  | The R2 account ID to use for generating the endpoint URL                              | `R2`              | `STRING`  | -                                           |
 | `KMS_KEY_ID`                  | AWS KMS (Key Management Service) key for Server Side Encryption S3                    | `S3`              | `STRING`  | -                                           |
+| `SSE_C_KEY`                   | Base64-encoded 256-bit key for Server Side Encryption with customer-provided keys     | `S3`              | `STRING`  | -                                           |
 | `REQUESTER_PAYS`              | Allows use of “requester pays” S3 buckets                                             | `S3`              | `BOOLEAN` | `false`                                     |
 | `REFRESH`                     | Set to `auto` to periodically refresh credentials (see the [`aws` extension]({% link docs/2.0/core_extensions/aws.md %}#auto-refresh)) | `S3`, `GCS`, `R2` | `STRING`  | -                                           |
 
@@ -114,6 +115,24 @@ CREATE OR REPLACE SECRET secret (
     SCOPE 's3://⟨bucket-sub-path⟩'
 );
 ```
+
+It also supports [Server Side Encryption with customer-provided keys (SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html) using the `SSE_C_KEY` option. The key is a base64-encoded 256-bit key, e.g., one generated with `openssl rand -base64 32`. DuckDB sends it with the requests that read and write objects, so objects written with a key can only be read with the same key:
+
+```sql
+CREATE OR REPLACE SECRET secret (
+    TYPE s3,
+    KEY_ID '⟨my_key_id⟩',
+    SECRET '⟨my_secret_key⟩',
+    REGION '⟨eu-west-1⟩',
+    SSE_C_KEY '⟨base64_encoded_256_bit_key⟩',
+    SCOPE 's3://⟨bucket-sub-path⟩'
+);
+```
+
+* The bucket must allow SSE-C requests.
+* `SSE_C_KEY` requires HTTPS and cannot be combined with `KMS_KEY_ID`.
+* `SSE_C_KEY` is only supported by `S3` secrets.
+* The key is redacted when the secret is displayed.
 
 #### R2 Secrets
 
