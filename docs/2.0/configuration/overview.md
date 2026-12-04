@@ -293,6 +293,7 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `nested_loop_join_threshold` | The maximum number of rows on either table to choose a nested loop join. | `UBIGINT` | `5` |
 | `order_by_non_integer_literal` | Allow ordering by non-integer literals. Ordering by such literals has no effect. Enabling this relaxes the check to a silent no-op instead of a binder error. | `BOOLEAN` | `false` |
 | `ordered_aggregate_threshold` | The number of rows to accumulate before sorting. | `UBIGINT` | `262144` |
+| `parquet_can_have_nan` | In Parquet files without a nan_count, assume FLOAT/DOUBLE columns can hold NaN outside their min/max. The default for the can_have_nan option of Parquet scans. | `BOOLEAN` | `false` |
 | `parquet_metadata_cache` | Cache Parquet metadata - useful when reading the same files multiple times | `BOOLEAN` | `false` |
 | `parquet_prefetch_column_gap` | Byte gap under which Parquet prefetch I/O ranges are coalesced (NULL lets the cost model adapt it) | `UBIGINT` | NULL |
 | `partitioned_write_flush_threshold` | The number of rows threshold after which a thread state is flushed when writing using `PARTITION_BY`. | `UBIGINT` | `524288` |
