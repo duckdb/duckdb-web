@@ -207,6 +207,8 @@ SELECT (x, x + 1, y) AS t FROM (SELECT 1 AS x, 'a' AS y);
 
 A single-element tuple can be created with `row(x)` or with a trailing comma, `(x,)`.
 
+DuckDB 2.0 rejects `{'': 42}` because its key is the empty string. In DuckDB 2.1 development builds, this literal creates a `STRUCT`, and `struct_extract({'': 42}, '')` returns `42`. In both versions, `(42,)` has type `TUPLE(INTEGER)`, and `(42,)[1]` reads its unnamed entry by position.
+
 The type of a tuple is written as `TUPLE(⟨type_1⟩, ..., ⟨type_n⟩)`:
 
 ```sql
