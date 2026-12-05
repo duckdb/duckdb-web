@@ -26,8 +26,8 @@ repo:
 
 extension_star_count: 34
 extension_star_count_pretty: 34
-extension_download_count: 848
-extension_download_count_pretty: 848
+extension_download_count: 749
+extension_download_count_pretty: 749
 image: '/images/community_extensions/social_preview/preview_community_extension_fuzzycomplete.png'
 layout: community_extension_doc
 ---

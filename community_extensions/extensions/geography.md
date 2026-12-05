@@ -31,7 +31,7 @@ docs:
 
 extension_star_count: 53
 extension_star_count_pretty: 53
-extension_download_count: 3231
+extension_download_count: 3165
 extension_download_count_pretty: 3.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_geography.png'
 layout: community_extension_doc

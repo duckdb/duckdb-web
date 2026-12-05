@@ -73,8 +73,8 @@ docs:
 
 extension_star_count: 60
 extension_star_count_pretty: 60
-extension_download_count: 712
-extension_download_count_pretty: 712
+extension_download_count: 682
+extension_download_count_pretty: 682
 image: '/images/community_extensions/social_preview/preview_community_extension_yardstick.png'
 layout: community_extension_doc
 ---

@@ -55,8 +55,8 @@ docs:
 
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 668
-extension_download_count_pretty: 668
+extension_download_count: 641
+extension_download_count_pretty: 641
 image: '/images/community_extensions/social_preview/preview_community_extension_lerobot.png'
 layout: community_extension_doc
 ---

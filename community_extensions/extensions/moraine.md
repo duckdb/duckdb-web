@@ -40,10 +40,10 @@ docs:
     ordered indexes maintained in the same commit as the rows.
     Documentation: https://morainedb.com/
 
-extension_star_count: 123
-extension_star_count_pretty: 123
-extension_download_count: 492
-extension_download_count_pretty: 492
+extension_star_count: 126
+extension_star_count_pretty: 126
+extension_download_count: 506
+extension_download_count_pretty: 506
 image: '/images/community_extensions/social_preview/preview_community_extension_moraine.png'
 layout: community_extension_doc
 ---
