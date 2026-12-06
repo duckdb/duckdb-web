@@ -81,10 +81,10 @@ docs:
     (automatically mapping folder structures to columns), deletion vectors (row-level deletes without
     rewriting files), and schema evolution (safely mapping Delta types to DuckDB's native types).
 
-extension_star_count: 6
-extension_star_count_pretty: 6
-extension_download_count: 4627
-extension_download_count_pretty: 4.6k
+extension_star_count: 7
+extension_star_count_pretty: 7
+extension_download_count: 5256
+extension_download_count_pretty: 5.3k
 image: '/images/community_extensions/social_preview/preview_community_extension_duckdb_delta_sharing.png'
 layout: community_extension_doc
 ---

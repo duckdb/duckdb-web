@@ -126,8 +126,8 @@ docs:
 
 extension_star_count: 52
 extension_star_count_pretty: 52
-extension_download_count: 1038
-extension_download_count_pretty: 1.0k
+extension_download_count: 914
+extension_download_count_pretty: 914
 image: '/images/community_extensions/social_preview/preview_community_extension_adbc.png'
 layout: community_extension_doc
 ---

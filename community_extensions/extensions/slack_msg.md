@@ -34,8 +34,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 637
-extension_download_count_pretty: 637
+extension_download_count: 582
+extension_download_count_pretty: 582
 image: '/images/community_extensions/social_preview/preview_community_extension_slack_msg.png'
 layout: community_extension_doc
 ---

@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: ducksmiles
   description: Cheminformatics and CPU numerical analytics for DuckDB - molecular formats, descriptors, fingerprints, similarity, regression, statistical inference, experimental design, time series, reliability and model evaluation from SQL
-  version: 0.9.0
+  version: 0.10.0
   language: C++
   build: cmake
   requires_toolchains: rust
@@ -20,7 +20,7 @@ extension:
 
 repo:
   github: nkwork9999/duckSMILES
-  ref: 063c17faa97d55eea72602377e74e0599e9d66c7
+  ref: b7b44ec20c59d79b19f439d24c2c8280aa2e59ee
 
 docs:
   hello_world: |
@@ -203,10 +203,17 @@ docs:
     with mass tolerances and measuring peaks in a mass spectrum.
     [SQL reference and examples](https://github.com/nkwork9999/duckSMILES/blob/063c17faa97d55eea72602377e74e0599e9d66c7/docs/fingerprint_spectra.md).
 
+    Version 0.10.0 adds `chem_linked_charts_html` to export an interactive
+    HTML report from measured or calculated properties. Range sliders update
+    all views and each scatter plot has an independent linear fit. The report
+    includes line plots, histograms, grouped box plots, group means and density
+    heatmaps linked by observation ID.
+    [SQL example and report format](https://github.com/nkwork9999/duckSMILES/blob/b7b44ec20c59d79b19f439d24c2c8280aa2e59ee/docs/linked_charts.md).
+
 extension_star_count: 4
 extension_star_count_pretty: 4
-extension_download_count: 859
-extension_download_count_pretty: 859
+extension_download_count: 763
+extension_download_count_pretty: 763
 image: '/images/community_extensions/social_preview/preview_community_extension_ducksmiles.png'
 layout: community_extension_doc
 ---

@@ -49,8 +49,8 @@ docs:
 
 extension_star_count: 18
 extension_star_count_pretty: 18
-extension_download_count: 843
-extension_download_count_pretty: 843
+extension_download_count: 736
+extension_download_count_pretty: 736
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_visualization.png'
 layout: community_extension_doc
 ---

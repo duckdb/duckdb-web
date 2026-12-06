@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: oxedi
   description: Read X12 EDI 835 remittance files as tables, losslessly, and write tables back into an 835
-  version: 0.2.0
+  version: 0.3.2
   language: Rust
   build: cargo
   license: MIT
@@ -19,9 +19,13 @@ extension:
 
 repo:
   github: javillegasna/oxedi
-  ref: f0f0cb92e4356e15fe0f5d89300d8825983b4d2c
+  ref: 66ba5899a8ac9b635b2c64b29503c7877892b15f
 
 docs:
+  extended_description: |
+    Parses X12 EDI 835 remittance advice into tables (payments, claims, services, adjustments,
+    provider adjustments and diagnostics) without dropping a byte, and writes tables back into an
+    835 with the `edi835` COPY format. Documentation: https://javillegas.dev/oxedi/latest/duckdb/
   hello_world: |
     INSTALL oxedi FROM community;
     LOAD oxedi;
@@ -33,6 +37,9 @@ docs:
 
     -- Findings of the parse (also for files that are not valid 835)
     FROM read_835('remits/*.835', table_name := 'diagnostics', ignore_errors := true);
+
+    -- Every table's columns and types, without a file
+    FROM oxedi_schema(version := '5010');
 
     -- Text columns are VARCHAR; binary := true keeps the raw bytes
     FROM read_835('remittance.835', binary := true);
@@ -54,8 +61,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 621
-extension_download_count_pretty: 621
+extension_download_count: 597
+extension_download_count_pretty: 597
 image: '/images/community_extensions/social_preview/preview_community_extension_oxedi.png'
 layout: community_extension_doc
 ---
@@ -67,11 +74,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ❌ | ✅ | ✅ | ❌ |
-| Linux ARM64 | ❌ | ✅ | ✅ | ❌ |
+| Linux AMD64 | ❌ | ✅ | ✅ | ✅ |
+| Linux ARM64 | ❌ | ✅ | ✅ | ✅ |
 | macOS AMD64 | ❌ | ✅ | ✅ | ❌ |
-| macOS ARM64 | ❌ | ✅ | ✅ | ❌ |
-| Windows AMD64 | ❌ | ✅ | ✅ | ❌ |
+| macOS ARM64 | ❌ | ✅ | ✅ | ✅ |
+| Windows AMD64 | ❌ | ✅ | ✅ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 
@@ -97,6 +104,7 @@ LOAD {{ page.extension.name }};
 
 | function_name | function_type | description | comment | examples |
 |---------------|---------------|-------------|---------|----------|
+| oxedi_schema  | table         | NULL        | NULL    |          |
 | read_835      | table         | NULL        | NULL    |          |
 
 ### Overloaded Functions
