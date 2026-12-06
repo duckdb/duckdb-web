@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 10
 extension_star_count_pretty: 10
-extension_download_count: 694
-extension_download_count_pretty: 694
+extension_download_count: 628
+extension_download_count_pretty: 628
 image: '/images/community_extensions/social_preview/preview_community_extension_tresor.png'
 layout: community_extension_doc
 ---

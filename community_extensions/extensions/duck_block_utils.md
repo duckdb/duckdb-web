@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duck_block_utils
   description: Build, transform, validate, and extract content from structured documents using the duck_block type
-  version: 4.2.0
+  version: 4.3.0
   language: C++
   build: cmake
   license: MIT
@@ -21,13 +21,13 @@ repo:
   # so advancing this pin would point a v1.4.5 build at a tree that cannot build for
   # it. v1.4.5 users should move to the v1.5.x track.
   andium: 125662df9e5450105dc9b7957ad955cb53d7beec
-  ref: c978e0769cc9d747d493fea7d5f122d51276716d
+  ref: 5c0ffad6b692628dde492ace132c9cffda8e12a6
   # variegata pins the v1.5.6 track. scripts/build.py sends a v1.5.6 build here when
   # present and to `ref` otherwise, and unlike ref_next it has no skip branch -- so
   # once `ref` is 2.0-only a v1.5.6 build would fail rather than be skipped. Equal to
   # `ref` while both lines build; advance only to a commit v1.5.6 can still build.
   variegata: 65f03cb7f776549a68ae9efba0b5a6d6adc259d3
-  ref_next: c978e0769cc9d747d493fea7d5f122d51276716d
+  ref_next: 5c0ffad6b692628dde492ace132c9cffda8e12a6
 docs:
   hello_world: |
     -- Build a document programmatically
@@ -230,8 +230,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 1324
-extension_download_count_pretty: 1.3k
+extension_download_count: 1720
+extension_download_count_pretty: 1.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_duck_block_utils.png'
 layout: community_extension_doc
 ---
@@ -338,6 +338,7 @@ LOAD {{ page.extension.name }};
 | duck_blocks_document            | scalar        | NULL                                                                                                                                                                      | NULL    |                                                                                                                                              |
 | duck_blocks_exclude             | scalar        | Exclude specified element types from a list of duck_blocks.                                                                                                               | NULL    | [duck_blocks_exclude(blocks, ['raw', 'metadata'])]                                                                                           |
 | duck_blocks_filter              | scalar        | Filter a list of duck_blocks to only include specified element types.                                                                                                     | NULL    | [duck_blocks_filter(blocks, ['heading', 'paragraph'])]                                                                                       |
+| duck_blocks_from_compact        | macro         | NULL                                                                                                                                                                      | NULL    |                                                                                                                                              |
 | duck_blocks_get_pages           | macro         | NULL                                                                                                                                                                      | NULL    |                                                                                                                                              |
 | duck_blocks_get_pages_text      | macro         | NULL                                                                                                                                                                      | NULL    |                                                                                                                                              |
 | duck_blocks_get_section         | macro         | NULL                                                                                                                                                                      | NULL    |                                                                                                                                              |
@@ -363,6 +364,7 @@ LOAD {{ page.extension.name }};
 | duck_blocks_stamp               | scalar        | Stamp duck_blocks list with current spec version metadata.                                                                                                                | NULL    | [duck_blocks_stamp(blocks)]                                                                                                                  |
 | duck_blocks_stats               | scalar        | Compute summary statistics of elements in block list.                                                                                                                     | NULL    | [duck_blocks_stats(blocks)]                                                                                                                  |
 | duck_blocks_structure           | scalar        | Analyze structural composition of a block list.                                                                                                                           | NULL    | [duck_blocks_structure(blocks)]                                                                                                              |
+| duck_blocks_to_compact          | macro         | NULL                                                                                                                                                                      | NULL    |                                                                                                                                              |
 | duck_blocks_to_match_text       | macro         | NULL                                                                                                                                                                      | NULL    |                                                                                                                                              |
 | duck_blocks_to_text             | scalar        | NULL                                                                                                                                                                      | NULL    |                                                                                                                                              |
 | duck_blocks_toc                 | scalar        | Extract table of contents as bullet list blocks.                                                                                                                          | NULL    | [duck_blocks_toc(blocks)]                                                                                                                    |
@@ -370,6 +372,7 @@ LOAD {{ page.extension.name }};
 | duck_blocks_toc_structs         | scalar        | Extract table of contents as list of structs.                                                                                                                             | NULL    | [duck_blocks_toc_structs(blocks)]                                                                                                            |
 | duck_blocks_validate            | scalar        | Validate structural correctness of block list.                                                                                                                            | NULL    | [duck_blocks_validate(blocks)]                                                                                                               |
 | duck_blocks_version             | scalar        | Return the stamped spec version of a duck_blocks list.                                                                                                                    | NULL    | [duck_blocks_version(blocks)]                                                                                                                |
+| read_compact_blocks             | table_macro   | NULL                                                                                                                                                                      | NULL    |                                                                                                                                              |
 | to_duck_block                   | scalar        | Convert a compatible struct to a duck_block struct.                                                                                                                       | NULL    | [to_duck_block({'element_type': 'paragraph', 'content': 'Hello', 'level': 1, 'encoding': 'text', 'attributes': MAP {}, 'element_order': 1})] |
 
 ### Overloaded Functions
