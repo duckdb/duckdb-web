@@ -18,7 +18,9 @@ This can be installed with the `INSTALL httpfs` SQL command. This only needs to 
 
 ## Credentials and Configuration
 
-You need to create [HMAC keys](https://console.cloud.google.com/storage/settings;tab=interoperability) and declare them:
+To authenticate, use either HMAC keys or an OAuth 2.0 access token.
+
+To use [HMAC keys](https://console.cloud.google.com/storage/settings;tab=interoperability), create them and declare them:
 
 ```sql
 CREATE SECRET (
@@ -27,6 +29,17 @@ CREATE SECRET (
     SECRET '⟨wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY⟩'
 );
 ```
+
+To use an OAuth 2.0 access token, e.g., one printed by `gcloud auth print-access-token`, declare it as a bearer token:
+
+```sql
+CREATE SECRET (
+    TYPE gcs,
+    BEARER_TOKEN '⟨oauth_access_token⟩'
+);
+```
+
+Access tokens expire, typically after one hour. DuckDB does not refresh them, so replace the secret with a new token when needed.
 
 ## Querying
 
