@@ -160,10 +160,10 @@ docs:
     partition coverage, freshness, check results and schema changes.
     [SQL reference and examples](https://github.com/nkwork9999/duck-orch/blob/9d3d69da9fd6845398e0260538d917bee08af64b/docs/run_insights.md).
 
-extension_star_count: 5
-extension_star_count_pretty: 5
-extension_download_count: 696
-extension_download_count_pretty: 696
+extension_star_count: 6
+extension_star_count_pretty: 6
+extension_download_count: 717
+extension_download_count_pretty: 717
 image: '/images/community_extensions/social_preview/preview_community_extension_duckorch.png'
 layout: community_extension_doc
 ---

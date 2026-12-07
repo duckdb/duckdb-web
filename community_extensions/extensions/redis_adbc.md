@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: redis_adbc
   description: Stream Redis SQL results through an embedded Arrow ADBC driver
-  version: '0.0.32'
+  version: '0.0.34'
   language: C++ & Go
   build: cmake
   license: Apache-2.0
@@ -19,7 +19,7 @@ extension:
 repo:
   github: Redislabs-Solution-Architects/redis-adbc-duckdb
   # The community registry's ref field targets DuckDB 2.0.
-  ref: be515601cde32beccdcbc06ee80d6f85bd84f80c
+  ref: 5a81f280ec8652e9c9642fb12a9adae6d6672d87
 
 docs:
   hello_world: |
@@ -35,12 +35,16 @@ docs:
     the Redis ADBC driver's SQL engine and Arrow batches. The driver and Go
     runtime are embedded: no separate driver library, manifest, driver manager,
     or adbc_scanner installation is required. Extension versions match the
-    embedded driver release: 0.0.32 embeds Redis ADBC driver v0.0.32.
+    embedded driver release: 0.0.34 embeds Redis ADBC driver v0.0.34.
 
     Redis Search is required. Use `rediss://` for TLS. SQL over driver-managed
     tables can use Search predicate and aggregate pushdown; surrounding DuckDB
-    queries can join and aggregate the streamed results locally. Existing HASH
-    collections need the driver's copy/adoption workflow to become SQL tables.
+    queries can join and aggregate the streamed results locally. Application
+    HASHes can also be read in place: `live_tables := true` reads live HASH
+    tables registered with the driver, and `foreign_indexes := 'unmanaged'`
+    reads the application's own HASH Search indexes from `redis_foreign`
+    without copying them. Foreign-index discovery records newly found indexes
+    in the driver's metadata and leaves the HASHes and indexes unchanged.
 
     This is a read interface: scripts, DDL, DML and transaction commands are
     rejected. It does not provide ATTACH catalogs, ingestion, or query parameter
@@ -49,13 +53,13 @@ docs:
     separately registered redis command-client extension.
 
     Native Linux and macOS are supported build targets; macOS requires 15+.
-    See the [extension guide](https://github.com/Redislabs-Solution-Architects/redis-adbc-duckdb/blob/be515601cde32beccdcbc06ee80d6f85bd84f80c/README.md)
+    See the [extension guide](https://github.com/Redislabs-Solution-Architects/redis-adbc-duckdb/blob/5a81f280ec8652e9c9642fb12a9adae6d6672d87/README.md)
     for build instructions, prerequisites, limitations and verification.
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 608
-extension_download_count_pretty: 608
+extension_download_count: 589
+extension_download_count_pretty: 589
 image: '/images/community_extensions/social_preview/preview_community_extension_redis_adbc.png'
 layout: community_extension_doc
 ---
