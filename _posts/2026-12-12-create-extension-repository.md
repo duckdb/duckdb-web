@@ -116,9 +116,29 @@ repository/⟨extension_name⟩/⟨extension_version⟩/v⟨duckdb_version⟩/�
 
 ## Getting Started
 
-The [`extension-template` repository](https://github.com/duckdb/extension-template/) is the starting point for building extensions. For setting up the repository itself, the [`extension-repository-template`](https://github.com/duckdb/extension-repository-template) provides the directory structure, scripts for signing and uploading extensions, and a template for the metadata file. DuckDB also provides utility scripts for computing extension hashes and verifying signatures.
+The [`extension-template` repository](https://github.com/duckdb/extension-template/) is the starting point for building extensions. For setting up the repository itself, the [`extension-repository-template`](https://github.com/duckdb/extension-repository-template) provides the directory structure, scripts for signing and uploading extensions, and a template for the metadata file. The template includes:
+
+* `setup-key.sh` — Generates your RSA key pair and configures it as a GitHub Action secret
+* Automated workflows to mirror extensions from DuckDB's official repository and re-sign them with your key
+* GitHub Pages setup and deployment
+
+DuckDB also provides utility scripts for computing extension hashes and verifying signatures.
 
 For a working example, see [carlopi's example DuckDB extension repository](https://carlopi.github.io/example-duckdb-extension-repository/), which demonstrates a complete setup with signing, hosting, and documentation.
+
+## Managing Repositories
+
+Once registered, extension repositories are stored persistently in `~/.duckdb/extension_repositories/`. You can list all registered repositories using:
+
+```sql
+FROM duckdb_extension_repositories();
+```
+
+To remove a repository, use `DROP EXTENSION REPOSITORY`:
+
+```sql
+DROP EXTENSION REPOSITORY extensions.example.org;
+```
 
 ## Limitations
 
