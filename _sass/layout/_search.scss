@@ -46,11 +46,8 @@ body.search {
 				width: 100%;
 				font-family: $fontSans;
 				font-weight: 400;
-				padding-left: 45px;
-				background: url("data:image/svg+xml,%3Csvg width='15' height='15' viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.0731 10.1924L13.9998 14.1192' stroke='%237E7E7E' stroke-width='1.5'/%3E%3Ccircle cx='5.92301' cy='6.80338' r='5.17301' stroke='%237E7E7E' stroke-width='1.5'/%3E%3C/svg%3E%0A") no-repeat scroll 15px 15px;
-				background-position: 13px center;
-				background-size: 15px;
-				background-color: transparent;
+				padding-left: 36px;
+				background: transparent;
 				border-radius: var(--page-radius-box-inner);
 				border: 1px solid var(--border-color);
 				color: var(--main-text-primary-color, #0D0D0D);
@@ -80,6 +77,20 @@ body.search {
 					border: 1px solid var(--border-color);
 					outline: 0;
 				}
+			}
+
+			.autocomplete > .icon {
+				position: absolute;
+				top: 50%;
+				left: 15px;
+				width: 13px;
+				height: 13px;
+				transform: translateY(-50%);
+				color: var(--menu-topmenu-searchbar-shortcut-text-color, #999999);
+				fill: none;
+				stroke: currentColor;
+				stroke-width: 2;
+				pointer-events: none;
 			}
 
 			.empty_input {

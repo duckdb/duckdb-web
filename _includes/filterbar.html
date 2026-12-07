@@ -23,7 +23,7 @@
 		</div>
 		{% endif %}
 
-		<input type="text" id="search-input" placeholder="Search" aria-label="Search">
+		<label class="search-field"><svg class="icon" aria-hidden="true"><use href="#search-md"></use></svg><input type="text" id="search-input" placeholder="Search" aria-label="Search"></label>
 
 		{% if cfg.filters.size > 0 or cfg.core_toggle %}
 		<button type="button" class="filter-toggle" aria-label="Filter">
