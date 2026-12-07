@@ -55,10 +55,10 @@ docs:
     Logs are supported today; traces/spans and metrics are planned. For full documentation, visit the
     [extension repository](https://github.com/smithclay/duckdb-datadog).
 
-extension_star_count: 3
-extension_star_count_pretty: 3
-extension_download_count: 680
-extension_download_count_pretty: 680
+extension_star_count: 4
+extension_star_count_pretty: 4
+extension_download_count: 714
+extension_download_count_pretty: 714
 image: '/images/community_extensions/social_preview/preview_community_extension_datadog.png'
 layout: community_extension_doc
 ---

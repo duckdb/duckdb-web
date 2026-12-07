@@ -68,9 +68,9 @@ docs:
     1.4.5, OVER (PARTITION BY x) without ORDER BY crashes too.
     The functions sort by timestamp themselves, so none of these is needed.
 
-extension_star_count: 18
-extension_star_count_pretty: 18
-extension_download_count: 2544
+extension_star_count: 19
+extension_star_count_pretty: 19
+extension_download_count: 2515
 extension_download_count_pretty: 2.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_behavioral.png'
 layout: community_extension_doc

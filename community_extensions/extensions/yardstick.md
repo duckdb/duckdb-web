@@ -8,21 +8,20 @@ excerpt: |
 extension:
   name: yardstick
   description: Measure-aware SQL implementing Julian Hyde's 'Measures in SQL' paper
-  version: 0.8.0
+  version: 0.9.1
   language: C++
   build: cmake
   license: MIT
   requires_toolchains: "rust"
   excluded_platforms: "wasm_mvp;wasm_eh;wasm_threads;linux_amd64_gcc4;windows_amd64_rtools;windows_amd64_mingw"
   opt_in_platforms: "osx_amd64"
-  # Native PEG tests run in Yardstick's 2.0 CI; this descriptor also targets 1.5.x.
   maintainers:
-    - sidequery
+    - nicosuave
 
 repo:
   github: sidequery/yardstick
-  ref: 9efa62368a9c5c8cb967c5cd56c504618682f215
-  variegata: 9efa62368a9c5c8cb967c5cd56c504618682f215
+  ref: c7f34d18264645ab5c8f47d8c7c25f7995a94b3c
+  variegata: c7f34d18264645ab5c8f47d8c7c25f7995a94b3c
 
 docs:
   hello_world: |
@@ -71,10 +70,10 @@ docs:
 
     For more details, visit the [extension repository](https://github.com/sidequery/yardstick).
 
-extension_star_count: 60
-extension_star_count_pretty: 60
-extension_download_count: 712
-extension_download_count_pretty: 712
+extension_star_count: 61
+extension_star_count_pretty: 61
+extension_download_count: 758
+extension_download_count_pretty: 758
 image: '/images/community_extensions/social_preview/preview_community_extension_yardstick.png'
 layout: community_extension_doc
 ---
@@ -86,11 +85,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ✅ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ✅ | ❌ |
-| macOS AMD64 | ✅ | ✅ | ✅ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ✅ | ❌ |
-| Windows AMD64 | ✅ | ✅ | ✅ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ✅ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ✅ | ✅ |
+| macOS AMD64 | ✅ | ✅ | ✅ | ✅ |
+| macOS ARM64 | ✅ | ✅ | ✅ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ✅ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 
@@ -114,14 +113,15 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|   function_name    | function_type | description | comment | examples |
-|--------------------|---------------|-------------|---------|----------|
-| yardstick          | table         | NULL        | NULL    |          |
-| yardstick_combine  | scalar        | NULL        | NULL    |          |
-| yardstick_finalize | scalar        | NULL        | NULL    |          |
-| yardstick_scoped   | table         | NULL        | NULL    |          |
-| yardstick_state    | scalar        | NULL        | NULL    |          |
-| yardstick_warning  | scalar        | NULL        | NULL    |          |
+|   function_name    | function_type |                                              description                                               | comment |                                                                examples                                                                 |
+|--------------------|---------------|--------------------------------------------------------------------------------------------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| yardstick          | table         | Execute a SQL query after expanding Yardstick measure references and AT modifiers.                     | NULL    | [SELECT * FROM yardstick('SELECT 1 AS value');]                                                                                         |
+| yardstick          | table         | Execute a Yardstick SQL query and report rewrite warnings from the supplied message.                   | NULL    | [SELECT * FROM yardstick('SELECT 1 AS value', '');]                                                                                     |
+| yardstick_combine  | scalar        | Combine aggregate states with matching formulas and aggregate types for later finalization.            | NULL    | [WITH s AS (SELECT sum(i) EXPORT_STATE AS state FROM range(3) t(i)) SELECT yardstick_finalize(yardstick_combine(state, state)) FROM s;] |
+| yardstick_finalize | scalar        | Finalize a native aggregate state or evaluate a Yardstick composite state's formula.                   | NULL    | [SELECT yardstick_finalize(avg(i) EXPORT_STATE) FROM range(6) t(i);]                                                                    |
+| yardstick_scoped   | table         | Bind a Yardstick SELECT query in the caller's session and measure namespace.                           | NULL    | [SELECT * FROM yardstick_scoped('SELECT 1 AS value');]                                                                                  |
+| yardstick_state    | scalar        | Attach a scalar finalization formula to a STRUCT of exported aggregate states named s0, s1, and so on. | NULL    | [SELECT yardstick_state('s0', struct_pack(s0 := sum(i) EXPORT_STATE)) FROM range(3) t(i);]                                              |
+| yardstick_warning  | scalar        | Report a Yardstick rewrite warning and return true, or fail when warnings_as_errors is enabled.        | NULL    | [yardstick_warning('')]                                                                                                                 |
 
 ### Overloaded Functions
 
@@ -139,9 +139,10 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|              name               |                       description                       | input_type | scope  | aliases | typed_value |
-|---------------------------------|---------------------------------------------------------|------------|--------|---------|-------------|
-| allow_parser_override_extension | Allow extensions to override the current parser.        | VARCHAR    | GLOBAL | []      | fallback    |
-| temp_directory                  | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|              name               |                                            description                                            | input_type | scope  | aliases | typed_value |
+|---------------------------------|---------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| allow_parser_override_extension | Allow extensions to override the current parser.                                                  | VARCHAR    | GLOBAL | []      | fallback    |
+| temp_directory                  | Set the directory to which temporary files are written.                                           | VARCHAR    | GLOBAL | []      | post.db.tmp |
+| yardstick_definition_table      | Fully qualified table holding Yardstick view definitions; empty uses the legacy in-memory catalog | VARCHAR    | GLOBAL | []      |             |
 
 
