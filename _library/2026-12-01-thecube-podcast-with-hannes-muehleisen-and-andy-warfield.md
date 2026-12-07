@@ -22,10 +22,11 @@ redirect_from:
 | **Show** | [theCUBE by SiliconANGLE](https://siliconangle.com/) |
 | **Host** | David Vellante |
 | **Guests** | [Andy Warfield (AWS)](https://www.linkedin.com/in/andywarfield), [Hannes Mühleisen (DuckLabs)](https://hannes.muehleisen.org/) |
-| **YouTube** | [Watch the full conversation](https://www.youtube.com/watch?v=X555eMs2yXc) |
+| **Article** | [AWS buys into DuckDB’s big idea: Not every analytics job needs a cluster](https://siliconangle.com/2026/12/01/duckdb-aws-make-case-single-node-analytics-ducklabs-cubeconversations/) |
+| **YouTube** | [Watch](https://www.youtube.com/watch?v=X555eMs2yXc) |
 
 ## Description
 
-In the first teaser for a theCUBE conversation, David Vellante talks with Andy Warfield and Hannes Mühleisen about how Amazon and DuckDB built the integration between DuckDB and Apache Iceberg. Andy explains that when AWS launched S3 Tables, Iceberg was largely “trapped under Spark,” while many customers were embedding DuckDB directly in their applications and building systems on data stored in S3. This led AWS to start working with the DuckDB team on Iceberg support in DuckDB.
+In this CUBE Conversation, Andy Warfield, vice president and distinguished engineer at AWS, and Hannes Mühleisen, co-creator of DuckDB and co-founder of DuckLabs, join David Vellante to discuss AWS’ acquisition of DuckLabs and the shift from distributed clusters to the untapped power of a single machine. Hannes explains how DuckDB was built to fill the gap between Excel and Spark, a bet later validated by research showing that most analytics queries are small. Andy notes that the average cloud instance is about 50× more capable than when EC2 launched, which makes it possible to embed analytics directly inside applications.
 
-In a second teaser, they discuss how DuckDB and Amazon make a single host do what used to require a distributed system.
+The conversation also covers how Iceberg and S3 Tables let customers separate storage decisions from application choices, DuckDB 2.0’s rewritten remote I/O for querying data on S3, when a workload truly needs more than one machine, and DuckDB running on industrial equipment at the edge. Finally, they address open-source governance: the DuckDB Foundation remains independent, while DuckLabs operates as an open-source-focused AWS subsidiary in Amsterdam.
