@@ -143,9 +143,9 @@ DROP EXTENSION REPOSITORY extensions.example.org;
 
 ## Limitations
 
-Currently, extension repositories must be publicly accessible HTTP endpoints. DuckDB does not support authentication headers or private repositories. If you need to distribute extensions within a private organization, you can use a private endpoint that your team has access to, but DuckDB itself cannot authenticate requests.
+**Currently, extension repositories must be publicly accessible HTTP endpoints. DuckDB does not support authentication headers or private repositories. If you need to distribute extensions within a private organization, you can use a private endpoint that your team has access to, but DuckDB itself cannot authenticate requests.**
 
-Support for authenticated private repositories is planned for a future release. If this is important for your use case, consider sharing your feedback in the [DuckDB discussions](https://github.com/duckdb/duckdb/discussions).
+**Support for authenticated private repositories is planned for a future release. If this is important for your use case, consider sharing your feedback on [GitHub](https://github.com/duckdb/duckdb/discussions) or [Discord](https://discord.gg/vukK4xp7Rd).**
 
 ## Troubleshooting
 
