@@ -429,6 +429,7 @@ body.documentation {
                 border: 1px solid var(--border-color, rgba(217, 217, 217, 0.6));
                 border-radius: var(--page-radius-s, 6px);
                 background: none;
+                font-family: inherit;
                 font-size: var(--type-side-menu, 13px);
                 color: var(--menu-topmenu-searchbar-shortcut-text-color, #999);
                 transition: border-color .2s;
@@ -445,8 +446,8 @@ body.documentation {
                 }
 
                 svg.icon {
-                    width: 12px;
-                    height: 12px;
+                    width: 13px;
+                    height: 13px;
                 }
 
                 .shortcut.mac {
