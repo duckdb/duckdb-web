@@ -220,6 +220,21 @@ SELECT COLUMNS('(id|numbers?)') FROM numbers;
 | 2  | 20     |
 | 3  | NULL   |
 
+To filter columns by name from one table in a join, apply the pattern to a qualified star in a subquery, then apply the `COLUMNS` expression to its result:
+
+```sql
+SELECT sum(COLUMNS(*))
+FROM (
+    SELECT tbl.* LIKE 'col%'
+    FROM tbl
+    JOIN other_tbl USING (id)
+) AS matched;
+```
+
+| col | col1 | col2 |
+|----:|-----:|-----:|
+| 10  | 1000 | 2000 |
+
 ### Renaming Columns with Regular Expressions in a `COLUMNS` Expression
 
 The matches of capture groups in regular expressions can be used to rename matching columns.
