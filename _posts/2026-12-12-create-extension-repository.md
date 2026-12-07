@@ -8,7 +8,7 @@ excerpt: "DuckDB 2.0 lets developers publish custom extension repositories and u
 tag: release
 ---
 
-DuckDB 2.0 added the ability to publish your own extension repositories. Users can register custom repositories with [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) and install extensions from them alongside the built-in ones. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
+DuckDB 2.0 added the ability to publish your own extension repositories (and DuckDB 2.0.1 improved it). Users can register custom repositories with [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) and install extensions from them alongside the built-in ones. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
 
 Previously, extending DuckDB meant either contributing to the core repository or submitting to the community extensions repository. Now you can publish your own repository, giving you full control over versioning, releases, and distribution of your extensions directly to your users.
 
