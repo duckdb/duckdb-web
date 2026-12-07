@@ -2,7 +2,7 @@
 layout: post
 title: "Publishing Custom Extension Repositories for DuckDB"
 authors:
-  - Geertjan Wielenga
+  - Carlo Piovesan
 excerpt: "DuckDB 2.0 lets developers publish custom extension repositories and users register them with CREATE EXTENSION REPOSITORY. Extensions are signed to verify authenticity, and repositories can be served from HTTPS, HTTP, S3, or local paths."
 tag: release
 ---
@@ -159,5 +159,3 @@ Support for authenticated private repositories is planned for a future release. 
 * [Extension Template](https://github.com/duckdb/extension-template) — Repository template for building extensions
 * [Extension Repository Template](https://github.com/duckdb/extension-repository-template) — Repository template for hosting extensions
 * [Extension Versioning]({% link docs/2.0/extensions/versioning_of_extensions.md %}) — Managing multiple extension versions
-
-If you publish an extension repository, we'd like to hear about it. Email [geertjan@ducklabs.com](mailto:geertjan@ducklabs.com).
