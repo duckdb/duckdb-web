@@ -22,7 +22,6 @@ redirect_from:
 | **Show** | [theCUBE by SiliconANGLE](https://siliconangle.com/) |
 | **Host** | David Vellante |
 | **Guests** | [Andy Warfield (AWS)](https://www.linkedin.com/in/andywarfield), [Hannes Mühleisen (DuckLabs)](https://hannes.muehleisen.org/) |
-| **Teasers** | [Part 1: Iceberg integration](https://www.linkedin.com/posts/siliconangle_thecube-iceberg-s3-activity-7528926564990918656-9zy0), [Part 2: Single-host compute](https://www.linkedin.com/feed/update/urn:li:activity:7529636406961516544/) |
 | **YouTube** | [Watch the full conversation](https://www.youtube.com/watch?v=X555eMs2yXc) |
 
 ## Description
