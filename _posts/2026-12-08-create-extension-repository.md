@@ -3,6 +3,7 @@ layout: post
 title: "Publishing Custom Extension Repositories for DuckDB"
 authors:
   - Carlo Piovesan
+  - Roland Bouman
   - Geertjan Wielenga
 thumb: "/images/blog/thumbs/custom-extension-repositories.svg"
 image: "/images/blog/thumbs/custom-extension-repositories.png"
