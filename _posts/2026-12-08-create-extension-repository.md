@@ -1,26 +1,26 @@
 ---
 layout: post
-title: "Publishing Custom Extension Repositories for DuckDB"
+title: "Third-Party Extension Repositories for DuckDB"
 authors:
   - Carlo Piovesan
   - Roland Bouman
   - Geertjan Wielenga
 thumb: "/images/blog/thumbs/custom-extension-repositories.svg"
 image: "/images/blog/thumbs/custom-extension-repositories.png"
-excerpt: "DuckDB 2.0 lets developers publish custom extension repositories and users register them with CREATE EXTENSION REPOSITORY. Extensions are signed to verify authenticity, and repositories can be served from HTTPS, HTTP, S3, or local paths."
+excerpt: "DuckDB 2.0 lets third parties publish custom extension repositories to provide signed extensions to DuckDB users. Users can register these repositories using CREATE EXTENSION REPOSITORY to install the extensions they provide. Custom extension repositories can be served from HTTPS, HTTP, S3, or local paths."
 tag: release
 ---
 
-DuckDB 2.0 added the ability to publish your [third-party extension repositories](https://github.com/duckdb/duckdb/pull/24777). DuckDB 2.0.1 [improved host-based registration and management](https://github.com/duckdb/duckdb/pull/28719). Users can register custom repositories with [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) and install extensions from them alongside the built-in ones. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
+DuckDB 2.0 added the ability to publish your [third-party extension repositories](https://github.com/duckdb/duckdb/pull/24777). DuckDB 2.0.1 [improved host-based registration and management](https://github.com/duckdb/duckdb/pull/28719). In addition to installing extensions from built-in repositories, users can now register custom extension repositories with the [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) statement. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
 
-Previously, extending DuckDB meant either contributing to the core repository, submitting to the community extensions repository, or suggesting users to turn off signature verification. Now you can publish your own third-party repository, giving you full control over versioning, releases, and distribution of your extensions directly to your users.
+Prior to the custom extension repository feature, third parties either had to contribute their extensions to the DuckDB core repository, or the community extensions repository. With the custom extension repository feature, third parties now have full control over versioning, releases, and distribution of the extensions they offer to their users.
 
 ## When to Publish Your Own Repository
 
 Publishing a third-party extension repository is best suited for:
 
-* **Domain-specific extensions**: Extensions that add capabilities relevant to your industry, company, or use case (e.g., a financial institution publishing extensions for derivatives pricing)
-* **Commercial extensions**: Extensions you want to distribute as a product
+* **Domain-specific extensions**: Extensions that add capabilities relevant to a specific industry, company, or use case (e.g., a financial institution publishing extensions for derivatives pricing)
+* **Commercial extensions**: Extensions a third party wants to distribute as a product using a specific label or branding (e.g., a company called "MyBusiness" can distribute its "cooldatatools" brand of DuckDB extensions from a custom repository at cooldatatools.mybusiness.com)
 * **Internal tools**: Extensions that provide integrations or macros specific to your organization's workflow
 * **Independent open-source projects**: Extensions developed outside the core DuckDB repository
 
@@ -156,13 +156,13 @@ When you execute `CREATE EXTENSION REPOSITORY extensions.example.org`, DuckDB fe
 
 ## How DuckDB's Own Repository Works
 
-DuckDB's official repository uses the **host-based approach**: you register a repository by hostname, and DuckDB fetches the metadata file from that hostname's `.well-known/` directory:
+DuckDB's official extension repository uses the **host-based approach**: you register a repository by hostname, and DuckDB fetches the metadata file from that hostname's `.well-known/` directory:
 
 ```sql
 CREATE EXTENSION REPOSITORY duckdb.org;
 ```
 
-This command tells DuckDB to fetch `https://duckdb.org/.well-known/duckdb-extension-repo.json`. That metadata file specifies that extension files are served from `https://extensions.duckdb.org`. This separation means the trust root (public keys) is pinned from one host, but extension files are fetched from another (a dedicated CDN).
+This command tells DuckDB to fetch `https://duckdb.org/.well-known/duckdb-extension-repo.json`. That metadata file specifies that extension files are served from `https://extensions.duckdb.org`. This separation means the trust root (public keys) is pinned from one host (duckdb.org), but extension files are fetched from another (the dedicated CDN at https://extensions.duckdb.org).
 
 ## Trust Model and Security
 
@@ -172,13 +172,13 @@ When you register a repository with `CREATE EXTENSION REPOSITORY myhost.com`, he
 2. It extracts the public keys from that file and pins them in `~/.duckdb/extension_repositories/`
 3. When you install an extension, DuckDB verifies that the extension's signature matches one of the pinned keys
 
-**The trust boundary is the hostname**: DuckDB trusts that whoever controls `myhost.com` has signed the extensions listed there. If the domain is compromised, an attacker could serve malicious extensions. This is why it's critical to:
+**The trust boundary is the hostname**: DuckDB trusts that the third party that owns `myhost.com` has signed the extensions it hosts from its extension repository. If the domain is compromised, an attacker could serve malicious extensions. This is why it's critical that the third party:
 
 * Publish your fingerprints independently (blog post, README, social media, etc.)
 * Use HTTPS with a valid certificate
 * Keep your signing keys secure (never commit to Git, use GitHub Action secrets)
 
-Users should verify the displayed fingerprints against what you published independently. If they don't match, it's a sign the repository or the connection has been compromised.
+Users that want to install extensions from a third party's custom extension repository should register it and verify the displayed fingerprints match those published by the third party independently (e.g., on their website or README). A match means the extensions are genuinely from that third party. If an attacker gained control over the third party's host to serve compromised extensions, the fingerprints wouldn't match, alerting users not to trust that host. This verification works under the assumption the third party published its fingerprints through an independent, uncompromised channel.
 
 ## Signing Extensions
 
@@ -192,7 +192,7 @@ openssl genrsa -out signing_key.pem 2048
 openssl rsa -in signing_key.pem -pubout -out signing_key.pub
 
 # Compute the hash and sign your extension
-./scripts/compute-extension-hash.sh my_ext.unsigned > my_ext.hash
+[./scripts/compute-extension-hash.sh](https://github.com/duckdb/duckdb/blob/main/scripts/compute-extension-hash.sh) my_ext.unsigned > my_ext.hash
 openssl pkeyutl -sign -in my_ext.hash -inkey signing_key.pem -pkeyopt digest:sha256 -out my_ext.sig
 
 # Combine the extension with its signature and compress
