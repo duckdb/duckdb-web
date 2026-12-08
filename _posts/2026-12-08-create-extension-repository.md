@@ -11,20 +11,20 @@ excerpt: "DuckDB 2.0 lets developers publish custom extension repositories and u
 tag: release
 ---
 
-DuckDB 2.0 added the ability to publish your own [extension repositories](https://github.com/duckdb/duckdb/pull/24777). DuckDB 2.0.1 [improved host-based registration and management](https://github.com/duckdb/duckdb/pull/28719). Users can register custom repositories with [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) and install extensions from them alongside the built-in ones. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
+DuckDB 2.0 added the ability to publish your [third-party extension repositories](https://github.com/duckdb/duckdb/pull/24777). DuckDB 2.0.1 [improved host-based registration and management](https://github.com/duckdb/duckdb/pull/28719). Users can register custom repositories with [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) and install extensions from them alongside the built-in ones. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
 
-Previously, extending DuckDB meant either contributing to the core repository or submitting to the community extensions repository. Now you can publish your own repository, giving you full control over versioning, releases, and distribution of your extensions directly to your users.
+Previously, extending DuckDB meant either contributing to the core repository, submitting to the community extensions repository, or suggesting users to turn off signature verification. Now you can publish your own third-party repository, giving you full control over versioning, releases, and distribution of your extensions directly to your users.
 
 ## When to Publish Your Own Repository
 
-Publishing a custom repository is best suited for:
+Publishing a third-party extension repository is best suited for:
 
 * **Domain-specific extensions**: Extensions that add capabilities relevant to your industry, company, or use case (e.g., a financial institution publishing extensions for derivatives pricing)
 * **Commercial extensions**: Extensions you want to distribute as a product
 * **Internal tools**: Extensions that provide integrations or macros specific to your organization's workflow
 * **Independent open-source projects**: Extensions developed outside the core DuckDB repository
 
-For single improvements or bug fixes that benefit the broader community, contributing to the core DuckDB repository or the community extensions is usually the better choice. For integrations with third-party services, check if a community extension already exists before publishing your own.
+For single improvements or bug fixes that benefit the broader community, contributing to the core DuckDB repository or the community extensions is usually the better choice. For integrations with third-party services, consider checking if a community extension already exists before publishing your own.
 
 ## Architecture Overview
 
@@ -117,7 +117,7 @@ A custom extension repository consists of three components:
 
 1. **Extension files**: Built binaries organized in a standard directory structure
 2. **A key pair**: 2048-bit RSA keys for signing and verifying extensions
-3. **A metadata file**: `.well-known/duckdb-extension-repo.json` served from your host
+3. **A metadata file**: `.well-known/duckdb-extension-repo.json` served from your host, which may point to a separate extension host (allowing for a single redirect)
 
 The metadata file is the **trust root**. It tells DuckDB which endpoint serves the extensions and which public keys were used to sign them:
 
