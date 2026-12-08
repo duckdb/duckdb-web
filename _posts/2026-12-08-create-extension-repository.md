@@ -14,6 +14,17 @@ DuckDB 2.0 added the ability to publish your own [extension repositories](https:
 
 Previously, extending DuckDB meant either contributing to the core repository or submitting to the community extensions repository. Now you can publish your own repository, giving you full control over versioning, releases, and distribution of your extensions directly to your users.
 
+## When to Publish Your Own Repository
+
+Publishing a custom repository is best suited for:
+
+* **Domain-specific extensions**: Extensions that add capabilities relevant to your industry, company, or use case (e.g., a financial institution publishing extensions for derivatives pricing)
+* **Commercial extensions**: Extensions you want to distribute as a product
+* **Internal tools**: Extensions that provide integrations or macros specific to your organization's workflow
+* **Independent open-source projects**: Extensions developed outside the core DuckDB repository
+
+For single improvements or bug fixes that benefit the broader community, contributing to the core DuckDB repository or the community extensions is usually the better choice. For integrations with third-party services, check if a community extension already exists before publishing your own.
+
 ## What You Need to Publish a Repository
 
 A custom extension repository consists of three components:
@@ -66,17 +77,6 @@ CREATE EXTENSION REPOSITORY duckdb.org;
 ```
 
 This command tells DuckDB to fetch `https://duckdb.org/.well-known/duckdb-extension-repo.json`. That metadata file specifies that extension files are served from `https://extensions.duckdb.org`. This separation means the trust root (public keys) is pinned from one host, but extension files are fetched from another (a dedicated CDN).
-
-## When to Publish Your Own Repository
-
-Publishing a custom repository is best suited for:
-
-* **Domain-specific extensions**: Extensions that add capabilities relevant to your industry, company, or use case (e.g., a financial institution publishing extensions for derivatives pricing)
-* **Commercial extensions**: Extensions you want to distribute as a product
-* **Internal tools**: Extensions that provide integrations or macros specific to your organization's workflow
-* **Independent open-source projects**: Extensions developed outside the core DuckDB repository
-
-For single improvements or bug fixes that benefit the broader community, contributing to the core DuckDB repository or the community extensions is usually the better choice. For integrations with third-party services, check if a community extension already exists before publishing your own.
 
 ## Trust Model and Security
 
