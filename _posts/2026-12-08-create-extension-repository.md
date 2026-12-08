@@ -162,7 +162,7 @@ DuckDB's official extension repository uses the **host-based approach**: you reg
 CREATE EXTENSION REPOSITORY duckdb.org;
 ```
 
-This command tells DuckDB to fetch `https://duckdb.org/.well-known/duckdb-extension-repo.json`. That metadata file specifies that extension files are served from `https://extensions.duckdb.org`. This separation means the trust root (public keys) is pinned from one host (duckdb.org), but extension files are fetched from another (the dedicated CDN at https://extensions.duckdb.org).
+This command tells DuckDB to fetch `https://duckdb.org/.well-known/duckdb-extension-repo.json`. That metadata file specifies that extension files are served from `https://extensions.duckdb.org`. This separation means the trust root (public keys) is pinned from one host (duckdb.org), but extension files are fetched from another (the dedicated CDN at `https://extensions.duckdb.org`).
 
 ## Trust Model and Security
 
