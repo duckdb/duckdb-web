@@ -6,7 +6,6 @@ authors:
   - Roland Bouman
   - Geertjan Wielenga
 thumb: "/images/blog/thumbs/custom-extension-repositories.svg"
-image: "/images/blog/thumbs/custom-extension-repositories.png"
 excerpt: "DuckDB 2.0 lets third parties publish custom extension repositories to provide signed extensions to DuckDB users. Users can register these repositories using CREATE EXTENSION REPOSITORY to install the extensions they provide. Custom extension repositories can be served from HTTPS, HTTP, S3, or local paths."
 tag: release
 ---
@@ -29,81 +28,6 @@ For single improvements or bug fixes that benefit the broader community, contrib
 ## Architecture Overview
 
 Here's how a custom extension repository works:
-
-<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto; margin: 20px 0;">
-  <!-- Define styles -->
-  <defs>
-    <style>
-      .box { fill: #f8f9fa; stroke: #333; stroke-width: 2; }
-      .box-trust { fill: #fff3cd; stroke: #ff9800; stroke-width: 2; }
-      .box-ext { fill: #e8f5e9; stroke: #4caf50; stroke-width: 2; }
-      .box-duckdb { fill: #e3f2fd; stroke: #2196f3; stroke-width: 2; }
-      .label { font-family: monospace; font-size: 13px; fill: #333; }
-      .title { font-family: system-ui; font-size: 16px; font-weight: bold; fill: #333; }
-      .arrow { stroke: #666; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
-      .arrow-label { font-family: system-ui; font-size: 12px; fill: #666; }
-    </style>
-    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-      <polygon points="0 0, 10 3, 0 6" fill="#666" />
-    </marker>
-  </defs>
-
-  <!-- DuckDB Instance -->
-  <rect class="box-duckdb" x="150" y="20" width="700" height="100" rx="8"/>
-  <text class="title" x="500" y="50" text-anchor="middle">1️⃣ Your DuckDB Instance</text>
-  <text class="label" x="170" y="80">CREATE EXTENSION REPOSITORY myhost.com;</text>
-  <text class="label" x="170" y="105">INSTALL my_extension FROM myhost.com;</text>
-
-  <!-- Arrow down -->
-  <path class="arrow" d="M 500 120 L 500 170"/>
-  <text class="arrow-label" x="520" y="150">Fetches metadata &amp; keys</text>
-
-  <!-- Trust Root / Metadata Host -->
-  <rect class="box-trust" x="100" y="170" width="800" height="130" rx="8"/>
-  <text class="title" x="500" y="200" text-anchor="middle">2️⃣ Your Host: myhost.com (Trust Root)</text>
-  <text class="label" x="130" y="230">.well-known/duckdb-extension-repo.json</text>
-  <rect class="box" x="130" y="240" width="740" height="50" rx="4"/>
-  <text class="label" x="150" y="260">"version": 1, "repository_url": "https://ext.myhost.com",</text>
-  <text class="label" x="150" y="280">"signature_keys": ["-----BEGIN PUBLIC KEY-----..."]</text>
-
-  <!-- Arrow down -->
-  <path class="arrow" d="M 500 300 L 500 350"/>
-  <text class="arrow-label" x="520" y="330">Points to repository</text>
-
-  <!-- Extension Repository -->
-  <rect class="box-ext" x="50" y="350" width="900" height="300" rx="8"/>
-  <text class="title" x="500" y="380" text-anchor="middle">3️⃣ Extension Repository: https://ext.myhost.com</text>
-  
-  <!-- Metadata in repo -->
-  <rect class="box" x="80" y="400" width="840" height="40" rx="4"/>
-  <text class="label" x="100" y="425">.well-known/duckdb-extension-repo.json (with signature keys)</text>
-
-  <!-- Extensions by version and platform -->
-  <text class="title" x="500" y="470" text-anchor="middle" font-size="14">Extensions by Version &amp; Platform</text>
-  
-  <!-- v2.0.1 column -->
-  <text class="label" x="150" y="505" font-weight="bold">v2.0.1/</text>
-  <rect class="box" x="140" y="515" width="280" height="110" rx="4"/>
-  <text class="label" x="160" y="540">osx_arm64/</text>
-  <text class="label" x="180" y="560">my_ext.duckdb_extension ✓</text>
-  <text class="label" x="160" y="580">osx_amd64/</text>
-  <text class="label" x="180" y="600">my_ext.duckdb_extension ✓</text>
-  <text class="label" x="160" y="620">linux_amd64/</text>
-  <text class="label" x="180" y="640">my_ext.duckdb_extension ✓</text>
-  
-  <!-- v2.0.0 column -->
-  <text class="label" x="480" y="505" font-weight="bold">v2.0.0/</text>
-  <rect class="box" x="470" y="515" width="280" height="110" rx="4"/>
-  <text class="label" x="490" y="540">osx_arm64/</text>
-  <text class="label" x="510" y="560">my_ext.duckdb_extension ✓</text>
-  <text class="label" x="490" y="580">osx_amd64/</text>
-  <text class="label" x="510" y="600">my_ext.duckdb_extension ✓</text>
-  <text class="label" x="490" y="620">linux_amd64/</text>
-  <text class="label" x="510" y="640">my_ext.duckdb_extension ✓</text>
-
-  <!-- Note about signatures -->
-  <text class="arrow-label" x="130" y="675">All extensions cryptographically signed with your private key</text>
-</svg>
 
 **Verification Flow:**
 
