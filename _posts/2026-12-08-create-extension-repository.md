@@ -67,6 +67,33 @@ CREATE EXTENSION REPOSITORY duckdb.org;
 
 This command tells DuckDB to fetch `https://duckdb.org/.well-known/duckdb-extension-repo.json`. That metadata file specifies that extension files are served from `https://extensions.duckdb.org`. This separation means the trust root (public keys) is pinned from one host, but extension files are fetched from another (a dedicated CDN).
 
+## When to Publish Your Own Repository
+
+Publishing a custom repository is best suited for:
+
+* **Domain-specific extensions**: Extensions that add capabilities relevant to your industry, company, or use case (e.g., a financial institution publishing extensions for derivatives pricing)
+* **Commercial extensions**: Extensions you want to distribute as a product
+* **Internal tools**: Extensions that provide integrations or macros specific to your organization's workflow
+* **Independent open-source projects**: Extensions developed outside the core DuckDB repository
+
+For single improvements or bug fixes that benefit the broader community, contributing to the core DuckDB repository or the community extensions is usually the better choice. For integrations with third-party services, check if a community extension already exists before publishing your own.
+
+## Trust Model and Security
+
+When you register a repository with `CREATE EXTENSION REPOSITORY myhost.com`, here's what DuckDB verifies:
+
+1. DuckDB fetches `.well-known/duckdb-extension-repo.json` from `https://myhost.com/`
+2. It extracts the public keys from that file and pins them in `~/.duckdb/extension_repositories/`
+3. When you install an extension, DuckDB verifies that the extension's signature matches one of the pinned keys
+
+**The trust boundary is the hostname**: DuckDB trusts that whoever controls `myhost.com` has signed the extensions listed there. If the domain is compromised, an attacker could serve malicious extensions. This is why it's critical to:
+
+* Publish your fingerprints independently (blog post, README, social media, etc.)
+* Use HTTPS with a valid certificate
+* Keep your signing keys secure (never commit to Git, use GitHub Action secrets)
+
+Users should verify the displayed fingerprints against what you published independently. If they don't match, it's a sign the repository or the connection has been compromised.
+
 ## Signing Extensions
 
 As an extension author, you must sign each extension binary with your private key. DuckDB verifies the signature whenever the extension is installed or loaded.
@@ -155,33 +182,6 @@ Currently, host-based extension repositories must be served from public HTTPS en
 If you need to distribute extensions within your organization without exposing them to the public internet, you can host the repository on your organization's intranet — DuckDB will fetch from it as long as it's accessible to your machines and serves HTTPS with a valid certificate.
 
 Support for authenticated private repositories (where DuckDB can present credentials) is planned for a future release. If this is important for your use case, please share your feedback on [GitHub](https://github.com/duckdb/duckdb/discussions) or [Discord](https://discord.gg/vukK4xp7Rd).
-
-## When to Publish Your Own Repository
-
-Publishing a custom repository is best suited for:
-
-* **Domain-specific extensions**: Extensions that add capabilities relevant to your industry, company, or use case (e.g., a financial institution publishing extensions for derivatives pricing)
-* **Commercial extensions**: Extensions you want to distribute as a product
-* **Internal tools**: Extensions that provide integrations or macros specific to your organization's workflow
-* **Independent open-source projects**: Extensions developed outside the core DuckDB repository
-
-For single improvements or bug fixes that benefit the broader community, contributing to the core DuckDB repository or the community extensions is usually the better choice. For integrations with third-party services, check if a community extension already exists before publishing your own.
-
-## Trust Model and Security
-
-When you register a repository with `CREATE EXTENSION REPOSITORY myhost.com`, here's what DuckDB verifies:
-
-1. DuckDB fetches `.well-known/duckdb-extension-repo.json` from `https://myhost.com/`
-2. It extracts the public keys from that file and pins them in `~/.duckdb/extension_repositories/`
-3. When you install an extension, DuckDB verifies that the extension's signature matches one of the pinned keys
-
-**The trust boundary is the hostname**: DuckDB trusts that whoever controls `myhost.com` has signed the extensions listed there. If the domain is compromised, an attacker could serve malicious extensions. This is why it's critical to:
-
-* Publish your fingerprints independently (blog post, README, social media, etc.)
-* Use HTTPS with a valid certificate
-* Keep your signing keys secure (never commit to Git, use GitHub Action secrets)
-
-Users should verify the displayed fingerprints against what you published independently. If they don't match, it's a sign the repository or the connection has been compromised.
 
 ## Troubleshooting
 
