@@ -25,16 +25,6 @@ Publishing a third-party extension repository is best suited for:
 
 For single improvements or bug fixes that benefit the broader community, contributing to the core DuckDB repository or the community extensions is usually the better choice. For integrations with third-party services, consider checking if a community extension already exists before publishing your own.
 
-## Architecture Overview
-
-Here's how a custom extension repository works:
-
-**Verification Flow:**
-
-1. `CREATE EXTENSION REPOSITORY myhost.com` → DuckDB fetches `.well-known/duckdb-extension-repo.json` from myhost.com and **pins the public keys locally**
-2. `INSTALL my_extension FROM myhost.com` → DuckDB fetches the extension from the repository URL defined by the repository_url key in duckdb-extension-repo.json, **verifies the signature** against pinned keys, and installs only if valid
-3. `LOAD my_extension FROM myhost.com` → DuckDB **re-verifies the signature** every time the extension loads
-
 ## What You Need to Publish a Repository
 
 A custom extension repository consists of three components:
@@ -77,6 +67,14 @@ SELECT my_extension_function();
 ```
 
 When you execute `CREATE EXTENSION REPOSITORY extensions.example.org`, DuckDB fetches `.well-known/duckdb-extension-repo.json` from that host and pins the public keys it finds. The signatures of all extensions are verified on `INSTALL` and every time the extension is `LOAD`ed. This requires that your host has two or more dot-separated labels (a domain, not an IP address) and a valid HTTPS certificate.
+
+## Verification Flow
+
+Here's what happens behind the scenes:
+
+1. `CREATE EXTENSION REPOSITORY myhost.com` → DuckDB fetches `.well-known/duckdb-extension-repo.json` from myhost.com and **pins the public keys locally**
+2. `INSTALL my_extension FROM myhost.com` → DuckDB fetches the extension from the repository URL defined by the repository_url key in duckdb-extension-repo.json, **verifies the signature** against pinned keys, and installs only if valid
+3. `LOAD my_extension FROM myhost.com` → DuckDB **re-verifies the signature** every time the extension loads
 
 ## How DuckDB's Own Repository Works
 
