@@ -107,8 +107,8 @@ Here's how a custom extension repository works:
 
 **Verification Flow:**
 
-1. `CREATE EXTENSION REPOSITORY myhost.com` → DuckDB fetches `.well-known/duckdb-extension-repo.json` from your host and **pins the public keys locally**
-2. `INSTALL my_extension FROM myhost.com` → DuckDB fetches the extension from your repository URL, **verifies the signature** against pinned keys, and installs only if valid
+1. `CREATE EXTENSION REPOSITORY myhost.com` → DuckDB fetches `.well-known/duckdb-extension-repo.json` from myhost.com and **pins the public keys locally**
+2. `INSTALL my_extension FROM myhost.com` → DuckDB fetches the extension from the repository URL defined by the repository_url key in duckdb-extension-repo.json, **verifies the signature** against pinned keys, and installs only if valid
 3. `LOAD my_extension FROM myhost.com` → DuckDB **re-verifies the signature** every time the extension loads
 
 ## What You Need to Publish a Repository
