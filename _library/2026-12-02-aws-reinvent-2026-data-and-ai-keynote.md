@@ -27,3 +27,4 @@ In the Data & AI keynote of AWS re:Invent 2026, Swami Sivasubramanian covered ho
 * [18:43](https://www.youtube.com/watch?v=z8R2Bu9C7y8&t=1123) – Andy Warfield starts the segment on reimagining analytics for agentic AI.
 * [31:13](https://www.youtube.com/watch?v=z8R2Bu9C7y8&t=1873) – Hannes Mühleisen joins the stage to demo DuckDB on a laptop, build an interactive application with DuckDB and Claude, and present [DuckDB Scales](https://ducklabs.com/news/2026/12/01/duckdb-scales).
 * [42:37](https://www.youtube.com/watch?v=z8R2Bu9C7y8&t=2560) – Amazon Athena powered by DuckDB (Public Preview).
+* [47:20](https://www.youtube.com/watch?v=z8R2Bu9C7y8&t=2862) – Andy Warfield explains the concept of data grants with DuckDB.
