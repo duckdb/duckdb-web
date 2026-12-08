@@ -245,7 +245,7 @@ The [`extension-template` repository](https://github.com/duckdb/extension-templa
 * GitHub Pages deployment configuration
 * Template metadata file (`.well-known/duckdb-extension-repo.json`)
 
-For a complete working example with all scripts visible, see [carlopi's example DuckDB extension repository on GitHub](https://github.com/carlopi/example-duckdb-extension-repository), which demonstrates signing, hosting, and documentation.
+For a complete working example with all scripts visible, see [carlopi's example DuckDB extension repository on GitHub](https://github.com/carlopi/carlopi-extension-repository), which demonstrates signing, hosting, and documentation.
 
 ## Managing Repositories
 
