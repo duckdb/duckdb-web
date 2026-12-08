@@ -131,8 +131,8 @@ Some of this style guide is automated with GitHub Actions, but feel free to run 
 * Use [GitHub's Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) for formatting.
 * Do not hard-wrap lines in blocks of text.
 * Format code blocks with the appropriate language (e.g., \`\`\`sql CODE\`\`\`).
-* For a SQL code block to start with DuckDB's `D` prompt, use the `plsql` language tag (e.g., \`\`\`plsql CODE\`\`\`). The two use the same syntax highlighter as SQL, the only difference is the presence of the `D` prompt.
-* Code blocks using the `batch` language tag automatically receive `$` prompt when rendered. To typeset a Bash code block without a prompt, use the `bash` language tag (e.g., \`\`\`batch CODE\`\`\`). The two use the same syntax highlighter, the only difference is the absence of the prompt.
+* For SQL examples, use the `plsql` language tag to show DuckDB's `D` prompt (e.g., \`\`\`plsql CODE\`\`\`). Use `sql` for examples without a prompt.
+* For shell examples, use the `batch` language tag to show the `$` prompt. To show a Bash example without a prompt, use `bash` (e.g., \`\`\`bash CODE\`\`\`).
 * To display blocks of text without a language (e.g., output of a script), use \`\`\`text OUTPUT\`\`\`.
 * To display error messages, use \`\`\`console ERROR MESSAGE\`\`\`.
 * Quoted blocks (lines starting with `>`) are rendered as [colored boxed](https://duckdb.org/docs/current/data/insert). The following box types are available: `Note` (default), `Warning`, `Tip`, `Bestpractice`, `Deprecated`, `Quote`.
