@@ -18,6 +18,7 @@ venue: "AWS re:Invent 2026"
 | **Event** | [AWS re:Invent 2026](https://reinvent.awsevents.com/) |
 | **Speakers** | Matt Garman (AWS CEO), [Hannes Mühleisen (DuckLabs)](https://hannes.muehleisen.org/) |
 | **YouTube** | [AWS re:Invent 2026 – CEO Keynote with Matt Garman](https://www.youtube.com/watch?v=Q4zmoZfJdEs) |
+| **YouTube (segment)** | [AWS re:Invent 2026 – Hannes Mühleisen, DuckLabs](https://www.youtube.com/watch?v=1g9TFk4Pp0Q) |
 
 ## Synopsis
 
