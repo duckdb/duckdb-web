@@ -18,7 +18,7 @@ tag: case-study
 > — Lukas Eder, creator of [jOOQ](https://www.jooq.org/)
 {: .quote-large}
 
-Tools such as [DataGrip]({% post_url 2026-11-05-jetbrains-datagrip %}) and [QStudio]({% post_url 2026-11-03-bringing-local-analytics-to-the-quants-desktop %}) ship DuckDB inside the product as their query engine. [jOOQ](https://www.jooq.org/) is different. **"jOOQ isn't using DuckDB, it's just integrating with it,"** says its creator, Lukas Eder. DuckDB lives in the developer's own application, and jOOQ sits on top of it, giving developers on the JVM (Java Virtual Machine) a type-safe way to write the SQL that DuckDB runs, in Java, Kotlin or Scala.
+Tools such as [DataGrip]({% post_url 2026-11-05-jetbrains-datagrip %}) and [QStudio]({% post_url 2026-11-03-bringing-local-analytics-to-the-quants-desktop %}) ship DuckDB inside the product as their query engine. [jOOQ](https://www.jooq.org/) is different. **"jOOQ isn't using DuckDB, it's just integrating with it,"** says its creator, Lukas Eder. DuckDB lives in the developer's own application, and jOOQ provides a type-safe layer on top of it, giving developers on the JVM (Java Virtual Machine) a way to write the SQL that DuckDB runs, in Java, Kotlin or Scala.
 
 ## From Oracle SQL to an Open-Source Business
 
@@ -30,7 +30,7 @@ Today jOOQ supports around 30 SQL dialects. Developers write against one API in 
 
 ## Adding DuckDB Early
 
-Lukas explored DuckDB and found it would sit in the same space as SQLite, embedded and in-process, but built for analytics. He ran jOOQ's integration tests against it, most of them passed without much effort, and he decided to support it early, well before DuckDB gained widespread adoption.
+Lukas explored DuckDB and found it occupied the same space as SQLite, embedded and in-process, but built for analytics. He ran jOOQ's integration tests against it, most of them passed without much effort, and he decided to support it early, well before DuckDB gained widespread adoption.
 
 **"Things have changed, and I'm glad I already have supported DuckDB for a long time,"** he says.
 
@@ -97,12 +97,6 @@ Because jOOQ holds the whole query as an object model, it can also transform que
 Lukas compares this with ORMs like Hibernate, the most popular persistence framework in Java. An ORM can help load data into an analytical database, he says, but traditional ORMs offer limited support for dynamic analytical queries. JPA's criteria API has historically been quite limited and not very intuitive for this specific use case. For dynamic analytical queries, you write SQL either as static strings or, when the queries change with every request, with a tool like jOOQ. The same pattern applies to other analytical databases. Many jOOQ users run it on Snowflake for the same reason.
 
 jOOQ runs anywhere on the JVM. Lukas notes that it is particularly popular with Kotlin developers.
-
-## Ad Hoc SQL and Application SQL
-
-Lukas is candid about which parts of DuckDB's [friendly SQL]({% link docs/2.0/sql/dialect/friendly_sql.md %}) matter to him. DuckDB lets you skip `SELECT` and start a query with `FROM`. That is handy in the terminal. In application code, Lukas thinks it makes little difference. **"This is very useful for ad hoc SQL,"** he says, in the same way that `SELECT *` is fine at the command line but something you should never write in an application.
-
-The distinction is a useful one. The [DuckDB CLI]({% link docs/2.0/clients/cli/overview.md %}) is built for exploration. A Java service that runs thousands of generated queries needs something else: structure, reuse and checks at compile time. jOOQ provides those.
 
 ## Keeping Up with a Dialect
 
