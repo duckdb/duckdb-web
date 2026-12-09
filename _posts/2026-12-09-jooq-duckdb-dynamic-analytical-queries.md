@@ -59,7 +59,7 @@ jOOQ also has a code generator. It reads the database schema and generates Java 
 
 ## Why Analytical Queries Benefit Most
 
-Lukas's main argument is about dynamic SQL. Transactional applications tend to run the same few queries over and over. Analytical applications build their queries from user input: a filter here, a different grouping there, an extra time range. **"If you're writing an application against an analytical database, then you're gonna have a ton of dynamic SQL,"** he says.
+Lukas's main argument is about dynamic SQL. Transactional applications tend to run the same few queries over and over. Analytical applications build their queries from user input: a filter here, a different grouping there, an extra time range. **"If you're writing an application against an analytical database, then you will have a ton of dynamic SQL,"** he says.
 
 Without a library like jOOQ, dynamic SQL means building strings. **"If it's dynamic, then you have to concatenate strings, and it's just ugly and error-prone,"** Lukas says. A missing space between two fragments is enough to break a query. In his experience, teams that go this way end up writing their own query builder. It handles `SELECT`, `FROM` and `WHERE` and a few `AND` and `OR` combinations, and stops there.
 
