@@ -37,7 +37,7 @@ jobs:
         rm -r generated_md.zip
         rm -rf build
 
-    - name: Send PR
+    - name: Commit docs
       run: |
         git add _includes/list_of_community_extensions.md
         git add --all community_extensions
@@ -45,16 +45,49 @@ jobs:
         git config user.email "quack.docs@somedomain.org"
         git config user.name "Quack Mc Docs"
         git commit -m "chore: update Community Extensions docs"
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+
+    # Scan the URLs added by this update before opening/updating the PR.
+    # The report becomes the PR description. Errors make the PR a draft and
+    # fail this job (after the PR is sent), so the update is not merged unchecked.
+    - name: Check URLs (URLhaus, shorteners, raw IPs, binaries)
+      id: url_check
+      run: |
+        set +e
+        python scripts/check_community_extension_urls.py --base HEAD^ --markdown-out url_check.md
+        status=$?
+        set -e
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+        if [ ! -s url_check.md ]; then
+          printf '## URL check\n\n**The URL check failed to run.** See the [workflow run](%s).\n' \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > url_check.md
+        fi
+
+    - name: Send PR
+      env:
+        URL_CHECK_STATUS: ${{ steps.url_check.outputs.status }}
+      run: |
         git push -f origin auto_update_community_extensions_docs
         # Authorize GitHub CLI for the current repository and
         # create a pull-requests containing the updates.
         echo "${{ secrets.GH_UPDATE_DOCS_TOKEN }}" | gh auth login --with-token
         gh pr create \
-          --body "" \
+          --body-file url_check.md \
           --title "chore: update Community Extensions docs" \
           --head "auto_update_community_extensions_docs" \
           --base "main" \
         || gh pr edit \
           "auto_update_community_extensions_docs" \
-          --body "" \
+          --body-file url_check.md \
           --title "chore: update Community Extensions docs"
+        # Keep the PR in draft while the URL check reports errors (or failed to run).
+        if [ "$URL_CHECK_STATUS" = "0" ]; then
+          gh pr ready "auto_update_community_extensions_docs" || true
+        else
+          gh pr ready --undo "auto_update_community_extensions_docs" || true
+          echo "::error::URL check reported problems (exit code $URL_CHECK_STATUS); the PR was marked as draft. See the PR description."
+          exit 1
+        fi
