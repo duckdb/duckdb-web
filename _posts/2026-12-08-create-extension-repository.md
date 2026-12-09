@@ -94,11 +94,13 @@ When you register a repository with `CREATE EXTENSION REPOSITORY myhost.com`, he
 2. It extracts the public keys from that file and pins them in `~/.duckdb/extension_repositories/`
 3. When you install an extension, DuckDB verifies that the extension's signature matches one of the pinned keys
 
-**The trust boundary is the hostname**: DuckDB trusts that the third party that owns `myhost.com` has signed the extensions it hosts from its extension repository. If the domain is compromised, an attacker could serve malicious extensions. This is why it's critical that the third party:
+**The trust boundary is the hostname**: DuckDB trusts that the third party that owns `myhost.com` has signed the extensions it hosts from its extension repository. If the domain is compromised, an attacker could serve malicious extensions. 
 
-* Publish your fingerprints independently (blog post, README, social media, etc.)
-* Use HTTPS with a valid certificate
-* Keep your signing keys secure (never commit to Git, use GitHub Action secrets)
+This is why it's critical that the third party:
+
+* Publishes your fingerprints independently (blog post, README, social media, etc.)
+* Uses HTTPS with a valid certificate
+* Keeps your signing keys secure (never commit to Git, use GitHub Action secrets)
 
 Users that want to install extensions from a third party's custom extension repository should register it and verify the displayed fingerprints match those published by the third party independently (e.g., on their website or README). A match means the extensions are genuinely from that third party. 
 
