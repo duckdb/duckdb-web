@@ -7,7 +7,7 @@ excerpt: |
 
 extension:
   name: servicenow
-  version: 2026.12.06
+  version: 2026.12.09
   description: ServiceNow as a SQL catalog -- every table your user may read, filters run on the instance; INSERT, UPDATE and DELETE sent at COMMIT, import sets and IRE, an incremental mirror into any DuckDB database, OAuth and JWT logins
   language: C++
   build: cmake
@@ -23,17 +23,17 @@ extension:
 
 repo:
   github: DataZooDE/duckdb-servicenow
-  ref: abc7fd7fb2a27d3724e3e112cdce3f92b80893e3
+  ref: e4032dff153f95f835dd30b3d4ac7e64d8e3cb12
   # ref builds against DuckDB 2.0 and variegata against v1.5.6; one commit serves both lines (duckdb-compat).
   # No andium key: DuckDB 1.4.x is not supported.
-  variegata: abc7fd7fb2a27d3724e3e112cdce3f92b80893e3
+  variegata: e4032dff153f95f835dd30b3d4ac7e64d8e3cb12
 
 docs:
   hello_world: |
     -- A service account with a password (or PROVIDER oauth_client_credentials,
     -- oauth_authorization_code with CALL servicenow_login(...), oauth_jwt_bearer).
-    CREATE SECRET acme (TYPE servicenow, INSTANCE 'acme', USERNAME 'svc_duckdb', PASSWORD '...');
-    ATTACH '' AS sn (TYPE servicenow, SECRET acme);
+    CREATE SECRET acme (TYPE servicenow, INSTANCE 'acme', USERNAME 'svc_duckdb', PASSWORD getenv('SN_PASSWORD'));
+    ATTACH 'acme.service-now.com' AS sn (TYPE servicenow);   -- finds the secret for that instance
 
     -- Every table the user may read is a SQL table; references and choices are
     -- STRUCT(value, display, link). Filters run on the instance where its answer is exact.
@@ -47,7 +47,7 @@ docs:
     SELECT number FROM servicenow_query('sn', 'incident', 'active=true^assignment_groupISEMPTY');
 
     -- Writes are staged and sent at COMMIT; servicenow_last_commit() says what happened to each change.
-    ATTACH '' AS snw (TYPE servicenow, SECRET acme, READ_ONLY false);
+    ATTACH 'acme.service-now.com' AS snw (TYPE servicenow, READ_ONLY false);
     UPDATE snw.incident SET work_notes = 'Checked by the nightly load' WHERE number = 'INC0010001';
     SELECT * FROM servicenow_last_commit();
 
@@ -68,10 +68,10 @@ docs:
 
     Documentation: https://github.com/DataZooDE/duckdb-servicenow
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: null
-extension_download_count_pretty: n/a
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 140
+extension_download_count_pretty: 140
 image: '/images/community_extensions/social_preview/preview_community_extension_servicenow.png'
 layout: community_extension_doc
 ---

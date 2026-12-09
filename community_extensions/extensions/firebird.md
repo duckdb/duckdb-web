@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: firebird
   description: The first Firebird extension in the DuckDB Community Extensions registry. Federated access to Firebird (3.0/4.0/5.0) databases from DuckDB, read-only by default with opt-in writes (READ_WRITE ATTACH, firebird_execute, INSERT INTO), with projection + filter pushdown, INT128 / DECIMAL(38) / TIMESTAMP_TZ support, native ATTACH, and CHARACTER SET NONE handling (default win1252; strict / iso8859_1 / blob also available) with filter-pushdown correctness on transcoded columns.
-  version: 1.5.0
+  version: 1.6.0
   language: C++
   build: cmake
   license: MIT
@@ -29,10 +29,10 @@ extension:
 
 repo:
   github: flozer/duckdb-firebird
-  # v1.5.0 (immutable commit pin)
-  ref: 1fe41cbf862ef438919a01d10eb45a4c016d432e
-  # v1.5.0 for the DuckDB v1.5.6 (variegata) build
-  variegata: 1fe41cbf862ef438919a01d10eb45a4c016d432e
+  # v1.6.0 (immutable commit pin)
+  ref: 25562fafad71b4e9bd457a087a351c17c71a7b40
+  # v1.6.0 for the DuckDB v1.5.6 (variegata) build
+  variegata: 25562fafad71b4e9bd457a087a351c17c71a7b40
 
 docs:
   hello_world: |
@@ -231,8 +231,8 @@ docs:
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 1610
-extension_download_count_pretty: 1.6k
+extension_download_count: 1899
+extension_download_count_pretty: 1.9k
 image: '/images/community_extensions/social_preview/preview_community_extension_firebird.png'
 layout: community_extension_doc
 ---
@@ -280,7 +280,7 @@ LOAD {{ page.extension.name }};
 | firebird_computed_columns     | table         | Lists COMPUTED BY columns of all user tables with their expression source.                                                                                                                                                                                                                                   | NULL    | [SELECT * FROM firebird_computed_columns('fb');]                                                              |
 | firebird_dependencies         | table         | Lists dependencies between database objects (tables, views, procedures, triggers, and others), down to column level when known.                                                                                                                                                                              | NULL    | [SELECT * FROM firebird_dependencies('fb');]                                                                  |
 | firebird_domains              | table         | Lists user-defined domains with formatted type, nullability, charset, and CHECK/DEFAULT clauses.                                                                                                                                                                                                             | NULL    | [SELECT * FROM firebird_domains('fb');]                                                                       |
-| firebird_execute              | table         | Runs one Firebird statement (DML, DDL, EXECUTE PROCEDURE, EXECUTE BLOCK) on an ATTACH opened with READ_WRITE, in the DuckDB transaction's Firebird write transaction; returns rows_affected and executions.                                                                                                  | NULL    | [SELECT * FROM firebird_execute('fb', 'UPDATE CUSTOMER SET ACTIVE = TRUE WHERE ID = 1');]                     |
+| firebird_execute              | table         | Runs one Firebird statement (DML, DDL, EXECUTE PROCEDURE, EXECUTE BLOCK, CREATE DATABASE) on an ATTACH opened with READ_WRITE, in the DuckDB transaction's Firebird write transaction (except CREATE DATABASE, which creates another database outside it); returns rows_affected and executions.             | NULL    | [SELECT * FROM firebird_execute('fb', 'UPDATE CUSTOMER SET ACTIVE = TRUE WHERE ID = 1');]                     |
 | firebird_explain_pushdown     | table         | Analyzes a SELECT over attached Firebird tables plan-only, reporting per scan what would be pushed down (filters, projection, ROWS paging, PK-range partitions) without executing the query.                                                                                                                 | NULL    | [SELECT * FROM firebird_explain_pushdown('SELECT EMP_ID, EMP_NAME FROM fb.main.EMPLOYEE WHERE EMP_ID > 10');] |
 | firebird_foreign_keys         | table         | Lists foreign-key constraints column by column with the real Firebird update and delete referential rules.                                                                                                                                                                                                   | NULL    | [SELECT * FROM firebird_foreign_keys('fb');]                                                                  |
 | firebird_generate_dbt_sources | table         | Generates dbt sources.yml content for every Firebird table exposed by an attached catalog; the YAML is a starting point to review.                                                                                                                                                                           | NULL    | [SELECT yaml FROM firebird_generate_dbt_sources('fb');]                                                       |

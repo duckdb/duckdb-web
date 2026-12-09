@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: ivf
   description: "OSA Levenshtein + Meilisearch-style typo tolerance for FTS (ivf_levenshtein, transposition = 1), with an exact-recall IVF-Flat vector baseline"
-  version: 0.1.0
+  version: 0.2.0
   language: Rust
   build: cargo
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: alitrack/duckdb-ivf
-  ref: 74b06baaa68c46d7579bcb1ad6b13df3f171ec9b
+  ref: f4e9bb2228c0ae9ca6cf806587b655e5ef994cd8
 
 docs:
   hello_world: |
@@ -78,8 +78,8 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 611
-extension_download_count_pretty: 611
+extension_download_count: 703
+extension_download_count_pretty: 703
 image: '/images/community_extensions/social_preview/preview_community_extension_ivf.png'
 layout: community_extension_doc
 ---
@@ -119,14 +119,18 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|  function_name   | function_type | description | comment | examples |
-|------------------|---------------|-------------|---------|----------|
-| ivf_create_index | table         | NULL        | NULL    |          |
-| ivf_levenshtein  | scalar        | NULL        | NULL    |          |
-| ivf_list         | table         | NULL        | NULL    |          |
-| ivf_search       | table         | NULL        | NULL    |          |
-| ivf_search_exact | table         | NULL        | NULL    |          |
-| ivf_version      | scalar        | NULL        | NULL    |          |
+|   function_name   | function_type | description | comment | examples |
+|-------------------|---------------|-------------|---------|----------|
+| ivf_create_index  | table         | NULL        | NULL    |          |
+| ivf_hybrid_embed  | table         | NULL        | NULL    |          |
+| ivf_hybrid_search | table         | NULL        | NULL    |          |
+| ivf_levenshtein   | scalar        | NULL        | NULL    |          |
+| ivf_list          | table         | NULL        | NULL    |          |
+| ivf_load          | table         | NULL        | NULL    |          |
+| ivf_save          | table         | NULL        | NULL    |          |
+| ivf_search        | table         | NULL        | NULL    |          |
+| ivf_search_exact  | table         | NULL        | NULL    |          |
+| ivf_version       | scalar        | NULL        | NULL    |          |
 
 ### Overloaded Functions
 

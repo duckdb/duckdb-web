@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: python_udf
   description: "Embedded CPython UDFs for DuckDB — py_eval, py_agg, py_scan, py_register, py_call, py_map"
-  version: 0.2.0
+  version: 0.2.2
   language: Rust & Python
   build: cargo
   license: MIT
@@ -19,8 +19,8 @@ extension:
 
 repo:
   github: alitrack/duckdb-python
-  ref: 901a7bdbc3a1b7f760882eeb91b6716e4b136cc2
-  ref_next: 901a7bdbc3a1b7f760882eeb91b6716e4b136cc2
+  ref: 237e8e8e6627294db3eb6660ff812a46a95c7d5c
+  ref_next: 237e8e8e6627294db3eb6660ff812a46a95c7d5c
 
 docs:
   hello_world: |
@@ -71,8 +71,8 @@ docs:
 
 extension_star_count: 8
 extension_star_count_pretty: 8
-extension_download_count: 710
-extension_download_count_pretty: 710
+extension_download_count: 811
+extension_download_count_pretty: 811
 image: '/images/community_extensions/social_preview/preview_community_extension_python_udf.png'
 layout: community_extension_doc
 ---

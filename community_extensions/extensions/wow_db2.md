@@ -43,8 +43,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 369
-extension_download_count_pretty: 369
+extension_download_count: 586
+extension_download_count_pretty: 586
 image: '/images/community_extensions/social_preview/preview_community_extension_wow_db2.png'
 layout: community_extension_doc
 ---

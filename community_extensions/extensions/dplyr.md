@@ -122,10 +122,10 @@ docs:
 
     For more information, visit the [GitHub repository](https://github.com/mrchypark/libdplyr).
 
-extension_star_count: 18
-extension_star_count_pretty: 18
-extension_download_count: 807
-extension_download_count_pretty: 807
+extension_star_count: 19
+extension_star_count_pretty: 19
+extension_download_count: 941
+extension_download_count_pretty: 941
 image: '/images/community_extensions/social_preview/preview_community_extension_dplyr.png'
 layout: community_extension_doc
 ---

@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: opendata
   description: Public data sources (APIs, GeoParquet files, ArcGIS services) as table functions, compiled from tested declarative recipes.
-  version: 0.2.0 # x-release-please-version
+  version: 0.2.2 # x-release-please-version
   language: C++
   build: cmake
   license: MIT
@@ -19,7 +19,7 @@ repo:
   github: am2222/duckdb-opendata
   # community-extensions builds `ref` against DuckDB v2.0. It is a placeholder:
   # release-please.yml stamps it with the release SHA on its way to community-extensions.
-  ref: 0026b9e0cf4669a0c9e672418b7bb8808b41727b
+  ref: fceea505f0f10a8ce48911eb481d39cf3cebddb6
 
 docs:
   hello_world: |
@@ -71,8 +71,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 57
-extension_download_count_pretty: 57
+extension_download_count: 270
+extension_download_count_pretty: 270
 image: '/images/community_extensions/social_preview/preview_community_extension_opendata.png'
 layout: community_extension_doc
 ---
@@ -121,7 +121,7 @@ LOAD {{ page.extension.name }};
 | _opendata_fetch_with                                      | macro         | NULL        | opendata recipe |          |
 | _opendata_ok                                              | macro         | NULL        | opendata recipe |          |
 | _opendata_reason                                          | macro         | NULL        | opendata recipe |          |
-| _opendata_search_arcgis                                   | table_macro   | NULL        | opendata recipe |          |
+| _opendata_search_catalog                                  | table_macro   | NULL        | opendata recipe |          |
 | _opendata_search_functions                                | table_macro   | NULL        | opendata recipe |          |
 | _opendata_search_info                                     | table_macro   | NULL        | opendata recipe |          |
 | _opendata_search_stem                                     | macro         | NULL        | opendata recipe |          |
@@ -160,6 +160,7 @@ LOAD {{ page.extension.name }};
 | opendata_http                                             | scalar        | NULL        | NULL            |          |
 | opendata_http_get                                         | scalar        | NULL        | NULL            |          |
 | opendata_load                                             | table         | NULL        | NULL            |          |
+| opendata_portolan                                         | table         | NULL        | NULL            |          |
 | opendata_runtime                                          | scalar        | NULL        | NULL            |          |
 | opendata_search                                           | table         | NULL        | NULL            |          |
 | opendata_update                                           | table         | NULL        | NULL            |          |
@@ -207,10 +208,10 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|         name         |                                          description                                           | input_type | scope  | aliases |                       typed_value                        |
-|----------------------|------------------------------------------------------------------------------------------------|------------|--------|---------|----------------------------------------------------------|
-| opendata_catalog_url | The catalog opendata_search reads ArcGIS services from: catalog.parquet, a URL or a local path | VARCHAR    | GLOBAL | []      | https://am2222.github.io/duckdb-opendata/catalog.parquet |
-| opendata_recipes_url | Where opendata_update() downloads recipes: a URL ending in /, holding recipes-r<runtime>.sql   | VARCHAR    | GLOBAL | []      | https://am2222.github.io/duckdb-opendata/recipes/        |
-| temp_directory       | Set the directory to which temporary files are written.                                        | VARCHAR    | GLOBAL | []      | post.db.tmp                                              |
+|         name         |                                                       description                                                       | input_type | scope  | aliases |                       typed_value                        |
+|----------------------|-------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|----------------------------------------------------------|
+| opendata_catalog_url | The catalog opendata_search reads ArcGIS services and Portolan collections from: catalog.parquet, a URL or a local path | VARCHAR    | GLOBAL | []      | https://am2222.github.io/duckdb-opendata/catalog.parquet |
+| opendata_recipes_url | Where opendata_update() downloads recipes: a URL ending in /, holding recipes-r<runtime>.sql                            | VARCHAR    | GLOBAL | []      | https://am2222.github.io/duckdb-opendata/recipes/        |
+| temp_directory       | Set the directory to which temporary files are written.                                                                 | VARCHAR    | GLOBAL | []      | post.db.tmp                                              |
 
 

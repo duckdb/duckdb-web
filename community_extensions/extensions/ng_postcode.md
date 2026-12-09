@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: ng_postcode
   description: Parse, validate, format, and group Nigeria's NIPOST digital postcode (NDAPS)
-  version: 0.2.0
+  version: 0.3.0
   language: Rust
   build: cargo
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: Adeniyikayodee/ng-postcode-duckdb
-  ref: a584158edc26f40554ee5fb8a3290ff3eca1c90a
+  ref: 87eab4249eea50bd112f52e433c3cc5fe233f9a7
 
 docs:
   hello_world: |
@@ -49,8 +49,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 795
-extension_download_count_pretty: 795
+extension_download_count: 927
+extension_download_count_pretty: 927
 image: '/images/community_extensions/social_preview/preview_community_extension_ng_postcode.png'
 layout: community_extension_doc
 ---
