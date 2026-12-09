@@ -19,7 +19,7 @@ redirect_from:
 title: Athena Extension
 ---
 
-> Warning The `athena` extension is not a DuckDB core extension. It is developed and maintained by AWS and distributed via the [AWS service repository, `aws.amazon.com`]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-service-repository).
+> Warning The `athena` extension is not a DuckDB core extension. It is developed and maintained by AWS and distributed via the [AWS extension repository, `aws.amazon.com`]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-extension-repository).
 > This page describes version `v1.0.1209.0` of the extension on DuckDB 2.0.1.
 
 The `athena` extension allows DuckDB to attach an [Amazon Athena](https://docs.aws.amazon.com/athena/latest/ug/what-is.html) data catalog as a database.
@@ -28,15 +28,15 @@ The [`athena_query`]({% link docs/2.0/extensions/thirdparty_extensions/aws/athen
 
 ## Installing and Loading
 
-The `athena` extension is installed from the `aws.amazon.com` repository.
-Register the repository [by its host]({% link docs/2.0/extensions/extension_repositories.md %}#adding-a-repository-by-its-host), then install and load the extension from it:
+The `athena` extension is installed from the `aws.amazon.com` extension repository.
+Register the extension repository [by its host]({% link docs/2.0/extensions/extension_repositories.md %}#adding-an-extension-repository-by-its-host), then install and load the extension from it:
 
 ```sql
 CREATE EXTENSION REPOSITORY aws.amazon.com;
 INSTALL AND LOAD athena FROM aws.amazon.com;
 ```
 
-In later sessions, the extension is loaded from the repository, as described in [Using a Repository]({% link docs/2.0/extensions/extension_repositories.md %}#using-a-repository):
+In later sessions, the extension is loaded from the extension repository, as described in [Using an Extension Repository]({% link docs/2.0/extensions/extension_repositories.md %}#using-an-extension-repository):
 
 ```sql
 LOAD athena FROM aws.amazon.com;

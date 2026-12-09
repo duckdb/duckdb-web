@@ -21,8 +21,8 @@ DuckDB's AWS support is split across several extensions. You rarely have to inst
 | [`aws`]({% link docs/2.0/core_extensions/aws.md %}) | The `credential_chain` secret provider, which fetches credentials through the AWS SDK, and IAM authentication tokens for Amazon RDS | DuckDB team | Core extension, autoloaded |
 | [`glue`]({% link docs/2.0/core_extensions/glue.md %}) | Attaching an AWS Glue Data Catalog as a DuckDB database | DuckDB team | Core extension, autoloaded |
 | [`iceberg`]({% link docs/2.0/core_extensions/iceberg/overview.md %}) | Reading Iceberg tables, including those in AWS Glue and Amazon S3 Tables | DuckDB team | Core extension, autoloaded |
-| [`athena`]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena/overview.md %}) | Connecting to Amazon Athena | AWS | [AWS service repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-service-repository) |
-| [`redshift`]({% link docs/2.0/extensions/thirdparty_extensions/aws/redshift/overview.md %}) | Running queries on Amazon Redshift | AWS | [AWS service repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-service-repository) |
+| [`athena`]({% link docs/2.0/extensions/thirdparty_extensions/aws/athena/overview.md %}) | Connecting to Amazon Athena | AWS | [AWS extension repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-extension-repository) |
+| [`redshift`]({% link docs/2.0/extensions/thirdparty_extensions/aws/redshift/overview.md %}) | Running queries on Amazon Redshift | AWS | [AWS extension repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-extension-repository) |
 
 ## Reading Public Data from S3
 
@@ -192,7 +192,7 @@ The `iceberg` extension can also attach [Amazon S3 Tables]({% link docs/2.0/core
 
 > Warning The Athena and Redshift extensions are not DuckDB core extensions. They are developed and maintained by AWS.
 
-AWS publishes these extensions in its own [AWS service repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-service-repository) rather than in DuckDB's built-in repositories. Before you can install them, register the repository. This requires DuckDB v2.0.1 or later and only has to be done once on each machine:
+AWS publishes these extensions in its own [AWS extension repository]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-extension-repository) rather than in DuckDB's built-in extension repositories. Before you can install them, register the extension repository. This requires DuckDB v2.0.1 or later and only has to be done once on each machine:
 
 ```sql
 CREATE EXTENSION REPOSITORY aws.amazon.com;
@@ -212,7 +212,7 @@ SELECT * FROM redshift_query('rs', 'SELECT current_user');
 
 Here, `⟨aws_secret⟩` is the name of a secret created with the `credential_chain` provider, as shown in [Authenticating](#authenticating). The query passed to `redshift_query` runs on Redshift, using Redshift's SQL dialect.
 
-Extensions from the AWS service repository are not autoloaded. In later sessions, load them explicitly:
+Extensions from the AWS extension repository are not autoloaded. In later sessions, load them explicitly:
 
 ```sql
 LOAD redshift FROM aws.amazon.com;
