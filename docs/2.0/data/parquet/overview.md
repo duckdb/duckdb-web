@@ -230,6 +230,31 @@ FROM read_parquet('integers.parquet', schema = MAP {
 
 > The `schema` parameter cannot be combined with `union_by_name = true`.
 
+### Mapping Fields in a Nested `STRUCT`
+
+Use a `children` map inside a `STRUCT` entry to rename, cast, or add its fields. Use the same key type as the outer map. The child entries must follow the order, names, and types declared in the output `STRUCT` type. The map keys identify the original fields, while each child's `name` supplies its output name.
+
+```sql
+COPY (SELECT {'old_name': 42} AS item) TO 'nested.parquet';
+
+SELECT item.new_name, typeof(item.new_name) AS new_type, item.missing
+FROM read_parquet('nested.parquet', schema = MAP {
+    'item': {
+        name: 'item',
+        type: 'STRUCT(new_name BIGINT, missing INTEGER)',
+        default_value: NULL,
+        children: MAP {
+            'old_name': {name: 'new_name', type: 'BIGINT', default_value: NULL},
+            'missing': {name: 'missing', type: 'INTEGER', default_value: 9}
+        }
+    }
+});
+```
+
+| new_name | new_type | missing |
+|---------:|----------|--------:|
+| 42       | BIGINT   | 9       |
+
 ## The `file_row_group_number` Virtual Column
 
 > New As of DuckDB 2.0, the `file_row_group_number` virtual column exposes the Parquet row group that each row belongs to.
