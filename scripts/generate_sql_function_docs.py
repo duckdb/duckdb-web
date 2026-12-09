@@ -326,6 +326,8 @@ DESCRIPTION_EXTENSIONS = {
     "list_transform": "See `list_transform` examples.",
     "list_sort": "See the Sorting Lists section for more details about sorting order and `NULL` values.",
     "list_reverse_sort": "See the Sorting Lists section for more details about sorting order and `NULL` values.",
+    # ref: duckdb/duckdb-web#7928 duckdb/duckdb#15706
+    "strip_accents": "Removes combining characters from combining character sequences (like `a` + U+0308) and canonically decomposable characters (like `ä`, i.e. U+00E4) while keeping their base character. Atomic base characters (like `ø`) remain as is.",
 }
 
 PAGE_LINKS = {
