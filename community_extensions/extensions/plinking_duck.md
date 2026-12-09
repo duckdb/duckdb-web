@@ -113,8 +113,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 794
-extension_download_count_pretty: 794
+extension_download_count: 931
+extension_download_count_pretty: 931
 image: '/images/community_extensions/social_preview/preview_community_extension_plinking_duck.png'
 layout: community_extension_doc
 ---

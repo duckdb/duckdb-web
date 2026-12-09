@@ -21,7 +21,7 @@ extension:
 
 repo:
   github: ryrobes/rvbbitduck
-  ref: cb7b21279df4f1cb7fe66c4ad1b6f18274402bde
+  ref: 1b86326e97c112dd43283fe099d6dd50369755f6
 
 docs:
   hello_world: |
@@ -44,18 +44,26 @@ docs:
     `LOAD rvbbit` does not open a network connection and does not autoload. `SET rvbbit_transport = 'mock'`
     answers from a local fixture, which is what the example above uses.
 
-    MCP talks to a server you attach with a `rvbbit_mcp` secret. HTTP MCP works on Linux and macOS.
-    stdio MCP is POSIX-only and requires an absolute path in `rvbbit_mcp_allowed_commands`.
-    On Windows, OpenRouter HTTP still works, and MCP raises a clear error. WASM builds are not published:
-    the HTTP client is libcurl, and the emscripten build has no transport.
+    MCP talks to a server you attach with a `rvbbit_mcp` secret. HTTP and legacy SSE MCP work on
+    Linux, macOS, and Windows. stdio MCP is POSIX-only and requires an absolute path in
+    `rvbbit_mcp_allowed_commands`. On Windows, stdio raises and says to use http or sse.
+    WASM builds are not published: the HTTP client is libcurl, and the emscripten build has no transport.
 
-    Grammar words such as `MEANS` and `FROM MCP` stay off until
+    `rvbbit.explain_cost` plans a query and estimates calls without running it. Constant arguments
+    probe the judgment cache. Other calls use ledger hit rate, tokens, and cost. Cost is NULL when
+    the ledger has no price for that model. MCP calls are counted and not priced.
+    `ESTIMATE` and `EXPLAIN RVBBIT` are the grammar forms.
+
+    A connection failure or a non-retryable 4xx raises. After retries, `truth`, `choose`, and
+    `decide` return NULL. That NULL is not false and not a fallback label.
+
+    Grammar words such as `MEANS`, `FROM MCP`, and `ESTIMATE` stay off until
     `SET active_grammar_extensions = ['rvbbit']`.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 46
-extension_download_count_pretty: 46
+extension_star_count: 2
+extension_star_count_pretty: 2
+extension_download_count: 258
+extension_download_count_pretty: 258
 image: '/images/community_extensions/social_preview/preview_community_extension_rvbbit.png'
 layout: community_extension_doc
 ---
@@ -124,6 +132,7 @@ LOAD {{ page.extension.name }};
 | embed_index          | scalar        | NULL        | NULL    |          |
 | entities             | scalar        | NULL        | NULL    |          |
 | exec                 | scalar        | NULL        | NULL    |          |
+| explain_cost         | table         | NULL        | NULL    |          |
 | extract              | scalar        | NULL        | NULL    |          |
 | grammar_registered   | scalar        | NULL        | NULL    |          |
 | headline             | scalar        | NULL        | NULL    |          |
@@ -145,6 +154,7 @@ LOAD {{ page.extension.name }};
 | mcp_calls            | table         | NULL        | NULL    |          |
 | mcp_detach           | scalar        | NULL        | NULL    |          |
 | mcp_is_error         | scalar        | NULL        | NULL    |          |
+| mcp_loopback         | scalar        | NULL        | NULL    |          |
 | mcp_probe            | scalar        | NULL        | NULL    |          |
 | mcp_resources        | table         | NULL        | NULL    |          |
 | mcp_rows             | table         | NULL        | NULL    |          |

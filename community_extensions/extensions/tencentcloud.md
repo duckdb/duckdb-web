@@ -8,17 +8,19 @@ excerpt: |
 extension:
   name: tencentcloud
   description: Tencent Cloud authentication for DuckDB access to Cloud Object Storage (COS).
-  version: 0.1.0
+  version: 0.1.1
   language: C++
   build: cmake
   license: MIT
   maintainers:
     - YimingQiao
-  excluded_platforms: "linux_amd64_musl;linux_arm64_musl;osx_amd64;windows_arm64;windows_amd64_mingw;windows_amd64_rtools;wasm_mvp;wasm_eh;wasm_threads"
+  opt_in_platforms: "osx_amd64;windows_arm64"
+  excluded_platforms: "linux_amd64_musl;linux_arm64_musl;windows_amd64_mingw;windows_amd64_rtools;wasm_mvp;wasm_threads"
 
 repo:
   github: YimingQiao/duckdb-tencentcloud
-  ref: a4f6142d3ae212a193c3c57d68b7cbb0ea8a2368
+  ref: 2aebbbe0c35742de50884e1ec6a0f2017ba5bd6b
+  variegata: 3228dc036ba9ea8345ad7888579dc42bc161f154
 
 docs:
   hello_world: |
@@ -26,18 +28,20 @@ docs:
     LOAD tencentcloud;
     LOAD httpfs;
 
-    -- Configure a Tencent Cloud identity with access to your bucket.
+    -- Native clients can use credential_chain. In a browser, use config with temporary credentials.
     CREATE SECRET cos_data (
         TYPE cos, PROVIDER credential_chain,
-        REGION 'ap-guangzhou'
+        REGION 'ap-guangzhou',
+        SCOPE 's3://<bucket-name-appid>/'
     );
 
-    SELECT count(*) FROM 'cos://<bucket-name-appid>/events/*.parquet';
+    -- s3:// works on DuckDB 1.5 and 2.0; DuckDB 2.0 also supports cos://.
+    SELECT count(*) FROM 's3://<bucket-name-appid>/events/*.parquet';
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 54
-extension_download_count_pretty: 54
+extension_download_count: 272
+extension_download_count_pretty: 272
 image: '/images/community_extensions/social_preview/preview_community_extension_tencentcloud.png'
 layout: community_extension_doc
 ---
@@ -49,12 +53,12 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ❌ | ❌ | ❌ | ✅ |
-| Linux ARM64 | ❌ | ❌ | ❌ | ✅ |
-| macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
-| macOS ARM64 | ❌ | ❌ | ❌ | ✅ |
-| Windows AMD64 | ❌ | ❌ | ❌ | ✅ |
-| Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
+| Linux AMD64 | ❌ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ❌ | ✅ | ❌ | ✅ |
+| macOS AMD64 | ❌ | ✅ | ❌ | ✅ |
+| macOS ARM64 | ❌ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ❌ | ✅ | ❌ | ✅ |
+| Windows ARM64 | ❌ | ✅ | ❌ | ✅ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 
 ### Installing and Loading
@@ -97,7 +101,7 @@ This extension does not add any types.
 
 |         name          |                                                                            description                                                                             | input_type | scope  | aliases | typed_value |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
-| s3_url_scheme_aliases | Additional URL schemes routed to the S3-compatible filesystem (e.g. ['oss', 'cos']). Can only be set globally; secrets for aliased schemes need an explicit SCOPE. | VARCHAR[]  | GLOBAL | []      | [cos]       |
+| s3_url_scheme_aliases | Additional URL schemes routed to the S3-compatible filesystem (e.g. ['oss', 'cos']). Can only be set globally; secrets for aliased schemes need an explicit SCOPE. | VARCHAR[]  | GLOBAL | []      | [cos, cosn] |
 | temp_directory        | Set the directory to which temporary files are written.                                                                                                            | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

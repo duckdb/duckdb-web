@@ -65,10 +65,10 @@ docs:
 
     Documentation: https://hugr-lab.github.io/duck-emeans/
 
-extension_star_count: 2
-extension_star_count_pretty: 2
-extension_download_count: 637
-extension_download_count_pretty: 637
+extension_star_count: 3
+extension_star_count_pretty: 3
+extension_download_count: 736
+extension_download_count_pretty: 736
 image: '/images/community_extensions/social_preview/preview_community_extension_emeans.png'
 layout: community_extension_doc
 ---

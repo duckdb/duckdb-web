@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: redis_adbc
   description: Stream Redis SQL results through an embedded Arrow ADBC driver
-  version: '0.0.34'
+  version: '0.0.34-1'
   language: C++ & Go
   build: cmake
   license: Apache-2.0
@@ -19,7 +19,7 @@ extension:
 repo:
   github: Redislabs-Solution-Architects/redis-adbc-duckdb
   # The community registry's ref field targets DuckDB 2.0.
-  ref: 5a81f280ec8652e9c9642fb12a9adae6d6672d87
+  ref: 281393b9579bda1c5379940774ec8b7170e2c41f
 
 docs:
   hello_world: |
@@ -35,7 +35,7 @@ docs:
     the Redis ADBC driver's SQL engine and Arrow batches. The driver and Go
     runtime are embedded: no separate driver library, manifest, driver manager,
     or adbc_scanner installation is required. Extension versions match the
-    embedded driver release: 0.0.34 embeds Redis ADBC driver v0.0.34.
+    embedded driver release: 0.0.34-1 embeds Redis ADBC driver v0.0.34.
 
     Redis Search is required. Use `rediss://` for TLS. SQL over driver-managed
     tables can use Search predicate and aggregate pushdown; surrounding DuckDB
@@ -53,13 +53,13 @@ docs:
     separately registered redis command-client extension.
 
     Native Linux and macOS are supported build targets; macOS requires 15+.
-    See the [extension guide](https://github.com/Redislabs-Solution-Architects/redis-adbc-duckdb/blob/5a81f280ec8652e9c9642fb12a9adae6d6672d87/README.md)
+    See the [extension guide](https://github.com/Redislabs-Solution-Architects/redis-adbc-duckdb/blob/281393b9579bda1c5379940774ec8b7170e2c41f/README.md)
     for build instructions, prerequisites, limitations and verification.
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 589
-extension_download_count_pretty: 589
+extension_download_count: 659
+extension_download_count_pretty: 659
 image: '/images/community_extensions/social_preview/preview_community_extension_redis_adbc.png'
 layout: community_extension_doc
 ---

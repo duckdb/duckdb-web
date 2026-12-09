@@ -8,17 +8,18 @@ excerpt: |
 extension:
   name: bloom
   description: Accelerate multi-join queries with adaptive predicate transfer
-  version: 0.0.4
+  version: 0.0.5
   language: C++
   build: cmake
   license: MIT
   maintainers:
     - YimingQiao
-  excluded_platforms: "linux_amd64_musl;linux_arm64_musl;windows_arm64;windows_amd64_mingw;wasm_mvp;wasm_eh;wasm_threads"
+  opt_in_platforms: "osx_amd64;windows_arm64;linux_amd64_musl;linux_arm64_musl"
+  excluded_platforms: "windows_amd64_mingw;wasm_mvp"
 
 repo:
   github: YimingQiao/bloom
-  ref: 42747a464683ab1e3891a0bc1fafa442aad64927
+  ref: a4f5304b6800d24defd0fc469233a1e5172e698e
 
 docs:
   hello_world: |
@@ -31,15 +32,15 @@ docs:
     enables the optimizer automatically; existing SQL and query results stay
     the same.
 
-    This release targets DuckDB v2.0.0. See the
+    This release targets DuckDB v2.0.1. See the
     [README](https://github.com/YimingQiao/bloom) for benchmarks and
     [configuration and logging](https://github.com/YimingQiao/bloom/blob/main/docs/USAGE.md)
     for usage details.
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 546
-extension_download_count_pretty: 546
+extension_download_count: 580
+extension_download_count_pretty: 580
 image: '/images/community_extensions/social_preview/preview_community_extension_bloom.png'
 layout: community_extension_doc
 ---
@@ -51,13 +52,13 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ❌ | ❌ | ✅ | ❌ |
-| Linux ARM64 | ❌ | ❌ | ✅ | ❌ |
-| macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
-| macOS ARM64 | ❌ | ❌ | ✅ | ❌ |
-| Windows AMD64 | ❌ | ❌ | ✅ | ❌ |
-| Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
-| WebAssembly | ❌ | ❌ | ❌ | ❌ |
+| Linux AMD64 | ❌ | ❌ | ✅ | ✅ |
+| Linux ARM64 | ❌ | ❌ | ✅ | ✅ |
+| macOS AMD64 | ❌ | ❌ | ❌ | ✅ |
+| macOS ARM64 | ❌ | ❌ | ✅ | ✅ |
+| Windows AMD64 | ❌ | ❌ | ✅ | ✅ |
+| Windows ARM64 | ❌ | ❌ | ❌ | ✅ |
+| WebAssembly | ❌ | ❌ | ❌ | ✅ |
 
 ### Installing and Loading
 ```sql
@@ -100,26 +101,30 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|               name               |                                              description                                              | input_type | scope  | aliases | typed_value |
-|----------------------------------|-------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
-| bloom_excitation_mode            | Repeated-transfer information criterion: 'table_size' or exact 'join_key_ndv' equality domains        | VARCHAR    | GLOBAL | []      | table_size  |
-| bloom_excitation_threshold       | Re-excite below this fraction of the preceding cardinality                                            | DOUBLE     | GLOBAL | []      | 1.0         |
-| bloom_instant_access             | Native-storage instant access policy: 'scattered' (resident data) or 'block' (cold data)              | VARCHAR    | GLOBAL | []      | scattered   |
-| bloom_instant_access_points      | Stratified access points used by scattered instant sampling                                           | UBIGINT    | GLOBAL | []      | 256         |
-| bloom_instant_block_windows      | Block-aligned windows used by cold instant sampling                                                   | UBIGINT    | GLOBAL | []      | 16          |
-| bloom_instant_parquet_row_groups | Stratified Parquet row groups sampled per table                                                       | UBIGINT    | GLOBAL | []      | 8           |
-| bloom_instant_rows_per_access    | Contiguous rows decoded at each scattered access point                                                | UBIGINT    | GLOBAL | []      | 32          |
-| bloom_instant_snapshot           | Use the active transaction snapshot for native instant samples instead of direct base-storage reads   | BOOLEAN    | GLOBAL | []      | false       |
-| bloom_late_materialize           | Experimental: materialize transfer keys and row IDs, then filter the original table scan              | BOOLEAN    | GLOBAL | []      | false       |
-| bloom_log_transfer_steps         | Log the transfer plan to stderr for debugging                                                         | BOOLEAN    | GLOBAL | []      | false       |
-| bloom_memory_limit               | Maximum in-memory budget for optimizer-time Bloom work ('auto' uses 25% of available operator memory) | VARCHAR    | GLOBAL | []      | auto        |
-| bloom_sample_cache_dir           | Prepared-sample cache directory ('auto' stores it beside the database)                                | VARCHAR    | GLOBAL | []      | auto        |
-| bloom_sample_memory_cache        | Cache prepared samples in the process object cache to skip disk reloads across queries (advanced)     | BOOLEAN    | GLOBAL | []      | true        |
-| bloom_sample_mode                | Base-table sampling mode: 'prepared' or 'instant'                                                     | VARCHAR    | GLOBAL | []      | prepared    |
-| bloom_sample_rate                | Chunk-sampling fraction for estimating cardinalities of already-materialized intermediate data        | DOUBLE     | GLOBAL | []      | 0.01        |
-| bloom_sample_seed                | Reproducible base-table sample seed                                                                   | UBIGINT    | GLOBAL | []      | 2           |
-| bloom_sample_size                | Target rows for prepared, block, and Parquet sampling                                                 | UBIGINT    | GLOBAL | []      | 10000       |
-| enable_bloom                     | Enable the Bloom optimizer                                                                            | BOOLEAN    | GLOBAL | []      | true        |
-| temp_directory                   | Set the directory to which temporary files are written.                                               | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|               name               |                                                    description                                                     | input_type | scope  | aliases |    typed_value     |
+|----------------------------------|--------------------------------------------------------------------------------------------------------------------|------------|--------|---------|--------------------|
+| bloom_activate_small_tables      | Initially activate connected base scans with at most 2048 rows and at most half the geometric mean base scan size  | BOOLEAN    | GLOBAL | []      | true               |
+| bloom_alternative_key_hash_join  | Rewrite alternative equality keys as a hash join                                                                   | BOOLEAN    | GLOBAL | []      | true               |
+| bloom_cte_lifting                | Eagerly materialize eligible CTEs so their results can send filters                                                | BOOLEAN    | GLOBAL | []      | false              |
+| bloom_excitation_mode            | Repeated-transfer information criterion: 'table_size' or exact 'join_key_ndv' equality domains                     | VARCHAR    | GLOBAL | []      | table_size         |
+| bloom_excitation_threshold       | Re-excite below this fraction of the preceding cardinality                                                         | DOUBLE     | GLOBAL | []      | 0.9                |
+| bloom_filter_cost_rows_per_ms    | Schedule by (filter milliseconds + 2 * output rows / coefficient) * output rows; zero selects by output rows alone | DOUBLE     | GLOBAL | []      | 33333.333333333336 |
+| bloom_filter_profiling           | Profile pending predicates and transfer filters on a common cached sample                                          | BOOLEAN    | GLOBAL | []      | false              |
+| bloom_in_memory_sample_size      | Maximum uniformly sampled rows per in-memory CDC                                                                   | UBIGINT    | GLOBAL | []      | 4096               |
+| bloom_instant_access_points      | Stratified access points used by native instant sampling                                                           | UBIGINT    | GLOBAL | []      | 256                |
+| bloom_instant_parquet_row_groups | Stratified Parquet row groups sampled per table                                                                    | UBIGINT    | GLOBAL | []      | 8                  |
+| bloom_instant_rows_per_access    | Contiguous rows decoded at each native instant sampling access point                                               | UBIGINT    | GLOBAL | []      | 32                 |
+| bloom_instant_snapshot           | Use the active transaction snapshot for native instant samples instead of direct base-storage reads                | BOOLEAN    | GLOBAL | []      | false              |
+| bloom_late_materialize           | Defer eligible VARCHAR payloads during predicate transfer                                                          | BOOLEAN    | GLOBAL | []      | true               |
+| bloom_late_min_byte_ratio        | Threshold for selectivity-adjusted deferred bytes per retained byte in the width-based late materialization rule   | DOUBLE     | GLOBAL | []      | 2.0                |
+| bloom_log_transfer_steps         | Log the transfer plan to stderr for debugging                                                                      | BOOLEAN    | GLOBAL | []      | false              |
+| bloom_protect_topn_scan          | Keep ranked table scans available to TopN during execution                                                         | BOOLEAN    | GLOBAL | []      | true               |
+| bloom_sample_cache_dir           | Prepared-sample cache directory ('auto' stores it beside the database)                                             | VARCHAR    | GLOBAL | []      | auto               |
+| bloom_sample_memory_cache        | Cache prepared samples in the process object cache to skip disk reloads across queries (advanced)                  | BOOLEAN    | GLOBAL | []      | true               |
+| bloom_sample_mode                | Base-table sampling mode: 'prepared' or 'instant'                                                                  | VARCHAR    | GLOBAL | []      | instant            |
+| bloom_sample_seed                | Reproducible sampling seed                                                                                         | UBIGINT    | GLOBAL | []      | 2                  |
+| bloom_sample_size                | Target rows for prepared and Parquet sampling                                                                      | UBIGINT    | GLOBAL | []      | 10000              |
+| enable_bloom                     | Enable the Bloom optimizer                                                                                         | BOOLEAN    | GLOBAL | []      | true               |
+| temp_directory                   | Set the directory to which temporary files are written.                                                            | VARCHAR    | GLOBAL | []      | post.db.tmp        |
 
 
