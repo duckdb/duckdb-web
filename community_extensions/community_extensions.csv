@@ -97,6 +97,7 @@ duck_hunt,teaguesterling/duck_hunt,72149b4fdabdfbf4bb231c81123832c428cc93a3,"Par
 duck_lineage,ilum-cloud/duck_lineage,c9d7d0c541074238997156322a464ad6e70d43b7,"DuckLineage automatically captures data lineage from every DuckDB query and emits OpenLineage events."
 duck_lk,nrminor/duck-lk,5c89b0a15c8294849bb3f7cbec82bf7c54a8495a,"Query LabKey Server tables with automatic local Parquet caching"
 duck_pinyin,aiyou178/duck_pinyin,8566c37a57d30c21841e296368a7f532780a9e65,"Chinese pinyin conversion, polyphonic phrase disambiguation, and ordered pinyin matching"
+duck_schema,dentiny/duckdb_schema_management,19f7367b59c03945600803868ac9b4ff83bf22ce,"Per-table schema evolution management with versioned roll-forward, rollback, and replay SQL"
 duck_tails,teaguesterling/duck_tails,2b20b7d21c864817538e347e82f70fed76598f4d,"Smart Development Intelligence for DuckDB - Git-aware data analysis capabilities that allow querying git history, accessing files at any revision, and performing version-aware data analysis with SQL."
 duckboost,JavOrraca/duckboost,0ef5c3ef8fd058b4e56f518ad12ced3c2437a2e3,"SQL-native histogram GBDT in DuckDB with vendor dump import and plain-SQL export"
 duckbridge,singhpratech/duckbridge-extension,5333079b7525f0d488ebcc36c16c27030df88950,"Bridge between SQL Server and DuckDB - import a SQL Server database, run T-SQL on DuckDB through a built-in translator, export back as a live load, a restorable .bak, PostgreSQL or Parquet"
