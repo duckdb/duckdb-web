@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: petgraph_ext
   description: Graph algorithms for DuckDB — PageRank, shortest path, SCC, MST, and more via petgraph
-  version: 0.5.0
+  version: 0.6.0
   language: Rust
   build: cargo
   license: MIT
@@ -19,8 +19,8 @@ extension:
 
 repo:
   github: alitrack/duckdb_petgraph
-  ref: 75aadaf3fc97f55f41baf46fb045c0a5160c3650
-  ref_next: 75aadaf3fc97f55f41baf46fb045c0a5160c3650
+  ref: f732cb5b56cf9c4a5cd293c060959c11206341d2
+  ref_next: f732cb5b56cf9c4a5cd293c060959c11206341d2
 
 docs:
   hello_world: |
@@ -76,8 +76,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 1221
-extension_download_count_pretty: 1.2k
+extension_download_count: 1398
+extension_download_count_pretty: 1.4k
 image: '/images/community_extensions/social_preview/preview_community_extension_petgraph_ext.png'
 layout: community_extension_doc
 ---
@@ -123,6 +123,7 @@ LOAD {{ page.extension.name }};
 | petgraph_build_graph            | table         | NULL        | NULL    |          |
 | petgraph_build_graph_list       | table         | NULL        | NULL    |          |
 | petgraph_closeness_centrality   | table         | NULL        | NULL    |          |
+| petgraph_clustering             | table         | NULL        | NULL    |          |
 | petgraph_connected_components   | table         | NULL        | NULL    |          |
 | petgraph_drop_graph             | table         | NULL        | NULL    |          |
 | petgraph_edges                  | table         | NULL        | NULL    |          |
@@ -136,6 +137,7 @@ LOAD {{ page.extension.name }};
 | petgraph_scc                    | table         | NULL        | NULL    |          |
 | petgraph_shortest_path          | table         | NULL        | NULL    |          |
 | petgraph_toposort               | table         | NULL        | NULL    |          |
+| petgraph_triangles              | table         | NULL        | NULL    |          |
 
 ### Overloaded Functions
 

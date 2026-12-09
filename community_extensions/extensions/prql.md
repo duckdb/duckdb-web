@@ -53,8 +53,8 @@ docs:
 
 extension_star_count: 334
 extension_star_count_pretty: 334
-extension_download_count: 2450
-extension_download_count_pretty: 2.5k
+extension_download_count: 2354
+extension_download_count_pretty: 2.4k
 image: '/images/community_extensions/social_preview/preview_community_extension_prql.png'
 layout: community_extension_doc
 ---

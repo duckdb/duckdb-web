@@ -137,8 +137,8 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 632
-extension_download_count_pretty: 632
+extension_download_count: 704
+extension_download_count_pretty: 704
 image: '/images/community_extensions/social_preview/preview_community_extension_odata.png'
 layout: community_extension_doc
 ---
