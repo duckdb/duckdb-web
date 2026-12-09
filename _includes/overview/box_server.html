@@ -1,0 +1,62 @@
+<section class="run-section" id="server">
+	<div class="wrap">
+		<div class="run-section-text">
+			<span class="run-section-number">02</span>
+			<h2>Server</h2>
+			<p>With the <a href="{% link quack/index.html %}">Quack remote protocol</a>, DuckDB runs as a server. Both the client and the server are DuckDB instances.</p>
+			<p>Quack unlocks multiple writers for DuckDB.</p>
+			<div class="run-section-links">
+				<a href="{% post_url 2026-05-12-quack-remote-protocol %}">Blog post<svg class="icon"><use href="#arrow-right"></use></svg></a>
+			</div>
+		</div>
+		<div class="diagram is-animated is-cycle-medium" role="img" aria-label="Two DuckDB clients send SQL statements over the Quack protocol to a DuckDB server, which reads from and writes to the database my_database.duckdb with tables, views, ACID transactions, primary keys, and indexes.">
+			<div class="diagram-stack run-w-550" aria-hidden="true">
+				<div class="diagram-row run-columns">
+					<div class="diagram-stack">
+						<div class="diagram-container">
+							<div class="diagram-header"><svg class="icon"><use href="#duckdb"></use></svg><span class="diagram-title">DuckDB client</span></div>
+<pre class="diagram-code run-full">INSERT INTO orders
+VALUES (3, 'tool', 29.99);</pre>
+						</div>
+						<div class="diagram-edge is-vertical">
+							<span class="diagram-edge-label">quack:</span>
+							<i class="diagram-dot" style="--flow-delay: 0.2s"></i>
+						</div>
+					</div>
+					<div class="diagram-stack">
+						<div class="diagram-container">
+							<div class="diagram-header"><svg class="icon"><use href="#duckdb"></use></svg><span class="diagram-title">DuckDB client</span></div>
+<pre class="diagram-code run-full">UPDATE orders
+SET total = 45.00
+WHERE id = 1;</pre>
+						</div>
+						<div class="diagram-edge is-vertical">
+							<span class="diagram-edge-label">quack:</span>
+							<i class="diagram-dot" style="--flow-delay: 0.6s"></i>
+						</div>
+					</div>
+				</div>
+				<div class="diagram-container run-full">
+					<div class="diagram-content is-pulse" style="--flow-delay: 1s">
+						<div class="diagram-node is-highlight run-center is-pulse" style="--flow-delay: 0.6s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg><span class="diagram-title">DuckDB</span><span class="diagram-caption">server</span></div>
+					</div>
+				</div>
+				<div class="diagram-edge is-vertical">
+					<span class="diagram-edge-label">read/write</span>
+					<i class="diagram-dot" style="--flow-delay: 1.4s"></i>
+					<i class="diagram-dot is-up" style="--flow-delay: 2.4s"></i>
+				</div>
+				<div class="diagram-container is-dashed run-full">
+					<div class="diagram-header"><svg class="icon"><use href="#file-02"></use></svg><span class="diagram-title">my_database.duckdb</span></div>
+					<div class="diagram-items">
+						<span class="diagram-node">TABLES</span>
+						<span class="diagram-node">VIEWS</span>
+						<span class="diagram-node">TRANSACTIONS</span>
+						<span class="diagram-node">KEYS</span>
+						<span class="diagram-node">INDEXES</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

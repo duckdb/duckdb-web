@@ -34,10 +34,10 @@ docs:
     - Provides cache access insight to duckdb external file cache
     - Allows registering ANY duckdb compatible filesystems (i.e., azure filesystem)
 
-extension_star_count: 18
-extension_star_count_pretty: 18
-extension_download_count: 6283
-extension_download_count_pretty: 6.3k
+extension_star_count: 19
+extension_star_count_pretty: 19
+extension_download_count: 954
+extension_download_count_pretty: 954
 image: '/images/community_extensions/social_preview/preview_community_extension_observefs.png'
 layout: community_extension_doc
 ---

@@ -81,10 +81,10 @@ docs:
     Full documentation, including the storage format and the pruning
     conditions: https://github.com/Flamefork/duckdb-jsono#readme
 
-extension_star_count: 2
-extension_star_count_pretty: 2
-extension_download_count: 705
-extension_download_count_pretty: 705
+extension_star_count: 3
+extension_star_count_pretty: 3
+extension_download_count: 610
+extension_download_count_pretty: 610
 image: '/images/community_extensions/social_preview/preview_community_extension_jsono.png'
 layout: community_extension_doc
 ---

@@ -31,10 +31,10 @@ docs:
 redirect_from:
   - /docs/extensions/substrait
 
-extension_star_count: 71
-extension_star_count_pretty: 71
-extension_download_count: 910
-extension_download_count_pretty: 910
+extension_star_count: 72
+extension_star_count_pretty: 72
+extension_download_count: 735
+extension_download_count_pretty: 735
 image: '/images/community_extensions/social_preview/preview_community_extension_substrait.png'
 layout: community_extension_doc
 ---

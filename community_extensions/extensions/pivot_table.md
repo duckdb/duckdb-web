@@ -8,27 +8,30 @@ excerpt: |
 extension:
   name: pivot_table
   description: Provides a spreadsheet-style pivot_table function
-  version: 0.0.3
-  language: C++
+  version: 0.1.0
+  language: SQL & C++
   build: cmake
   license: MIT
+  requires_toolchains: "python3"
   maintainers:
     - Alex-Monahan
 
 repo:
   github: Alex-Monahan/pivot_table
-  ref: 9852c3ad9af74f4aeb61f7140bd6220fd08fa0c5
+  ref: b6b168a4b0f58ecf63c77af8debdbb534980ae5b
 
 docs:
   hello_world: |
     FROM pivot_table(['duckdb_databases'], [], ['database_name'], [], []);
   extended_description: |
-    This extension, pivot_table, allow you to pivot your data using a spreadsheet-like pivot API. It is also similar to the Pandas pivot_table function. It does this solely through SQL macros - there are no C++ functions as a part of this extension.
+    This extension, pivot_table, allows you to pivot your data using a spreadsheet-like pivot API. It is also similar to the Pandas pivot_table function. It does this solely through SQL macros, which are registered through the DuckDB C extension API.
+
+    It supports row and column subtotals and grand totals (aggregated from the raw data, so averages and distinct counts are correct at every level), sorting by row fields or calculated columns, and filters. When pivoting columns outward, first compute the values to pivot out with `SET VARIABLE pivot_table_column_values = pivot_table_column_values(['my_table'], ['my_column'], []);`. See the README for details and examples.
 
 extension_star_count: 23
 extension_star_count_pretty: 23
-extension_download_count: 793
-extension_download_count_pretty: 793
+extension_download_count: 826
+extension_download_count_pretty: 826
 image: '/images/community_extensions/social_preview/preview_community_extension_pivot_table.png'
 layout: community_extension_doc
 ---
@@ -40,13 +43,13 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ❌ | ❌ |
-| Windows AMD64 | ✅ | ✅ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
-| WebAssembly | ✅ | ✅ | ❌ | ❌ |
+| WebAssembly | ✅ | ✅ | ❌ | ✅ |
 
 ### Installing and Loading
 ```sql
@@ -70,7 +73,6 @@ LOAD {{ page.extension.name }};
 
 |        function_name        | function_type | description | comment | examples |
 |-----------------------------|---------------|-------------|---------|----------|
-| build_my_enum               | table_macro   | NULL        | NULL    |          |
 | columns_values_axis_columns | macro         | NULL        | NULL    |          |
 | columns_values_axis_rows    | macro         | NULL        | NULL    |          |
 | dq                          | macro         | NULL        | NULL    |          |
@@ -80,14 +82,22 @@ LOAD {{ page.extension.name }};
 | nq                          | macro         | NULL        | NULL    |          |
 | nq_concat                   | macro         | NULL        | NULL    |          |
 | nq_list                     | macro         | NULL        | NULL    |          |
-| pivot_table                 | scalar        | NULL        | NULL    |          |
+| pivot_column_names          | macro         | NULL        | NULL    |          |
+| pivot_column_value_sql      | macro         | NULL        | NULL    |          |
+| pivot_source_sql            | macro         | NULL        | NULL    |          |
 | pivot_table                 | table_macro   | NULL        | NULL    |          |
+| pivot_table_column_values   | macro         | NULL        | NULL    |          |
 | pivot_table_show_sql        | table_macro   | NULL        | NULL    |          |
-| replace_zzz                 | macro         | NULL        | NULL    |          |
+| pivot_table_sql             | macro         | NULL        | NULL    |          |
+| resolve_column_values       | macro         | NULL        | NULL    |          |
+| row_label_columns           | macro         | NULL        | NULL    |          |
+| row_label_sql               | macro         | NULL        | NULL    |          |
+| row_labels_select           | macro         | NULL        | NULL    |          |
+| sort_pivot_sql              | macro         | NULL        | NULL    |          |
 | sq                          | macro         | NULL        | NULL    |          |
 | sq_concat                   | macro         | NULL        | NULL    |          |
 | sq_list                     | macro         | NULL        | NULL    |          |
-| totals_list                 | macro         | NULL        | NULL    |          |
+| total_levels                | macro         | NULL        | NULL    |          |
 
 ### Overloaded Functions
 
@@ -99,12 +109,16 @@ This extension does not add any function overloads.
 
 <div class="extension_types_table"></div>
 
-This extension does not add any types.
+| type_name | type_size | logical_type | type_category | internal |
+|-----------|----------:|--------------|---------------|----------|
+| VARCHAR   | 16        | VARCHAR      | STRING        | true     |
 
 ### Added Settings
 
 <div class="extension_settings_table"></div>
 
-This extension does not add any settings.
+|      name      |                       description                       | input_type | scope  | aliases | typed_value |
+|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
+| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

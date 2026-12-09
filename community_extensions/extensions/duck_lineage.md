@@ -8,11 +8,12 @@ excerpt: |
 extension:
   name: duck_lineage
   description: DuckLineage automatically captures data lineage from every DuckDB query and emits OpenLineage events.
-  version: 0.4.0
+  version: 0.4.1
   language: C++
   build: cmake
   license: MIT
   excluded_platforms: "wasm_mvp;wasm_eh;wasm_threads;windows_amd64_mingw"
+  opt_in_platforms: "osx_amd64"
   vcpkg_commit: "84bab45d415d22042bd0b9081aea57f362da3f35"
   maintainers:
     - ilum-cloud
@@ -20,7 +21,7 @@ extension:
 
 repo:
   github: ilum-cloud/duck_lineage
-  ref: 471136ef5109b364d1c4d3638263960abe26d801
+  ref: c9d7d0c541074238997156322a464ad6e70d43b7
   variegata: d5ec5f21c72b755b3b0e3d6a7bfb634325d9c9b6
   andium: 98045876ee9f77b31dca907a5d481691661962af
 
@@ -106,10 +107,10 @@ docs:
     - duck_lineage_ssl_verify: verify the backend's TLS certificate (default: true)
     - duck_lineage_proxy: proxy for OpenLineage requests (default: honors the proxy environment variables)
 
-extension_star_count: 82
-extension_star_count_pretty: 82
-extension_download_count: 2240
-extension_download_count_pretty: 2.2k
+extension_star_count: 83
+extension_star_count_pretty: 83
+extension_download_count: 1709
+extension_download_count_pretty: 1.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_duck_lineage.png'
 layout: community_extension_doc
 ---
@@ -121,11 +122,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ✅ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ✅ | ❌ |
-| macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ✅ | ❌ |
-| Windows AMD64 | ✅ | ✅ | ✅ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ✅ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ✅ | ✅ |
+| macOS AMD64 | ✅ | ✅ | ❌ | ✅ |
+| macOS ARM64 | ✅ | ✅ | ✅ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ✅ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 

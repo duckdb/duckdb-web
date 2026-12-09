@@ -8,17 +8,18 @@ excerpt: |
 extension:
   name: osmium
   description: Read OpenStreetMap data from OSM XML and PBF files
-  version: 0.5.2
+  version: 0.6.0
   language: C++
   build: cmake
   license: MIT
   maintainers:
     - jake-low
   opt_in_platforms: "linux_amd64_musl;linux_arm64_musl"
+  excluded_platforms: "windows_amd64_mingw"
 
 repo:
   github: jake-low/duckdb-osmium
-  ref: 0319fa36979af646da8bda871759165f469f8f73
+  ref: f2a5d07777e102565e7c3e5e24b1f2c6085a6063
 
 docs:
   hello_world: |
@@ -34,8 +35,8 @@ docs:
 
 extension_star_count: 29
 extension_star_count_pretty: 29
-extension_download_count: 1037
-extension_download_count_pretty: 1.0k
+extension_download_count: 996
+extension_download_count_pretty: 996
 image: '/images/community_extensions/social_preview/preview_community_extension_osmium.png'
 layout: community_extension_doc
 ---
@@ -47,13 +48,13 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ❌ | ❌ |
-| Windows AMD64 | ✅ | ✅ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
-| WebAssembly | ✅ | ✅ | ❌ | ❌ |
+| WebAssembly | ✅ | ✅ | ❌ | ✅ |
 
 ### Installing and Loading
 ```sql
@@ -95,9 +96,10 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|       name        |                                          description                                           | input_type | scope  | aliases |
-|-------------------|------------------------------------------------------------------------------------------------|------------|--------|---------|
-| osmium_index_path | File path for file-backed index types (e.g. dense_file_array)                                  | VARCHAR    | GLOBAL | []      |
-| osmium_index_type | Node location index type (flex_mem, dense_file_array, dense_mem_array, sparse_mem_array, etc.) | VARCHAR    | GLOBAL | []      |
+|       name        |                                          description                                           | input_type | scope  | aliases | typed_value |
+|-------------------|------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| osmium_index_path | File path for file-backed index types (e.g. dense_file_array)                                  | VARCHAR    | GLOBAL | []      |             |
+| osmium_index_type | Node location index type (flex_mem, dense_file_array, dense_mem_array, sparse_mem_array, etc.) | VARCHAR    | GLOBAL | []      | flex_mem    |
+| temp_directory    | Set the directory to which temporary files are written.                                        | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

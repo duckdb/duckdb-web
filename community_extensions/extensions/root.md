@@ -280,8 +280,8 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 691
-extension_download_count_pretty: 691
+extension_download_count: 613
+extension_download_count_pretty: 613
 image: '/images/community_extensions/social_preview/preview_community_extension_root.png'
 layout: community_extension_doc
 ---

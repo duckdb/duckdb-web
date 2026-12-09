@@ -32,7 +32,8 @@ maintained_duckdb_java_version: "1.5.6.0"
 maintained_duckdb_node_neo_version: "1.5.6"
 maintained_duckdb_odbc_short_version: "1.5.6"
 maintained_duckdb_odbc_version: "1.5.6.0"
-maintained_duckdb_php_version: "2.0.1"
+maintained_duckdb_php_pdo_version: "2.0.1"
+maintained_duckdb_php_quack_version: "2.0.1"
 maintained_duckdb_r_version: "1.5.6"
 maintained_duckdb_rust_crate_version: "1.10506.1"
 maintained_duckdb_rust_version: "1.5.6"
@@ -53,7 +54,7 @@ latest_duckdb_odbc_dev_version: "2.0.1-alpha54043"
 latest_duckdb_go_version: "2.0.1"
 latest_duckdb_go_tag: "v2.20001.0"
 latest_duckdb_node_neo_version: "2.0.1"
-latest_duckdb_rust_crate_version: "1.20000.0"
+latest_duckdb_rust_crate_version: "1.20001.0"
 latest_duckdb_rust_version: "2.0.1"
 latest_duckdb_wasm_version: "2.0.1"
 latest_duckdb_wasm_tag: ""
@@ -133,7 +134,7 @@ repository: "duckdb/duckdb-web"
 #   - vendor/gems/
 #   - vendor/ruby/
 
-star_count: '43.3k'
+star_count: '43.9k'
 
 toc:
   min_level: 1

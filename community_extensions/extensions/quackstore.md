@@ -25,10 +25,10 @@ repo:
 docs:
   extended_description: |
     See [README.md](https://github.com/coginiti-dev/QuackStore)
-extension_star_count: 118
-extension_star_count_pretty: 118
-extension_download_count: 810
-extension_download_count_pretty: 810
+extension_star_count: 119
+extension_star_count_pretty: 119
+extension_download_count: 737
+extension_download_count_pretty: 737
 image: '/images/community_extensions/social_preview/preview_community_extension_quackstore.png'
 layout: community_extension_doc
 ---

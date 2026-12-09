@@ -96,10 +96,10 @@ docs:
     Storage — a different product with a different API. For `az://`/`abfss://`
     containers use the `azure` extension.
 
-extension_star_count: 4
-extension_star_count_pretty: 4
-extension_download_count: 700
-extension_download_count_pretty: 700
+extension_star_count: 5
+extension_star_count_pretty: 5
+extension_download_count: 718
+extension_download_count_pretty: 718
 image: '/images/community_extensions/social_preview/preview_community_extension_sharepoint.png'
 layout: community_extension_doc
 ---

@@ -26,8 +26,8 @@ repo:
 
 extension_star_count: 32
 extension_star_count_pretty: 32
-extension_download_count: 102926
-extension_download_count_pretty: 102.9k
+extension_download_count: 44675
+extension_download_count_pretty: 44.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_stochastic.png'
 layout: community_extension_doc
 ---

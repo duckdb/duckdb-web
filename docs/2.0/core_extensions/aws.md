@@ -2,6 +2,8 @@
 github_repository: https://github.com/duckdb/duckdb-aws
 layout: docu
 redirect_from:
+- /docs/2.0/aws_extensions/aws
+- /docs/2.0/core_extensions/aws/aws
 - /docs/extensions/aws
 - /docs/stable/extensions/aws
 - /docs/stable/core_extensions/aws
@@ -10,6 +12,10 @@ redirect_from:
 - /docs/preview/core_extensions/aws
 title: AWS Extension
 ---
+
+> Tip New to DuckDB on AWS? The [Getting Started with DuckDB on AWS guide]({% link docs/2.0/guides/network_cloud_storage/aws_getting_started.md %}) walks through reading and writing S3, authentication, AWS Glue, Athena, and Redshift.
+
+> Tip Additional extensions are available for [Amazon Athena](https://aws.amazon.com/athena/) and [Amazon Redshift](https://aws.amazon.com/redshift/). These are third-party extensions developed by AWS. See the [AWS Service Extensions page]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}) for details.
 
 The `aws` extension adds functionality, e.g., authentication, on top of the `httpfs` extension's [S3 capabilities]({% link docs/2.0/core_extensions/httpfs/overview.md %}#s3-api), using the AWS SDK.
 

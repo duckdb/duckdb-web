@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duckgl
   description: DuckDB geospatial visualization with deck.gl and MapLibre
-  version: 0.2.0
+  version: 0.3.0
   language: C++
   build: cmake
   license: MIT
@@ -17,7 +17,7 @@ extension:
 
 repo:
   github: nkwork9999/duckgl
-  ref: 3802d97a9e49276ff45a244bd60c2b923f165050
+  ref: 744ce08da6f84e57a5ed028f493d534b79aaf7e8
 
 docs:
   hello_world: |
@@ -60,10 +60,13 @@ docs:
 
     [English project documentation](https://nkwork9999.github.io/duckgl/).
 
+    Version 0.3.0 adds 20 SQL functions for map coordinates, tiles and tracks.
+    [SQL reference and examples](https://github.com/nkwork9999/duckgl/blob/744ce08da6f84e57a5ed028f493d534b79aaf7e8/docs/map_analysis.md).
+
 extension_star_count: 13
 extension_star_count_pretty: 13
-extension_download_count: 908
-extension_download_count_pretty: 908
+extension_download_count: 825
+extension_download_count_pretty: 825
 image: '/images/community_extensions/social_preview/preview_community_extension_duckgl.png'
 layout: community_extension_doc
 ---
@@ -103,10 +106,32 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-| function_name | function_type | description | comment | examples |
-|---------------|---------------|-------------|---------|----------|
-| duckgl_start  | scalar        | NULL        | NULL    |          |
-| duckgl_stop   | scalar        | NULL        | NULL    |          |
+|      function_name      | function_type |                                                                              description                                                                               | comment |               examples                |
+|-------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|---------------------------------------|
+| duckgl_bounds_center    | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_bounds_contains  | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_bounds_geojson   | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_bounds_intersect | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_destination      | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_distance_km      | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_initial_bearing  | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_longitude_delta  | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_meters_per_pixel | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_midpoint         | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_quadkey_tile     | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_radius_bounds    | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_start            | scalar        | Start the DuckGL map server on the given host and port.                                                                                                                | NULL    | [duckgl_start('127.0.0.1', 8080)]     |
+| duckgl_start_layer      | scalar        | Serve a GeoJSON snapshot of a committed main-schema view on loopback and return the port. Use port 0 for an available port and a WGS84 geometry column named geometry. | NULL    | [duckgl_start_layer(0, 'city_layer')] |
+| duckgl_stop             | scalar        | Stop the DuckGL map server and return its status.                                                                                                                      | NULL    | [duckgl_stop()]                       |
+| duckgl_stop_layer       | scalar        | Stop this connection's GeoJSON layer server and return true if it was running.                                                                                         | NULL    | [duckgl_stop_layer()]                 |
+| duckgl_tile_ancestor    | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_tile_at          | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_tile_bounds      | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_tile_children    | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_tile_neighbors   | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_tile_quadkey     | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_track_length_km  | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
+| duckgl_wrap_longitude   | macro         | NULL                                                                                                                                                                   | NULL    |                                       |
 
 ### Overloaded Functions
 

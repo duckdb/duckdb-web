@@ -2,13 +2,12 @@
 github_repository: https://github.com/duckdb/duckdb-aws-glue
 layout: docu
 redirect_from:
+- /docs/2.0/aws_extensions/glue
 - /docs/current/core_extensions/glue
 - /docs/preview/core_extensions/glue
 - /docs/stable/core_extensions/glue
 title: AWS Glue Extension
 ---
-
-> Warning The `glue` extension is experimental. Its features, settings, and behavior may change in future releases. Use its DDL and DML statements in production at your own risk: there is no guarantee that all incompatibilities between DuckDB and other engines (e.g., Trino and Spark) writing to Hive tables in Glue have been discovered.
 
 The `glue` extension attaches an [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html) as a DuckDB database. You can list, read, create, and insert into its Hive tables (Glue's native tables) stored as Parquet, CSV, JSON, or Avro files on S3. The extension also supports Hive-style partition management and Glue views.
 

@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duckfn_palette
   description: SQL functions wrapping the Rust palette, csscolorparser and colorous color crates — 44 color spaces, conversion, blending, contrast, CSS, CAM16
-  version: 0.1.0
+  version: 0.1.1
   language: Rust
   build: cargo
   license: MIT
@@ -18,7 +18,7 @@ extension:
 
 repo:
   github: shijianjs/duckfn-palette
-  ref: 450f447f24365a353ad0835816d3b6c95d96be80
+  ref: 9170838d99a4d3e75efe8d77efe7af2fc4c879cf
 
 docs:
   hello_world: |
@@ -76,8 +76,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 610
-extension_download_count_pretty: 610
+extension_download_count: 633
+extension_download_count_pretty: 633
 image: '/images/community_extensions/social_preview/preview_community_extension_duckfn_palette.png'
 layout: community_extension_doc
 ---

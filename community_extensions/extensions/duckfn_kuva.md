@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duckfn_kuva
   description: Statistical plotting in SQL - a thin wrapper around the Rust library kuva, with the statistical semantics of seaborn and ggplot2 but no Python or R environment, on every platform DuckDB runs (console, JVM, Python, Node, browser)
-  version: 0.3.0
+  version: 0.3.1
   language: Rust
   build: cargo
   license: MIT
@@ -18,8 +18,8 @@ extension:
 
 repo:
   github: shijianjs/duckfn-kuva
-  ref: 5fd677c70d5572f61eab5d44ce9a157708d15486
-  ref_next: 5fd677c70d5572f61eab5d44ce9a157708d15486
+  ref: f5414462711a64f414bca0b27c9ad56aafc9a013
+  ref_next: f5414462711a64f414bca0b27c9ad56aafc9a013
 
 docs:
   hello_world: |
@@ -111,8 +111,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 701
-extension_download_count_pretty: 701
+extension_download_count: 704
+extension_download_count_pretty: 704
 image: '/images/community_extensions/social_preview/preview_community_extension_duckfn_kuva.png'
 layout: community_extension_doc
 ---
@@ -124,13 +124,13 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ❌ | ✅ | ✅ | ❌ |
-| Linux ARM64 | ❌ | ✅ | ✅ | ❌ |
+| Linux AMD64 | ❌ | ✅ | ✅ | ✅ |
+| Linux ARM64 | ❌ | ✅ | ✅ | ✅ |
 | macOS AMD64 | ❌ | ✅ | ✅ | ❌ |
-| macOS ARM64 | ❌ | ✅ | ✅ | ❌ |
-| Windows AMD64 | ❌ | ✅ | ✅ | ❌ |
+| macOS ARM64 | ❌ | ✅ | ✅ | ✅ |
+| Windows AMD64 | ❌ | ✅ | ✅ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
-| WebAssembly | ❌ | ✅ | ✅ | ❌ |
+| WebAssembly | ❌ | ✅ | ✅ | ✅ |
 
 ### Installing and Loading
 ```sql

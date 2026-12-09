@@ -65,7 +65,9 @@ Helpers.ready(function(){
 	function onModeClick() {
 		var isDark = this.getAttribute('data-mode') === 'dark';
 		document.documentElement.classList.toggle('darkmode', isDark);
-		this.setAttribute('data-mode', isDark ? 'light' : 'dark');
+		modeButtons.forEach(function (button) {
+			button.setAttribute('data-mode', isDark ? 'light' : 'dark');
+		});
 		localStorage.setItem('mode', isDark ? 'dark' : 'light');
 		if (isDark) {
 			document.documentElement.style.backgroundColor = '#0d0d0d';
@@ -437,15 +439,18 @@ Helpers.ready(function(){
 	const hamburgers = document.querySelectorAll('.hamburger');
 	const landingMenus = Array.from(document.querySelectorAll('.landingmenu nav'));
 	const sideNavigations = document.querySelectorAll('.sidenavigation');
-	const banners = Array.from(document.querySelectorAll('.banner')).filter(function (banner) {
-		return !banner.classList.contains('docversion');
-	});
-	let bannersHiddenByMenu = [];
+	function syncMobileMenuTop() {
+		var headerline = document.querySelector('header .headerline');
+		if (headerline) document.documentElement.style.setProperty('--mobile-menu-top', headerline.getBoundingClientRect().bottom + 'px');
+	}
 
 	if (hamburgers.length > 0) {
+		window.addEventListener('resize', syncMobileMenuTop);
 		hamburgers.forEach(function (hamburger) {
 			hamburger.addEventListener('click', function () {
 				this.classList.toggle('is-active');
+				this.setAttribute('aria-expanded', this.classList.contains('is-active'));
+				if (this.classList.contains('is-active')) syncMobileMenuTop();
 
 				if (landingMenus.length > 0) { // Menu 1: Landingmenu
 					landingMenus.forEach(function (nav) { nav.classList.toggle('slidein'); });
@@ -455,41 +460,6 @@ Helpers.ready(function(){
 				if (sideNavigations.length > 0) { // Menu 2: Sidenavigation
 					sideNavigations.forEach(function (nav) { nav.classList.toggle('slidein'); });
 					document.querySelectorAll('body.documentation main .wrap').forEach(function (wrap) { wrap.classList.toggle('inactive'); });
-				}
-
-				// Banner hide/show mobile menu, restoring only banners the menu hid
-				if (this.classList.contains('is-active')) {
-					bannersHiddenByMenu = banners.filter(Helpers.isVisible);
-					bannersHiddenByMenu.forEach(function (banner) {
-						Helpers.slideUp(banner, 250);
-					});
-				} else {
-					bannersHiddenByMenu.forEach(function (banner) {
-						Helpers.slideDown(banner, 250);
-					});
-					bannersHiddenByMenu = [];
-				}
-			});
-		});
-
-		// Menu 1 Open Submenu
-		landingMenus.forEach(function (nav) {
-			nav.addEventListener('click', function (e) {
-				if (window.innerWidth > 900) return;
-				const item = e.target.closest('.hasSub');
-				if (!item || !nav.contains(item)) return;
-				e.preventDefault();
-				const submenu = item.nextElementSibling && item.nextElementSibling.classList.contains('submenuwrap') ? item.nextElementSibling : null;
-				if (item.classList.contains('open')) {
-					item.classList.remove('open');
-					if (submenu) Helpers.slideUp(submenu);
-				} else {
-					landingMenus.forEach(function (menu) {
-						menu.querySelectorAll('.hasSub').forEach(function (el) { el.classList.remove('open'); });
-						menu.querySelectorAll('.submenuwrap').forEach(function (el) { Helpers.slideUp(el); });
-					});
-					item.classList.add('open');
-					if (submenu) Helpers.slideDown(submenu);
 				}
 			});
 		});
@@ -891,7 +861,10 @@ linksWithIcon(['externallink', 'downloadlink', 'videolink', 'podcastlink']).forE
 			if (!allHamburgers.some(Helpers.isVisible)) return;
 			if (!allHamburgers.some(function (h) { return h.classList.contains('is-active'); })) return;
 			if (document.body.classList.contains('search')) {
-				allHamburgers.forEach(function (h) { h.classList.remove('is-active'); });
+				allHamburgers.forEach(function (h) {
+					h.classList.remove('is-active');
+					h.setAttribute('aria-expanded', 'false');
+				});
 				document.querySelectorAll('body.documentation main .wrap.inactive').forEach(function (el) { el.classList.remove('inactive'); });
 				document.querySelectorAll('.sidenavigation.slidein, nav.slidein').forEach(function (el) { el.classList.remove('slidein'); });
 			} else {
@@ -899,6 +872,13 @@ linksWithIcon(['externallink', 'downloadlink', 'videolink', 'podcastlink']).forE
 				document.querySelectorAll('body.documentation main .wrap').forEach(function (el) { el.classList.add('inactive'); });
 			}
 		});
+	});
+	window.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape' || document.body.classList.contains('search')) return;
+		var activeHamburger = Array.from(document.querySelectorAll('.hamburger.is-active')).find(Helpers.isVisible);
+		if (!activeHamburger) return;
+		activeHamburger.click();
+		activeHamburger.focus();
 	});
 	document.querySelectorAll('.hamburger').forEach(function (hamburger) {
 		hamburger.addEventListener('click', function () {

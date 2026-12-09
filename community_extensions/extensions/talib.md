@@ -104,10 +104,10 @@ docs:
     - [Function Reference](https://github.com/neuesql/atm_talib/blob/main/index.md)
     - [SQL Cookbook](https://github.com/neuesql/atm_talib/blob/main/cookbook.md)
 
-extension_star_count: 9
-extension_star_count_pretty: 9
-extension_download_count: 912
-extension_download_count_pretty: 912
+extension_star_count: 10
+extension_star_count_pretty: 10
+extension_download_count: 729
+extension_download_count_pretty: 729
 image: '/images/community_extensions/social_preview/preview_community_extension_talib.png'
 layout: community_extension_doc
 ---

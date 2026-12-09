@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: markdown
   description: Read, analyze, and write Markdown files with block-level document representation and inline element support
-  version: 1.10.0
+  version: 1.11.0
   language: C++
   build: cmake
   license: MIT
@@ -20,7 +20,7 @@ repo:
   # andium (DuckDB v1.4.5 track) intentionally left at its prior commit. As of
   # v1.9.9, ref is a DuckDB v2.0.0 tree; 1.10.0 keeps that submodule (d54cbbe3df).
   andium: c9e1a4d3b98a814c86295ecb2ed760be286242ba
-  ref: f0d469432cbf9f8128d8087969a18fb8aa26c391
+  ref: a015e3959ec28d5f6e81f6b3443b9b1bd05d6280
   # variegata pins the v1.5.6 track. scripts/build.py sends a v1.5.6 build here when
   # present and to `ref` otherwise, and unlike ref_next it has no skip branch -- so
   # once `ref` is 2.0-only a v1.5.6 build would fail rather than be skipped. Advance
@@ -51,7 +51,7 @@ repo:
   # lines: the DuckDB-main canary's matrix job was cancelled 18s in, after emitting
   # its matrices, so its four build legs never ran. DuckDB main is therefore not
   # exercised for 1.10.0, as it was not for 1.9.9.
-  ref_next: f0d469432cbf9f8128d8087969a18fb8aa26c391
+  ref_next: a015e3959ec28d5f6e81f6b3443b9b1bd05d6280
 docs:
   hello_world: |
     -- Load the extension
@@ -146,8 +146,8 @@ docs:
 
 extension_star_count: 34
 extension_star_count_pretty: 34
-extension_download_count: 1395
-extension_download_count_pretty: 1.4k
+extension_download_count: 2549
+extension_download_count_pretty: 2.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_markdown.png'
 layout: community_extension_doc
 ---

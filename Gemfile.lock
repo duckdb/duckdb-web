@@ -10,7 +10,7 @@ GIT
 
 GIT
   remote: https://github.com/duckdb/rouge.git
-  revision: a7fce8fd436fcb77b8215218f0cbaee815e1d8d3
+  revision: fe009b5d0182a90284b86f0853a5d4b6af3ad2e7
   branch: duckdb
   specs:
     rouge (3.3823.1)

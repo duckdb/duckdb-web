@@ -131,10 +131,10 @@ docs:
     This is an independent implementation of the Apache Ossie file format. It is not affiliated
     with, endorsed by, or an official product of the Apache Software Foundation.
 
-extension_star_count: 11
-extension_star_count_pretty: 11
-extension_download_count: 941
-extension_download_count_pretty: 941
+extension_star_count: 12
+extension_star_count_pretty: 12
+extension_download_count: 877
+extension_download_count_pretty: 877
 image: '/images/community_extensions/social_preview/preview_community_extension_ossie.png'
 layout: community_extension_doc
 ---

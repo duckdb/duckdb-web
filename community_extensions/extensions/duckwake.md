@@ -44,10 +44,10 @@ docs:
     as the `duckwaked` server and the `duckwake` CLI. It needs a DuckLake catalog in PostgreSQL and Kafka
     (JSON messages). Documentation: https://duckwake.github.io
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 577
-extension_download_count_pretty: 577
+extension_star_count: 2
+extension_star_count_pretty: 2
+extension_download_count: 584
+extension_download_count_pretty: 584
 image: '/images/community_extensions/social_preview/preview_community_extension_duckwake.png'
 layout: community_extension_doc
 ---

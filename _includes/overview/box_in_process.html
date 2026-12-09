@@ -1,0 +1,34 @@
+<section class="run-section" id="in-process">
+	<div class="wrap">
+		<div class="run-section-text">
+			<span class="run-section-number">01</span>
+			<h2>In-process database</h2>
+			<p>DuckDB is a full-fledged SQL database that runs as a library inside your application – the CLI, Python, Java, and many more.</p>
+			<p>Besides its own database file, DuckDB reads and writes CSV, Parquet, JSON, and other file formats.</p>
+			<div class="run-section-links">
+				<a href="{% post_url 2021-05-14-sql-on-pandas %}">Blog post<svg class="icon"><use href="#arrow-right"></use></svg></a>
+			</div>
+		</div>
+		<div class="diagram is-animated is-cycle-medium" role="img" aria-label="A host process, such as the DuckDB CLI or a Python or Java application, runs DuckDB as a library. DuckDB reads from and writes to the database file dbfile.duckdb.">
+			<div class="diagram-row run-w-550" aria-hidden="true">
+				<div class="diagram-container">
+					<div class="diagram-header"><svg class="icon"><use href="#cpu-chip-01"></use></svg><span class="diagram-title">Host process</span></div>
+					<div class="diagram-items run-gap-12">
+						<span class="diagram-node is-flash" style="--flow-delay: 0s">CLI</span>
+						<span class="diagram-node is-flash" style="--flow-delay: 0.12s">Python</span>
+						<span class="diagram-node is-flash" style="--flow-delay: 0.24s">Java</span>
+						<span class="diagram-node">…</span>
+					</div>
+					<div class="diagram-node is-highlight is-pulse" style="--flow-delay: 0.5s"><svg class="duckdb-logo"><use href="#source-duckdb"></use></svg><span class="diagram-title">DuckDB</span><span class="diagram-caption">runs as a library</span></div>
+				</div>
+				<div class="diagram-edge run-grow" style="--edge-length: 90px">
+					<span class="diagram-edge-label">read/write</span>
+					<span class="diagram-line"><i class="diagram-dot" style="--flow-delay: 0.75s"></i><i class="diagram-dot is-reverse" style="--flow-delay: 2.2s"></i></span>
+				</div>
+				<div class="diagram-node is-title is-dashed is-flash" style="--flow-delay: 2s">
+					<span class="diagram-title-row"><svg class="icon"><use href="#file-02"></use></svg><span class="diagram-title">dbfile.duckdb</span></span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

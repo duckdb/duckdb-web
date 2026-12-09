@@ -79,10 +79,10 @@ docs:
 
     Row contents are sent to a third-party API, so do not point it at data you may not share.
 
-extension_star_count: 13
-extension_star_count_pretty: 13
-extension_download_count: 875
-extension_download_count_pretty: 875
+extension_star_count: 14
+extension_star_count_pretty: 14
+extension_download_count: 829
+extension_download_count_pretty: 829
 image: '/images/community_extensions/social_preview/preview_community_extension_jev.png'
 layout: community_extension_doc
 ---

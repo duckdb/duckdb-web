@@ -103,10 +103,10 @@ docs:
 
     Documentation: https://github.com/lloydtabb/malloy-duckdb
 
-extension_star_count: 3
-extension_star_count_pretty: 3
-extension_download_count: 719
-extension_download_count_pretty: 719
+extension_star_count: 4
+extension_star_count_pretty: 4
+extension_download_count: 737
+extension_download_count_pretty: 737
 image: '/images/community_extensions/social_preview/preview_community_extension_malloy.png'
 layout: community_extension_doc
 ---
