@@ -203,15 +203,16 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-| function_name | function_type |                                     description                                      | comment |                                               examples                                                |
-|---------------|---------------|--------------------------------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------|
-| typed_ask     | scalar        | The full answer as JSON, with the odds for every option                              | NULL    | [typed_ask(note, '{"v": 1, "type": "pick", "question": "how urgent?", "options": ["now", "later"]}')] |
-| typed_box     | scalar        | Where something is in a photo: box edges from 0 to 1, and confidence (Jev only)      | NULL    | [typed_box(content, 'the coffee mug')]                                                                |
-| typed_is      | scalar        | True when the AI thinks the statement is true (cutoff 0.5 unless given)              | NULL    | [typed_is(review, 'the customer is angry')]                                                           |
-| typed_pick    | scalar        | The option that fits best; options are names, or a MAP of name to picture (Jev only) | NULL    | [typed_pick(item, 'which shelf?', ['food', 'tools', 'other'])]                                        |
-| typed_prob    | scalar        | How likely the statement is true, from 0 to 1                                        | NULL    | [typed_prob(item, 'the owner needs this back today')]                                                 |
-| typed_score   | scalar        | A rating: 0 for the first level, 1 for the next, and so on                           | NULL    | [typed_score(answer, 'how helpful is it?', ['not', 'a bit', 'very'])]                                 |
-| typed_usage   | table         | What has been spent, the limit, and how many answers were reused                     | NULL    | [FROM typed_usage()]                                                                                  |
+|  function_name  | function_type |                                           description                                           | comment |                                               examples                                                |
+|-----------------|---------------|-------------------------------------------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------|
+| typed_ask       | scalar        | The full answer as JSON, with the odds for every option                                         | NULL    | [typed_ask(note, '{"v": 1, "type": "pick", "question": "how urgent?", "options": ["now", "later"]}')] |
+| typed_box       | scalar        | Where something is in a photo: box edges from 0 to 1, and confidence (Jev only)                 | NULL    | [typed_box(content, 'the coffee mug')]                                                                |
+| typed_is        | scalar        | True when the AI thinks the statement is true (cutoff 0.5 unless given)                         | NULL    | [typed_is(review, 'the customer is angry')]                                                           |
+| typed_pick      | scalar        | The option that fits best; options are names, or a MAP of name to picture (see typed_providers) | NULL    | [typed_pick(item, 'which shelf?', ['food', 'tools', 'other'])]                                        |
+| typed_prob      | scalar        | How likely the statement is true, from 0 to 1                                                   | NULL    | [typed_prob(item, 'the owner needs this back today')]                                                 |
+| typed_providers | table         | What each AI provider can do, its limits and price                                              | NULL    | [FROM typed_providers()]                                                                              |
+| typed_score     | scalar        | A rating: 0 for the first level, 1 for the next, and so on                                      | NULL    | [typed_score(answer, 'how helpful is it?', ['not', 'a bit', 'very'])]                                 |
+| typed_usage     | table         | What has been spent, the limit, and how many answers were reused                                | NULL    | [FROM typed_usage()]                                                                                  |
 
 ### Overloaded Functions
 
