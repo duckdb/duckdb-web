@@ -100,7 +100,9 @@ When you register a repository with `CREATE EXTENSION REPOSITORY myhost.com`, he
 * Use HTTPS with a valid certificate
 * Keep your signing keys secure (never commit to Git, use GitHub Action secrets)
 
-Users that want to install extensions from a third party's custom extension repository should register it and verify the displayed fingerprints match those published by the third party independently (e.g., on their website or README). A match means the extensions are genuinely from that third party. If an attacker gained control over the third party's host to serve compromised extensions, the fingerprints wouldn't match, alerting users not to trust that host. This verification works under the assumption the third party published its fingerprints through an independent, uncompromised channel.
+Users that want to install extensions from a third party's custom extension repository should register it and verify the displayed fingerprints match those published by the third party independently (e.g., on their website or README). A match means the extensions are genuinely from that third party. 
+
+If an attacker gained control over the third party's host to serve compromised extensions, the fingerprints wouldn't match, alerting users not to trust that host. This verification works under the assumption the third party published its fingerprints through an independent, uncompromised channel.
 
 ## Signing Extensions
 
