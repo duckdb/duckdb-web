@@ -59,7 +59,7 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 | macOS ARM64 | ❌ | ✅ | ❌ | ✅ |
 | Windows AMD64 | ❌ | ✅ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ✅ | ❌ | ✅ |
-| WebAssembly | ❌ | ❌ | ❌ | ❌ |
+| WebAssembly | ❌ | ❌ | ❌ | ✅ |
 
 ### Installing and Loading
 ```sql
