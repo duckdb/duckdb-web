@@ -3,7 +3,8 @@
 
 The Community Extensions pages are generated from metadata supplied by
 third-party extension authors (descriptions, READMEs, function names), so the
-added text is untrusted. This script sends the added lines of a diff to a
+added text is untrusted. This script sends the changed lines of a diff, plus
+DEFAULT_CONTEXT lines of surrounding context (like `diff -U 3`), to a
 Claude model via the Anthropic Python SDK (`pip install anthropic`) and asks it to flag abusive content,
 spam, and attempts to manipulate an AI reviewer.
 
@@ -32,6 +33,7 @@ DEFAULT_EFFORT = 'medium'
 DEFAULT_BASE = 'origin/main'
 DEFAULT_PATHS = ['community_extensions', '_includes/list_of_community_extensions.md']
 DEFAULT_CHUNK_CHARS = 50000
+DEFAULT_CONTEXT = 3
 DEFAULT_PARALLEL = 4
 CACHE_MARKER_RE = re.compile(
     r'<!-- text-check fingerprint=([0-9a-f]{64}) status=([01]) -->'
@@ -126,7 +128,7 @@ technical text and "warning" for prose.
 
 INPUT FORMAT:
 Each input line has the form `path:line: text`, where `path` and `line` \
-identify where the text was added. Cite these exact values in your findings.
+identify where the text appears. Cite these exact values in your findings.
 
 OUTPUT FORMAT:
 Respond with a single JSON object and nothing else:
@@ -162,8 +164,11 @@ class CheckerError(Exception):
 HUNK_RE = re.compile(r'^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@')
 
 
-def parse_added_lines(diff_text):
-    """Return a list of (file, line_number, text) for added lines.
+def parse_diff_lines(diff_text):
+    """Return a list of (file, line_number, text) for added and context lines.
+
+    Context lines (the unchanged surroundings of each hunk, see --context) are
+    reviewed as well, so that text split across a change is seen as a whole.
 
     Hunk line counts are tracked so that content lines such as `+++ x` or
     `--- x` inside a hunk are never mistaken for file headers.
@@ -187,6 +192,8 @@ def parse_added_lines(diff_text):
             else:
                 # Context line (a leading space, or an empty line if trailing
                 # whitespace was stripped).
+                if current_file is not None:
+                    added.append((current_file, new_line, raw[1:]))
                 new_line += 1
                 new_left -= 1
                 old_left -= 1
@@ -219,7 +226,7 @@ def read_diff(args):
         'diff',
         '--no-color',
         '--no-ext-diff',
-        '--unified=0',
+        f'--unified={args.context}',
         f'{args.base}...HEAD',
         '--',
     ] + DEFAULT_PATHS
@@ -531,9 +538,7 @@ def write_step_summary(findings, failure, n_lines, n_chunks, model):
     if not path:
         return
     out = ['## Community Extensions text moderation', '']
-    out.append(
-        f'Checked {n_lines} added line(s) in {n_chunks} request(s) with `{model}`.'
-    )
+    out.append(f'Checked {n_lines} line(s) in {n_chunks} request(s) with `{model}`.')
     out.append('')
     if failure:
         out.append(f'**Checker failure:** {md_cell(failure)}')
@@ -619,7 +624,7 @@ def markdown_report(findings, failure, n_lines, n_chunks, model, scope, fp, run_
             '',
             f'**The text was NOT reviewed:** {md_cell(failure)}',
             '',
-            'Review the added text manually before merging.',
+            'Review the changed text manually before merging.',
         ]
     for title, group in (('Errors', errors), ('Warnings', warnings)):
         if not group:
@@ -676,6 +681,12 @@ def parse_args(argv):
         '--base',
         default=DEFAULT_BASE,
         help=f'base ref for git diff (default: {DEFAULT_BASE})',
+    )
+    p.add_argument(
+        '--context',
+        type=int,
+        default=DEFAULT_CONTEXT,
+        help=f'lines of unchanged context around each change to review as well (default: {DEFAULT_CONTEXT})',
     )
     p.add_argument(
         '--model',
@@ -748,7 +759,7 @@ def review_chunks(anthropic, client, chunks, payloads, parallel):
 def main(argv=None):
     args = parse_args(argv)
     in_actions = bool(os.environ.get('GITHUB_ACTIONS'))
-    scope = 'all docs' if args.all_files else 'added in this update'
+    scope = 'all docs' if args.all_files else 'changed in this update, with context'
     findings = []
     n_lines = 0
     chunks = []
@@ -759,12 +770,14 @@ def main(argv=None):
         if args.all_files:
             added = read_all_files()
         else:
-            added = parse_added_lines(read_diff(args))
+            if args.context < 0:
+                raise CheckerError('--context must not be negative')
+            added = parse_diff_lines(read_diff(args))
         entries = format_lines(added, args.chunk_chars)
         n_lines = len({(e[0], e[1]) for e in entries})
         fp = fingerprint(entries, args.model, args.effort)
         if not entries:
-            print('No added text to check.')
+            print('No changed text to check.')
             write_markdown(
                 args.markdown_out,
                 markdown_report([], None, 0, 0, args.model, scope, fp, run_url()),

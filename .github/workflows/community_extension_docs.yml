@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   workflow_call:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 */2 * * *"
 
 jobs:
   generate_docs:
@@ -69,6 +69,8 @@ jobs:
     # Review the added text with Claude Haiku (hate speech, profanity, spam,
     # prompt injection, ...). The first run reviews all docs once (baseline);
     # it records that in BASELINE_MARKER, which is committed with this update.
+    # Later runs review only the changed lines plus 3 lines of context around
+    # each change (like `diff -U 3`).
     # If the input is identical to what the open PR was last checked with,
     # the previous result is reused without calling the API.
     - name: Check text (Claude Haiku)
