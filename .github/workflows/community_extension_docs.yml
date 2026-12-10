@@ -37,7 +37,7 @@ jobs:
         rm -r generated_md.zip
         rm -rf build
 
-    - name: Send PR
+    - name: Commit docs
       run: |
         git add _includes/list_of_community_extensions.md
         git add --all community_extensions
@@ -45,16 +45,97 @@ jobs:
         git config user.email "quack.docs@somedomain.org"
         git config user.name "Quack Mc Docs"
         git commit -m "chore: update Community Extensions docs"
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+
+    # Scan the URLs added by this update before opening/updating the PR.
+    # The report goes into the PR description. Errors make the PR a draft and
+    # fail this job (after the PR is sent), so the update is not merged unchecked.
+    - name: Check URLs (URLhaus, shorteners, raw IPs, binaries)
+      id: url_check
+      run: |
+        set +e
+        python scripts/check_community_extension_urls.py --base HEAD^ --markdown-out url_check.md
+        status=$?
+        set -e
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+        if [ ! -s url_check.md ]; then
+          printf '## URL check\n\n**The URL check failed to run.** See the [workflow run](%s).\n' \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > url_check.md
+        fi
+
+    # Review the added text with Claude Haiku (hate speech, profanity, spam,
+    # prompt injection, ...). The first run reviews all docs once (baseline);
+    # it records that in BASELINE_MARKER, which is committed with this update.
+    # Later runs review only the changed lines plus 3 lines of context around
+    # each change (like `diff -U 3`).
+    # If the input is identical to what the open PR was last checked with,
+    # the previous result is reused without calling the API.
+    - name: Check text (Claude Haiku)
+      id: text_check
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        GH_TOKEN: ${{ secrets.GH_UPDATE_DOCS_TOKEN }}
+        BASELINE_MARKER: .github/community_extensions_text_check_baseline
+      run: |
+        pip install --quiet anthropic
+        gh pr view auto_update_community_extensions_docs --json state,body \
+          -q 'select(.state == "OPEN") | .body' > previous_body.md 2>/dev/null || true
+        if [ -f "$BASELINE_MARKER" ]; then
+          scope=(--base HEAD^)
+        else
+          scope=(--all-files)
+        fi
+        set +e
+        python scripts/check_community_extension_text.py "${scope[@]}" \
+          --previous-body previous_body.md --markdown-out text_check.md
+        status=$?
+        set -e
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+        if [ ! -s text_check.md ]; then
+          printf '## Text check could not run\n\nSee the [workflow run](%s).\n' \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > text_check.md
+        fi
+        if [ "${scope[0]}" = "--all-files" ] && [ "$status" != "2" ]; then
+          echo "Full text review of all Community Extensions docs done on $(date -u +%Y-%m-%d) (run ${{ github.run_id }})." > "$BASELINE_MARKER"
+          git add "$BASELINE_MARKER"
+          git commit --amend --no-edit
+        fi
+
+    - name: Send PR
+      env:
+        URL_CHECK_STATUS: ${{ steps.url_check.outputs.status }}
+        TEXT_CHECK_STATUS: ${{ steps.text_check.outputs.status }}
+      run: |
+        if [ "$URL_CHECK_STATUS" = "0" ] && [ "$TEXT_CHECK_STATUS" = "0" ]; then
+          : > body.md
+        else
+          printf '> [!CAUTION]\n> The automated checks found problems or could not run, so this PR is a draft. Review the findings below before merging.\n\n' > body.md
+        fi
+        cat url_check.md >> body.md
+        printf '\n' >> body.md
+        cat text_check.md >> body.md
         git push -f origin auto_update_community_extensions_docs
         # Authorize GitHub CLI for the current repository and
         # create a pull-requests containing the updates.
         echo "${{ secrets.GH_UPDATE_DOCS_TOKEN }}" | gh auth login --with-token
         gh pr create \
-          --body "" \
+          --body-file body.md \
           --title "chore: update Community Extensions docs" \
           --head "auto_update_community_extensions_docs" \
           --base "main" \
         || gh pr edit \
           "auto_update_community_extensions_docs" \
-          --body "" \
+          --body-file body.md \
           --title "chore: update Community Extensions docs"
+        # The PR is always opened/updated; while a check reports errors (or
+        # could not run), it is kept as a draft and this job fails.
+        if [ "$URL_CHECK_STATUS" = "0" ] && [ "$TEXT_CHECK_STATUS" = "0" ]; then
+          gh pr ready "auto_update_community_extensions_docs" || true
+        else
+          gh pr ready --undo "auto_update_community_extensions_docs" || true
+          echo "::error::Automated checks reported problems (URL check: $URL_CHECK_STATUS, text check: $TEXT_CHECK_STATUS); the PR was marked as draft. See the PR description."
+          exit 1
+        fi
