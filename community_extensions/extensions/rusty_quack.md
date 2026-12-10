@@ -33,8 +33,8 @@ docs:
 
 extension_star_count: 121
 extension_star_count_pretty: 121
-extension_download_count: 859
-extension_download_count_pretty: 859
+extension_download_count: 877
+extension_download_count_pretty: 877
 image: '/images/community_extensions/social_preview/preview_community_extension_rusty_quack.png'
 layout: community_extension_doc
 ---

@@ -56,8 +56,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 740
-extension_download_count_pretty: 740
+extension_download_count: 747
+extension_download_count_pretty: 747
 image: '/images/community_extensions/social_preview/preview_community_extension_razobill.png'
 layout: community_extension_doc
 ---

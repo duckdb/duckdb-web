@@ -103,8 +103,8 @@ docs:
 
 extension_star_count: 12
 extension_star_count_pretty: 12
-extension_download_count: 971
-extension_download_count_pretty: 971
+extension_download_count: 989
+extension_download_count_pretty: 989
 image: '/images/community_extensions/social_preview/preview_community_extension_pst.png'
 layout: community_extension_doc
 ---

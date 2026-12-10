@@ -58,8 +58,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 659
-extension_download_count_pretty: 659
+extension_download_count: 688
+extension_download_count_pretty: 688
 image: '/images/community_extensions/social_preview/preview_community_extension_redis_adbc.png'
 layout: community_extension_doc
 ---
