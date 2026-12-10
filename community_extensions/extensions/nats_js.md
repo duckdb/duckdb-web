@@ -57,8 +57,8 @@ docs:
 
     Documentation: https://github.com/brannn/duckdb-nats-jetstream
 
-extension_star_count: 22
-extension_star_count_pretty: 22
+extension_star_count: 23
+extension_star_count_pretty: 23
 extension_download_count: 566
 extension_download_count_pretty: 566
 image: '/images/community_extensions/social_preview/preview_community_extension_nats_js.png'
