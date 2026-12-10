@@ -45,7 +45,7 @@ In this first stage, DuckDB was a bridge. Hex notebooks ran on a Python kernel, 
 
 The architecture Hex built for human analysts turned out to be exactly what AI agents needed. The execution model behind Hex's original notebooks became the foundation for its AI analytics experience: a graph of data transformations, with DuckDB executing the steps. **”It turns out, just like humans, agents like to build things up piece by piece and build upon previous things,”** Colgrove says.
 
-That changes who drives the analysis. In early Hex, a person decided every step and built every cell by hand. Increasingly, an agent decides which queries to run and which transformations to chain, and DuckDB needs to perform them.
+That changes who drives the analysis. In early Hex, a person decided every step and built every cell by hand. Increasingly, an agent decides which queries to run and which transformations to chain, and DuckDB executes them.
 
 Hex was among the first to ship a full data agent that does real analysis, not just text-to-SQL. Colgrove credits the speed to that substrate: agents can replicate what human analysts do, building an analysis step by step on a real data backend.
 
@@ -73,13 +73,13 @@ The gains in performance are large. Hex typically operates at what they call "me
 
 To achieve this performance improvement for smaller changes, Hex converted the backends of all its no-code cells from Python to SQL. Their operations are now written in HexQL, an internal language that Hex translates at runtime into DuckDB SQL or into other SQL dialects, so work can be pushed down into customer warehouses.
 
-Hex 4.0 starts from a new foundation. A central ‘Hub’ routes each request to a pool of independent Python, DuckDB, and warehouse workers. Written in Rust and heavily multithreaded, the Hub runs independent branches of an app in parallel and caches intermediate results as Arrow. Python is only involved in running user Python code only. An app consisting of only warehouse SQL and DuckDB SQL cells doesn’t even start a Python process.
+Hex 4.0 starts from a new foundation. A central ‘Hub’ routes each request to a pool of independent Python, DuckDB, and warehouse workers. Written in Rust and heavily multithreaded, the Hub runs independent branches of an app in parallel and caches intermediate results as Arrow. Python is only involved in running user Python code. An app consisting of only warehouse SQL and DuckDB SQL cells doesn’t even start a Python process.
 
 Each DuckDB worker is a Rust binary that embeds DuckDB, talks to the Hub and returns results as Arrow. One of DuckDB’s underrated strengths is that it drops cleanly into a larger native application, which is exactly what Hex needed.
 
 ### Don’t build your own database
 
-Users rarely pull their whole DuckDB; they pull a segment of it and then slice and dice. **”DuckDB works incredibly quickly. It’s very performant,”** she says. It powers the filtering and interactivity behind the data apps Hex users build, as well as other core pieces of functionality, such as CSV export.
+Users rarely pull their whole warehouse into Hex; they pull a segment of it and then slice and dice. **”DuckDB works incredibly quickly. It’s very performant,”** she says. It powers the filtering and interactivity behind the data apps Hex users build, as well as other core pieces of functionality, such as CSV export.
 
 The arrangement lets Hex stay focused on what it is. About a year ago, as the team built out its internal systems, Colgrove turned to an engineer and asked whether they were accidentally building a database. **“We’re not a database company. We don’t want to be a database company,”** she says. **“That’s just not our expertise.”** Instead, all Hex-side transformation runs on DuckDB. **“It’s hard to overstate how critical it is to the product just working at all.”**
 
