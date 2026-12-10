@@ -43,13 +43,13 @@ In this first stage, DuckDB was a bridge. Hex notebooks ran on a Python kernel, 
 
 ## Stage Two: Agents and the Agent-Ready Architecture
 
-The architecture Hex built for human analysts turned out to be exactly what AI agents needed. The execution model behind Hex's original notebooks became the foundation for its AI analytics experience: a graph of data transformations, with DuckDB executing the steps. **”It turns out, just like humans, agents like to build things up piece by piece and build upon previous things,”** Colgrove says.
+The DAG architecture Hex built for human analysts turned out to be exactly what AI agents needed as well. The execution model behind Hex's original notebooks became the foundation for its AI analytics experience: a graph of data transformations, with DuckDB executing the steps. **”It turns out agents like to build things up piece by piece and build upon previous things, just like humans,”** Colgrove says.
 
 That changes who drives the analysis. In early Hex, a person decided every step and built every cell by hand. Increasingly, an agent decides which queries to run and which transformations to chain, and DuckDB executes them.
 
-Hex was among the first to ship a full data agent that does real analysis, not just text-to-SQL. Colgrove credits the speed to that substrate: agents can replicate what human analysts do, building an analysis step by step on a real data backend.
+Hex was among the first to ship a full data agent that does real analysis, not just text-to-SQL. Colgrove credits the speed to that substrate: agents can replicate what human analysts do, building an analysis step by step on a real data backend. 
 
-The result is an analytics experience where anyone can ask questions, investigate further, and build interactive apps and dashboards in plain language. Agent can operate directly on the underlying code, while people can still use point-and-click editing. Underneath sits the context layer: semantic models, markdown files and observability that keep agent output trustworthy.
+The result is an analytics experience where anyone can ask questions, investigate further, and build interactive apps and dashboards in plain language. Agent can operate directly on the underlying code, while people can still use point-and-click editing for smaller changes. Underneath sits the context layer: semantic models, markdown files and observability that keep agent output trustworthy.
 
 Agent traffic is scaling fast. Before, working with data was confined to a small set of experts working with a specialized tool. Now, anyone can work with data, whether in the Hex app or via their own agent over MCP. Every one of those queries lands on DuckDB.
 
@@ -94,7 +94,7 @@ Hex was on AWS, so it welcomed DuckDB Labs joining AWS. **”We have such a grea
 
 ## A Library That Became a Foundation
 
-Hex’s DuckDB story runs from a two-day prototype to infrastructure beneath an AI analytics product. It began as a bridge that let SQL read Python’s results. Now it executes analysis for human analysts and agents alike, helping more people work with data without having to write every query or build every step themselves.
+Hex’s DuckDB story runs from a two-day prototype to infrastructure beneath an AI analytics product. It began as a bridge that let SQL read Python’s results. Now it is the backbone of a data execution engine that powers agent-driven analysis, helping more people work with data without having to write every query or build every step themselves.
 
 Asked how to measure DuckDB’s impact, Colgrove struggles to isolate it. **”It’s such a core piece of technology that we built on top of,”** she says. **”What do you want to measure? Our whole business?”**
 
