@@ -344,6 +344,22 @@ The `duckdb_keywords()` function provides metadata about DuckDB's keywords and r
 | `keyword_name` | The keyword. | `VARCHAR` |
 | `keyword_category` | The category of the keyword: `reserved` (cannot be used as an identifier without quoting), `unreserved` (can be used as an identifier), `column_name` (usable as a column name but not as a type or function name), or `type_function` (usable as a type or function name but not as a column name). See [Keywords and Identifiers]({% link docs/2.0/sql/dialect/keywords_and_identifiers.md %}). | `VARCHAR` |
 
+## `duckdb_live_query_metrics`
+
+The `duckdb_live_query_metrics()` function returns the live [profiling metrics]({% link docs/2.0/dev/metrics.md %}) for active queries per connection.
+
+| Column | Description | Type |
+|:-|:---|:-|
+| `connection_id` | The identifier of the connection. | `UBIGINT` |
+| `metric_name` | The name of the metric, e.g., `io.total_bytes_read` or `system.total_memory_allocated`. | `VARCHAR` |
+| `metric_value` | The current value of the metric. | `VARIANT` |
+
+```sql
+SELECT connection_id, metric_name, metric_value
+FROM duckdb_live_query_metrics()
+ORDER BY metric_name;
+```
+
 ## `duckdb_log_contexts`
 
 The `duckdb_log_contexts()` function provides information on the contexts of DuckDB log entries.
