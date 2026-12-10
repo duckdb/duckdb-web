@@ -46,8 +46,8 @@ docs:
 
 extension_star_count: 94
 extension_star_count_pretty: 94
-extension_download_count: 110711
-extension_download_count_pretty: 110.7k
+extension_download_count: 108967
+extension_download_count_pretty: 109.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_nanoarrow.png'
 layout: community_extension_doc
 ---

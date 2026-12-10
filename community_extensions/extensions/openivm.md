@@ -144,10 +144,10 @@ docs:
     Questions and feature requests are welcome in
     the [OpenIVM issue tracker](https://github.com/openivm/openivm/issues).
 
-extension_star_count: 145
-extension_star_count_pretty: 145
-extension_download_count: 827
-extension_download_count_pretty: 827
+extension_star_count: 147
+extension_star_count_pretty: 147
+extension_download_count: 1006
+extension_download_count_pretty: 1.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_openivm.png'
 layout: community_extension_doc
 ---
