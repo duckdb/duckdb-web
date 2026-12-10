@@ -645,15 +645,15 @@ def markdown_report(findings, n_urls, urlhaus_status, run_url=None):
     """Markdown report. URLs are rendered as code spans so they are not clickable."""
     errors = [f for f in findings if f.severity == "error"]
     warnings = [f for f in findings if f.severity == "warning"]
+    # The verdict goes in the heading, like in the text check report, so that
+    # the emojis of both reports are rendered at the same size.
     if errors:
-        verdict = f"\N{CROSS MARK} {len(errors)} error(s), {len(warnings)} warning(s)"
+        verdict = f"\N{CROSS MARK} URL check: {len(errors)} error(s), {len(warnings)} warning(s)"
     elif warnings:
-        verdict = (
-            f"\N{WARNING SIGN}\N{VARIATION SELECTOR-16} {len(warnings)} warning(s)"
-        )
+        verdict = f"\N{WARNING SIGN}\N{VARIATION SELECTOR-16} URL check: {len(warnings)} warning(s)"
     else:
-        verdict = "\N{WHITE HEAVY CHECK MARK} No findings"
-    out = ["## URL check", "", f"**{verdict}** in {n_urls} added URL(s)."]
+        verdict = "\N{WHITE HEAVY CHECK MARK} URL check: no findings"
+    out = [f"## {verdict}", "", f"Checked {n_urls} added URL(s)."]
     if urlhaus_status == "UNAVAILABLE":
         out += [
             "",

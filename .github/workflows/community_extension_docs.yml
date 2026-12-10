@@ -62,7 +62,7 @@ jobs:
         set -e
         echo "status=$status" >> "$GITHUB_OUTPUT"
         if [ ! -s url_check.md ]; then
-          printf '## URL check\n\n**The URL check failed to run.** See the [workflow run](%s).\n' \
+          printf '## URL check could not run\n\nSee the [workflow run](%s).\n' \
             "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > url_check.md
         fi
 
