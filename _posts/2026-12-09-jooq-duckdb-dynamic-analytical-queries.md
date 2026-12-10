@@ -5,9 +5,9 @@ authors:
   - Lukas Eder
   - Geertjan Wielenga
   - Tim Cox
-thumb: "/images/blog/thumbs/jooq.svg"
-image: "/images/blog/thumbs/jooq.png"
-excerpt: "[jOOQ](https://www.jooq.org/) lets Java, Kotlin and Scala developers write SQL as type-safe code instead of strings. Its creator, Lukas Eder, added DuckDB as a supported dialect when few people had heard of it, and the open-source edition supports it for free. He explains why the combination fits analytical applications, where queries change with every user request."
+thumb: "/images/blog/thumbs/java.svg"
+image: "/images/blog/thumbs/java.png"
+excerpt: "As more Java applications embed DuckDB for analytics, developers face a familiar challenge: dynamic queries. When each user request requires different filters, groupings, or columns, building those queries as concatenated strings is brittle and error-prone. jOOQ offers type-safe SQL in Java—the compiler catches mistakes before they reach production. Its creator added DuckDB as a supported dialect early, and the open-source edition works with it for free."
 tag: case-study
 ---
 
