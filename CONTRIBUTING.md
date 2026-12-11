@@ -41,12 +41,12 @@ Thank you for contributing to the DuckDB documentation!
 
 Each new page requires at least 2 edits:
 
-* Create new Markdown file (using the `snake_case` naming convention). Please follow the format of another `.md` file in the `docs/current` folder.
-* Add a link to the new page within `_data/menu_docs_current.json`. This populates the side menu.
+* Create new Markdown file (using the `snake_case` naming convention). Please follow the format of another `.md` file in the current release directory (`docs/2.0/`).
+* Add a link to the new page within `_data/menu_docs_20.json`. This populates the side menu.
 
 The addition of a new guide requires one additional edit:
 
-* Add a link to the new page within the Guides landing page: `docs/guides/overview.md`
+* Add a link to the new page within the Guides landing page: `docs/2.0/guides/overview.md`
 
 Before creating a pull request, please perform the following steps:
 
