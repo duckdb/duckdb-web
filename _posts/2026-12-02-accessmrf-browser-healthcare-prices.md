@@ -87,7 +87,7 @@ The Frozen DuckLake model introduces one significant trade-off: **data staleness
 
 ## Who Benefits and What Comes Next
 
-AccessMRF's users today include researchers who use the metadata index to locate source files. A real-world example is a startup analyzing claims for self-funded employers; they discovered AccessMRF and used it to identify relevant insurer URLs. Felix is aware of researchers preparing to publish analysis using the data in *Health Affairs Forefront*.
+AccessMRF's users today include researchers who use the metadata index to locate source files. A real-world example is a startup analyzing claims for self-funded employers; they discovered AccessMRF and used it to identify relevant insurer URLs. On the policy research side, Felix and David Muhlestein used the catalog to link 37,121 self-insured employers to their insurers and networks and published the findings in *Health Affairs Forefront* as [The Hidden Value of Price Transparency's Table of Contents Files](https://www.healthaffairs.org/content/forefront/hidden-value-price-transparency-s-table-contents-files).
 
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 40px;">
   <a href="https://www.accessmrf.com/sources" target="_blank">
