@@ -140,7 +140,7 @@ warning: too many GOT entries for -fpic, please recompile with -fPIC
 ```
 
 **Solution:**
-Create or edit the `~/.R/Makevars` file. This example also contains the [`MAKEFLAGS` setting to parallelize the build]({% link docs/2.0/dev/building/r.md %}#the-build-only-uses-a-single-thread ):
+Create or edit the `~/.R/Makevars` file. This example also contains the [`MAKEFLAGS` setting to parallelize the build]({% link docs/2.0/dev/building/r.md %}#parallelizing-the-build):
 
 ```ini
 ALL_CXXFLAGS = $(PKG_CXXFLAGS) -fPIC $(SHLIB_CXXFLAGS) $(CXXFLAGS)
