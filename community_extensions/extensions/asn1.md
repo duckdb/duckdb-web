@@ -74,8 +74,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 500
-extension_download_count_pretty: 500
+extension_download_count: 548
+extension_download_count_pretty: 548
 image: '/images/community_extensions/social_preview/preview_community_extension_asn1.png'
 layout: community_extension_doc
 ---

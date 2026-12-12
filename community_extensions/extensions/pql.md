@@ -244,8 +244,8 @@ docs:
 
 extension_star_count: 40
 extension_star_count_pretty: 40
-extension_download_count: 1600
-extension_download_count_pretty: 1.6k
+extension_download_count: 990
+extension_download_count_pretty: 990
 image: '/images/community_extensions/social_preview/preview_community_extension_pql.png'
 layout: community_extension_doc
 ---
