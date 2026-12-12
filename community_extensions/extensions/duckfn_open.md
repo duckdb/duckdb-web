@@ -61,10 +61,10 @@ docs:
     [function reference](https://shijianjs.github.io/duckfn-open/docs/category/functions) ·
     [source and development notes](https://github.com/shijianjs/duckfn-open).
 
-extension_star_count: {"message": "No server is currently available to service your request. Sorry about that. Please try resubmitting your request and contact us if the problem persists."}
-extension_star_count_pretty: n/a
-extension_download_count: 728
-extension_download_count_pretty: 728
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 300
+extension_download_count_pretty: 300
 image: '/images/community_extensions/social_preview/preview_community_extension_duckfn_open.png'
 layout: community_extension_doc
 ---

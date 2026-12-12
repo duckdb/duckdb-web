@@ -24,10 +24,10 @@ repo:
   ref: 50fb2aeb031c26a10b099b4dcfb0729010a7d91f
   variegata: 4f9f691e2e9cf8abab3d481061eadbd97ef59675
 
-extension_star_count: 32
-extension_star_count_pretty: 32
-extension_download_count: 18392
-extension_download_count_pretty: 18.4k
+extension_star_count: 33
+extension_star_count_pretty: 33
+extension_download_count: 22900
+extension_download_count_pretty: 22.9k
 image: '/images/community_extensions/social_preview/preview_community_extension_stochastic.png'
 layout: community_extension_doc
 ---

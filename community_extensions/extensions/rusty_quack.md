@@ -31,10 +31,10 @@ docs:
     The quack extension is based on DuckDB's [Rust Extension Template](https://github.com/duckdb/extension-template-rs/), and it's a great starting point to get started building DuckDB extensions in Rust.
 
 
-extension_star_count: 121
-extension_star_count_pretty: 121
-extension_download_count: 877
-extension_download_count_pretty: 877
+extension_star_count: 122
+extension_star_count_pretty: 122
+extension_download_count: 400
+extension_download_count_pretty: 400
 image: '/images/community_extensions/social_preview/preview_community_extension_rusty_quack.png'
 layout: community_extension_doc
 ---

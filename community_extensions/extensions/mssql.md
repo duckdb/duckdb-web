@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 139
 extension_star_count_pretty: 139
-extension_download_count: 63877
-extension_download_count_pretty: 63.9k
+extension_download_count: 66500
+extension_download_count_pretty: 66.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_mssql.png'
 layout: community_extension_doc
 ---

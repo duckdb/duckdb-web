@@ -69,10 +69,10 @@ docs:
     toolchain not yet in the default community build environment — see the PR
     description for the resolution).
 
-extension_star_count: 3
-extension_star_count_pretty: 3
-extension_download_count: 857
-extension_download_count_pretty: 857
+extension_star_count: 4
+extension_star_count_pretty: 4
+extension_download_count: 900
+extension_download_count_pretty: 900
 image: '/images/community_extensions/social_preview/preview_community_extension_hudi.png'
 layout: community_extension_doc
 ---
