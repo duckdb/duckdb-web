@@ -25,8 +25,8 @@ repo:
 
 extension_star_count: 19
 extension_star_count_pretty: 19
-extension_download_count: 17000
-extension_download_count_pretty: 17.0k
+extension_download_count: 19601
+extension_download_count_pretty: 19.6k
 image: '/images/community_extensions/social_preview/preview_community_extension_rapidfuzz.png'
 layout: community_extension_doc
 ---

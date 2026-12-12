@@ -111,8 +111,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 700
-extension_download_count_pretty: 700
+extension_download_count: 978
+extension_download_count_pretty: 978
 image: '/images/community_extensions/social_preview/preview_community_extension_gorz.png'
 layout: community_extension_doc
 ---
