@@ -143,3 +143,17 @@ CREATE SECRET enable_ssl_for_your_website (
     VERIFY_SSL 1
 );
 ```
+
+## Throttled Request Retries
+
+DuckDB retries throttled HTTP responses (`429` and `503`) up to `http_retries` plus five times, spending tokens from a per-host retry quota on each retry. By default, once the quota is empty, further retries are refused.
+
+* `http_retry_quota_throttled` (default `true`): When set to `false`, an empty per-host retry quota does not refuse retries of throttled requests, although each retry is still charged against the quota. Retries for other errors still require available quota.
+* `http_retry_throttled_wait_ms` (default `0`): Sets the minimum base wait time (in milliseconds) for exponential backoff between throttled retries. Throttled retries back off from the larger of `http_retry_throttled_wait_ms` and `http_retry_wait_ms`.
+
+For example, to allow throttled retries even when the retry quota is empty and start their backoff at `1000` milliseconds:
+
+```sql
+SET http_retry_quota_throttled = false;
+SET http_retry_throttled_wait_ms = 1000;
+```
