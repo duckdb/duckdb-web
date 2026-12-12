@@ -267,6 +267,10 @@
               "path": "/docs/2.0/sql/statements/create_index"
             },
             {
+              "page": "CREATE EXTENSION REPOSITORY",
+              "path": "/docs/2.0/sql/statements/create_extension_repository"
+            },
+            {
               "page": "CREATE EXTERNAL RESOURCE",
               "path": "/docs/2.0/sql/statements/create_external_resource"
             },
