@@ -109,10 +109,10 @@ docs:
     field reference and the development notes live in the repository:
     <https://github.com/shijianjs/duckfn-kuva>.
 
-extension_star_count: {"message": "No server is currently available to service your request. Sorry about that. Please try resubmitting your request and contact us if the problem persists."}
-extension_star_count_pretty: n/a
-extension_download_count: 837
-extension_download_count_pretty: 837
+extension_star_count: 0
+extension_star_count_pretty: 0
+extension_download_count: 1100
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_duckfn_kuva.png'
 layout: community_extension_doc
 ---
