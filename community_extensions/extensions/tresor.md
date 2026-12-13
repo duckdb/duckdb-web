@@ -73,10 +73,10 @@ docs:
 
     Issues and feature requests: https://github.com/hugr-lab/tresor
 
-extension_star_count: 11
-extension_star_count_pretty: 11
-extension_download_count: 1100
-extension_download_count_pretty: 1.1k
+extension_star_count: 12
+extension_star_count_pretty: 12
+extension_download_count: 711
+extension_download_count_pretty: 711
 image: '/images/community_extensions/social_preview/preview_community_extension_tresor.png'
 layout: community_extension_doc
 ---

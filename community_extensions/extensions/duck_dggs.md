@@ -171,8 +171,8 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 1600
-extension_download_count_pretty: 1.6k
+extension_download_count: 310
+extension_download_count_pretty: 310
 image: '/images/community_extensions/social_preview/preview_community_extension_duck_dggs.png'
 layout: community_extension_doc
 ---

@@ -100,8 +100,8 @@ docs:
 
 extension_star_count: 73
 extension_star_count_pretty: 73
-extension_download_count: 1900
-extension_download_count_pretty: 1.9k
+extension_download_count: 160
+extension_download_count_pretty: 160
 image: '/images/community_extensions/social_preview/preview_community_extension_duckdb_mcp.png'
 layout: community_extension_doc
 ---
