@@ -114,9 +114,9 @@ The table below shows the available mathematical functions.
 | [`even(x)`](#evenx) | Round to next even number by rounding away from zero. |
 | [`exp(x)`](#expx) | Computes `e ** x`. |
 | [`factorial(x)`](#factorialx) | See the `!` operator. Computes the product of the current integer and all integers below it. |
-| [`fdiv(x, y)`](#fdivx-y) | Divides `x` by `y` and rounds the result down, unlike `//`. Always returns a `DOUBLE` value. |
+| [`fdiv(x, y)`](#fdivx-y) | Divides `x` by `y` and rounds the result down, unlike `//`. Returns a `FLOAT` value if one argument is a `FLOAT` and no argument is a `DOUBLE`. Otherwise returns a `DOUBLE` value. |
 | [`floor(x)`](#floorx) | Rounds the number down. |
-| [`fmod(x, y)`](#fmodx-y) | Returns the remainder after dividing `x` by `y`. A non-zero result has the sign of `y`. Always returns a `DOUBLE` value. |
+| [`fmod(x, y)`](#fmodx-y) | Returns the remainder after dividing `x` by `y`. A non-zero result has the sign of `y`. Returns a `FLOAT` value if one argument is a `FLOAT` and no argument is a `DOUBLE`. Otherwise returns a `DOUBLE` value. |
 | [`gamma(x)`](#gammax) | Interpolation of the factorial of `x - 1`. Fractional inputs are allowed. |
 | [`gcd(x, y)`](#gcdx-y) | Computes the greatest common divisor of `x` and `y`. |
 | [`greatest_common_divisor(x, y)`](#greatest_common_divisorx-y) | Computes the greatest common divisor of `x` and `y`. |
@@ -357,7 +357,7 @@ The table below shows the available mathematical functions.
 
 <div class="nostroke_table"></div>
 
-| **Description** | Divides `x` by `y` and rounds the result down. Unlike `//`, `fdiv` rounds the result for all operand types: `fdiv(7.5, 2)` returns `3.0`. Unlike `//`, `fdiv` rounds a negative result down rather than toward zero: `fdiv(-7, 2)` returns `-4.0`. If `y` is zero, `fdiv` returns `inf`, `-inf` or `nan`. Always returns a `DOUBLE` value. |
+| **Description** | Divides `x` by `y` and rounds the result down. Unlike `//`, `fdiv` rounds the result for all operand types: `fdiv(7.5, 2)` returns `3.0`. Unlike `//`, `fdiv` rounds a negative result down rather than toward zero: `fdiv(-7, 2)` returns `-4.0`. If `y` is zero, `fdiv` returns `inf`, `-inf` or `nan`. Returns a `FLOAT` value if one argument is a `FLOAT` and no argument is a `DOUBLE`. Otherwise returns a `DOUBLE` value. |
 | **Example** | `fdiv(5, 2)` |
 | **Result** | `2.0` |
 
@@ -373,7 +373,7 @@ The table below shows the available mathematical functions.
 
 <div class="nostroke_table"></div>
 
-| **Description** | Returns the remainder after dividing `x` by `y`. Unlike `%`, a non-zero result has the sign of `y`: `fmod(-7.5, 2)` returns `0.5`. If `y` is zero, `fmod` returns `nan`. Always returns a `DOUBLE` value. |
+| **Description** | Returns the remainder after dividing `x` by `y`. Unlike `%`, a non-zero result has the sign of `y`: `fmod(-7.5, 2)` returns `0.5`. If `y` is zero, `fmod` returns `nan`. Returns a `FLOAT` value if one argument is a `FLOAT` and no argument is a `DOUBLE`. Otherwise returns a `DOUBLE` value. |
 | **Example** | `fmod(5, 2)` |
 | **Result** | `1.0` |
 
