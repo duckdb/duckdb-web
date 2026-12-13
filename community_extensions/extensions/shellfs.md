@@ -26,8 +26,8 @@ repo:
 
 extension_star_count: 99
 extension_star_count_pretty: 99
-extension_download_count: 5100
-extension_download_count_pretty: 5.1k
+extension_download_count: 1823
+extension_download_count_pretty: 1.8k
 image: '/images/community_extensions/social_preview/preview_community_extension_shellfs.png'
 layout: community_extension_doc
 ---

@@ -212,8 +212,8 @@ docs:
 
 extension_star_count: 4
 extension_star_count_pretty: 4
-extension_download_count: 1300
-extension_download_count_pretty: 1.3k
+extension_download_count: 95
+extension_download_count_pretty: 95
 image: '/images/community_extensions/social_preview/preview_community_extension_ducksmiles.png'
 layout: community_extension_doc
 ---

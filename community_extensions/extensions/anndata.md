@@ -8,16 +8,17 @@ excerpt: |
 extension:
   name: anndata
   description: Read AnnData (.h5ad) files for single-cell genomics data analysis, with support for local and remote (HTTP/HTTPS/S3) files
-  version: 0.14.7
+  version: 0.16.0
   language: C++
   build: cmake
+  excluded_platforms: "wasm_mvp;wasm_threads"
   license: MIT
   maintainers:
     - honicky
 
 repo:
   github: honicky/anndata-duckdb-extension
-  ref: 208e55eab2e8f92d3f15eccd4ae3a0313582eddc
+  ref: a06b5edeee215fc76cf76b5a39d84bcefc93164e
 
 docs:
   hello_world: |
@@ -120,8 +121,8 @@ docs:
 
 extension_star_count: 13
 extension_star_count_pretty: 13
-extension_download_count: 700
-extension_download_count_pretty: 700
+extension_download_count: 663
+extension_download_count_pretty: 663
 image: '/images/community_extensions/social_preview/preview_community_extension_anndata.png'
 layout: community_extension_doc
 ---
@@ -133,13 +134,13 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ❌ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ❌ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ❌ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ❌ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ❌ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ❌ | ❌ | ❌ |
-| Windows AMD64 | ✅ | ❌ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ❌ | ❌ | ✅ |
+| Windows AMD64 | ✅ | ❌ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
-| WebAssembly | ✅ | ❌ | ❌ | ❌ |
+| WebAssembly | ✅ | ❌ | ❌ | ✅ |
 
 ### Installing and Loading
 ```sql
@@ -172,10 +173,18 @@ LOAD {{ page.extension.name }};
 | anndata_scan_layers   | table         | Scans alternative expression matrices (layers) from an AnnData file. Common layers include raw counts, normalized data, or scaled data.                                                               | NULL    | [SELECT * FROM anndata_scan_layers('data.h5ad', 'raw') LIMIT 5;]             |
 | anndata_scan_obsp     | table         | Scans observation pairwise matrices (obsp) from an AnnData file. These typically contain cell-cell distance or connectivity matrices.                                                                 | NULL    | [SELECT * FROM anndata_scan_obsp('data.h5ad', 'distances') LIMIT 5;]         |
 | anndata_scan_varp     | table         | Scans variable pairwise matrices (varp) from an AnnData file. These contain gene-gene relationship matrices.                                                                                          | NULL    | [SELECT * FROM anndata_scan_varp('data.h5ad', 'correlations') LIMIT 5;]      |
+| anndata_info          | table         | Returns metadata and structure information about an AnnData (.h5ad) file, including the number of observations, variables, available layers, embeddings, and other components.                        | NULL    | [SELECT * FROM anndata_info('data.h5ad');]                                   |
+| anndata_scan_x        | table         | Scans the main expression matrix (X) from an AnnData file. Returns the matrix with observation indices as rows and gene names as columns. Automatically handles both dense and sparse matrix formats. | NULL    | [SELECT obs_idx, CD3D, CD19, CD14 FROM anndata_scan_x('data.h5ad') LIMIT 5;] |
+| anndata_scan_obsm     | table         | Scans observation embeddings (obsm) from an AnnData file. Common embeddings include PCA (X_pca), UMAP (X_umap), and t-SNE (X_tsne).                                                                   | NULL    | [SELECT * FROM anndata_scan_obsm('data.h5ad', 'X_umap') LIMIT 5;]            |
+| anndata_scan_varm     | table         | Scans variable embeddings (varm) from an AnnData file. These are gene-level embeddings such as PCA loadings.                                                                                          | NULL    | [SELECT * FROM anndata_scan_varm('data.h5ad', 'PCs') LIMIT 5;]               |
+| anndata_scan_layers   | table         | Scans alternative expression matrices (layers) from an AnnData file. Common layers include raw counts, normalized data, or scaled data.                                                               | NULL    | [SELECT * FROM anndata_scan_layers('data.h5ad', 'raw') LIMIT 5;]             |
+| anndata_scan_layers   | table         | Scans alternative expression matrices (layers) from an AnnData file. Common layers include raw counts, normalized data, or scaled data.                                                               | NULL    | [SELECT * FROM anndata_scan_layers('data.h5ad', 'raw') LIMIT 5;]             |
 | anndata_hello         | scalar        | NULL                                                                                                                                                                                                  | NULL    | NULL                                                                         |
 | anndata_version       | scalar        | NULL                                                                                                                                                                                                  | NULL    | NULL                                                                         |
 | anndata_scan_raw_var  | table         | NULL                                                                                                                                                                                                  | NULL    | NULL                                                                         |
 | anndata_scan_raw_varm | table         | NULL                                                                                                                                                                                                  | NULL    | NULL                                                                         |
+| anndata_scan_raw_varm | table         | NULL                                                                                                                                                                                                  | NULL    | NULL                                                                         |
+| anndata_scan_raw_x    | table         | NULL                                                                                                                                                                                                  | NULL    | NULL                                                                         |
 | anndata_scan_raw_x    | table         | NULL                                                                                                                                                                                                  | NULL    | NULL                                                                         |
 | anndata_scan_uns      | table         | NULL                                                                                                                                                                                                  | NULL    | NULL                                                                         |
 
@@ -195,6 +204,8 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-This extension does not add any settings.
+|      name      |                       description                       | input_type | scope  | aliases | typed_value |
+|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
+| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 
