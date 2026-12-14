@@ -214,6 +214,31 @@ CREATE OR REPLACE TEMPORARY MACRO read_pipe(pipe := '/dev/stdin') AS TABLE
 FROM read_pipe();
 ```
 
+<!-- ref: duckdb/duckdb#19196 duckdb/duckdb-web#7933 -->
+
+Table and view names in a table macro's expression are bound when the macro is created, in the scope of the `CREATE MACRO` statement. That scope holds the tables and views that exist at that time, and the CTEs defined in the expression itself. The scope does not hold a CTE defined by the query that calls the macro, because that query runs later. A name that refers to no object in the scope causes `CREATE MACRO` to raise a Catalog Error that names the missing table:
+
+```sql
+CREATE MACRO from_tbl() AS TABLE FROM no_such_tbl;
+```
+
+```console
+Catalog Error:
+Table with name no_such_tbl does not exist!
+```
+
+To choose the table or CTE when the macro is called, pass its name, or a query, to the macro as a parameter. Then use that parameter in a call to [`query_table`]({% link docs/1.5/sql/functions/utility.md %}#query_tabletbl_name) or [`query`]({% link docs/1.5/sql/functions/utility.md %}#queryquery_string). An argument of these functions that depends on a parameter is resolved when the macro is called, in the scope of the calling query. For example, with `query_table`:
+
+```sql
+CREATE MACRO from_any(tbl) AS TABLE FROM query_table(tbl);
+WITH any_cte AS (SELECT 42 AS x)
+FROM from_any('any_cte');
+```
+
+| x  |
+|---:|
+| 42 |
+
 ## Overloading
 
 It is possible to overload a macro based on the types or the number of its parameters; this works for both scalar and table macros.

@@ -182,6 +182,7 @@ The `duckdb_extension_repositories()` function provides metadata about the [exte
 | `type` | The type of the repository: `CORE`, `COMMUNITY`, or `USER_PROVIDED`. | `VARCHAR` |
 | `key_fingerprints` | The SHA-256 fingerprints of the public keys pinned for the repository. `NULL` for built-in repositories. | `VARCHAR[]` |
 | `public_keys` | The public keys pinned for the repository. `NULL` for built-in repositories. | `VARCHAR[]` |
+| `host` | The host name of the extension repository. If the extension repository was registered by its host name, with `CREATE EXTENSION REPOSITORY ⟨host_name⟩`, this is the host name given in that statement. If the extension repository was registered with a `PREFIX` clause, or is a built-in extension repository, `host` is `NULL`. Since DuckDB 2.0.1. | `VARCHAR` |
 
 ## `duckdb_extensions`
 
@@ -199,7 +200,7 @@ An extension that is installed from more than one repository has one row per rep
 | `aliases` | List of alternative names for this extension. | `VARCHAR[]` |
 | `extension_version` | The version of the extension (`vX.Y.Z` for stable versions and 6-character hash for unstable versions). | `VARCHAR` |
 | `install_mode` | The installation mode that was used to install the extension: `UNKNOWN`, `REPOSITORY`, `CUSTOM_PATH`, `STATICALLY_LINKED`, `NOT_INSTALLED`, `NULL`. | `VARCHAR` |
-| `installed_from` | Name of the repository the extension was installed from, e.g., `community` or `core_nightly`. The empty string denotes the `core` repository. For extensions from a [custom extension repository]({% link docs/2.0/extensions/extension_repositories.md %}#using-a-repository), this is the name of the repository. | `VARCHAR` |
+| `installed_from` | Name of the extension repository the extension was installed from, e.g., `community` or `core_nightly`. The empty string denotes the `core` extension repository. For extensions from a [custom extension repository]({% link docs/2.0/extensions/extension_repositories.md %}#using-an-extension-repository), this is the name of the extension repository. | `VARCHAR` |
 | `signature_key_fingerprint` | The SHA-256 fingerprint of the public key that verified the extension when it was installed. `NULL` if no fingerprint is available, e.g., for built-in extensions. Available as of DuckDB 2.0. | `VARCHAR` |
 
 ## `duckdb_external_resource_types`
