@@ -29,8 +29,8 @@ docs:
 
 extension_star_count: 14
 extension_star_count_pretty: 14
-extension_download_count: 247
-extension_download_count_pretty: 247
+extension_download_count: 214
+extension_download_count_pretty: 214
 image: '/images/community_extensions/social_preview/preview_community_extension_lua.png'
 layout: community_extension_doc
 ---

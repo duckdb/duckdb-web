@@ -71,8 +71,8 @@ docs:
 
 extension_star_count: 30
 extension_star_count_pretty: 30
-extension_download_count: 146
-extension_download_count_pretty: 146
+extension_download_count: 124
+extension_download_count_pretty: 124
 image: '/images/community_extensions/social_preview/preview_community_extension_duck_tails.png'
 layout: community_extension_doc
 ---
