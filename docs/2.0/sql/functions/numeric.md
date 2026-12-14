@@ -26,8 +26,8 @@ The table below shows the available mathematical operators for [numeric types]({
 | `/`      | Float division            | `5 / 2`   | `2.5` |
 | `//`     | Division                  | `5 // 2`  | `2`   |
 | `%`      | Modulo (remainder)        | `5 % 4`   | `1`   |
-| `**`     | Exponent                  | `3 ** 4`  | `81`  |
-| `^`      | Exponent (alias for `**`) | `3 ^ 4`   | `81`  |
+| `**`     | Exponent                  | `3 ** 4`  | `81.0` |
+| `^`      | Exponent (alias for `**`) | `3 ^ 4`   | `81.0` |
 | `&`      | Bitwise AND               | `91 & 15` | `11`  |
 | `|`      | Bitwise OR                | `32 | 3`  | `35`  |
 | `<<`     | Bitwise shift left        | `1 << 4`  | `16`  |
@@ -37,13 +37,47 @@ The table below shows the available mathematical operators for [numeric types]({
 
 <!-- markdownlint-enable MD056 -->
 
+`**` and `^` always return a `DOUBLE` value.
+
 ### Division and Modulo Operators
 
 There are two division operators: `/` and `//`.
-They are equivalent when at least one of the operands is a `FLOAT` or a `DOUBLE`.
-When both operands are integers, `/` performs floating points division (`5 / 2 = 2.5`) while `//` performs integer division (`5 // 2 = 2`).
+`/` implements floating-point division and is intended for operands with floating-point types (`FLOAT` and `DOUBLE`).
+`DECIMAL`- or integer type operands to `/` are implicitly cast to a floating-point type, so `5 / 2` returns `2.5`.
+`//` performs integer division if both operands have an integer type: `5 // 2` returns `2`.
+For all other operand types, `//` behaves the same as `/` for a non-zero divisor.
 
-Integer division (`//`), modulo (`%`), and `INTERVAL / 0` throw an `Invalid Input Error` on division by zero instead of returning `NULL`. Wrap the expression in `TRY(...)` to return `NULL` for that expression, or `SET error_on_division_by_zero = false`{:.language-sql .highlight} to restore the old `NULL` result for all divisions by zero.
+Integer division with `//` rounds the result toward zero: `-7 // 2` returns `-3`.
+
+The modulo operator `%` returns the remainder after dividing the dividend by the divisor.
+A non-zero result of `%` has the sign of the dividend: `-7.5 % 2` returns `-1.5`.
+
+#### Division by Zero
+
+The following operators raise an `Invalid Input Error` when the divisor operand has a zero value:
+
+* `//`.
+* `%`, if both operands have a `DECIMAL`- or integer type.
+* `/`, if the dividend has an `INTERVAL` type.
+
+A [`TRY` expression]({% link docs/2.0/sql/expressions/try.md %}) prevents division by zero from raising an `Invalid Input Error`.
+`TRY(5 // 0)` returns `NULL`.
+
+The following operators return a special floating-point value when the divisor operand has a zero value:
+
+* `/` returns `inf` (infinity) or `-inf` if the dividend is non-zero, and `nan` (not a number) if the dividend is zero.
+* `%` returns `nan` if at least one operand has a floating-point type.
+
+These [special floating-point values]({% link docs/2.0/sql/data_types/numeric.md %}#floating-point-types) follow the IEEE 754 standard.
+
+#### Configuration Options
+
+The following configuration options change the default behavior described above:
+
+| Configuration option | Default | Description |
+|:--|:--|:--|
+| [`ieee_floating_point_ops`]({% link docs/2.0/configuration/overview.md %}#global-configuration-options) | `true` | When `false`, division by zero does not result in special floating-point values like `inf`, `-inf` and `nan`. An `Invalid Input Error` is raised instead. |
+| [`integer_division`]({% link docs/2.0/configuration/overview.md %}#global-configuration-options) | `false` | When `true`, every `/` is rewritten to `//`. As a consequence, `/` performs integer division if both operands have an integer type: `5 / 2` returns `2`. Division by zero with `/` raises an `Invalid Input Error` regardless of the operand data types. |
 
 ### Supported Types
 
@@ -80,9 +114,9 @@ The table below shows the available mathematical functions.
 | [`even(x)`](#evenx) | Round to next even number by rounding away from zero. |
 | [`exp(x)`](#expx) | Computes `e ** x`. |
 | [`factorial(x)`](#factorialx) | See the `!` operator. Computes the product of the current integer and all integers below it. |
-| [`fdiv(x, y)`](#fdivx-y) | Performs integer division (`x // y`) using the floored definition and returns a `DOUBLE` value. |
+| [`fdiv(x, y)`](#fdivx-y) | Divides `x` by `y` and rounds the result down, unlike `//`. Returns a `FLOAT` value if one argument is a `FLOAT` and no argument is a `DOUBLE`. Otherwise returns a `DOUBLE` value. |
 | [`floor(x)`](#floorx) | Rounds the number down. |
-| [`fmod(x, y)`](#fmodx-y) | Calculates the modulo value using the floored definition. Always returns a `DOUBLE` value. |
+| [`fmod(x, y)`](#fmodx-y) | Returns the remainder after dividing `x` by `y`. A non-zero result has the sign of `y`. Returns a `FLOAT` value if one argument is a `FLOAT` and no argument is a `DOUBLE`. Otherwise returns a `DOUBLE` value. |
 | [`gamma(x)`](#gammax) | Interpolation of the factorial of `x - 1`. Fractional inputs are allowed. |
 | [`gcd(x, y)`](#gcdx-y) | Computes the greatest common divisor of `x` and `y`. |
 | [`greatest_common_divisor(x, y)`](#greatest_common_divisorx-y) | Computes the greatest common divisor of `x` and `y`. |
@@ -98,11 +132,12 @@ The table below shows the available mathematical functions.
 | [`log(x)`](#logx) | Computes the base-10 logarithm of `x`. |
 | [`log10(x)`](#log10x) | Alias of `log`. Computes the base-10 logarithm of `x`. |
 | [`log2(x)`](#log2x) | Computes the base-2 log of `x`. |
+| [`mod(x, y)`](#modx-y) | Alias for `x % y`. |
 | [`multiply(x, y)`](#multiplyx-y) | Alias for `x * y`. |
 | [`nextafter(x, y)`](#nextafterx-y) | Return the next floating point value after `x` in the direction of `y`. |
 | [`pi()`](#pi) | Returns the value of pi. |
-| [`pow(x, y)`](#powx-y) | Computes `x` to the power of `y`. |
-| [`power(x, y)`](#powerx-y) | Alias of `pow`. Computes `x` to the power of `y`. |
+| [`pow(x, y)`](#powx-y) | Alias for `x ** y`. Always returns a `DOUBLE` value. |
+| [`power(x, y)`](#powerx-y) | Alias for `x ** y`. Always returns a `DOUBLE` value. |
 | [`radians(x)`](#radiansx) | Converts degrees to radians. |
 | [`random()`](#random) | Returns a random number `x` in the range `0.0 <= x < 1.0`. |
 | [`round_even(v NUMERIC, s INTEGER)`](#round_evenv-numeric-s-integer) | Alias of `roundbankers(v, s)`. Round to `s` decimal places using the [_rounding half to even_ rule](https://en.wikipedia.org/wiki/Rounding#Rounding_half_to_even). Values `s < 0` are allowed. |
@@ -224,7 +259,7 @@ The table below shows the available mathematical functions.
 
 | **Description** | Returns the cube root of the number. |
 | **Example** | `cbrt(8)` |
-| **Result** | `2` |
+| **Result** | `2.0` |
 
 #### `ceil(x)`
 
@@ -322,7 +357,7 @@ The table below shows the available mathematical functions.
 
 <div class="nostroke_table"></div>
 
-| **Description** | Performs integer division (`x // y`) using the floored definition and returns a `DOUBLE` value. |
+| **Description** | Divides `x` by `y` and rounds the result down. Unlike `//`, `fdiv` rounds the result for all operand types: `fdiv(7.5, 2)` returns `3.0`. Unlike `//`, `fdiv` rounds a negative result down rather than toward zero: `fdiv(-7, 2)` returns `-4.0`. If `y` is zero, `fdiv` returns `inf`, `-inf` or `nan`. Returns a `FLOAT` value if one argument is a `FLOAT` and no argument is a `DOUBLE`. Otherwise returns a `DOUBLE` value. |
 | **Example** | `fdiv(5, 2)` |
 | **Result** | `2.0` |
 
@@ -338,7 +373,7 @@ The table below shows the available mathematical functions.
 
 <div class="nostroke_table"></div>
 
-| **Description** | Calculates the modulo value using the floored definition. Always returns a `DOUBLE` value. |
+| **Description** | Returns the remainder after dividing `x` by `y`. Unlike `%`, a non-zero result has the sign of `y`: `fmod(-7.5, 2)` returns `0.5`. If `y` is zero, `fmod` returns `nan`. Returns a `FLOAT` value if one argument is a `FLOAT` and no argument is a `DOUBLE`. Otherwise returns a `DOUBLE` value. |
 | **Example** | `fmod(5, 2)` |
 | **Result** | `1.0` |
 
@@ -462,6 +497,14 @@ The table below shows the available mathematical functions.
 | **Example** | `log2(8)` |
 | **Result** | `3` |
 
+#### `mod(x, y)`
+
+<div class="nostroke_table"></div>
+
+| **Description** | Alias for `x % y`. |
+| **Example** | `mod(-7, 2)` |
+| **Result** | `-1` |
+
 #### `multiply(x, y)`
 
 <div class="nostroke_table"></div>
@@ -490,17 +533,17 @@ The table below shows the available mathematical functions.
 
 <div class="nostroke_table"></div>
 
-| **Description** | Computes `x` to the power of `y`. |
+| **Description** | Alias for `x ** y`. Always returns a `DOUBLE` value. |
 | **Example** | `pow(2, 3)` |
-| **Result** | `8` |
+| **Result** | `8.0` |
 
 #### `power(x, y)`
 
 <div class="nostroke_table"></div>
 
-| **Description** | Alias of `pow`. Computes `x` to the power of `y`. |
+| **Description** | Alias for `x ** y`. Always returns a `DOUBLE` value. |
 | **Example** | `power(2, 3)` |
-| **Result** | `8` |
+| **Result** | `8.0` |
 
 #### `radians(x)`
 
