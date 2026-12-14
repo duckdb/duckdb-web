@@ -193,7 +193,8 @@ section.speakers,
 	}
 	.postpreview:hover{
 		.postimg{
-			> img{
+			> img,
+			> .event-thumb{
 				-webkit-transform: scale(1.05);
 					-ms-transform: scale(1.05);
 						transform: scale(1.05);
@@ -206,6 +207,41 @@ section.speakers,
 			   text-overflow: clip;
 			animation: author-marquee var(--marquee-duration) linear forwards;
 		}
+	}
+}
+
+.event-thumb{
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 1200 / 630;
+	container-type: inline-size;
+
+	img{
+		display: block;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		object-fit: cover;
+	}
+
+	.event-thumb-text{
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0 8cqw;
+		font-family: $fontMonoMedium;
+		font-size: 5cqw;
+		line-height: 1.2;
+		text-align: center;
+		color: var(--grey-05, #0D0D0D);
+	}
+
+	.postimg > &{
+		width: 100%;
+		height: 100%;
+		transition: transform .7s;
 	}
 }
 
@@ -895,6 +931,14 @@ h5 a {
 				height: 18px;
 				// Align with the visible letters within the name's line box.
 				transform: translateY(-1px);
+			}
+		}
+		.contentwidth > .event-thumb.postheader-thumb{
+			margin: 0 0 25px;
+			border-radius: var(--page-radius-l, 15px);
+
+			img{
+				margin: 0;
 			}
 		}
 		.contentwidth > img.postheader-thumb{
