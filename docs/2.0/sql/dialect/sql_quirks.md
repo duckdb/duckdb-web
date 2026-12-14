@@ -17,7 +17,7 @@ Acknowledging these quirks is the best we can do, which is why we have compiled 
 
 ## Aggregating Empty Groups
 
-On empty groups, the aggregate functions `sum`, `list`, and `string_agg` all return `NULL` instead of `0`, `[]`, and `''`, respectively. This is dictated by the SQL Standard and obeyed by all SQL implementations we know. This behavior is inherited by the list aggregate [`list_sum`]({% link docs/2.0/sql/functions/list.md %}#list_-rewrite-functions), but not by the DuckDB original [`list_dot_product`]({% link docs/2.0/sql/functions/list.md %}#list_dot_productlist1-list2) which returns `0` on empty lists.
+On empty groups, the aggregate functions `sum`, `list`, and `string_agg` all return `NULL` instead of `0`, `[]`, and `''`, respectively. This is dictated by the SQL Standard and obeyed by all SQL implementations we know. This behavior is inherited by the list aggregate [`list_sum`]({% link docs/2.0/sql/functions/list.md %}#list_-rewrite-functions), but not by the DuckDB original [`list_dot_product`]({% link docs/2.0/sql/functions/list.md %}#list_inner_productlist1-list2) which returns `0` on empty lists.
 
 ## 0 vs. 1-Based Indexing
 

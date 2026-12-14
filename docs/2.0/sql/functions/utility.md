@@ -35,7 +35,7 @@ The functions below are difficult to categorize into specific function types and
 | [`currval('sequence_name')`](#currvalsequence_name) | Return the current value of the sequence. Note that `nextval` must be called at least once prior to calling `currval`. |
 | [`duckdb_format_sql(sql[, config])`](#duckdb_format_sqlsql-config) | Formats the `sql` string, e.g., by placing each clause on a separate line and normalizing the case of keywords. The optional `config` is a `MAP(VARCHAR, VARCHAR)` with the keys `'indent_size'`, `'inline_threshold'`, and `'keyword_case'` (`'upper'`, `'lower'`, or `'preserve'`). Provided by the `autocomplete` extension. |
 | [`error(message)`](#errormessage) | Throws the given error `message`. |
-| [`equi_width_bins(min, max, bincount, nice := false)`](#equi_width_binsmin-max-bincount-nice--false) | Returns the upper boundaries of a partition of the interval `[min, max]` into `bin_count` equal-sized subintervals (for use with, e.g., [`histogram`]({% link docs/2.0/sql/functions/aggregates.md %}#histogramargboundaries)). If `nice = true`, then `min`, `max`, and `bincount` may be adjusted to produce more aesthetically pleasing results. |
+| [`equi_width_bins(min, max, bincount, nice := false)`](#equi_width_binsmin-max-bincount-nice--false) | Returns the upper boundaries of a partition of the interval `[min, max]` into `bin_count` equal-sized subintervals (for use with, e.g., [`histogram`]({% link docs/2.0/sql/functions/aggregates.md %}#histogramarg-boundaries)). If `nice = true`, then `min`, `max`, and `bincount` may be adjusted to produce more aesthetically pleasing results. |
 | [`force_checkpoint(database)`](#force_checkpointdatabase) | Synchronize WAL with file for (optional) database interrupting transactions. |
 | [`gen_random_uuid()`](#gen_random_uuid) | Return a random UUID similar to this: `eeccb8c5-9943-b2bb-bb5e-222f4e14b687`. |
 | [`get_block_size(database)`](#get_block_sizedatabase) | Returns the block size of the attached database with the given name. |
@@ -47,7 +47,7 @@ The functions below are difficult to categorize into specific function types and
 | [`if(a, b, c)`](#ifa-b-c) | Ternary conditional operator. |
 | [`ifnull(expr, other)`](#ifnullexpr-other) | A two-argument version of coalesce. |
 | [`in_search_path(database_name, schema_name)`](#in_search_pathdatabase_name-schema_name) | Returns whether or not the given database and schema are in the search path. |
-| [`is_histogram_other_bin(arg)`](#is_histogram_other_binarg) | Returns `true` when `arg` is the “catch-all element” of its datatype for the purpose of the [`histogram_exact`]({% link docs/2.0/sql/functions/aggregates.md %}#histogram_exactargelements) function, which is equal to the “right-most boundary” of its datatype for the purpose of the [`histogram`]({% link docs/2.0/sql/functions/aggregates.md %}#histogramargboundaries) function. |
+| [`is_histogram_other_bin(arg)`](#is_histogram_other_binarg) | Returns `true` when `arg` is the “catch-all element” of its datatype for the purpose of the [`histogram_exact`]({% link docs/2.0/sql/functions/aggregates.md %}#histogram_exactarg-elements) function, which is equal to the “right-most boundary” of its datatype for the purpose of the [`histogram`]({% link docs/2.0/sql/functions/aggregates.md %}#histogramarg-boundaries) function. |
 | [`make_type(name, ...)`](#make_typename-) | Constructs a value of type `TYPE` from a type name and optional type parameters. |
 | [`md5(string)`](#md5string) | Returns the MD5 hash of the `string` as a `VARCHAR`. |
 | [`md5_number(string)`](#md5_numberstring) | Returns the MD5 hash of the `string` as a `UHUGEINT`. |
@@ -215,7 +215,7 @@ The functions below are difficult to categorize into specific function types and
 
 <div class="nostroke_table"></div>
 
-| **Description** | Returns the upper boundaries of a partition of the interval `[min, max]` into `bin_count` equal-sized subintervals (for use with, e.g., [`histogram`]({% link docs/2.0/sql/functions/aggregates.md %}#histogramargboundaries)). If `nice = true`, then `min`, `max`, and `bincount` may be adjusted to produce more aesthetically pleasing results.  |
+| **Description** | Returns the upper boundaries of a partition of the interval `[min, max]` into `bin_count` equal-sized subintervals (for use with, e.g., [`histogram`]({% link docs/2.0/sql/functions/aggregates.md %}#histogramarg-boundaries)). If `nice = true`, then `min`, `max`, and `bincount` may be adjusted to produce more aesthetically pleasing results.  |
 | **Example** | `equi_width_bins(0.1, 2.7, 4, true)` |
 | **Result** | `[0.5, 1.0, 1.5, 2.0, 2.5, 3.0]` |
 
@@ -307,7 +307,7 @@ The functions below are difficult to categorize into specific function types and
 
 <div class="nostroke_table"></div>
 
-| **Description** | Returns `true` when `arg` is the “catch-all element” of its datatype for the purpose of the [`histogram_exact`]({% link docs/2.0/sql/functions/aggregates.md %}#histogram_exactargelements) function, which is equal to the “right-most boundary” of its datatype for the purpose of the [`histogram`]({% link docs/2.0/sql/functions/aggregates.md %}#histogramargboundaries) function. |
+| **Description** | Returns `true` when `arg` is the “catch-all element” of its datatype for the purpose of the [`histogram_exact`]({% link docs/2.0/sql/functions/aggregates.md %}#histogram_exactarg-elements) function, which is equal to the “right-most boundary” of its datatype for the purpose of the [`histogram`]({% link docs/2.0/sql/functions/aggregates.md %}#histogramarg-boundaries) function. |
 | **Example** | `is_histogram_other_bin('')` |
 | **Result** | `true` |
 
