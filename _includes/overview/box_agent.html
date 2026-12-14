@@ -21,11 +21,11 @@
 				<div class="diagram-container">
 					<div class="diagram-header"><svg class="icon"><use href="#duckdb"></use></svg><span class="diagram-title">DuckDB CLI</span><span class="diagram-caption">agent mode</span></div>
 					<div class="diagram-stack run-gap-8 run-start">
-<pre class="diagram-code run-full is-flash" style="--flow-delay: 1.2s">duckdb shop.duckdb -c "
-  SELECT region, sum(amount) AS rev
+<div class="diagram-code run-full is-flash" style="--flow-delay: 1.2s">duckdb shop.duckdb -c "
+{% highlight sql %}  SELECT region, sum(amount) AS rev
   FROM orders
   GROUP BY ALL
-  ORDER BY rev DESC;"</pre>
+  ORDER BY rev DESC;{% endhighlight %}"</div>
 <pre class="diagram-code">| region:VARCHAR | rev:DECIMAL(38,2) |
 |---|---|
 <span class="is-reveal" style="--flow-delay: 1.7s">| EMEA | 48211.50 |</span>
