@@ -91,7 +91,7 @@ DuckDB 2.0 replaces the ICU library with a smaller, faster native implementation
 DuckDB 2.0 shipped a revamped C API (C API v2), which is not yet stable. You can also register and host your own extension repositories or statically link extensions into custom builds.
 
 * [C API v2]({% link docs/2.0/clients/c/overview.md %}#c-api-v2)
-* [Extension repositories]({% link docs/2.0/extensions/extension_repositories.md %})
+* [Extension repositories]({% link docs/2.0/extensions/extension_repositories.md %}) and the [`CREATE EXTENSION REPOSITORY` statement]({% link docs/2.0/sql/statements/create_extension_repository.md %})
 * Statically linking extensions: see [Statically Linking Extensions]({% link docs/2.0/dev/building/linking_extensions.md %})
 
 ## Core Extension Updates
