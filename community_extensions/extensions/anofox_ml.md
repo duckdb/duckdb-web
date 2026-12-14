@@ -7,7 +7,7 @@ excerpt: |
 
 extension:
   name: anofox_ml
-  version: 0.5.0
+  version: 0.5.1
   description: Machine learning in SQL - 217 scikit-learn-compatible estimators (trees, boosting, linear models, GLMs, SVMs, kNN, naive Bayes, MLPs, clustering, decomposition, preprocessing, text vectorizers, meta-estimators, conformal prediction), fitted per group with an aggregate and stored as BLOBs, plus metrics, cross-validation, tuning and drift detection.
   language: C++
   build: cmake
@@ -20,8 +20,8 @@ extension:
     - sipemu
 repo:
   github: DataZooDE/anofox-ml
-  ref: c39174ebca3537f94789078b05f04c06e505b8a5
-  variegata: c39174ebca3537f94789078b05f04c06e505b8a5
+  ref: 40c999196d28d2ddbd8ad38658f3b68d15e29f3d
+  variegata: 40c999196d28d2ddbd8ad38658f3b68d15e29f3d
 docs:
   hello_world: |
     CREATE TABLE train AS
@@ -46,8 +46,8 @@ docs:
     precomputed distances, and model export / import as plain anofox-ml bytes.
     Documentation: https://github.com/DataZooDE/anofox-ml
 
-extension_star_count: 5
-extension_star_count_pretty: 5
+extension_star_count: 4
+extension_star_count_pretty: 4
 extension_download_count: 585
 extension_download_count_pretty: 585
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_ml.png'
@@ -113,6 +113,7 @@ LOAD {{ page.extension.name }};
 | ml_coverage                   | aggregate     | NULL        | NULL    |          |
 | ml_cross_val_predict_by       | table_macro   | NULL        | NULL    |          |
 | ml_cv_splits_agg              | aggregate     | NULL        | NULL    |          |
+| ml_dcg                        | aggregate     | NULL        | NULL    |          |
 | ml_decision_function          | scalar        | NULL        | NULL    |          |
 | ml_dle_estimate_by            | table_macro   | NULL        | NULL    |          |
 | ml_domain_classifier_drift_by | table_macro   | NULL        | NULL    |          |
@@ -159,6 +160,7 @@ LOAD {{ page.extension.name }};
 | ml_mse                        | aggregate     | NULL        | NULL    |          |
 | ml_multiple_impute_agg        | aggregate     | NULL        | NULL    |          |
 | ml_mutual_info_agg            | aggregate     | NULL        | NULL    |          |
+| ml_ndcg                       | aggregate     | NULL        | NULL    |          |
 | ml_nested_cv_agg              | aggregate     | NULL        | NULL    |          |
 | ml_normalized_mutual_info     | aggregate     | NULL        | NULL    |          |
 | ml_oob_decision_function      | scalar        | NULL        | NULL    |          |

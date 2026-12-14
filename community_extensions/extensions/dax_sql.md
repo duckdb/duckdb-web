@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: dax_sql
   description: A Power BI semantic model (.bim, TMDL or Apache Ossie YAML) as a semantic view, queried in plain SQL; its DAX measures are compiled to DuckDB SQL
-  version: "0.1.2"
+  version: "0.1.3"
   language: C++
   build: cmake
   license: MIT
@@ -18,7 +18,7 @@ extension:
 
 repo:
   github: djouallah/dax-sql-duckdb
-  ref: ed5191dcf0112f26bc394a65bd23989a1a192ede
+  ref: 6b368572aa019c5581c635cad56cab933b51b85e
 
 docs:
   hello_world: |
@@ -41,8 +41,10 @@ docs:
     dax_sql reads a Power BI semantic model, as a TMSL .bim, TMDL files or Apache Ossie YAML
     (a Fabric semantic view's Context/Semantic Views/<view>/ folder), and makes it a semantic view.
     Queries are plain DuckDB SQL: a measure is AGG(name) or AGG("name with spaces"), and a
-    dimension is Table.Column. The measures' DAX is compiled to DuckDB SQL at bind time by
-    dax-sql (https://github.com/djouallah/dax-sql), embedded in the extension through QuickJS.
+    dimension is Table.Column. You can also run raw DAX EVALUATE queries directly over any semantic
+    view with the dax_query(view, dax [, stmt_index [, options_json]]) table function. The measures'
+    DAX is compiled to DuckDB SQL at bind time by dax-sql (https://github.com/djouallah/dax-sql),
+    embedded in the extension through QuickJS.
     A Direct Lake model's tables are read from its lakehouse through OneLake's Iceberg REST
     catalog: CREATE reads no table, each table's metadata is loaded when a query first reads it and
     kept for the session, and REFRESH SEMANTIC VIEW reads newer data. Not built for wasm: OneLake
@@ -91,15 +93,17 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|  function_name  | function_type | description | comment | examples |
-|-----------------|---------------|-------------|---------|----------|
-| dax_sql_create  | table         | NULL        | NULL    |          |
-| dax_sql_define  | table         | NULL        | NULL    |          |
-| dax_sql_drop    | table         | NULL        | NULL    |          |
-| dax_sql_refresh | table         | NULL        | NULL    |          |
-| dax_sql_rewrite | scalar        | NULL        | NULL    |          |
-| dax_sql_show    | table         | NULL        | NULL    |          |
-| dax_sql_version | scalar        | NULL        | NULL    |          |
+|        function_name        | function_type | description | comment | examples |
+|-----------------------------|---------------|-------------|---------|----------|
+| dax_query                   | table         | NULL        | NULL    |          |
+| dax_sql_create              | table         | NULL        | NULL    |          |
+| dax_sql_define              | table         | NULL        | NULL    |          |
+| dax_sql_drop                | table         | NULL        | NULL    |          |
+| dax_sql_refresh             | table         | NULL        | NULL    |          |
+| dax_sql_rewrite             | scalar        | NULL        | NULL    |          |
+| dax_sql_show                | table         | NULL        | NULL    |          |
+| dax_sql_trailing_spaces_sql | scalar        | NULL        | NULL    |          |
+| dax_sql_version             | scalar        | NULL        | NULL    |          |
 
 ### Overloaded Functions
 
@@ -117,11 +121,14 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|              name               |                                               description                                                | input_type | scope  | aliases |   typed_value    |
-|---------------------------------|----------------------------------------------------------------------------------------------------------|------------|--------|---------|------------------|
-| active_grammar_extensions       | The grammar extensions used by the parser.                                                               | VARCHAR[]  | LOCAL  | []      | [shell, dax_sql] |
-| allow_parser_override_extension | Allow extensions to override the current parser.                                                         | VARCHAR    | GLOBAL | []      | fallback         |
-| dax_sql_inline_keys             | Give a dimension's filter to the fact's join as its keys (constants the fact's scan can skip files with) | BOOLEAN    | GLOBAL | []      | true             |
-| temp_directory                  | Set the directory to which temporary files are written.                                                  | VARCHAR    | GLOBAL | []      | post.db.tmp      |
+|              name               |                                                         description                                                          | input_type | scope  | aliases |   typed_value    |
+|---------------------------------|------------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|------------------|
+| active_grammar_extensions       | The grammar extensions used by the parser.                                                                                   | VARCHAR[]  | LOCAL  | []      | [shell, dax_sql] |
+| allow_parser_override_extension | Allow extensions to override the current parser.                                                                             | VARCHAR    | GLOBAL | []      | fallback         |
+| dax_sql_cache_dims              | Lazily cache small (<= 250k rows) dimension views and OneLake dimensions in an in-memory catalog until REFRESH SEMANTIC VIEW | BOOLEAN    | GLOBAL | []      | true             |
+| dax_sql_inline_keys             | Give a dimension's filter to the fact's join as its keys (constants the fact's scan can skip files with)                     | BOOLEAN    | GLOBAL | []      | true             |
+| dax_sql_probe_local             | Also allow 2-stage key probes, lazy orphan discovery, and small dimension caching over local tables for read-only workloads  | BOOLEAN    | GLOBAL | []      | false            |
+| dax_sql_resolve_names           | Resolve OneLake lakehouse display names via blob listings on CREATE SEMANTIC VIEW (false uses GUID catalog names)            | BOOLEAN    | GLOBAL | []      | true             |
+| temp_directory                  | Set the directory to which temporary files are written.                                                                      | VARCHAR    | GLOBAL | []      | post.db.tmp      |
 
 

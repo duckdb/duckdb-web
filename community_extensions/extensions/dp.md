@@ -21,6 +21,7 @@ extension:
 repo:
   github: alitrack/duckdb-dp
   ref: 5ec9b7a679ed916268ee5873df43cbc6b1039891
+  variegata: 5ec9b7a679ed916268ee5873df43cbc6b1039891
 
 docs:
   hello_world: |
@@ -129,11 +130,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ❌ | ❌ | ✅ | ✅ |
-| Linux ARM64 | ❌ | ❌ | ✅ | ✅ |
+| Linux AMD64 | ❌ | ✅ | ✅ | ✅ |
+| Linux ARM64 | ❌ | ✅ | ✅ | ✅ |
 | macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
-| macOS ARM64 | ❌ | ❌ | ✅ | ✅ |
-| Windows AMD64 | ❌ | ❌ | ✅ | ✅ |
+| macOS ARM64 | ❌ | ✅ | ✅ | ✅ |
+| Windows AMD64 | ❌ | ✅ | ✅ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 

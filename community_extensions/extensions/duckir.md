@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duckir
   description: A DuckDB extension for Information Retrieval. Fast vector search fully integrated with DuckDB, with filtered search on any predicate, indexes larger than memory, and an index that updates alongside your table.
-  version: 0.3.0
+  version: 0.4.0
   language: C++
   build: cmake
   license: MIT
@@ -21,7 +21,7 @@ extension:
 
 repo:
   github: cwida/DuckIR
-  ref: 0d0417acde48fbe50a35a3378d6053a20144fd76
+  ref: c92190619d891f04112b693c3692fb5ade41eee5
 
 docs:
   hello_world: |
@@ -64,8 +64,8 @@ docs:
 
     See our [documentation](https://github.com/cwida/DuckIR) for maintenance, persistence, out-of-core search, and the known limitations.
 
-extension_star_count: 61
-extension_star_count_pretty: 61
+extension_star_count: 63
+extension_star_count_pretty: 63
 extension_download_count: 672
 extension_download_count_pretty: 672
 image: '/images/community_extensions/social_preview/preview_community_extension_duckir.png'

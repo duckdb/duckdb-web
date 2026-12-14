@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: laterite_ags4
   description: Read AGS4 geotechnical data files as typed, UUID-keyed tables directly from SQL — born-typed columns, deterministic content-addressed keys that join across groups by construction, and an embedded AGS dictionary. A read-only SQL surface. Local, http(s):// and s3:// (with httpfs).
-  version: 0.18.0
+  version: 0.19.0
   language: Rust
   build: cargo
   license: MIT
@@ -43,14 +43,14 @@ repo:
   github: niko86/laterite-duckdb
   # Pin to the release commit SHA once the repo is pushed + tagged (community-
   # extensions pins a SHA, not a branch). Placeholder until then:
-  ref: 4e87e1067592a4e7cf1b4fc3984a5bd1924fc925
+  ref: e544810bd332d0dbbdf3d7854272e57731a0b0a6
   # The DuckDB 1.5 build of the same release. `ref` builds for DuckDB 2.0, and
   # its duckdb-rs 2.0 needs a newer rustc than the v1.5 pipeline's wasm image
   # carries, so 1.5 builds from the `duckdb-1.5` branch: the same laterite engine
   # on duckdb-rs 1.5. Move it with every release that ships to both. Since
   # 0.17.0 the engine needs rustc 1.89, so the v1.5 build is requested with
   # extension-ci-tools v2.0-cyanoptera (rustc 1.97.1), as 0.16.0's was.
-  variegata: cc4fd4c06451f97db1cc904999a5a3d61a57beb5
+  variegata: 8728d6ea219bf8f4654804a0155f0fad5b43aba3
 
 docs:
   hello_world: |
@@ -114,7 +114,10 @@ docs:
     `NULL`, never an error (the born-typed behaviour). Optional arguments are **named**
     (`edition := '4.2'`, `encoding := 'windows-1252'`), the rest positional. The path verbs
     take an `encoding` named param (e.g. `encoding := 'windows-1252'`) for non-UTF-8
-    sources; the `_text` variant is UTF-8 (its input is already a `VARCHAR`). This is a
+    sources; the `_text` variant is UTF-8 (its input is already a `VARCHAR`). Both readers
+    take `xn := 'numeric'` and `u := 'numeric'`, which read the columns the file's `TYPE`
+    row declares `XN` or `U` as `DOUBLE` (a value that is not a number, such as `NP` or
+    `<5`, becomes `NULL`); the default, `'string'`, keeps the text as written. This is a
     **read-only SQL surface** — validation, certification and repair stay in the `lat`
     CLI / the `laterite` library.
 
@@ -161,17 +164,17 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|   function_name   | function_type |                                                                     description                                                                     |                                                              comment                                                               |                               examples                                |
-|-------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| read_ags          | table         | Read one AGS4 group as a typed table — born-typed columns plus content-addressed _id/_parent_id keys (standard and file-declared DICT groups alike) | Local / http(s):// / s3:// (with LOAD httpfs); consumes a sibling .ags.idx for a fast single-group slice                           | [SELECT loca_id, loca_gl FROM read_ags('site.ags', 'LOCA');]          |
-| read_ags_text     | table         | Read one AGS4 group as a typed table from an inline AGS4 string                                                                                     | No filesystem — the input is a VARCHAR (already UTF-8)                                                                             | [SELECT * FROM read_ags_text(ags_string, 'LOCA');]                    |
-| ags_groups        | table         | List the groups in an AGS4 file with row and heading counts                                                                                         | Returns (group, n_rows, n_headings, parent)                                                                                        | [SELECT * FROM ags_groups('site.ags');]                               |
-| ags_headings      | table         | The per-heading schema of an AGS4 file, enriched with effective-dictionary KEY status and parentage                                                 | Returns (group, heading, unit, ags_type, sql_type, status, is_key, ordinal)                                                        | [SELECT * FROM ags_headings('site.ags') LIMIT 5;]                     |
-| ags_dictionary    | table         | The embedded standard AGS dictionary as a table                                                                                                     | Returns (group, parent, heading, status, ags_type, sql_type, unit, description, ordinal)                                           | [SELECT * FROM ags_dictionary() LIMIT 5;]                             |
-| ags_relationships | table         | The AGS group parent-child (KEY) graph that _parent_id follows                                                                                      | Returns (child, parent, shared_keys)                                                                                               | [SELECT * FROM ags_relationships();]                                  |
-| ags_rules         | table         | The AGS4 numbered-rule catalogue                                                                                                                    | Returns (rule, title, checks, severity, fixable, observations) — the extension *lists* the rules; the CLI and libraries *run* them | [SELECT * FROM ags_rules() WHERE fixable;]                            |
-| load_ags          | table         | Emit CREATE-TABLE DDL to materialise every AGS4 group into an indexed, queryable store                                                              | Returns (seq, stmt) — run the statements to get keyed tables                                                                       | [SELECT stmt FROM load_ags('site.ags') ORDER BY seq;]                 |
-| to_duckdb         | table         | Emit ATTACH/CREATE-TABLE/DETACH DDL to persist every AGS4 group as a standalone .duckdb file                                                        | Returns (seq, stmt); the file matches the libraries' to_duckdb() output — keyed by _id/_parent_id                                  | [SELECT stmt FROM to_duckdb('site.ags', 'site.duckdb') ORDER BY seq;] |
+|   function_name   | function_type |                                                                     description                                                                     |                                                                                                      comment                                                                                                       |                               examples                                |
+|-------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| read_ags          | table         | Read one AGS4 group as a typed table — born-typed columns plus content-addressed _id/_parent_id keys (standard and file-declared DICT groups alike) | Local / http(s):// / s3:// (with LOAD httpfs); consumes a sibling .ags.idx for a fast single-group slice; encoding := decodes a non-UTF-8 file; xn := 'numeric' and u := 'numeric' read XN and U columns as DOUBLE | [SELECT loca_id, loca_gl FROM read_ags('site.ags', 'LOCA');]          |
+| read_ags_text     | table         | Read one AGS4 group as a typed table from an inline AGS4 string                                                                                     | No filesystem — the input is a VARCHAR (already UTF-8); xn := 'numeric' and u := 'numeric' read XN and U columns as DOUBLE                                                                                         | [SELECT * FROM read_ags_text(ags_string, 'LOCA', xn := 'numeric');]   |
+| ags_groups        | table         | List the groups in an AGS4 file with row and heading counts                                                                                         | Returns (group, n_rows, n_headings, parent)                                                                                                                                                                        | [SELECT * FROM ags_groups('site.ags');]                               |
+| ags_headings      | table         | The per-heading schema of an AGS4 file, enriched with effective-dictionary KEY status and parentage                                                 | Returns (group, heading, unit, ags_type, sql_type, status, is_key, ordinal)                                                                                                                                        | [SELECT * FROM ags_headings('site.ags') LIMIT 5;]                     |
+| ags_dictionary    | table         | The embedded standard AGS dictionary as a table                                                                                                     | Returns (group, parent, heading, status, ags_type, sql_type, unit, description, ordinal); edition := names one bundled edition                                                                                     | [SELECT * FROM ags_dictionary() LIMIT 5;]                             |
+| ags_relationships | table         | The AGS group parent-child (KEY) graph that _parent_id follows                                                                                      | Returns (child, parent, shared_keys)                                                                                                                                                                               | [SELECT * FROM ags_relationships();]                                  |
+| ags_rules         | table         | The AGS4 numbered-rule catalogue                                                                                                                    | Returns (rule, title, checks, severity, fixable, observations) — the extension *lists* the rules; the CLI and libraries *run* them                                                                                 | [SELECT * FROM ags_rules() WHERE fixable;]                            |
+| load_ags          | table         | Emit CREATE-TABLE DDL to materialise every AGS4 group into an indexed, queryable store                                                              | Returns (seq, stmt) — run the statements to get keyed tables                                                                                                                                                       | [SELECT stmt FROM load_ags('site.ags') ORDER BY seq;]                 |
+| to_duckdb         | table         | Emit ATTACH/CREATE-TABLE/DETACH DDL to persist every AGS4 group as a standalone .duckdb file                                                        | Returns (seq, stmt); the file matches the libraries' to_duckdb() output — keyed by _id/_parent_id                                                                                                                  | [SELECT stmt FROM to_duckdb('site.ags', 'site.duckdb') ORDER BY seq;] |
 
 ### Overloaded Functions
 
