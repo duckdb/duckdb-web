@@ -1,9 +1,9 @@
 ---
 layout: post
-title: "DuckDB Workshop at JetBrains All Hands"
+title: "DuckDB Workshop at JetBrains"
 authors:
   - Geertjan Wielenga
-#thumb: "/images/events/thumbs/jetbrains-all-hands-workshop.svg"
+thumb_text: "JetBrains"
 #image: "/images/events/thumbs/jetbrains-all-hands-workshop.png"
 excerpt: ""
 tag: workshop

@@ -4,7 +4,7 @@ title: "DuckDB at the Data Science and Engineering Club Dublin"
 authors:
   - Geertjan Wielenga
   - Krzysztof Lechowski
-#thumb: "/images/events/thumbs/dse-club-dublin.svg"
+thumb_text: "DSE Club Dublin"
 #image: "/images/events/thumbs/dse-club-dublin.png"
 excerpt: ""
 tag: meetup

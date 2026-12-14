@@ -3,7 +3,7 @@ layout: post
 title: "DuckDB Dublin Meetup"
 authors:
   - DuckDB User Group
-#thumb: "/images/events/thumbs/duckdb-dublin-meetup.svg"
+thumb_text: "DuckDB Dublin Meetup"
 #image: "/images/events/thumbs/duckdb-dublin-meetup.png"
 excerpt: ""
 tag: meetup
