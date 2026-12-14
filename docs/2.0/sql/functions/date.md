@@ -101,6 +101,9 @@ Dates can also be manipulated with the [timestamp functions]({% link docs/2.0/sq
 | **Result** | `1992-03-01 00:00:00` |
 | **Alias** | `datetrunc` |
 
+Truncating to a week returns midnight on the Monday of that week.
+For example, `date_trunc('week', DATE '2023-12-31')` returns `2023-12-25 00:00:00`.
+
 #### `dayname(date)`
 
 <div class="nostroke_table"></div>
