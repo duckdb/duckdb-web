@@ -8,10 +8,10 @@ authors:
 excerpt: ""
 tag: workshop
 category: core
-location: "TBD"
+location: "JetBrains Amsterdam"
 published: false
 ---
 
 <!-- TODO: placeholder; fill in topic, venue, schedule, speakers, and registration details, then remove `published: false`. -->
 
-DuckDB workshop at the JetBrains All Hands on February 9, 2027. Details to be announced.
+DuckDB workshop at JetBrains Amsterdam on February 9, 2027. Details to be announced.
