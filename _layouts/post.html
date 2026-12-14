@@ -157,6 +157,8 @@
 
 								{% if page.thumb and page.collection != "library" %}
 									<img src="{{ page.thumb }}" alt="" class="postheader-thumb">
+								{% elsif page.collection == "events" %}
+									{% include event_thumb.html item=page class="postheader-thumb" %}
 								{% endif %}
 								
 								{% if page.excerpt != "" %}

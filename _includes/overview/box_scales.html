@@ -13,9 +13,9 @@
 			<div class="diagram-stack run-w-550" aria-hidden="true">
 				<div class="diagram-container run-full">
 					<div class="diagram-header"><svg class="icon"><use href="#duckdb-scales"></use></svg><span class="diagram-title">DuckDB Scales</span><span class="diagram-caption">Amazon Athena</span></div>
-<pre class="diagram-code">SELECT l_returnflag, sum(l_extendedprice)
+<div class="diagram-code">{% highlight sql %}SELECT l_returnflag, sum(l_extendedprice)
 FROM lineitem
-GROUP BY ALL;</pre>
+GROUP BY ALL;{% endhighlight %}</div>
 				</div>
 				<div class="diagram-edge is-vertical">
 					<span class="diagram-edge-label">distributes</span>

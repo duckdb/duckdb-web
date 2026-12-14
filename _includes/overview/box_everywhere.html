@@ -14,10 +14,10 @@
 				<div class="diagram-container run-full">
 					<div class="diagram-header"><svg class="icon"><use href="#globe-01"></use></svg><span class="diagram-title">shell.duckdb.org</span><span class="diagram-caption">Wasm</span></div>
 					<div class="diagram-stack run-gap-8 run-stretch">
-<pre class="diagram-code is-flash" style="--flow-delay: 0s">SELECT country, count(*) AS stations
+<div class="diagram-code is-flash" style="--flow-delay: 0s">{% highlight sql %}SELECT country, count(*) AS stations
 FROM 'https://blobs.duckdb.org/stations.parquet'
 GROUP BY country
-ORDER BY stations DESC LIMIT 3;</pre>
+ORDER BY stations DESC LIMIT 3;{% endhighlight %}</div>
 <pre class="diagram-code">┌─────────┬──────────┐
 │ country │ stations │
 ├─────────┼──────────┤
