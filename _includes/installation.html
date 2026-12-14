@@ -325,8 +325,6 @@ which would resolve to the newest 1.x crate, i.e., the newest DuckDB release. {%
 {%- assign newest_go = false -%}
 {%- endif -%}
 
-{%- comment -%} C# (.NET): a release without a stable client can offer a pre-release NuGet package (csharp_preview_version in _config.yml).
-Releases without a docs page for the client link to the DuckDB.NET website. {%- endcomment -%}
 {%- capture csharp_docs_exists -%}{% file_exists docs/{{ release_version }}/clients/dotnet.md %}{%- endcapture -%}
 {%- if csharp_docs_exists == "true" -%}
 {%- capture docs -%}{% include install/docs_url.html release=release_version client="dotnet" %}{%- endcapture -%}
@@ -341,15 +339,6 @@ Releases without a docs page for the client link to the DuckDB.NET website. {%- 
 
 </div>
 {%- assign newest_csharp = false -%}
-{%- elsif v_csharp_preview and v_csharp_preview != "" %}
-
-<div data-release="{{ release_version }}" data-environment="csharp" data-label="{{ v_csharp_preview }}" data-docs="{{ docs }}">
-
-{% highlight bash %}dotnet add package DuckDB.NET.Data.Full --prerelease{% endhighlight %}
-
-<blockquote><p>Warning The DuckDB C# client for DuckDB {{ v_core }} is a pre-release (<a href="https://www.nuget.org/packages/DuckDB.NET.Data.Full/{{ v_csharp_preview }}">version {{ v_csharp_preview }}</a>).</p></blockquote>
-
-</div>
 {%- endif -%}
 
 {%- comment -%} Claude: the plugin is not tied to a DuckDB release, so it is only offered for the newest one {%- endcomment -%}
