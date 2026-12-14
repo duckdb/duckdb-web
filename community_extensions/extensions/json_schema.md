@@ -24,8 +24,8 @@ repo:
 
 extension_star_count: 9
 extension_star_count_pretty: 9
-extension_download_count: 271
-extension_download_count_pretty: 271
+extension_download_count: 248
+extension_download_count_pretty: 248
 image: '/images/community_extensions/social_preview/preview_community_extension_json_schema.png'
 layout: community_extension_doc
 ---

@@ -30,8 +30,8 @@ docs:
 
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 586
-extension_download_count_pretty: 586
+extension_download_count: 545
+extension_download_count_pretty: 545
 image: '/images/community_extensions/social_preview/preview_community_extension_gtfs.png'
 layout: community_extension_doc
 ---

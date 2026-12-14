@@ -204,8 +204,8 @@ docs:
 
 extension_star_count: 9
 extension_star_count_pretty: 9
-extension_download_count: 202
-extension_download_count_pretty: 202
+extension_download_count: 178
+extension_download_count_pretty: 178
 image: '/images/community_extensions/social_preview/preview_community_extension_duck_hunt.png'
 layout: community_extension_doc
 ---

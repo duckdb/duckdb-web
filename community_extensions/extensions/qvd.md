@@ -54,8 +54,8 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 334
-extension_download_count_pretty: 334
+extension_download_count: 295
+extension_download_count_pretty: 295
 image: '/images/community_extensions/social_preview/preview_community_extension_qvd.png'
 layout: community_extension_doc
 ---

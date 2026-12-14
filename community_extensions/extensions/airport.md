@@ -29,8 +29,8 @@ repo:
 
 extension_star_count: 353
 extension_star_count_pretty: 353
-extension_download_count: 150
-extension_download_count_pretty: 150
+extension_download_count: 129
+extension_download_count_pretty: 129
 image: '/images/community_extensions/social_preview/preview_community_extension_airport.png'
 layout: community_extension_doc
 ---

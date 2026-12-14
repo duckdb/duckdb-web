@@ -150,8 +150,8 @@ docs:
 
 extension_star_count: 48
 extension_star_count_pretty: 48
-extension_download_count: 214
-extension_download_count_pretty: 214
+extension_download_count: 175
+extension_download_count_pretty: 175
 image: '/images/community_extensions/social_preview/preview_community_extension_rdf.png'
 layout: community_extension_doc
 ---

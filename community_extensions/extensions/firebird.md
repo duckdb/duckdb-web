@@ -231,8 +231,8 @@ docs:
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 237
-extension_download_count_pretty: 237
+extension_download_count: 189
+extension_download_count_pretty: 189
 image: '/images/community_extensions/social_preview/preview_community_extension_firebird.png'
 layout: community_extension_doc
 ---

@@ -81,8 +81,8 @@ docs:
 
 extension_star_count: 14
 extension_star_count_pretty: 14
-extension_download_count: 38
-extension_download_count_pretty: 38
+extension_download_count: 27
+extension_download_count_pretty: 27
 image: '/images/community_extensions/social_preview/preview_community_extension_jev.png'
 layout: community_extension_doc
 ---

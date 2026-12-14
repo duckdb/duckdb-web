@@ -131,8 +131,8 @@ docs:
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 112
-extension_download_count_pretty: 112
+extension_download_count: 103
+extension_download_count_pretty: 103
 image: '/images/community_extensions/social_preview/preview_community_extension_hive_metastore.png'
 layout: community_extension_doc
 ---
