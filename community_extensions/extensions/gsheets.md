@@ -72,8 +72,8 @@ docs:
 
 extension_star_count: 362
 extension_star_count_pretty: 362
-extension_download_count: 61507
-extension_download_count_pretty: 61.5k
+extension_download_count: 652830
+extension_download_count_pretty: 652.8k
 image: '/images/community_extensions/social_preview/preview_community_extension_gsheets.png'
 layout: community_extension_doc
 ---

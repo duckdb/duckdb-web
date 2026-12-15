@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 544
-extension_download_count_pretty: 544
+extension_download_count: 620
+extension_download_count_pretty: 620
 image: '/images/community_extensions/social_preview/preview_community_extension_servicenow.png'
 layout: community_extension_doc
 ---

@@ -87,8 +87,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 559
-extension_download_count_pretty: 559
+extension_download_count: 560
+extension_download_count_pretty: 560
 image: '/images/community_extensions/social_preview/preview_community_extension_storage_compat.png'
 layout: community_extension_doc
 ---

@@ -8,17 +8,21 @@ excerpt: |
 extension:
   name: keboola
   description: "DuckDB extension for Keboola Storage — query and write Keboola tables using standard SQL"
-  version: "0.1.7"
+  version: "0.1.10"
   language: C++
   build: cmake
   license: MIT
   excluded_platforms: wasm_mvp;wasm_eh;wasm_threads
   maintainers:
     - keboola
+    - romanbracinik
+    - zajca
 
 repo:
   github: keboola/duckdb-extension
-  ref: 7c2afb8ea0136b52be3128fbb25bc9519f39f4a3
+  ref: d6c21eeae8f1533bbaf0d38a1f25a5425bd261bf
+  ref_next: d6c21eeae8f1533bbaf0d38a1f25a5425bd261bf
+  variegata: ec3e920be77241166e8b6043c2da1308c92d9dc8
 
 docs:
   hello_world: |
@@ -61,8 +65,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 48
-extension_download_count_pretty: 48
+extension_download_count: 4300
+extension_download_count_pretty: 4.3k
 image: '/images/community_extensions/social_preview/preview_community_extension_keboola.png'
 layout: community_extension_doc
 ---
@@ -74,11 +78,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ❌ | ❌ |
-| Windows AMD64 | ✅ | ✅ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 
@@ -125,6 +129,8 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-This extension does not add any settings.
+|      name      |                       description                       | input_type | scope  | aliases | typed_value |
+|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
+| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

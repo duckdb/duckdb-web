@@ -236,8 +236,8 @@ docs:
 
 extension_star_count: 52
 extension_star_count_pretty: 52
-extension_download_count: 653
-extension_download_count_pretty: 653
+extension_download_count: 470
+extension_download_count_pretty: 470
 image: '/images/community_extensions/social_preview/preview_community_extension_differential.png'
 layout: community_extension_doc
 ---
