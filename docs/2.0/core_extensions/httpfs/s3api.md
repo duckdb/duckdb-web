@@ -116,6 +116,9 @@ CREATE OR REPLACE SECRET secret (
 );
 ```
 
+<!-- ref: duckdb/duckdb-httpfs#426 duckdb/duckdb-web#7955 -->
+> New The `SSE_C_KEY` option was introduced in DuckDB 2.0.0.
+
 It also supports [Server Side Encryption with customer-provided keys (SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html) using the `SSE_C_KEY` option. The key is a base64-encoded 256-bit key, e.g., one generated with `openssl rand -base64 32`. DuckDB sends it with the requests that read and write objects, so objects written with a key can only be read with the same key:
 
 ```sql
@@ -131,6 +134,7 @@ CREATE OR REPLACE SECRET secret (
 
 * The bucket must allow SSE-C requests.
 * `SSE_C_KEY` requires HTTPS and cannot be combined with `KMS_KEY_ID`.
+* `SSE_C_KEY` requires both `KEY_ID` and `SECRET`, because the requests must be signed.
 * `SSE_C_KEY` is only supported by `S3` secrets.
 * The key is redacted when the secret is displayed.
 
