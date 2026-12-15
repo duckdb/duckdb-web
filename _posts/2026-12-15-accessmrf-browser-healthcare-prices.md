@@ -16,7 +16,7 @@ tag: case-study
 > — Felix Haba, creator of AccessMRF
 {: .quote-large}
 
-[Felix Haba](https://www.felixhaba.com/) is an engineer based in San Francisco with a long-standing passion for healthcare economics. He started [AccessMRF](https://www.accessmrf.com/) as a metadata catalog to help researchers, consultants, and employers locate and access the US government's [Transparency in Coverage](https://www.cms.gov/newsroom/fact-sheets/transparency-coverage-final-rule-fact-sheet-cms-9915-f) (TiC) healthcare pricing data. Recently, he evolved the project by adding [DuckDB-Wasm]({% link docs/2.0/clients/wasm/overview.md %}) and [Frozen DuckLake](https://duckdb.org/2025/10/24/frozen-ducklake) to enable browser-based queries over 10 TB of healthcare pricing data—without requiring expensive server-side analytical infrastructure.
+Felix is an engineer based in San Francisco with a long-standing passion for healthcare economics. He started [AccessMRF](https://www.accessmrf.com/) as a metadata catalog to help researchers, consultants, and employers locate and access the US government's [Transparency in Coverage](https://www.cms.gov/newsroom/fact-sheets/transparency-coverage-final-rule-fact-sheet-cms-9915-f) (TiC) healthcare pricing data. Recently, he evolved the project by adding [DuckDB-Wasm]({% link docs/2.0/clients/wasm/overview.md %}) and [Frozen DuckLake](https://duckdb.org/2025/10/24/frozen-ducklake) to enable browser-based queries over 10 TB of healthcare pricing data—without requiring expensive server-side analytical infrastructure.
 
 The homepage shows the scope of data now accessible in one searchable catalog.
 
@@ -103,9 +103,11 @@ AccessMRF's users today include researchers who use the metadata index to locate
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;"><a href="https://www.accessmrf.com/purchasers" target="_blank" style="text-decoration: none;">AccessMRF Purchasers: Self-insured employers like Walmart and Amazon with their healthcare plans</a></p>
 
-Felix sees the DuckDB-Wasm component as still early. **"I don't think they've used the DuckDB component yet because I've released that really recently."** But the foundation is in place for script-savvy experts to perform complex analysis without building a data engineering pipeline.
+Felix sees the application's DuckDB-Wasm component as still early. "I don't think they've used the DuckDB component yet because I've released that really recently." However, the foundation is in place for script-savvy experts to perform complex analysis without building a data engineering pipeline.
 
-His longer-term vision extends beyond current use cases: **"I hope that this will improve the quality of the data in the long term, and we'll be able to build a healthcare marketplace using this data or make other cool technologies derived from this price transparency data."** He also points to the human impact: **"Many people are averse to going to the doctor. If you add financial uncertainty to that, it's a barrier for patients to get healthcare soon and early. By making price data available, I hope that people will be less worried about going to the doctor."**
+His longer-term vision extends beyond current use cases: **"I hope that this will improve the quality of the data in the long term, and we'll be able to build a healthcare marketplace using this data or make other cool technologies derived from this price transparency data."** 
+
+He also points to the human impact: **"Many people are averse to going to the doctor. If you add financial uncertainty to that, it's a barrier for patients to get healthcare soon and early. By making price data available, I hope that people will be less worried about going to the doctor."**
 
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 40px;">
   <a href="https://www.accessmrf.com/hospitals" target="_blank">
