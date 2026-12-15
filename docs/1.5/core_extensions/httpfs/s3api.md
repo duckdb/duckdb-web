@@ -149,6 +149,7 @@ SELECT *
 FROM read_parquet('gcs://⟨some/file/that/uses/a/gcs/secret⟩.parquet');
 ```
 
+<!-- ref: duckdb/duckdb-httpfs#93 duckdb/duckdb-web#7953 -->
 Instead of HMAC keys, a `GCS` secret can hold an OAuth 2.0 access token, e.g., one printed by `gcloud auth print-access-token`. DuckDB then sends the token in an `Authorization: Bearer` header instead of signing the requests with HMAC keys:
 
 ```sql

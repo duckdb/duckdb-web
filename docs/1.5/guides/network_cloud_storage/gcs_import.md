@@ -22,6 +22,7 @@ CREATE SECRET (
 );
 ```
 
+<!-- ref: duckdb/duckdb-httpfs#93 duckdb/duckdb-web#7953 -->
 To use an OAuth 2.0 access token, e.g., one printed by `gcloud auth print-access-token`, declare it as a bearer token:
 
 ```sql
