@@ -538,6 +538,9 @@ A [table function]({% link docs/2.0/sql/query_syntax/from.md %}#table-functions)
 | [`sql_tokenize(sql)`](#sql_tokenizesql) | Splits the `sql` string into tokens. Returns a table with the columns `start` (the byte offset of the token), `token_type` (e.g., `KEYWORD`, `IDENTIFIER`, `NUMBER_LITERAL`), and `word`. Provided by the `autocomplete` extension. |
 | [`unnest(list)`](#unnestlist) | Returns a table with one row per element of `list`. |
 
+<!-- ref: duckdb/duckdb-web#8028 -->
+The `duckdb_%` metadata table functions, such as `duckdb_tables()`, are documented on the [DuckDB_% Metadata Functions page]({% link docs/2.0/sql/meta/duckdb_table_functions.md %}).
+
 #### `create_external_resource(type, ...)`
 
 <!-- ref: duckdb/duckdb#23731 duckdb/duckdb-web#7003 duckdb/duckdb#23736 duckdb/duckdb-web#7004 -->
