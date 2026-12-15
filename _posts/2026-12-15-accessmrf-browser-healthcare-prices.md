@@ -5,9 +5,9 @@ authors:
   - Felix Haba
   - Geertjan Wielenga
   - Tim Cox
-thumb: "/images/blog/thumbs/healthcare.svg"
-image: "/images/blog/thumbs/healthcare.png"
-excerpt: "Felix Haba, an independent developer passionate about healthcare economics, transformed the US government's fragmented Transparency in Coverage dataset into AccessMRF—a browser-accessible, queryable resource powered by DuckDB-Wasm and Frozen DuckLake. By shifting analytical compute to the user's device, he eliminated the need for expensive server-side query infrastructure and made 10 TB of healthcare pricing data available to researchers, consultants, and innovators at zero marginal cost."
+thumb: "/images/blog/thumbs/local-analytics-without-a-database-server.svg"
+image: "/images/blog/thumbs/local-analytics-without-a-database-server.png"
+excerpt: "[Felix Haba](https://www.felixhaba.com/), an independent developer passionate about healthcare economics, transformed the US government's fragmented Transparency in Coverage dataset into AccessMRF—a browser-accessible, queryable resource powered by DuckDB-Wasm and Frozen DuckLake. By shifting analytical compute to the user's device, he eliminated the need for expensive server-side query infrastructure and made 10 TB of healthcare pricing data available to researchers, consultants, and innovators at zero marginal cost."
 tag: case-study
 ---
 
@@ -127,7 +127,8 @@ You can explore AccessMRF's data at [accessmrf.com](https://www.accessmrf.com). 
 ## Further Reading
 
 * [AccessMRF](https://www.accessmrf.com)
-* [Felix Haba's research on healthcare price transparency](https://www.felixhaba.com/writing/simplifying-healthcare-price-transparency-files-with-minhashing/)
+* [Felix's research on healthcare price transparency](https://www.felixhaba.com/)
+* [Felix's writing on healthcare price transparency](https://www.felixhaba.com/writing/simplifying-healthcare-price-transparency-files-with-minhashing/)
 * [Frozen DuckLakes for Multi-User, Serverless Data Access](https://duckdb.org/2025/10/24/frozen-ducklake)
 * [DuckDB-Wasm documentation]({% link docs/2.0/clients/wasm/overview.md %})
 * [Transparency in Coverage final rule](https://www.cms.gov/newsroom/fact-sheets/transparency-coverage-final-rule-fact-sheet-cms-9915-f)
