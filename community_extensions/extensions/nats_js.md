@@ -59,8 +59,8 @@ docs:
 
 extension_star_count: 23
 extension_star_count_pretty: 23
-extension_download_count: 528
-extension_download_count_pretty: 528
+extension_download_count: 570
+extension_download_count_pretty: 570
 image: '/images/community_extensions/social_preview/preview_community_extension_nats_js.png'
 layout: community_extension_doc
 ---

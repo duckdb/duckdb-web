@@ -207,7 +207,7 @@ jev,judoaseeta/duckdb-jev,58e548463b0bfb25d86bc68b11515a1daaf87ab3,"Ask your tab
 json_schema,query-farm/json_schema,c0b5fc48d1d2654e804a7b0ea6aad877044dc4ba,"Adds support for validating JSON data with JSON schemas."
 jsonata,query-farm/jsonata,3c64d4ca993743128d117bd15a8be146a2344c2c,"The JSONata extension for DuckDB enables expressive, JSON-focused querying and transformation directly within SQL using the powerful JSONata expression language."
 jsono,Flamefork/duckdb-jsono,2de74326d63862c3c5c60a919e136d19b412d0ca,"Analytics-optimized JSON storage — parse one time and read many times, and shred hot paths into typed columns for pushdown and row-group pruning"
-keboola,keboola/duckdb-extension,7c2afb8ea0136b52be3128fbb25bc9519f39f4a3,"DuckDB extension for Keboola Storage — query and write Keboola tables using standard SQL"
+keboola,keboola/duckdb-extension,d6c21eeae8f1533bbaf0d38a1f25a5425bd261bf,"DuckDB extension for Keboola Storage — query and write Keboola tables using standard SQL"
 lakemon,paulosuzart/lakemon-duckdb-ext,31e6fe098ecff4f0d29f2044d47f86fd6c4f5829,"Smart DuckLake table maintain (adaptive rewrite + merge) and catalog-global expire/cleanup"
 lance_conversion,dentiny/duckdb_lance_conversion,4406cf44b3dfa24d130f3747e57f19f8189ed1d0,"Stream any DuckDB query into Lance datasets with Blob v2 storage and scalar, vector, text, and Bloom filter indexes"
 latency_injection_fs,dentiny/duckdb-filesystem-latency-injection,a351b2d638e1add6a9b3a8fc1ee78b25b9a666e3,"Used to inject simulated latency to filesystem operations"

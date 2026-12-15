@@ -111,8 +111,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 311
-extension_download_count_pretty: 311
+extension_download_count: 300
+extension_download_count_pretty: 300
 image: '/images/community_extensions/social_preview/preview_community_extension_sql_audit.png'
 layout: community_extension_doc
 ---

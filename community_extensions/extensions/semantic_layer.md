@@ -130,10 +130,10 @@ docs:
 
     Documentation: https://github.com/altertable-ai/duckdb-semantic_layer
 
-extension_star_count: 30
-extension_star_count_pretty: 30
-extension_download_count: 650
-extension_download_count_pretty: 650
+extension_star_count: 31
+extension_star_count_pretty: 31
+extension_download_count: 1060
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_semantic_layer.png'
 layout: community_extension_doc
 ---
