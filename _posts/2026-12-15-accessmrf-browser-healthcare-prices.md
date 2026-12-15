@@ -11,6 +11,8 @@ excerpt: "[Felix Haba](https://www.felixhaba.com/), an independent developer pas
 tag: case-study
 ---
 
+> Quote
+>
 > I'm using DuckDB to make accessing healthcare pricing data much easier. The key advantage of using DuckDB is that I can serve 10 terabytes of data in the browser almost instantly and at no marginal cost.
 >
 > — Felix Haba, creator of AccessMRF
