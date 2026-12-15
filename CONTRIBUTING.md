@@ -15,7 +15,7 @@
     - [Spelling](#spelling)
   - [Example Code Snippets](#example-code-snippets)
   - [Cross-References](#cross-references)
-  - [Preview, Stable, and Versioned Pages](#preview-stable-and-versioned-pages)
+  - [Documentation Versions](#documentation-versions)
   - [Generated Pages](#generated-pages)
     - [Generated SQL Function Lists](#generated-sql-function-lists)
   - [Notice](#notice)
@@ -41,12 +41,18 @@ Thank you for contributing to the DuckDB documentation!
 
 Each new page requires at least 2 edits:
 
-* Create new Markdown file (using the `snake_case` naming convention). Please follow the format of another `.md` file in the current release directory (`docs/2.0/`).
-* Add a link to the new page within `_data/menu_docs_20.json`. This populates the side menu.
+* Create a new Markdown file in `docs/<major.minor>/`, the directory of the latest stable release (see [Documentation Versions](#documentation-versions)). Use the `snake_case` naming convention and follow the format of the other `.md` files in that directory.
+* The side menu of the release is in `_data/menu_docs_<major><minor>.json` (note: here there is no dot separating the major and minor version). Add a link to the new page. For example, pages in `docs/2.0/` are listed in `_data/menu_docs_20.json`. Each link is an entry with the title shown in the side menu (`page`) and the page's URL path, without the `.md` extension (`path`). Add the entry next to related pages, e.g., the `SELECT` statement's page `docs/2.0/sql/statements/select.md` is listed under SQL > Statements as:
+   ```json
+   {
+     "page": "SELECT",
+     "path": "/docs/2.0/sql/statements/select"
+   }
+   ```
 
 The addition of a new guide requires one additional edit:
 
-* Add a link to the new page within the Guides landing page: `docs/2.0/guides/overview.md`
+* Add a link to the new page on the Guides landing page of that release: `docs/<major.minor>/guides/overview.md`.
 
 Before creating a pull request, please perform the following steps:
 
@@ -211,24 +217,35 @@ Some of this style guide is automated with GitHub Actions, but feel free to run 
 
 * Where applicable, add cross-references to relevant other pages in the documentation.
 * Use Jekyll's [link tags](https://jekyllrb.com/docs/liquid/tags/#link) to link to pages.
-    * For example, to link to the Example section on the `SELECT` statement's page, use `{% link docs/current/sql/statements/select.md %}#examples`.
+    * For example, to link to the Example section on the `SELECT` statement's page, use `{% link docs/2.0/sql/statements/select.md %}#examples`.
     * Link tags ensure that the documentation is only compiled and deployed if links point to existing pages.
-    * Note that the paths must contain the correct extension (most often `.md`) and they must be relative to the repository root.
+    * Note that the paths must contain the correct extension (most often `.md`) and they must be relative to the repository root and use the release's directory, e.g., `docs/2.0/`.
     * :x: ```see [the `SELECT` statement](../../sql/statements/select)```
-    * :white_check_mark: ```see [the `SELECT` statement]({% link docs/current/sql/statements/select.md %})```
+    * :white_check_mark: ```see [the `SELECT` statement]({% link docs/2.0/sql/statements/select.md %})```
 * Avoid using the term “here” for links. For the rationale, see a [detailed explanation on why your links should never say “click here”](https://uxmovement.com/content/why-your-links-should-never-say-click-here/).
-    * :x: `see [here]({% link docs/current/sql/statements/copy.md %}#copy-from)`
-    * :white_check_mark: ```see the [`COPY ... FROM` statement]({% link docs/current/sql/statements/copy.md %}#copy-from)```
+    * :x: `see [here]({% link docs/2.0/sql/statements/copy.md %}#copy-from)`
+    * :white_check_mark: ```see the [`COPY ... FROM` statement]({% link docs/2.0/sql/statements/copy.md %}#copy-from)```
 * Reference a specific section when possible:
-    * :x: ```see the [`COPY ... FROM` statement]({% link docs/current/sql/statements/copy.md %})```
-    * :white_check_mark: ```see the [`COPY ... FROM` statement]({% link docs/current/sql/statements/copy.md %}#copy-from)```
+    * :x: ```see the [`COPY ... FROM` statement]({% link docs/2.0/sql/statements/copy.md %})```
+    * :white_check_mark: ```see the [`COPY ... FROM` statement]({% link docs/2.0/sql/statements/copy.md %}#copy-from)```
 * In most cases, linking related GitHub issues/discussions is discouraged. This allows the documentation to be self-contained.
 
-## Preview, Stable, and Versioned Pages
+## Documentation Versions
 
-* The `preview` pages under <https://duckdb.org/docs/current/> contains documentation for the latest preview (nightly) release of DuckDB.
-* The `stable` pages under <https://duckdb.org/docs/current/> contain documentation for the latest stable release of DuckDB (e.g., v1.2). **Most pull requests should target these pages.**
-* The versioned pages (e.g., <https://duckdb.org/docs/v1.0/>) contain documentation for old stable versions of DuckDB. We generally only accept contributions to the latest stable version. Older pages are only maintained if they contain a critical error.
+Each DuckDB release series has its own documentation directory, `docs/<major.minor>/`. `<major.minor>` is a placeholder for the major and minor version number of the release, e.g., `docs/0.10/`, `docs/1.5/` and `docs/2.0/`. Patch releases share the directory of their series: DuckDB 2.0.0 and 2.0.1 are both documented in `docs/2.0/`.
+
+* The directory of the latest stable release is listed with the status `current` in `_data/versions.csv`. **Most pull requests should target this directory.**
+* The directories of older releases contain documentation for old stable versions of DuckDB. We generally only accept contributions to the latest stable version. Older pages are only maintained if they contain a critical error.
+
+Always use the numbered directory in paths, including in `{% link %}` tags. Do not use `docs/current/` or `docs/lts/`: these directories contain no pages. On the website, `/docs/current/` and `/docs/lts/` URLs are redirects to a numbered release, and the release they point to changes over time.
+
+The side menu of each release is in `_data/menu_docs_<major><minor>.json`. The site finds a release's menu by this name.
+
+| Documentation directory | Menu file |
+|---|---|
+| `docs/0.10/` | `_data/menu_docs_010.json` |
+| `docs/1.5/` | `_data/menu_docs_15.json` |
+| `docs/2.0/` | `_data/menu_docs_20.json` |
 
 ## Generated Pages
 
@@ -240,7 +257,7 @@ Many of the documentation's pages are auto-generated. Before editing, please che
 
 ### Generated SQL Function Lists
 
-The documentation concerning SQL functions in directory `docs/current/sql/functions/` is partly auto-generated by script [`scripts/generate_sql_function_docs.py`](scripts/generate_sql_function_docs.py).
+The documentation concerning SQL functions in directory `docs/<major.minor>/sql/functions/` is partly auto-generated by script [`scripts/generate_sql_function_docs.py`](scripts/generate_sql_function_docs.py).
 Specific sections in the function documentation pages will list available functions together with their descriptions and standard examples. These sections will be generated by querying the DuckDB catalog directly. Updating the function descriptions and examples, therefore, should be done in the [`duckdb` repository](https://github.com/duckdb/duckdb) (search for files named `functions.json`).
 
 To insert a function list on a doc page, add the following two lines:
@@ -272,7 +289,7 @@ title: Blob Functions
 
 <!-- markdownlint-disable MD001 -->
 
-This section describes functions and operators for examining and manipulating [`BLOB` values]({% link docs/current/sql/data_types/blob.md %}).
+This section describes functions and operators for examining and manipulating [`BLOB` values]({% link docs/2.0/sql/data_types/blob.md %}).
 
 <!-- Start of section generated by scripts/generate_sql_function_docs.py; categories: [blob] -->
 <!-- End of section generated by scripts/generate_sql_function_docs.py -->
