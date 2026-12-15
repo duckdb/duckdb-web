@@ -471,6 +471,9 @@ A [table function]({% link docs/1.5/sql/query_syntax/from.md %}#table-functions)
 | [`repeat_row(varargs, num_rows)`](#repeat_rowvarargs-num_rows) | Returns a table with `num_rows` rows, each containing the fields defined in `varargs`. |
 | [`unnest(list)`](#unnestlist) | Returns a table with one row per element of `list`. |
 
+<!-- ref: duckdb/duckdb-web#8028 -->
+The `duckdb_%` metadata table functions, such as `duckdb_tables()`, are documented on the [DuckDB_% Metadata Functions page]({% link docs/1.5/sql/meta/duckdb_table_functions.md %}).
+
 #### `generate_series([start,] stop[, step])`
 
 <div class="nostroke_table"></div>

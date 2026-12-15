@@ -433,6 +433,9 @@ A [table function]({% link docs/1.4/sql/query_syntax/from.md %}#table-functions)
 | [`glob(search_path)`](#globsearch_path) | Return filenames found at the location indicated by the *search_path* in a single column named `file`. The *search_path* may contain [glob pattern matching syntax]({% link docs/1.4/sql/functions/pattern_matching.md %}). |
 | [`repeat_row(varargs, num_rows)`](#repeat_rowvarargs-num_rows) | Returns a table with `num_rows` rows, each containing the fields defined in `varargs`. |
 
+<!-- ref: duckdb/duckdb-web#8028 -->
+The `duckdb_%` metadata table functions, such as `duckdb_tables()`, are documented on the [DuckDB_% Metadata Functions page]({% link docs/1.4/sql/meta/duckdb_table_functions.md %}).
+
 #### `glob(search_path)`
 
 <div class="nostroke_table"></div>
