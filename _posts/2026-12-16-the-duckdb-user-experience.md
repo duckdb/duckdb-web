@@ -9,6 +9,7 @@ excerpt: "We're previewing dux, a new native DuckDB app for macOS and Windows. I
 tag: release
 redirect_from:
 - /2026/12/16/on-graphical-user-interfaces
+- /dux
 ---
 
 ## Data User Experience
