@@ -26,8 +26,8 @@ repo:
 
 extension_star_count: 32
 extension_star_count_pretty: 32
-extension_download_count: 38050
-extension_download_count_pretty: 38.0k
+extension_download_count: 40461
+extension_download_count_pretty: 40.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_crypto.png'
 layout: community_extension_doc
 ---

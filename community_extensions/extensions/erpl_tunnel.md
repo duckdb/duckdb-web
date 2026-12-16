@@ -29,8 +29,8 @@ repo:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 600
-extension_download_count_pretty: 600
+extension_download_count: 543
+extension_download_count_pretty: 543
 image: '/images/community_extensions/social_preview/preview_community_extension_erpl_tunnel.png'
 layout: community_extension_doc
 ---
