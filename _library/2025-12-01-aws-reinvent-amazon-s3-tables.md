@@ -14,11 +14,13 @@ venue: "AWS re:Invent 2025"
 
 <div class="video-container">
 {% raw %}
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Pi82g0YGklU?si=YM6xBgFqEv6v7cYS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe id="yt-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/Pi82g0YGklU?si=YM6xBgFqEv6v7cYS&start=2603&enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 {% endraw %}
 </div>
 
-The S3 Tables demo starts at 43:23.
+{% include youtube_seek.html %}
+
+The S3 Tables demo starts at [43:23](https://www.youtube.com/watch?v=Pi82g0YGklU&t=2603).
 
 |-------|-------|
 | **Event** | AWS re:Invent 2025 |
