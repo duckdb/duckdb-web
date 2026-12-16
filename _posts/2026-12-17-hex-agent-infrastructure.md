@@ -83,9 +83,7 @@ Using an embedded database also helps Hex keep its engineering focus. As the tea
 
 “We’re not a database company. We don’t want to be a database company,” she says. “That’s just not our expertise.”
 
-DuckDB provides the SQL execution foundation, letting Hex concentrate on the analytical experience built around it.
-
-**”It’s hard to overstate how critical it is to the product just working at all.”**
+DuckDB provides the SQL execution foundation, letting Hex concentrate on the analytical experience built around it. **”It’s hard to overstate how critical it is to the product just working at all.”**
 
 ### Performance in practice
 
