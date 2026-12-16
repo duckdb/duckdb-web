@@ -361,10 +361,13 @@ which would resolve to the newest 1.x crate, i.e., the newest DuckDB release. {%
 {%- if newest_release -%}
 {%- capture dux_url -%}https://github.com/duckdb/dux/releases/latest/download{%- endcapture -%}
 {%- capture dux_intro -%}<p>dux is a native DuckDB app with a local AI, an SQL editor, and a terminal mode. It is currently in preview, see the <a href="{% post_url 2026-12-16-dux-preview %}">announcement blog post</a>.</p>{%- endcapture %}
+{%- capture dux_warning -%}<blockquote><p>Warning dux is a preview release. It may contain bugs, and its features and file formats may change in future versions.</p></blockquote>{%- endcapture %}
 
 <div data-release="{{ release_version }}" data-platform="macos" data-environment="dux" data-docs="https://github.com/duckdb/dux">
 
 {{ dux_intro }}
+
+{{ dux_warning }}
 
 <h4>Direct Download</h4>
 <a href="{{ dux_url }}/dux.dmg" class="download-btn" download="dux.dmg" rel="noopener noreferrer">dux.dmg</a>
@@ -374,6 +377,8 @@ which would resolve to the newest 1.x crate, i.e., the newest DuckDB release. {%
 <div data-release="{{ release_version }}" data-platform="windows" data-environment="dux" data-docs="https://github.com/duckdb/dux">
 
 {{ dux_intro }}
+
+{{ dux_warning }}
 
 <h4>Direct Downloads</h4>
 <a href="{{ dux_url }}/dux-windows-x64.msi" class="download-btn" download="dux-windows-x64.msi" rel="noopener noreferrer">dux-windows-x64.msi</a>
