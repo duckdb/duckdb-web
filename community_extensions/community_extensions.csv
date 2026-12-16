@@ -354,6 +354,7 @@ sitemap,midwork-finds-jobs/duckdb-sitemap,ab4c5718d2eda09b6123a7e7915ebef2266b3e
 sitting_duck,teaguesterling/sitting_duck,cf0735d677fed618dc4a86a4600518aac662103c,"Parse and analyze source code ASTs from 29 programming languages with tree-sitter grammars, pattern matching, and structural search"
 slack_msg,mattmartin14/duckdb_slack,2b3f305ce2b895ed38e04aba7edbbdde61c3e477,"Post Slack messages and structured notifications from DuckDB"
 snowflake,iqea-ai/duckdb-snowflake,2f9048cc2aa1e264cb18c7b4a773a6df2dc10d7a,"Snowflake data source extension - query Snowflake databases directly from DuckDB"
+spark,Giangblackk/duckdb-spark,e97d5e58d4e62e8951f3b5970309182a99b48633,"Integrates DuckDB with Apache Spark via Spark Connect, allowing direct access to Spark Ecosystem"
 splink_udfs,moj-analytical-services/splink_udfs,c5b384ba3a62ea016e23c4fd408e012921595ea0,"Phonetic, text normalization and address matching functions for record linkage."
 splunk,smithclay/duckdb-splunk,1c69eeecba53c63b0e1f5eb07c7933757daf1355,"Read logs from a Splunk search REST API into OTLP-shaped tables"
 spxlsx,paulmupeters/spxlsx,d9e644ca6939c7b21144f9b1b08d071d16383847,"Query SharePoint lists and Excel workbooks directly from DuckDB"
