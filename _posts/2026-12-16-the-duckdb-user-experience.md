@@ -1,12 +1,14 @@
 ---
 layout: post
-title: "On Graphical User Interfaces"
+title: "The DuckDB User eXperience"
 authors:
   - Hannes Mühleisen
 thumb: "/images/blog/thumbs/dux.svg"
 image: "/images/blog/thumbs/dux.png"
 excerpt: "We're previewing dux, a new native DuckDB app for macOS and Windows. It bundles DuckDB with a local AI, so you can drag in a data file and ask questions in plain language while your data never leaves your laptop. dux also includes a modern SQL editor with instant execution and a plain terminal mode. It is open source and available as a preview for download below."
 tag: release
+redirect_from:
+- /2026/12/16/on-graphical-user-interfaces
 ---
 
 ## Data User Experience
