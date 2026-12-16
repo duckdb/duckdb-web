@@ -23,7 +23,7 @@ repo:
   github: ilum-cloud/duckdb-hive-metastore
   next: 358bab899039c5934507aee66c67df3d37671ce0
   ref: da8bde865ad3f09b9111b033bfd4382a19ce27cb
-  variegata: 182aea05140728a50cddc79eecce3399617da1ce
+  variegata: ea8f94eccbe906690203842ed49abc242ea2354d
   andium: 60f4912c75f86a89f98e28925bad7159415641cb
 
 docs:
@@ -132,8 +132,8 @@ docs:
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 640
-extension_download_count_pretty: 640
+extension_download_count: 76
+extension_download_count_pretty: 76
 image: '/images/community_extensions/social_preview/preview_community_extension_hive_metastore.png'
 layout: community_extension_doc
 ---

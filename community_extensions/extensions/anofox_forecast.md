@@ -22,8 +22,8 @@ repo:
 
 extension_star_count: 49
 extension_star_count_pretty: 49
-extension_download_count: 31380
-extension_download_count_pretty: 31.4k
+extension_download_count: 29607
+extension_download_count_pretty: 29.6k
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_forecast.png'
 layout: community_extension_doc
 ---

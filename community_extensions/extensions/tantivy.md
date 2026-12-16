@@ -112,8 +112,8 @@ docs:
 
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 630
-extension_download_count_pretty: 630
+extension_download_count: 109
+extension_download_count_pretty: 109
 image: '/images/community_extensions/social_preview/preview_community_extension_tantivy.png'
 layout: community_extension_doc
 ---
