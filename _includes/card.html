@@ -43,7 +43,13 @@
 {% if coll == "library" %}{% assign placeholder_dir = "/images/placeholders/library" %}{% else %}{% assign placeholder_dir = "/images/placeholders" %}{% endif %}
 {% assign placeholder_variant = item.title | size | modulo: 3 | plus: 1 %}
 {% capture placeholder_thumb %}{{ placeholder_dir }}/placeholder-{{ placeholder_source }}-{{ placeholder_variant }}.svg{% endcapture %}
-{% assign thumb = item.thumb | default: placeholder_thumb %}
+{% comment %}Fall back to the placeholder if the thumb is unset or points to a local file that does not exist.{% endcomment %}
+{% assign has_thumb = false %}
+{% if item.thumb %}
+	{% capture thumb_exists %}{% file_exists {{ item.thumb }} %}{% endcapture %}
+	{% if thumb_exists == "true" %}{% assign has_thumb = true %}{% endif %}
+{% endif %}
+{% if has_thumb %}{% assign thumb = item.thumb %}{% else %}{% assign thumb = placeholder_thumb %}{% endif %}
 
 {% assign author_names = item.authors | join: ", " %}
 {% capture search_text %}{{ item.title }} {{ author_names }} {{ item.venue }}{% endcapture %}
@@ -52,7 +58,7 @@
 	<a href="{{ card_link }}" title="{{ item.title | escape }}" class="blocklink"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %}></a>
 
 	<div class="postimg custom">
-		{% if coll == "events" and item.thumb == nil %}
+		{% if coll == "events" and has_thumb == false %}
 			{% include event_thumb.html item=item %}
 		{% else %}
 			<img src="{{ thumb }}" alt="{{ item.title | escape }}" class="zoom-image" loading="lazy">

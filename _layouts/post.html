@@ -155,7 +155,12 @@
 									{% endif %}
 								</div>
 
-								{% if page.thumb and page.collection != "library" %}
+								{% assign page_has_thumb = false %}
+								{% if page.thumb %}
+									{% capture page_thumb_exists %}{% file_exists {{ page.thumb }} %}{% endcapture %}
+									{% if page_thumb_exists == "true" %}{% assign page_has_thumb = true %}{% endif %}
+								{% endif %}
+								{% if page_has_thumb and page.collection != "library" %}
 									<img src="{{ page.thumb }}" alt="" class="postheader-thumb">
 								{% elsif page.collection == "events" %}
 									{% include event_thumb.html item=page class="postheader-thumb" %}
