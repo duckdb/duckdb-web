@@ -28,6 +28,7 @@
                 <div class="option" aria-checked="false" tabindex="-1" data-value="odbc"><span class="symbol"><img src="{% link images/icons/odbc.svg %}" aria-hidden="true"></span><span class="label">ODBC</span></div>
                 <div class="option" aria-checked="false" tabindex="-1" data-value="wasm" data-display-label="WebAssembly (Wasm)"><span class="symbol"><img src="{% link images/icons/webassembly.svg %}" aria-hidden="true"></span><span class="label">Wasm</span></div>
                 <div class="option" aria-checked="false" tabindex="-1" data-value="claude"><span class="symbol"><img src="{% link images/icons/claude.svg %}" aria-hidden="true"></span><span class="label">Claude</span></div>
+                <div class="option" aria-checked="false" tabindex="-1" data-value="dux"><span class="symbol"><img src="{% link images/icons/dux.svg %}" aria-hidden="true"></span><span class="label">dux</span></div>
             </div>
         </div>
 
@@ -352,6 +353,39 @@ which would resolve to the newest 1.x crate, i.e., the newest DuckDB release. {%
 {% highlight postscript %}
 /plugin install duckdb-dialect@duckdb-dialect
 {% endhighlight %}
+
+</div>
+{%- endif -%}
+
+{%- comment -%} dux: the app is not tied to a DuckDB release, so it is only offered for the newest one {%- endcomment -%}
+{%- if newest_release -%}
+{%- capture dux_url -%}https://github.com/duckdb/dux/releases/latest/download{%- endcapture -%}
+{%- capture dux_intro -%}<p>dux is a native DuckDB app with a local AI, an SQL editor, and a terminal mode. It is currently in preview, see the <a href="{% post_url 2026-12-16-on-graphical-user-interfaces %}">announcement blog post</a>.</p>{%- endcapture %}
+
+<div data-release="{{ release_version }}" data-platform="macos" data-environment="dux" data-docs="https://github.com/duckdb/dux">
+
+{{ dux_intro }}
+
+<h4>Direct Download</h4>
+<a href="{{ dux_url }}/dux.dmg" class="download-btn" download="dux.dmg" rel="noopener noreferrer">dux.dmg</a>
+
+</div>
+
+<div data-release="{{ release_version }}" data-platform="windows" data-environment="dux" data-docs="https://github.com/duckdb/dux">
+
+{{ dux_intro }}
+
+<h4>Direct Downloads</h4>
+<a href="{{ dux_url }}/dux-windows-x64.msi" class="download-btn" download="dux-windows-x64.msi" rel="noopener noreferrer">dux-windows-x64.msi</a>
+<a href="{{ dux_url }}/dux-windows-arm64.msi" class="download-btn" download="dux-windows-arm64.msi" rel="noopener noreferrer">dux-windows-arm64.msi</a>
+
+</div>
+
+<div data-release="{{ release_version }}" data-platform="linux" data-environment="dux" data-docs="https://github.com/duckdb/dux">
+
+{{ dux_intro }}
+
+<p>dux is not yet available for Linux. You can use the <a href="{% link docs/2.0/clients/cli/overview.md %}">DuckDB CLI</a> or the <a href="{% post_url 2025-03-12-duckdb-ui %}">DuckDB UI</a> instead.</p>
 
 </div>
 {%- endif -%}
