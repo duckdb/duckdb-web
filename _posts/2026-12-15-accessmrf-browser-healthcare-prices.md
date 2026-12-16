@@ -5,8 +5,8 @@ authors:
   - Felix Haba
   - Geertjan Wielenga
   - Tim Cox
-thumb: "/images/blog/thumbs/local-analytics-without-a-database-server.svg"
-image: "/images/blog/thumbs/local-analytics-without-a-database-server.png"
+thumb: "/images/blog/thumbs/images/blog/thumbs/accessmrf-browser-healthcare-prices.svg"
+image: "/images/blog/thumbs/images/blog/thumbs/accessmrf-browser-healthcare-prices.png"
 excerpt: "[Felix Haba](https://www.felixhaba.com/), an independent developer passionate about healthcare economics, transformed the US government's fragmented Transparency in Coverage dataset into AccessMRF—a browser-accessible, queryable resource powered by DuckDB-Wasm and Frozen DuckLake. By shifting analytical compute to the user's device, he eliminated the need for expensive server-side query infrastructure and made 10 TB of healthcare pricing data available to researchers, consultants, and innovators at zero marginal cost."
 tag: case-study
 ---
