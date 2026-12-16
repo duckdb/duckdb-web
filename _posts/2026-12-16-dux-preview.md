@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "The DuckDB User eXperience"
+title: "The dux Local User Interface for DuckDB (Preview)"
 authors:
   - Hannes Mühleisen
 thumb: "/images/blog/thumbs/dux.svg"
@@ -9,6 +9,7 @@ excerpt: "We're previewing dux, a new native DuckDB app for macOS and Windows. I
 tag: release
 redirect_from:
 - /2026/12/16/on-graphical-user-interfaces
+- /2026/12/16/the-duckdb-user-experience
 - /dux
 ---
 
