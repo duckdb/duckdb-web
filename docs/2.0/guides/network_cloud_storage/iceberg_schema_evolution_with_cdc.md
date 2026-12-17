@@ -6,7 +6,7 @@ how_to_topic: network-cloud-storage
 
 Schema changes in operational databases, such as added columns, widened types, and dropped fields, typically force manual pipeline updates. Apache Iceberg's metadata-only schema evolution removes that burden: a CDC tool propagates the change, and DuckDB reads the new schema on the next query with no manual step.
 
-This guide walks the complete path using [OLake Go](https://olake.io/olake-go/), an [open-source EL platform](https://olake.io/docs/) for CDC and incremental replication to Apache Iceberg, with DuckDB querying the results through an [Iceberg REST Catalog]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}).
+This guide walks the complete path using [OLake Go](https://olake.io/docs/), an open-source tool for CDC and incremental replication to Apache Iceberg, with DuckDB querying the results through an [Iceberg REST Catalog]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}).
 
 > Note This example uses PostgreSQL. OLake Go supports the same replication workflow for [MySQL, MongoDB, Oracle, MSSQL, DB2, Kafka, and S3](https://olake.io/docs/category/sources). Only `source.json` changes.
 
@@ -191,7 +191,7 @@ Promote `customer_id` from `INTEGER` to `BIGINT`:
 ALTER TABLE orders ALTER COLUMN customer_id TYPE BIGINT;
 ```
 
-Iceberg v2 supports widening type promotions natively: `INT` to `BIGINT`, `FLOAT` to `DOUBLE`, `DATE` to `TIMESTAMP` or `TIMESTAMP_NS`, and `DECIMAL` precision increases. OLake Go propagates the type change to the Iceberg schema on the next sync. Iceberg records the new type in a fresh `metadata.json` without rewriting existing data files. DuckDB reflects the new type on the next query:
+Iceberg supports widening type promotions natively: `INT` to `BIGINT`, `FLOAT` to `DOUBLE`, and `DECIMAL` precision increases. OLake Go propagates the type change to the Iceberg schema on the next sync. Iceberg records the new type in a fresh `metadata.json` without rewriting existing data files. DuckDB reflects the new type on the next query:
 
 ```sql
 DESCRIBE iceberg_catalog.⟨namespace⟩.orders;
@@ -236,6 +236,4 @@ In each case, DuckDB resolves the schema from the catalog on every query. When O
 * [Attaching an Iceberg REST Catalog]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}#attaching-an-iceberg-rest-catalog)
 * [Writing to Iceberg with DuckDB: Schema Evolution]({% link docs/2.0/core_extensions/iceberg/writing_to_iceberg.md %}#alter-table-and-schema-evolution)
 * [What Is Inside an Iceberg Table?]({% post_url 2026-10-13-inside-iceberg-table %})
-* [OLake Go documentation](https://olake.io/olake-go/)
 * [OLake Go schema evolution](https://olake.io/docs/features/schema/)
-* [OLake Go supported catalogs](https://olake.io/docs/understanding/compatibility-catalogs/)
