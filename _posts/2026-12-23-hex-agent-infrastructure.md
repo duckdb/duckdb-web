@@ -88,16 +88,16 @@ DuckDB provides the SQL execution foundation, letting Hex concentrate on the ana
 
 ### Performance in Practice
 
-Hex’s work with DuckDB has produced substantial runtime improvements. Internally, Hex has seen 5-10x speedups across a wide range of critical apps:
+Hex’s work with DuckDB has produced substantial runtime improvements. Internally, Hex has seen 4–15× speedups across a wide range of critical apps:
 
 <div class="center_aligned_header_table"></div>
 
 | Test project | Runtime before | Runtime after | Speedup |
 |---|---:|---:|---:|
-| EPD KPIs | 144 s | 35 s | 4x |
-| PLG Metrics | 180 s | 16 s | 11x |
-| Agent Usage Metrics | 180 s | 12 s | 12x |
-| CFO Dashboard | 30 s | 6 s | 5x |
+| EPD KPIs | 144 s | 35 s | 4× |
+| PLG Metrics | 180 s | 16 s | 11× |
+| Agent Usage Metrics | 180 s | 12 s | 15× |
+| CFO Dashboard | 30 s | 6 s | 5× |
 
 ## Where Hex Goes Next
 
