@@ -68,7 +68,7 @@ In the original architecture, pandas DataFrames were the common interchange form
 
 Hex 4.0 starts from a new execution architecture. A central Hub routes requests to independent Python, DuckDB, and warehouse workers. Written in Rust and heavily multithreaded, the Hub runs independent branches of an app in parallel and caches intermediate results as Arrow.
 
-Python is involved when a project runs user Python code. An app made entirely of warehouse SQL and DuckDB SQL cells doesn’t need to start a Python process.
+Python is involved only when a project runs user Python code. An app made entirely of warehouse SQL and DuckDB SQL cells doesn’t need to start a Python process.
 
 Each DuckDB worker is a Rust binary that embeds DuckDB, communicates with the Hub, and returns results as Arrow. The team could embed DuckDB directly rather than run it as a separate database service.
 
@@ -88,11 +88,11 @@ DuckDB provides the SQL execution foundation, letting Hex concentrate on the ana
 
 ### Performance in Practice
 
-Hex’s work with DuckDB has produced substantial runtime improvements. Internally, Hex has seen 5-10x speed ups across a wide range of critical apps:
+Hex’s work with DuckDB has produced substantial runtime improvements. Internally, Hex has seen 5-10x speedups across a wide range of critical apps:
 
 <div class="center_aligned_header_table"></div>
 
-| Test project | Runtime before | Runtime after | Speed up |
+| Test project | Runtime before | Runtime after | Speedup |
 |---|---:|---:|---:|
 | EPD KPIs | 144 s | 35 s | 4x |
 | PLG Metrics | 180 s | 16 s | 11x |
@@ -107,7 +107,7 @@ Colgrove is also interested in using DuckDB to query lakehouse data.
 
 Earlier experiments encountered rough edges, but customers have expressed interest in that combination. With both a DuckDB connector and DuckDB embedded in its own infrastructure, Hex could offer a lighter-weight, Iceberg-based option alongside customers’ existing warehouses.
 
-Another possibility is client-side execution. With Python no longer required for every operation, more work could potentially run in the browser through DuckDB’s WebAssembly (WASM) build. Some interactions could then run locally instead of making a round trip to a server.
+Another possibility is client-side execution. With Python no longer required for every operation, more work could potentially run in the browser through DuckDB’s WebAssembly (Wasm) build. Some interactions could then run locally instead of making a round trip to a server.
 
 Hex already runs on AWS, so Colgrove also welcomed DuckLabs joining AWS.
 
@@ -124,6 +124,6 @@ Asked how to measure its impact, Colgrove finds it difficult to separate DuckDB 
 ## Sources
 
 * Interview with Caitlin Colgrove and Sam Harkness, Hex, conducted by DuckLabs
-* Dylan Scott, [“Lazier and faster: under the hood of our new compute engine”](https://hex.tech/blog/), September 26, 2024
+* Dylan Scott, [“Lazier and faster: under the hood of our new compute engine”](https://hex.tech/blog/lazy-dataframes/), September 26, 2024
 * Olivia Koshy, [“Introducing Hex 4.0”](https://hex.tech/blog/introducing-hex-4-0/), October 27, 2026
-* DuckLabs, [“DuckLabs to Join AWS, Projects to Remain Open Source”](https://duckdb.org/blog/duckdb-aws-partnership.html), August 26, 2026
+* DuckLabs, [“DuckLabs to Join AWS, Projects to Remain Open Source”]({% post_url 2026-08-26-ducklabs-to-join-aws %}), August 26, 2026
