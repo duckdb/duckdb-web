@@ -4,11 +4,11 @@ title: Iceberg Schema Evolution with CDC Replication
 how_to_topic: network-cloud-storage
 ---
 
-Schema changes in operational databases — added columns, widened types, and dropped fields — typically force manual pipeline updates. Apache Iceberg's metadata-only schema evolution removes that burden: a CDC tool propagates the change, and DuckDB reads the new schema on the next query with no manual step.
+Schema changes in operational databases, such as added columns, widened types, and dropped fields, typically force manual pipeline updates. Apache Iceberg's metadata-only schema evolution removes that burden: a CDC tool propagates the change, and DuckDB reads the new schema on the next query with no manual step.
 
-This guide walks the complete path using [OLake Go](https://olake.io/olake-go/) — an [open-source EL platform](https://olake.io/docs/) for CDC and incremental replication to Apache Iceberg — with DuckDB querying the results through an [Iceberg REST Catalog]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}).
+This guide walks the complete path using [OLake Go](https://olake.io/olake-go/), an [open-source EL platform](https://olake.io/docs/) for CDC and incremental replication to Apache Iceberg, with DuckDB querying the results through an [Iceberg REST Catalog]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}).
 
-> Note This example uses PostgreSQL. OLake Go supports the same replication workflow for [MySQL, MongoDB, Oracle, MSSQL, DB2, Kafka, and S3](https://olake.io/docs/category/sources) — only `source.json` changes.
+> Note This example uses PostgreSQL. OLake Go supports the same replication workflow for [MySQL, MongoDB, Oracle, MSSQL, DB2, Kafka, and S3](https://olake.io/docs/category/sources). Only `source.json` changes.
 
 ## Prerequisites
 
@@ -160,7 +160,7 @@ ATTACH '⟨s3_bucket_name⟩' AS iceberg_catalog (
 
 > Note The `ENDPOINT`, `URL_STYLE`, and `USE_SSL` options in the S3 secret are needed only for S3-compatible stores such as MinIO. Omit them when using AWS S3. For catalogs that require OAuth2 authentication, see [Attaching an Iceberg REST Catalog]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}#attaching-an-iceberg-rest-catalog).
 
-OLake Go maps each source table to an Iceberg namespace derived from the source database and schema — for example, a table in the PostgreSQL database `mydb`, schema `public` lands in the Iceberg namespace `mydb_public`. Tables are then accessible with the three-part name `iceberg_catalog.⟨namespace⟩.orders`.
+OLake Go maps each source table to an Iceberg namespace derived from the source database and schema. For example, a table in the PostgreSQL database `mydb`, schema `public` lands in the Iceberg namespace `mydb_public`. Tables are then accessible with the three-part name `iceberg_catalog.⟨namespace⟩.orders`.
 
 ## Schema Change 1: Adding a Column
 
@@ -179,7 +179,7 @@ ORDER BY order_id
 LIMIT 5;
 ```
 
-Rows inserted before the `ALTER TABLE` return `NULL` for `region`. New rows carry the actual value. The existing Parquet files are never rewritten — Iceberg stores the schema change in a new `metadata.json`, not in the data files.
+Rows inserted before the `ALTER TABLE` return `NULL` for `region`. New rows carry the actual value. The existing Parquet files are never rewritten. Iceberg stores the schema change in a new `metadata.json`, not in the data files.
 
 > Note `sync_new_columns: true` in `selected_streams.json` is required for OLake Go to pick up the new column automatically. Without it, add the column name to the stream's `selected_columns.columns` array in `selected_streams.json` manually before the next sync.
 
@@ -207,7 +207,7 @@ Drop `amount` from the source table:
 ALTER TABLE orders DROP COLUMN amount;
 ```
 
-After the next sync, OLake Go writes incoming rows without the dropped column. The column remains in the Iceberg schema — Iceberg does not remove columns from existing data files, and OLake Go does not propagate `DROP COLUMN` as an Iceberg schema change. Rows inserted after the drop return `NULL` for `amount`, while older rows retain their original values.
+After the next sync, OLake Go writes incoming rows without the dropped column. The column remains in the Iceberg schema: Iceberg does not remove columns from existing data files, and OLake Go does not propagate `DROP COLUMN` as an Iceberg schema change. Rows inserted after the drop return `NULL` for `amount`, while older rows retain their original values.
 
 Use `iceberg_snapshots` to find the snapshot committed before the drop:
 
@@ -228,13 +228,13 @@ LIMIT 5;
 
 The historical snapshot returns the original `amount` values for every row.
 
-In each case, DuckDB resolves the schema from the catalog on every query — when OLake Go commits a schema change, DuckDB picks it up automatically with no manual step.
+In each case, DuckDB resolves the schema from the catalog on every query. When OLake Go commits a schema change, DuckDB picks it up automatically with no manual step.
 
 ## Further Reading
 
 * [Iceberg Catalogs Supported by DuckDB]({% link docs/2.0/core_extensions/iceberg/catalogs.md %})
 * [Attaching an Iceberg REST Catalog]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}#attaching-an-iceberg-rest-catalog)
-* [Writing to Iceberg with DuckDB — Schema Evolution]({% link docs/2.0/core_extensions/iceberg/writing_to_iceberg.md %}#alter-table-and-schema-evolution)
+* [Writing to Iceberg with DuckDB: Schema Evolution]({% link docs/2.0/core_extensions/iceberg/writing_to_iceberg.md %}#alter-table-and-schema-evolution)
 * [What Is Inside an Iceberg Table?]({% post_url 2026-10-13-inside-iceberg-table %})
 * [OLake Go documentation](https://olake.io/olake-go/)
 * [OLake Go schema evolution](https://olake.io/docs/features/schema/)
