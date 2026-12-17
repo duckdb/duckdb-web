@@ -145,4 +145,4 @@ Join operators in the query plan show the join type used:
 * Left outer joins and right outer joins are denoted as `LEFT` and `RIGHT`, respectively.
 * Full outer joins are denoted as `FULL`.
 
-> Tip To visualize query plans, consider using the [DuckDB execution plan visualizer](https://db.cs.uni-tuebingen.de/explain/) developed by the [Database Systems Research Group at the University of Tübingen](https://github.com/DBatUTuebingen).
+> Tip To visualize query plans, consider using the [DuckDB execution plan visualizer](https://github.com/DBatUTuebingen/duckdb-explain-visualizer) developed by the [Database Systems Research Group at the University of Tübingen](https://github.com/DBatUTuebingen).
