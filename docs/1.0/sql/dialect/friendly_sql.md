@@ -46,7 +46,7 @@ DuckDB offers several advanced SQL features as well syntactic sugar to make SQL 
 
 * [Case-insensitivity while maintaining case of entities in the catalog]({% link docs/1.0/sql/dialect/keywords_and_identifiers.md %}#case-sensitivity-of-identifiers)
 * [Deduplicating identifiers]({% link docs/1.0/sql/dialect/keywords_and_identifiers.md %}#deduplicating-identifiers)
-* [Underscores as digit separators in numeric literals]({% link docs/1.0/sql/dialect/keywords_and_identifiers.md %}#numeric-literals)
+* [Underscores as digit separators in numeric literals]({% link docs/1.0/sql/data_types/literal_types.md %}#underscores-in-numeric-literals)
 
 ## Data Types
 

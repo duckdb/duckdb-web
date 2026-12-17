@@ -217,7 +217,7 @@ Note that using remote paths for compressed files is currently not possible.
 
 ### Building and Installing Extensions from Source
 
-For building and installing extensions from source, see the [building guide]({% link docs/1.0/dev/building/build_instructions.md %}#building-and-installing-extensions-from-source).
+For building and installing extensions from source, see the [building guide]({% link docs/1.0/dev/building/build_instructions.md %}).
 
 ### Statically Linking Extensions
 
