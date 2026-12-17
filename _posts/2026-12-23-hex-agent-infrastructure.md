@@ -38,11 +38,11 @@ A notebook offered a way to break that work into smaller steps. But each query n
 
 The team considered several approaches, including working directly in pandas. Then they found DuckDB, which could query a pandas DataFrame as if it were a database table.
 
-**”We had it stood up within a couple days,”** Colgrove says. **”It all runs locally. It’s just a library, so it was incredibly easy for us to use.”**
+**“We had it stood up within a couple days,”** Colgrove says. **“It all runs locally. It’s just a library, so it was incredibly easy for us to use.”**
 
 The resulting feature, DataFrame SQL, let users query their warehouse, work with the results in Python, and then query those results again in SQL. Instead of forcing the entire analysis into one statement, they could build a directed acyclic graph, or DAG, of connected steps.
 
-**”It seems so simple,”** says Colgrove, **”but the quality-of-life upgrade that people working with data got from being able to stage their logic into a DAG, rather than all in these big monoliths, was enormous.”**
+**“It seems so simple,”** says Colgrove, **“but the quality-of-life upgrade that people working with data got from being able to stage their logic into a DAG, rather than all in these big monoliths, was enormous.”**
 
 For years afterward, it was one of the “aha” moments Hex showed new users. DuckDB was the bridge: Hex notebooks ran on a Python kernel, intermediate results lived in pandas DataFrames, and DuckDB let SQL work directly with those results.
 
@@ -62,7 +62,6 @@ People can also ask through their preferred agent using the Model Context Protoc
 
 As agents took on more of the analysis, Hex rebuilt the execution engine around that way of working. Hex 4.0 treats projects as code that people and agents can build on, with explicit dependencies that let data teams trace how an answer or app was produced.
 
-
 In the original architecture, pandas DataFrames were the common interchange format between cells. SQL queries, charts, pivots, maps, and spreadsheets all materialized results in the Python kernel’s memory, even when the project never used those results in Python. In some projects, loading data and constructing DataFrames accounted for more than 90% of total runtime.
 
 ### Removing Python from the Mandatory Data Path
@@ -79,13 +78,13 @@ An agent can build an analysis across multiple dependent steps without rerunning
 
 Hex typically works with a subset of a customer’s warehouse data, which users then explore, transform, and present in apps. DuckDB powers much of that work, including filtering, app interactivity, and CSV exports. Hex’s table store now serves about 800 million queries a month.
 
-**”DuckDB works incredibly quickly. It’s very performant,”** Colgrove says.
+**“DuckDB works incredibly quickly. It’s very performant,”** Colgrove says.
 
 Using an embedded database also helps Hex keep its engineering focus. As the team built out its internal systems, Colgrove once asked an engineer whether they were accidentally building a database.
 
 “We’re not a database company. We don’t want to be a database company,” she says. “That’s just not our expertise.”
 
-DuckDB provides the SQL execution foundation, letting Hex concentrate on the analytical experience built around it. **”It’s hard to overstate how critical it is to the product just working at all.”**
+DuckDB provides the SQL execution foundation, letting Hex concentrate on the analytical experience built around it. **“It’s hard to overstate how critical it is to the product just working at all.”**
 
 ### Performance in Practice
 
@@ -112,7 +111,7 @@ Another possibility is client-side execution. With Python no longer required for
 
 Hex already runs on AWS, so Colgrove also welcomed DuckLabs joining AWS.
 
-**”We have such a great relationship with AWS,”** Colgrove says, **”and them giving DuckDB the extra support just felt like it really did match.”**
+**“We have such a great relationship with AWS,”** Colgrove says, **“and them giving DuckDB the extra support just felt like it really did match.”**
 
 ## A Library That Became a Foundation
 
@@ -120,7 +119,7 @@ Hex adopted DuckDB to make one workflow possible: querying the results of a prev
 
 Asked how to measure its impact, Colgrove finds it difficult to separate DuckDB from the product it helped make possible.
 
-**”It’s such a core piece of technology that we built on top of,”** she says. **“What do you want to measure? Our whole business?”**
+**“It’s such a core piece of technology that we built on top of,”** she says. **“What do you want to measure? Our whole business?”**
 
 ## Sources
 
