@@ -98,10 +98,10 @@ docs:
     GROUP BY label;
     ```
 
-extension_star_count: 72
-extension_star_count_pretty: 72
-extension_download_count: 700
-extension_download_count_pretty: 700
+extension_star_count: 73
+extension_star_count_pretty: 73
+extension_download_count: 54
+extension_download_count_pretty: 54
 image: '/images/community_extensions/social_preview/preview_community_extension_zarr.png'
 layout: community_extension_doc
 ---

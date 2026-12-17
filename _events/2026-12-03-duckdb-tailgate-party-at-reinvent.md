@@ -4,7 +4,7 @@ title: "DuckDB Tailgate Party at re:Invent with AWS and DuckLabs"
 authors:
   - AWS
   - DuckLabs
-thumb: "/images/events/thumbs/reinvent-2026.svg"
+thumb_text: "re:Invent 2026"
 image: "/images/events/thumbs/reinvent-2026.png"
 excerpt: ""
 tag: meetup

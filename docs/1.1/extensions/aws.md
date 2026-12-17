@@ -8,7 +8,7 @@ The `aws` extension adds functionality (e.g., authentication) on top of the `htt
 
 > Warning In most cases, you will not need to explicitly interact with the `aws` extension.
 > It will automatically be invoked whenever you use DuckDB's [S3 Secret functionality]({% link docs/1.1/sql/statements/create_secret.md %}).
-> See the [`httpfs` extension's S3 capabilities]({% link docs/1.1/extensions/httpfs/overview.md %}#s3) for instructions.
+> See the [`httpfs` extension's S3 capabilities]({% link docs/1.1/extensions/httpfs/overview.md %}#s3-api) for instructions.
 
 ## Installing and Loading
 

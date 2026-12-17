@@ -4,7 +4,7 @@ title: query and query_table Functions
 ---
 
 The [`query_table`]({% link docs/1.4/sql/functions/utility.md %}#query_tabletbl_name)
-and [`query`]({% link docs/1.4/sql/functions/utility.md %}#queryquery_string_literal)
+and [`query`]({% link docs/1.4/sql/functions/utility.md %}#queryquery_string)
 functions enable powerful and more dynamic SQL.
 
 The `query_table` function returns the table whose name is specified by its string argument; the `query` function returns the table obtained by executing the query specified by its string argument.
@@ -23,7 +23,7 @@ EXECUTE select_from_table('my_table');
 |---:|
 | 42 |
 
-When combined with the [`COLUMNS` expression]({% link docs/1.4/sql/expressions/star.md %}#columns), we can write very generic SQL-only macros. For example, below is a custom version of `SUMMARIZE` that computes the `min` and `max` of every column in a table:
+When combined with the [`COLUMNS` expression]({% link docs/1.4/sql/expressions/star.md %}#columns-expression), we can write very generic SQL-only macros. For example, below is a custom version of `SUMMARIZE` that computes the `min` and `max` of every column in a table:
 
 ```sql
 CREATE OR REPLACE MACRO my_summarize(table_name) AS TABLE

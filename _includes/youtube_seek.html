@@ -1,0 +1,97 @@
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  // Makes timestamps seek the embedded YouTube player (an iframe with id="yt-player" and enablejsapi=1 in its src):
+  // * transcript paragraphs consisting of only a timestamp, e.g., [00:03:38]
+  // * links to the embedded video with a t parameter, e.g., [41:06](https://www.youtube.com/watch?v=⟨id⟩&t=2466)
+  var ytPlayer, ytReady = false, pendingSeek = null;
+  function onYouTubeIframeAPIReady() {
+    var frame = document.getElementById('yt-player');
+    frame.src = frame.src + '&origin=' + encodeURIComponent(window.location.origin);
+    ytPlayer = new YT.Player('yt-player', {
+      events: {
+        onReady: function () {
+          ytReady = true;
+          if (pendingSeek !== null) {
+            doSeek(pendingSeek);
+            pendingSeek = null;
+          }
+        }
+      }
+    });
+  }
+  function doSeek(seconds) {
+    ytPlayer.seekTo(seconds, true);
+    ytPlayer.playVideo();
+  }
+  function seekYouTube(seconds) {
+    if (ytReady) {
+      doSeek(seconds);
+    } else {
+      pendingSeek = seconds;
+    }
+  }
+  function makeSeekLink(a, seconds, label) {
+    // drop the external video link decoration added by script.js
+    a.querySelectorAll('.linkicon-wrap').forEach(function (w) { w.replaceWith(w.textContent); });
+    a.normalize();
+    a.classList.remove('externallink', 'videolink');
+    a.removeAttribute('target');
+    a.classList.add('yt-seek');
+    a.title = 'Jump to ' + label + ' in the video';
+    a.insertAdjacentHTML('afterbegin', '<svg class="icon"><use href="#play"></use></svg>');
+    a.addEventListener('click', function (e) {
+      // let modified clicks (e.g., open in new tab) follow the link to YouTube
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      seekYouTube(seconds);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var frame = document.getElementById('yt-player');
+    var idMatch = frame && frame.src.match(/\/embed\/([\w-]+)/);
+    if (!idMatch) return;
+    var videoId = idMatch[1];
+    var watchUrl = 'https://www.youtube.com/watch?v=' + videoId;
+    var transcriptRe = /^\[(\d{1,2}):(\d{2}):(\d{2})\]$/;
+    document.querySelectorAll('.content p').forEach(function (p) {
+      var text = p.textContent.trim();
+      var m = text.match(transcriptRe);
+      if (!m) return;
+      var seconds = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]);
+      var label = text.slice(1, -1);
+      var a = document.createElement('a');
+      a.href = watchUrl + '&t=' + seconds;
+      a.textContent = label;
+      makeSeekLink(a, seconds, label);
+      a.classList.add('yt-seek-line');
+      p.textContent = '';
+      p.appendChild(a);
+    });
+    document.querySelectorAll('.content a[href*="youtube.com/watch"]').forEach(function (a) {
+      if (a.classList.contains('yt-seek')) return;
+      var url = new URL(a.href);
+      var t = (url.searchParams.get('t') || '').match(/^(\d+)s?$/);
+      if (url.searchParams.get('v') !== videoId || !t) return;
+      makeSeekLink(a, +t[1], a.textContent.trim());
+    });
+  });
+</script>
+<style>
+  /* .content a raises specificity above the underline rule for links in tables */
+  .content a.yt-seek {
+    font-family: "JetBrainsMono-Bold", monospace;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .yt-seek-line {
+    font-size: var(--type-code-large, 16px);
+  }
+  .yt-seek svg.icon {
+    width: .9em;
+    height: .9em;
+    margin-right: .35em;
+    vertical-align: -.1em;
+    fill: currentColor;
+    stroke: none;
+  }
+</style>

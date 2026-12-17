@@ -20,6 +20,7 @@ extension:
 repo:
   github: alitrack/duckdb_orc
   ref: e2bb83eb1f50531dddf3074b14eb56d85401b8f3
+  variegata: e2bb83eb1f50531dddf3074b14eb56d85401b8f3
   ref_next: e2bb83eb1f50531dddf3074b14eb56d85401b8f3
 
 docs:
@@ -66,8 +67,8 @@ docs:
     - **No union type**: not supported by `orc-rust` upstream
 extension_star_count: 4
 extension_star_count_pretty: 4
-extension_download_count: 1600
-extension_download_count_pretty: 1.6k
+extension_download_count: 532
+extension_download_count_pretty: 532
 image: '/images/community_extensions/social_preview/preview_community_extension_orc.png'
 layout: community_extension_doc
 ---
@@ -79,11 +80,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ❌ | ✅ | ✅ |
-| Linux ARM64 | ✅ | ❌ | ✅ | ✅ |
+| Linux AMD64 | ✅ | ✅ | ✅ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ✅ | ✅ |
 | macOS AMD64 | ✅ | ❌ | ✅ | ❌ |
-| macOS ARM64 | ✅ | ❌ | ✅ | ✅ |
-| Windows AMD64 | ✅ | ❌ | ✅ | ✅ |
+| macOS ARM64 | ✅ | ✅ | ✅ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ✅ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 

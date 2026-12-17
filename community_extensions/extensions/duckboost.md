@@ -11,12 +11,12 @@ excerpt: |
 #   extensions/duckboost/docs/function_descriptions.csv
 # so the community “Added Functions” table is populated.
 #
-# duckboost 0.1.0 targets DuckDB 2.0.1 LTS. The catalog selects its own engine.
+# duckboost 0.1.1 targets DuckDB 2.0.1 LTS. The catalog selects its own engine.
 
 extension:
   name: duckboost
   description: SQL-native histogram GBDT in DuckDB with vendor dump import and plain-SQL export
-  version: 0.1.0
+  version: 0.1.1
   language: C++
   build: cmake
   license: MIT
@@ -27,8 +27,8 @@ extension:
 
 repo:
   github: JavOrraca/duckboost
-  # Peeled commit of the annotated v0.1.0 release tag.
-  ref: 0ef5c3ef8fd058b4e56f518ad12ced3c2437a2e3
+  # Peeled commit of the annotated v0.1.1 release tag.
+  ref: b0703a81cd335abbb7f232aa05faea402fe64be3
 
 docs:
   # Mirrors the Getting Started penguins first-model loop. Uses a public raw URL so the
@@ -83,8 +83,8 @@ docs:
 
 extension_star_count: 4
 extension_star_count_pretty: 4
-extension_download_count: 600
-extension_download_count_pretty: 600
+extension_download_count: 514
+extension_download_count_pretty: 514
 image: '/images/community_extensions/social_preview/preview_community_extension_duckboost.png'
 layout: community_extension_doc
 ---
@@ -146,6 +146,12 @@ LOAD {{ page.extension.name }};
 | duckboost_to_sql                   | scalar        | Export a model as plain DuckDB SQL (DOUBLE literals) for inference without the extension | NULL    | [duckboost_to_sql(model, 'penguins', ['bill_length_mm','bill_depth_mm'])]                         |
 | duckboost_train                    | aggregate     | Train a histogram GBDT (native) or linked vendor trainer; returns model JSON             | NULL    | [duckboost_train(y, features, MAP {'backend': 'native', 'n_estimators': '40'})]                   |
 | duckboost_vfold                    | table_macro   | Assign cross-validation fold ids by content-hash (optional strata)                       | NULL    | [FROM duckboost_vfold('penguins', v := 5)]                                                        |
+| duckboost_train_raw                | aggregate     | Fit a named-column model with training-only preprocessing                                | NULL    | [duckboost_train_raw(y, struct_pack(plan := plan, tenure := tenure))]                             |
+| duckboost_predict_raw              | scalar        | Score a raw STRUCT by its fitted field names                                             | NULL    | [duckboost_predict_raw(model, struct_pack(tenure := tenure, plan := plan))]                       |
+| duckboost_to_sql_raw               | scalar        | Export fitted preprocessing and trees as a plain DuckDB query                            | NULL    | [duckboost_to_sql_raw(model, 'customers', MAP {'keep_columns':'id'})]                             |
+| duckboost_calibrate_interval       | aggregate     | Package three quantile models with a split-conformal correction                          | NULL    | [duckboost_calibrate_interval(q_lo, q_50, q_hi, 0.1, y, features)]                                |
+| duckboost_predict_interval         | scalar        | Return calibrated lower and upper bounds and the fitted median                           | NULL    | [duckboost_predict_interval(model, features)]                                                     |
+| duckboost_interval_to_sql          | scalar        | Export lower, median and upper predictions with optional identity columns                | NULL    | [duckboost_interval_to_sql(model, 'score', ['x'], ['id'])]                                        |
 
 ### Overloaded Functions
 

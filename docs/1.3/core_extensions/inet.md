@@ -8,7 +8,7 @@ The `inet` extension defines the `INET` data type for storing [IPv4](https://en.
 
 ## Installing and Loading
 
-The `inet` extension will be transparently [autoloaded]({% link docs/1.3/core_extensions/overview.md %}#autoloading-extensions) on first use from the official extension repository.
+The `inet` extension will be transparently [autoloaded]({% link docs/1.3/extensions/overview.md %}#autoloading-extensions) on first use from the official extension repository.
 If you would like to install and load it manually, run:
 
 ```sql

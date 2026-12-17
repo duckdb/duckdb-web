@@ -16,57 +16,9 @@ venue: "Developer Voices by Kris Jenkins"
 <iframe id="yt-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/C3l4CsP1Ak0?si=u_DMOqM7NgftcqOi&enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-<script src="https://www.youtube.com/iframe_api"></script>
-<script>
-  var ytPlayer, ytReady = false, pendingSeek = null;
-  function onYouTubeIframeAPIReady() {
-    var frame = document.getElementById('yt-player');
-    frame.src = frame.src + '&origin=' + encodeURIComponent(window.location.origin);
-    ytPlayer = new YT.Player('yt-player', {
-      events: {
-        onReady: function () {
-          ytReady = true;
-          if (pendingSeek !== null) {
-            doSeek(pendingSeek);
-            pendingSeek = null;
-          }
-        }
-      }
-    });
-  }
-  function doSeek(seconds) {
-    ytPlayer.seekTo(seconds, true);
-    ytPlayer.playVideo();
-  }
-  function seekYouTube(seconds) {
-    if (ytReady) {
-      doSeek(seconds);
-    } else {
-      pendingSeek = seconds;
-    }
-  }
-  document.addEventListener('DOMContentLoaded', function () {
-    var re = /^\[(\d{1,2}):(\d{2}):(\d{2})\]$/;
-    document.querySelectorAll('.content p').forEach(function (p) {
-      var text = p.textContent.trim();
-      var m = text.match(re);
-      if (!m) return;
-      var seconds = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]);
-      var a = document.createElement('a');
-      a.href = '#';
-      a.className = 'yt-seek';
-      a.innerHTML = '<svg class="icon"><use href="#play"></use></svg>';
-      a.appendChild(document.createTextNode(text.slice(1, -1)));
-      a.title = 'Jump to ' + m[0].slice(1, -1) + ' in the video';
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        seekYouTube(seconds);
-      });
-      p.textContent = '';
-      p.appendChild(a);
-    });
-  });
+{% include youtube_seek.html %}
 
+<script>
   document.addEventListener('click', function (e) {
     if (e.target.closest('svg.anchor-icon')) return;
     var a = e.target.closest('h2 > a[href^="#"], h3 > a[href^="#"], h4 > a[href^="#"]');
@@ -86,19 +38,6 @@ venue: "Developer Voices by Kris Jenkins"
   .newswrap .postwrap .postcontent h3:has(+ p > .yt-seek),
   .newswrap .postwrap .postcontent h4:has(+ p > .yt-seek) {
     margin-bottom: 6px;
-  }
-  .yt-seek {
-    font-family: "JetBrainsMono-Bold", monospace;
-    font-size: var(--type-code-large, 16px);
-    text-decoration: none;
-  }
-  .yt-seek svg.icon {
-    width: .9em;
-    height: .9em;
-    margin-right: .35em;
-    vertical-align: -.1em;
-    fill: currentColor;
-    stroke: none;
   }
 </style>
 

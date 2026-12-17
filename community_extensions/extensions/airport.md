@@ -27,10 +27,10 @@ repo:
   ref: d6aed16bf9a1787c26602f146dd92debd939f33e
   variegata: dc4208dc3c544169def364f179771e8ef9e7d444
 
-extension_star_count: 353
-extension_star_count_pretty: 353
-extension_download_count: 1200
-extension_download_count_pretty: 1.2k
+extension_star_count: 354
+extension_star_count_pretty: 354
+extension_download_count: 167
+extension_download_count_pretty: 167
 image: '/images/community_extensions/social_preview/preview_community_extension_airport.png'
 layout: community_extension_doc
 ---

@@ -24,10 +24,10 @@ repo:
   ref: a06ede2ca209c70d3a02a334aa7a81bbfd8593c2
   variegata: 2c6275ce63effc3919728ea0a3293d48c9ba445d
 
-extension_star_count: 8
-extension_star_count_pretty: 8
-extension_download_count: 1800
-extension_download_count_pretty: 1.8k
+extension_star_count: 9
+extension_star_count_pretty: 9
+extension_download_count: 649
+extension_download_count_pretty: 649
 image: '/images/community_extensions/social_preview/preview_community_extension_minijinja.png'
 layout: community_extension_doc
 ---

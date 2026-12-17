@@ -37,10 +37,10 @@ docs:
     - Exposes function to get cache size and cleanup cache
     - Provides an option to disable / enable cache, which could act as a drop-in replacement for httpfs
 
-extension_star_count: 160
-extension_star_count_pretty: 160
-extension_download_count: 128900
-extension_download_count_pretty: 128.9k
+extension_star_count: 161
+extension_star_count_pretty: 161
+extension_download_count: 44940
+extension_download_count_pretty: 44.9k
 image: '/images/community_extensions/social_preview/preview_community_extension_cache_httpfs.png'
 layout: community_extension_doc
 ---

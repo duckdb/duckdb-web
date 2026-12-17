@@ -21,6 +21,7 @@ extension:
 repo:
   github: alitrack/duckdb_dq
   ref: 3d5e95d24383353a1bd36e20edfa76ee169b805a
+  variegata: 3d5e95d24383353a1bd36e20edfa76ee169b805a
   ref_next: 3d5e95d24383353a1bd36e20edfa76ee169b805a
 
 docs:
@@ -106,8 +107,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 800
-extension_download_count_pretty: 800
+extension_download_count: 126
+extension_download_count_pretty: 126
 image: '/images/community_extensions/social_preview/preview_community_extension_dq.png'
 layout: community_extension_doc
 ---
@@ -119,11 +120,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ❌ | ✅ | ✅ |
-| Linux ARM64 | ✅ | ❌ | ✅ | ✅ |
+| Linux AMD64 | ✅ | ✅ | ✅ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ✅ | ✅ |
 | macOS AMD64 | ✅ | ❌ | ✅ | ❌ |
-| macOS ARM64 | ✅ | ❌ | ✅ | ✅ |
-| Windows AMD64 | ✅ | ❌ | ✅ | ✅ |
+| macOS ARM64 | ✅ | ✅ | ✅ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ✅ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 

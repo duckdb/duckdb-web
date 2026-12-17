@@ -66,7 +66,7 @@ extensions follow their own release cycle. These may or may not coincide with Du
 extension, refer to the documentation or GitHub page of the respective extension. Generally, **pre-release** and **stable** extensions will document
 their releases as GitHub releases, an example of which you can see in the [`delta` extension](https://github.com/duckdb/duckdb-delta/releases).
 
-Finally, there is a small exception: All [in-tree]({% link docs/1.5/extensions/advanced_installation_methods.md %}#in-tree-vs-out-of-tree) extensions simply
+Finally, there is a small exception: All [in-tree]({% link docs/1.5/extensions/versioning_of_extensions.md %}#in-tree-vs-out-of-tree) extensions simply
 follow DuckDB's release cycle.
 
 ## Installing a Specific Extension Version

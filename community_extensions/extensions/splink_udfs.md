@@ -33,8 +33,8 @@ docs:
 
 extension_star_count: 8
 extension_star_count_pretty: 8
-extension_download_count: 3100
-extension_download_count_pretty: 3.1k
+extension_download_count: 651
+extension_download_count_pretty: 651
 image: '/images/community_extensions/social_preview/preview_community_extension_splink_udfs.png'
 layout: community_extension_doc
 ---

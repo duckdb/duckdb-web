@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: firebird
   description: The first Firebird extension in the DuckDB Community Extensions registry. Federated access to Firebird (3.0/4.0/5.0) databases from DuckDB, read-only by default with opt-in writes (READ_WRITE ATTACH, firebird_execute, INSERT INTO), with projection + filter pushdown, INT128 / DECIMAL(38) / TIMESTAMP_TZ support, native ATTACH, and CHARACTER SET NONE handling (default win1252; strict / iso8859_1 / blob also available) with filter-pushdown correctness on transcoded columns.
-  version: 1.6.0
+  version: 1.6.2
   language: C++
   build: cmake
   license: MIT
@@ -29,10 +29,10 @@ extension:
 
 repo:
   github: flozer/duckdb-firebird
-  # v1.6.0 (immutable commit pin)
-  ref: 25562fafad71b4e9bd457a087a351c17c71a7b40
-  # v1.6.0 for the DuckDB v1.5.6 (variegata) build
-  variegata: 25562fafad71b4e9bd457a087a351c17c71a7b40
+  # v1.6.2 (immutable commit pin)
+  ref: 332d528b3684f90c4192f3959e225905f177bd2c
+  # v1.6.2 for the DuckDB v1.5.6 (variegata) build
+  variegata: 332d528b3684f90c4192f3959e225905f177bd2c
 
 docs:
   hello_world: |
@@ -231,8 +231,8 @@ docs:
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 1700
-extension_download_count_pretty: 1.7k
+extension_download_count: 176
+extension_download_count_pretty: 176
 image: '/images/community_extensions/social_preview/preview_community_extension_firebird.png'
 layout: community_extension_doc
 ---

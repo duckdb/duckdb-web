@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: osmium
   description: Read OpenStreetMap data from OSM XML and PBF files
-  version: 0.6.0
+  version: 0.6.1
   language: C++
   build: cmake
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: jake-low/duckdb-osmium
-  ref: f2a5d07777e102565e7c3e5e24b1f2c6085a6063
+  ref: 8fe6003c0d52a52de5085256d5a120ad2eefeaa8
 
 docs:
   hello_world: |
@@ -35,7 +35,7 @@ docs:
 
 extension_star_count: 29
 extension_star_count_pretty: 29
-extension_download_count: 1100
+extension_download_count: 1120
 extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_osmium.png'
 layout: community_extension_doc

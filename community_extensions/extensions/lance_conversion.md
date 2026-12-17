@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: dentiny/duckdb_lance_conversion
-  ref: 4406cf44b3dfa24d130f3747e57f19f8189ed1d0
+  ref: facd721539975d8afa0571413f6b4761537d196b
 
 docs:
   hello_world: |
@@ -147,8 +147,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 900
-extension_download_count_pretty: 900
+extension_download_count: 546
+extension_download_count_pretty: 546
 image: '/images/community_extensions/social_preview/preview_community_extension_lance_conversion.png'
 layout: community_extension_doc
 ---

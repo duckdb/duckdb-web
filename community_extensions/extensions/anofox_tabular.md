@@ -7,7 +7,7 @@ excerpt: |
 
 extension:
   name: anofox_tabular
-  version: 2026.12.08
+  version: '2026.12.10'
   description: A DuckDB extension for data quality, validation and anomaly detection in SQL - 17 data quality checks (volume, nulls, freshness, schema drift, regex and value-set compliance, duplicates, referential integrity, time-aware baselines) with a table-driven check-suite runner, column profiling and correlations including nested types, hash- and join-based table diffing, anomaly detection with Isolation Forest (categorical, Extended IF, SCiForest), DBSCAN and explainable OutlierTree, PII detection and masking (22 types including IBAN, credit cards, API keys and NER-based names, organizations and locations), email validation with DNS/SMTP checks, international address parsing (libpostal), phone number validation (libphonenumber), EU VAT validation (28 countries), and currency-aware money arithmetic.
   language: C++
   build: cmake
@@ -17,8 +17,8 @@ extension:
     - jrosskopf
 repo:
   github: DataZooDE/anofox-tabular
-  ref: f4d4c935bcaa112750d40514b2b9affafc6c101c
-  variegata: f4d4c935bcaa112750d40514b2b9affafc6c101c
+  ref: 5584409bf5f1977512b55692078f2fd326d91487
+  variegata: 5584409bf5f1977512b55692078f2fd326d91487
 docs:
   hello_world: |
     -- Validate contact data
@@ -55,8 +55,8 @@ docs:
 
 extension_star_count: 23
 extension_star_count_pretty: 23
-extension_download_count: 1400
-extension_download_count_pretty: 1.4k
+extension_download_count: 868
+extension_download_count_pretty: 868
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_tabular.png'
 layout: community_extension_doc
 ---

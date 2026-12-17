@@ -44,8 +44,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 500
-extension_download_count_pretty: 500
+extension_download_count: 56
+extension_download_count_pretty: 56
 image: '/images/community_extensions/social_preview/preview_community_extension_sqlnb.png'
 layout: community_extension_doc
 ---
