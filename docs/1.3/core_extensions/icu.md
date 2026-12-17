@@ -8,7 +8,7 @@ The `icu` extension contains an easy-to-use version of the collation/timezone pa
 
 ## Installing and Loading
 
-The `icu` extension will be transparently [autoloaded]({% link docs/1.3/core_extensions/overview.md %}#autoloading-extensions) on first use from the official extension repository.
+The `icu` extension will be transparently [autoloaded]({% link docs/1.3/extensions/overview.md %}#autoloading-extensions) on first use from the official extension repository.
 If you would like to install and load it manually, run:
 
 ```sql
