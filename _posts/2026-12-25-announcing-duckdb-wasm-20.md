@@ -63,9 +63,9 @@ Spilling is on by default and writes to `js_buffer://tmp`, buffers the runtime h
 
 ```ts
 await db.open({
-    path: ‘opfs://analytics.duckdb’,
+    path: 'opfs://analytics.duckdb',
     accessMode: duckdb.DuckDBAccessMode.READ_WRITE,
-    temporaryDirectory: ‘opfs://tmp’,
+    temporaryDirectory: 'opfs://tmp',
 });
 ```
 
