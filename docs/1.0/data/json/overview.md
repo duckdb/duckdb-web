@@ -242,7 +242,7 @@ FROM read_json('arrays.json', records = false);
 
 ## Writing
 
-The contents of tables or the result of queries can be written directly to a JSON file using the `COPY` statement. See the [COPY documentation]({% link docs/1.0/sql/statements/copy.md %}#copy-to) for more information.
+The contents of tables or the result of queries can be written directly to a JSON file using the `COPY` statement. See the [COPY documentation]({% link docs/1.0/sql/statements/copy.md %}#copy--to) for more information.
 
 ## `read_json` Function
 
