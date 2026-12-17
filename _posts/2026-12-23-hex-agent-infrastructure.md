@@ -12,9 +12,11 @@ excerpt: "[Hex](https://hex.tech/) first adopted DuckDB in 2021 to let analysts 
 tag: case-study
 ---
 
-DuckDB has completely transformed our product. We couldn’t have built what we built without DuckDB.
-
-— Caitlin Colgrove, co-founder and CTO, Hex
+> Quote
+>
+> DuckDB has completely transformed our product. We couldn’t have built what we built without DuckDB.
+>
+> — Caitlin Colgrove, co-founder and CTO, Hex
 
 ## Hex in Brief
 
@@ -89,7 +91,7 @@ DuckDB provides the SQL execution foundation, letting Hex concentrate on the ana
 
 Hex’s work with DuckDB has produced substantial runtime improvements. Internally, Hex has seen 5-10x speed ups across a wide range of critical apps:
 
-<div class=”center_aligned_header_table”></div>
+<div class="center_aligned_header_table"></div>
 
 | Test project | Runtime before | Runtime after | Speed up |
 |---|---:|---:|---:|
