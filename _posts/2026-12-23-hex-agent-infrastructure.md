@@ -8,7 +8,7 @@ authors:
   - Tim Cox
 thumb: "/images/blog/thumbs/hex.svg"
 image: "/images/blog/thumbs/hex.png"
-excerpt: "Hex first adopted DuckDB in 2021 to let analysts query Python DataFrames with SQL. Today, it helps power an AI analytics platform where people across a company can explore data and build apps. With the recent release of Hex 4.0, Hex has rebuilt its execution engine in Rust, with DuckDB at its core. What began as a two-day prototype now supports a table store serving about 800 million queries a month."
+excerpt: "[Hex](https://hex.tech/) first adopted DuckDB in 2021 to let analysts query Python DataFrames with SQL. Today, it helps power an AI analytics platform where people across a company can explore data and build apps. With the recent release of Hex 4.0, Hex has rebuilt its execution engine in Rust, with DuckDB at its core. What began as a two-day prototype now supports a table store serving about 800 million queries a month."
 tag: case-study
 ---
 
@@ -18,7 +18,7 @@ DuckDB has completely transformed our product. We couldn’t have built what we 
 
 ## Hex in Brief
 
-Founded in 2019, Hex began as a notebook for data teams. Today, it enables teams across a company to explore data and build apps and dashboards, all in plain language. Those workflows are guided by shared business context that data teams can observe, manage, and improve.
+Founded in 2019, [Hex](https://hex.tech/) began as a notebook for data teams. Today, it enables teams across a company to explore data and build apps and dashboards, all in plain language. Those workflows are guided by shared business context that data teams can observe, manage, and improve.
 
 Hex works with the data warehouses a company already uses. Its own execution engine handles the analytical work that happens after data is retrieved, including further queries, transformations, and interactive app behavior. DuckDB is a core part of that engine.
 
