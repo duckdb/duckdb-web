@@ -30,8 +30,8 @@ DuckDB offers several advanced SQL features and syntactic sugar to make SQL quer
     * [`PIVOT`]({% link docs/1.2/sql/statements/pivot.md %}) to turn long tables to wide tables.
     * [`UNPIVOT`]({% link docs/1.2/sql/statements/unpivot.md %}) to turn wide tables to long tables.
 * Defining SQL-level variables:
-    * [`SET VARIABLE`]({% link docs/1.2/sql/statements/set.md %}#set-variable)
-    * [`RESET VARIABLE`]({% link docs/1.2/sql/statements/set.md %}#reset-variable)
+    * [`SET VARIABLE`]({% link docs/1.2/sql/statements/set_variable.md %}#set-variable)
+    * [`RESET VARIABLE`]({% link docs/1.2/sql/statements/set_variable.md %}#reset-variable)
 
 ## Query Features
 
@@ -50,7 +50,7 @@ DuckDB offers several advanced SQL features and syntactic sugar to make SQL quer
 
 * [Case-insensitivity while maintaining case of entities in the catalog]({% link docs/1.2/sql/dialect/keywords_and_identifiers.md %}#case-sensitivity-of-identifiers)
 * [Deduplicating identifiers]({% link docs/1.2/sql/dialect/keywords_and_identifiers.md %}#deduplicating-identifiers)
-* [Underscores as digit separators in numeric literals]({% link docs/1.2/sql/dialect/keywords_and_identifiers.md %}#numeric-literals)
+* [Underscores as digit separators in numeric literals]({% link docs/1.2/sql/data_types/literal_types.md %}#underscores-in-numeric-literals)
 
 ## Data Types
 
