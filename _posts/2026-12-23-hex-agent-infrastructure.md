@@ -65,7 +65,7 @@ As agents took on more of the analysis, Hex rebuilt the execution engine around 
 
 In the original architecture, pandas DataFrames were the common interchange format between cells. SQL queries, charts, pivots, maps, and spreadsheets all materialized results in the Python kernel’s memory, even when the project never used those results in Python. In some projects, loading data and constructing DataFrames accounted for more than 90% of total runtime.
 
-### Removing Python from the mandatory data path
+### Removing Python from the Mandatory Data Path
 
 Hex 4.0 starts from a new execution architecture. A central Hub routes requests to independent Python, DuckDB, and warehouse workers. Written in Rust and heavily multithreaded, the Hub runs independent branches of an app in parallel and caches intermediate results as Arrow.
 
@@ -75,7 +75,7 @@ Each DuckDB worker is a Rust binary that embeds DuckDB, communicates with the Hu
 
 An agent can build an analysis across multiple dependent steps without rerunning the whole project after every change. The engine runs independent branches in parallel and reruns only the steps affected by an updated input.
 
-### An execution engine, without building a database
+### An Execution Engine, without Building a Database
 
 Hex typically works with a subset of a customer’s warehouse data, which users then explore, transform, and present in apps. DuckDB powers much of that work, including filtering, app interactivity, and CSV exports. Hex’s table store now serves about 800 million queries a month.
 
@@ -87,7 +87,7 @@ Using an embedded database also helps Hex keep its engineering focus. As the tea
 
 DuckDB provides the SQL execution foundation, letting Hex concentrate on the analytical experience built around it. **”It’s hard to overstate how critical it is to the product just working at all.”**
 
-### Performance in practice
+### Performance in Practice
 
 Hex’s work with DuckDB has produced substantial runtime improvements. Internally, Hex has seen 5-10x speed ups across a wide range of critical apps:
 
