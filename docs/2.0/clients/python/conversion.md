@@ -34,7 +34,7 @@ Relations are recommended for most conversion, except when you want to do row-ba
 
 ### Examples
 
-Below are some examples. See the [Python guides]({% link docs/2.0/guides/overview.md %}#python-client) for more. To run the examples, use this table:
+Below are some examples. See the [Python guides]({% link docs/2.0/guides/overview.md %}?type=python) for more. To run the examples, use this table:
 
 ```python
 import duckdb
