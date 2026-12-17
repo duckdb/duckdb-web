@@ -426,7 +426,7 @@ SELECT *
 | 1 | 2 | 3 |
 | 2 | 3 | 5 |
 
-> DuckDB detects when `LATERAL` joins should be used, making the use of the `LATERAL` keyword optional.
+> DuckDB detects when `LATERAL` joins should be used, making the use of the `LATERAL` keyword optional. However, implicit lateral subqueries are deprecated: by default, DuckDB binds them but logs a deprecation warning, and a future release will turn this into an error. Add `LATERAL` explicitly to avoid the warning. The behavior is controlled by the [`implicit_lateral_subqueries` setting]({% link docs/2.0/configuration/overview.md %}#configuration-reference): `allow` binds the subquery without a warning, `warn` binds it and logs a deprecation warning, and `error` throws. The setting's default value (`default`) currently behaves as `warn`.
 
 ### Positional Joins
 

@@ -271,6 +271,7 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `ieee_floating_point_ops` | Use IEEE 754 behavior for supported floating point operations, returning NAN/INF instead of errors/NULL. | `BOOLEAN` | `true` |
 | `ignore_unknown_crs` | Ignore unknown Coordinate Reference Systems (CRS) when creating geometry types or importing geospatial data. | `BOOLEAN` | `false` |
 | `immediate_transaction_mode` | Whether transactions should be started lazily when needed, or immediately when BEGIN TRANSACTION is called. | `BOOLEAN` | `false` |
+| `implicit_lateral_subqueries` | How to handle a FROM-clause subquery that references an earlier FROM item without the LATERAL keyword. 'allow' binds it as a lateral join, 'warn' does the same but logs a deprecation warning, and 'error' throws. 'default' currently behaves as 'warn'. | `VARCHAR` | `DEFAULT` |
 | `index_scan_max_count` | The maximum index scan count sets a threshold for index scans. If fewer than MAX(index_scan_max_count, index_scan_percentage * total_row_count) rows match, we perform an index scan instead of a table scan. | `UBIGINT` | `2048` |
 | `index_scan_percentage` | The index scan percentage sets a threshold for index scans. If fewer than MAX(index_scan_max_count, index_scan_percentage * total_row_count) rows match, we perform an index scan instead of a table scan. | `DOUBLE` | `0.001` |
 | `initial_column_segment_size` | The initial memory (in bytes) reserved for the first transient column segment. Must be a power of two. Internally, we subtract the block header size (typically 8 bytes) for segments with or exceeding 1024 bytes. Subsequent segments double in size until reaching the block size. | `UBIGINT` | `2048` |
@@ -293,6 +294,7 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `nested_loop_join_threshold` | The maximum number of rows on either table to choose a nested loop join. | `UBIGINT` | `5` |
 | `order_by_non_integer_literal` | Allow ordering by non-integer literals. Ordering by such literals has no effect. Enabling this relaxes the check to a silent no-op instead of a binder error. | `BOOLEAN` | `false` |
 | `ordered_aggregate_threshold` | The number of rows to accumulate before sorting. | `UBIGINT` | `262144` |
+| `parquet_can_have_nan` | In Parquet files without a nan_count, assume FLOAT/DOUBLE columns can hold NaN outside their min/max. The default for the can_have_nan option of Parquet scans. | `BOOLEAN` | `false` |
 | `parquet_metadata_cache` | Cache Parquet metadata - useful when reading the same files multiple times | `BOOLEAN` | `false` |
 | `parquet_prefetch_column_gap` | Byte gap under which Parquet prefetch I/O ranges are coalesced (NULL lets the cost model adapt it) | `UBIGINT` | NULL |
 | `partitioned_write_flush_threshold` | The number of rows threshold after which a thread state is flushed when writing using `PARTITION_BY`. | `UBIGINT` | `524288` |
