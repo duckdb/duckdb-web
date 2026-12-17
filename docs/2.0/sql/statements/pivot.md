@@ -178,7 +178,7 @@ To pivot only the combinations of values that are present in the underlying data
 Multiple expressions and/or columns may be provided.
 
 Here, `country` and `name` are concatenated together and the resulting concatenations each receive their own column.
-Any arbitrary non-aggregating expression may be used.
+Non-aggregating expressions can be used to calculate the pivot values.
 In this case, concatenating with an underscore is used to imitate the naming convention the `PIVOT` clause uses when multiple `ON` columns are provided (like in the prior example).
 
 ```sql
@@ -192,6 +192,9 @@ USING sum(population);
 | 2000 | 1005         | 8015             | 564        |
 | 2010 | 1065         | 8175             | 608        |
 | 2020 | 1158         | 8772             | 738        |
+
+In the simplified syntax, the `ON` clause does not accept a constant expression, even with an explicit `IN` list.
+To pivot on a constant, first assign it to a named column in a subquery, then reference that column in `ON`.
 
 #### Multiple `USING` Expressions
 
