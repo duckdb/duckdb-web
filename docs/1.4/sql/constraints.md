@@ -95,7 +95,7 @@ Constraint Error:
 NOT NULL constraint failed: students.id
 ```
 
-> Warning Indexes have certain limitations that might result in constraints being evaluated too eagerly, leading to constraint errors such as `violates primary key constraint` and `violates unique constraint`. See the [indexes section for more details]({% link docs/1.4/sql/indexes.md %}#index-limitations).
+> Warning Indexes have certain limitations that might result in constraints being evaluated too eagerly, leading to constraint errors such as `violates primary key constraint` and `violates unique constraint`. See the [indexes section for more details]({% link docs/1.4/sql/indexes.md %}#limitations-of-art-indexes).
 
 You can also define a uniqueness constraint on multiple columns:
 
@@ -137,4 +137,4 @@ Violates foreign key constraint because key "id: 2" does not exist in the refere
 
 To enforce this property efficiently, an [ART index is automatically created]({% link docs/1.4/sql/indexes.md %}) for every foreign key constraint that is defined in the table.
 
-> Warning Indexes have certain limitations that might result in constraints being evaluated too eagerly, leading to constraint errors such as `violates primary key constraint` and `violates unique constraint`. See the [indexes section for more details]({% link docs/1.4/sql/indexes.md %}#index-limitations).
+> Warning Indexes have certain limitations that might result in constraints being evaluated too eagerly, leading to constraint errors such as `violates primary key constraint` and `violates unique constraint`. See the [indexes section for more details]({% link docs/1.4/sql/indexes.md %}#limitations-of-art-indexes).
