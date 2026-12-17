@@ -26,12 +26,14 @@ The functions below are difficult to categorize into specific function types and
 | [`count_if(x)`](#count_ifx) | Aggregate function; returns the number of rows where the `BOOLEAN` argument `x` is `true`. |
 | [`create_sort_key(parameters...)`](#create_sort_keyparameters) | Constructs a binary-comparable sort key based on a set of input parameters and sort qualifiers. |
 | [`current_catalog()`](#current_catalog) | Return the name of the currently active catalog. Default is memory. |
+| [`current_connection_id()`](#current_connection_id) | Returns the identifier of the current connection as a `UBIGINT`. |
 | [`current_database()`](#current_database) | Return the name of the currently active database. |
 | [`current_query()`](#current_query) | Return the current query as a string. |
 | [`current_query_id()`](#current_query_id) | Returns the identifier of the current query as a `UBIGINT`. |
 | [`current_schema()`](#current_schema) | Return the name of the currently active schema. Default is main. |
 | [`current_schemas(boolean)`](#current_schemasboolean) | Return list of schemas. Pass a parameter of `true` to include implicit schemas. |
 | [`current_setting('setting_name')`](#current_settingsetting_name) | Return the current value of the configuration setting. |
+| [`current_transaction_id()`](#current_transaction_id) | Returns the identifier of the current global transaction as a `UBIGINT`. |
 | [`currval('sequence_name')`](#currvalsequence_name) | Return the current value of the sequence. Note that `nextval` must be called at least once prior to calling `currval`. |
 | [`duckdb_format_sql(sql[, config])`](#duckdb_format_sqlsql-config) | Formats the `sql` string, e.g., by placing each clause on a separate line and normalizing the case of keywords. The optional `config` is a `MAP(VARCHAR, VARCHAR)` with the keys `'indent_size'`, `'inline_threshold'`, and `'keyword_case'` (`'upper'`, `'lower'`, or `'preserve'`). Provided by the `autocomplete` extension. |
 | [`error(message)`](#errormessage) | Throws the given error `message`. |
@@ -74,6 +76,7 @@ The functions below are difficult to categorize into specific function types and
 | [`uuidv7()`](#uuidv7) | Return a random UUIDv7 similar to this: `81964ebe-00b1-7e1d-b0f9-43c29b6fb8f5`. |
 | [`uuid_extract_timestamp(uuidv7)`](#uuid_extract_timestampuuidv7) | Extracts `TIMESTAMP WITH TIME ZONE` from a UUIDv7 value. |
 | [`uuid_extract_version(uuid)`](#uuid_extract_versionuuid) | Extracts UUID version (`4` or `7`). |
+| [`vector_type(expression)`](#vector_typeexpression) | Returns the internal `VectorType` of a given column or expression. |
 | [`version()`](#version) | Return the currently active version of DuckDB in this format. |
 
 #### `alias(column)`
@@ -140,6 +143,14 @@ The functions below are difficult to categorize into specific function types and
 | **Example** | `current_catalog()` |
 | **Result** | `memory` |
 
+#### `current_connection_id()`
+
+<div class="nostroke_table"></div>
+
+| **Description** | Returns the identifier of the current connection as a `UBIGINT`. |
+| **Example** | `current_connection_id()` |
+| **Result** | various |
+
 #### `current_database()`
 
 <div class="nostroke_table"></div>
@@ -187,6 +198,14 @@ The functions below are difficult to categorize into specific function types and
 | **Description** | Return the current value of the configuration setting. |
 | **Example** | `current_setting('access_mode')` |
 | **Result** | `automatic` |
+
+#### `current_transaction_id()`
+
+<div class="nostroke_table"></div>
+
+| **Description** | Returns the identifier of the current global transaction as a `UBIGINT`. |
+| **Example** | `current_transaction_id()` |
+| **Result** | various |
 
 #### `currval('sequence_name')`
 
@@ -510,6 +529,14 @@ The functions below are difficult to categorize into specific function types and
 | **Description** | Extracts UUID version (`4` or `7`). |
 | **Example** | `uuid_extract_version(uuidv7())` |
 | **Result** | `7` |
+
+#### `vector_type(expression)`
+
+<div class="nostroke_table"></div>
+
+| **Description** | Returns the internal `VectorType` of the result of the `expression` (e.g., `CONSTANT_VECTOR` or `FLAT_VECTOR`). |
+| **Example** | `vector_type(42)` |
+| **Result** | `CONSTANT_VECTOR` |
 
 #### `version()`
 
