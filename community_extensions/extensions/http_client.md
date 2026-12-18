@@ -63,8 +63,8 @@ repo:
 
 extension_star_count: 82
 extension_star_count_pretty: 82
-extension_download_count: 994
-extension_download_count_pretty: 994
+extension_download_count: 986
+extension_download_count_pretty: 986
 image: '/images/community_extensions/social_preview/preview_community_extension_http_client.png'
 layout: community_extension_doc
 ---

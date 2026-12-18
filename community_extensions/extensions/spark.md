@@ -85,10 +85,10 @@ docs:
     It enables users to read, write, and manage their Lakehouse datasets/tables directly from DuckDB using standard SQL queries.
     For detailed setup and usage instructions, visit the [extension repository](https://github.com/Giangblackk/duckdb-spark).
 
-extension_star_count: 2
-extension_star_count_pretty: 2
-extension_download_count: null
-extension_download_count_pretty: n/a
+extension_star_count: 3
+extension_star_count_pretty: 3
+extension_download_count: 187
+extension_download_count_pretty: 187
 image: '/images/community_extensions/social_preview/preview_community_extension_spark.png'
 layout: community_extension_doc
 ---

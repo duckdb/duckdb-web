@@ -67,8 +67,8 @@ docs:
 
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 165
-extension_download_count_pretty: 165
+extension_download_count: 198
+extension_download_count_pretty: 198
 image: '/images/community_extensions/social_preview/preview_community_extension_emeans.png'
 layout: community_extension_doc
 ---

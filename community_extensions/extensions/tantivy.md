@@ -110,10 +110,10 @@ docs:
 
     →  [GitHub](https://github.com/alitrack/duckdb-tantivy)
 
-extension_star_count: 3
-extension_star_count_pretty: 3
-extension_download_count: 109
-extension_download_count_pretty: 109
+extension_star_count: 4
+extension_star_count_pretty: 4
+extension_download_count: 127
+extension_download_count_pretty: 127
 image: '/images/community_extensions/social_preview/preview_community_extension_tantivy.png'
 layout: community_extension_doc
 ---

@@ -69,8 +69,8 @@ docs:
     Source and documentation: [github.com/dmicloiu/Skein](https://github.com/dmicloiu/Skein). The paper experiments
     (code and data) are at the tag [`paper-experiments`](https://github.com/dmicloiu/Skein/tree/paper-experiments).
 
-extension_star_count: 0
-extension_star_count_pretty: 0
+extension_star_count: 1
+extension_star_count_pretty: 1
 extension_download_count: null
 extension_download_count_pretty: n/a
 image: '/images/community_extensions/social_preview/preview_community_extension_semantic_duck.png'

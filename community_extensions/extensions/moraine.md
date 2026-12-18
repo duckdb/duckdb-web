@@ -42,8 +42,8 @@ docs:
 
 extension_star_count: 134
 extension_star_count_pretty: 134
-extension_download_count: 428
-extension_download_count_pretty: 428
+extension_download_count: 534
+extension_download_count_pretty: 534
 image: '/images/community_extensions/social_preview/preview_community_extension_moraine.png'
 layout: community_extension_doc
 ---
