@@ -173,7 +173,7 @@ There are a number of options exposed that can be passed to the `read_parquet` f
 | `int96_as` | How to read `INT96` columns (a deprecated timestamp encoding used by legacy writers such as Impala and older Spark versions). Options are `timestamp` (microsecond precision), `timestamp_ns` (preserves nanoseconds; out-of-range values saturate) and `struct` (a `STRUCT(date DATE, time TIME_NS)` that preserves the full range and precision). Added in DuckDB 2.0. | `VARCHAR` | `timestamp` |
 | `prefetch_strategy` | Strategy for prefetching column data of row groups (applies unless prefetching is disabled with the `disable_parquet_prefetching` setting). With `auto`, DuckDB picks a strategy at runtime based on the projections and filters of the query. With `whole_group`, the entire row group is always prefetched. Added in DuckDB 2.0. | `VARCHAR` | `auto` |
 | `union_by_name` | Whether the columns of multiple schemas should be [unified by name]({% link docs/2.0/data/multiple_files/combining_schemas.md %}), rather than using the schema of the first file. | `BOOL` | `false` |
-| `schema` | Allows you to read a Parquet file as if it has the supplied schema. The `MAP` can be keyed by field-id (`INTEGER`) or by column name (`VARCHAR`). | `MAP` | `NULL` |
+| `schema` | Allows you to read a Parquet file as if it has the supplied schema. The `MAP` can be keyed by field-id (`INTEGER`) or by column name (`VARCHAR`). Since DuckDB 2.0.0, an entry for a column with a nested type can describe the parts of that type with a `children` map, see [Nested Type Mapping](#nested-type-mapping). | `MAP` | `NULL` |
 | `utf8_validation` | How to handle invalid UTF-8 in string columns. With `strict`, an error is thrown. With `replace`, invalid bytes are replaced by `?`. With `ignore`, invalid bytes are removed. Added in DuckDB 2.0. | `VARCHAR` | `strict` |
 
 ## Using the `schema` Parameter
@@ -229,6 +229,111 @@ FROM read_parquet('integers.parquet', schema = MAP {
 ```
 
 > The `schema` parameter cannot be combined with `union_by_name = true`.
+
+### Nested Type Mapping
+
+<!-- ref: duckdb/duckdb#25014 duckdb/duckdb-web#7295 -->
+
+> New The `children` field was introduced in DuckDB 2.0.0.
+
+An entry of the `schema` map whose `type` is a `STRUCT`, a `LIST` or a `MAP` can have an optional fourth field, `children`. The `children` field can be left out or set to `NULL`. A `children` map describes the parts of the nested type given as the `type` of the entry that holds the map. With a `children` map, you can rename, cast or add the fields of a `STRUCT`, also when the `STRUCT` is the element of a `LIST` or the value of a `MAP`.
+
+The keys of a `children` map identify the parts in the file in the same way as the keys of the `schema` map: when the `schema` map is keyed by field ID, every `children` map is keyed by field ID; when the `schema` map is keyed by column name, every `children` map is keyed by name. To write field IDs for the parts of a column with a nested type, use the `FIELD_IDS` option of the [`COPY` statement]({% link docs/2.0/sql/statements/copy.md %}#parquet-options).
+
+The entries of a `children` map are paired by position with the parts of the nested type:
+
+* For a `STRUCT`, one entry per field of the `STRUCT`, in the order of the fields. The key identifies the field in the file. The `name` is the name of the field in the result.
+* For a `LIST`, one entry, which describes the element of the `LIST`. When keyed by name, the entry has the key `'list'` and the `name` `'element'`.
+* For a `MAP`, two entries, which describe the key and the value of the `MAP`. When keyed by name, the entries have the keys `'key'` and `'value'`, and the names `'key'` and `'value'`.
+
+The `name` of each entry must exactly match the name of the field, element, key or value that the entry describes. This comparison is case-sensitive: `LABEL` does not match `label`. The data type name given as the `type` of each entry must identify the same logical type as the field, element, key or value that the entry describes. An alias of that data type is accepted, such as `INT8` for `BIGINT`.
+
+An entry of a `children` map has the same fields as an entry of the `schema` map, including `children`, so nested types can be described at any depth. A field that the file lacks gets the `default_value` of its entry.
+
+The following example reads `struct.parquet` from the DuckDB repository. Its column `inner` has the fields `str_field` and `f64_field`. The example renames the column to `measurement` and the fields to `label` and `amount`, casts `amount` to `DECIMAL(10, 1)`, and adds the field `unit` with the default value `'kg'`:
+
+```sql
+SELECT *
+FROM read_parquet('https://raw.githubusercontent.com/duckdb/duckdb/v2.0.1/data/parquet-testing/struct.parquet', schema = MAP {
+    'inner': {
+        name: 'measurement',
+        type: 'STRUCT(label VARCHAR, amount DECIMAL(10, 1), unit VARCHAR)',
+        default_value: NULL,
+        children: MAP {
+            'str_field': {name: 'label', type: 'VARCHAR', default_value: NULL},
+            'f64_field': {name: 'amount', type: 'DECIMAL(10, 1)', default_value: NULL},
+            'unit': {name: 'unit', type: 'VARCHAR', default_value: 'kg'}
+        }
+    }
+});
+```
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│                         measurement                         │
+│ struct("label" varchar, amount decimal(10,1), unit varchar) │
+├─────────────────────────────────────────────────────────────┤
+│ {'label': hello, 'amount': NULL, 'unit': kg}                │
+│ {'label': NULL, 'amount': 1.2, 'unit': kg}                  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+For a `LIST`, the `children` map has one entry, for the element. The following example renames the field `name` of the `STRUCT` elements of the `authors` column in `apkwan.parquet`:
+
+```sql
+SELECT authors[1] AS first_author
+FROM read_parquet('https://raw.githubusercontent.com/duckdb/duckdb/v2.0.1/data/parquet-testing/apkwan.parquet', schema = MAP {
+    'authors': {
+        name: 'authors',
+        type: 'STRUCT(author_name VARCHAR)[]',
+        default_value: NULL,
+        children: MAP {
+            'list': {
+                name: 'element',
+                type: 'STRUCT(author_name VARCHAR)',
+                default_value: NULL,
+                children: MAP {
+                    'name': {name: 'author_name', type: 'VARCHAR', default_value: NULL}
+                }
+            }
+        }
+    }
+})
+LIMIT 2;
+```
+
+```text
+┌─────────────────────────────┐
+│        first_author         │
+│ struct(author_name varchar) │
+├─────────────────────────────┤
+│ {'author_name': M. Stoll}   │
+│ {'author_name': D. Barr}    │
+└─────────────────────────────┘
+```
+
+Because the comparison of names is case-sensitive, the following query, which names the field `LABEL` instead of `label`, fails:
+
+```sql
+SELECT *
+FROM read_parquet('https://raw.githubusercontent.com/duckdb/duckdb/v2.0.1/data/parquet-testing/struct.parquet', schema = MAP {
+    'inner': {
+        name: 'measurement',
+        type: 'STRUCT(label VARCHAR, amount DOUBLE)',
+        default_value: NULL,
+        children: MAP {
+            'str_field': {name: 'LABEL', type: 'VARCHAR', default_value: NULL},
+            'f64_field': {name: 'amount', type: 'DOUBLE', default_value: NULL}
+        }
+    }
+});
+```
+
+```console
+Binder Error: 'schema' column "measurement" expects a child with name "label" (got "LABEL")
+```
+
+The error message names the column by the `name` it has in the result.
 
 ## The `file_row_group_number` Virtual Column
 
