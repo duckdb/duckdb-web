@@ -51,8 +51,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 487
-extension_download_count_pretty: 487
+extension_download_count: 554
+extension_download_count_pretty: 554
 image: '/images/community_extensions/social_preview/preview_community_extension_html_readability.png'
 layout: community_extension_doc
 ---

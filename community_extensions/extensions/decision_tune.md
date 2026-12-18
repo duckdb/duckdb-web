@@ -73,8 +73,8 @@ docs:
     The extension is MIT licensed. The DecisionTune 1.0 weights are Apache-2.0. The model's probabilities are not
     calibrated; do not use it for high-risk decisions about people without independent validation.
 
-extension_star_count: 7
-extension_star_count_pretty: 7
+extension_star_count: 8
+extension_star_count_pretty: 8
 extension_download_count: 9
 extension_download_count_pretty: 9
 image: '/images/community_extensions/social_preview/preview_community_extension_decision_tune.png'

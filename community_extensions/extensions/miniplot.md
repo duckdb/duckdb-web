@@ -87,8 +87,8 @@ docs:
 
 extension_star_count: 26
 extension_star_count_pretty: 26
-extension_download_count: 196
-extension_download_count_pretty: 196
+extension_download_count: 210
+extension_download_count_pretty: 210
 image: '/images/community_extensions/social_preview/preview_community_extension_miniplot.png'
 layout: community_extension_doc
 ---
