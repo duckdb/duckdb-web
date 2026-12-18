@@ -397,7 +397,7 @@ The table below shows the available general aggregate functions.
 
 <div class="nostroke_table"></div>
 
-| **Description** | A table macro (not an aggregate function) that computes a histogram over `col_name` in `source`, returning the upper boundary of each bin and its count. `source` is a table name as a string literal, for example `'integers'`. A bare table name still works with a warning, but this form is [deprecated]({% link docs/2.0/sql/dialect/sql_quirks.md %}#implicit-conversion-of-identifiers-in-table-function-arguments). `col_name` is a column of `source` or an expression over its columns. The optional third argument, `bin_count`, sets the number of bins. The optional fourth argument, `technique`, selects the binning method and is one of `auto`, `sample`, `equi-height`, `equi-width`, or `equi-width-nice`. |
+| **Description** | A table macro (not an aggregate function) that computes a histogram over `col_name` in `source`, returning the upper boundary of each bin and its count. `source` is a table name as a string literal, for example `'integers'`. (Using a bare table identifier as source is [deprecated since 2.0.0]({% link docs/2.0/sql/dialect/sql_quirks.md %}#implicit-conversion-of-identifiers-in-table-function-arguments).) `col_name` is a column of `source` or an expression over its columns. The optional third argument, `bin_count`, sets the number of bins. The optional fourth argument, `technique`, selects the binning method and is one of `auto`, `sample`, `equi-height`, `equi-width`, or `equi-width-nice`. |
 | **Example** | `histogram_values('integers', i, 2, 'equi-width')` |
 
 #### `last(arg)`
