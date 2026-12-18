@@ -22,7 +22,7 @@ even for queries that performs a scan for a single PostgreSQL table. The number 
 
 When the `threads` parameter is set too high (that may be necessary for local processing of other queries on DuckDB side) this can lead to attempts to open an excessive number of PostgreSQL connections. To prevent this, these parallel queries (for the same table scan) are additionally limited by the maximum number of allowed connection in the connection pool (no more than 32 by default).
 
-Even when the connection pool is configured to allow opening additional connections when all connection slots are taken (`force` acquire mode), the addtional parallel queries are always use the `try` mode. If connection for them is not available (the maximum number of connection in the pool is exceeded) - then that worked thread does not participate futher in the processing of this table scan, that proceeds with the worker threads that were able to acquire a connection from the pool.
+Even when the connection pool is configured to allow opening additional connections when all connection slots are taken (`force` acquire mode), the additional parallel queries always use the `try` mode. If connection for them is not available (the maximum number of connection in the pool is exceeded) - then that worker thread does not participate further in the processing of this table scan, that proceeds with the worker threads that were able to acquire a connection from the pool.
 
 See the description of the [`postgres_configure_pool`]({% link docs/2.0/core_extensions/postgres/functions.md %}#postgres_configure_pool) function for details.
 
@@ -36,7 +36,7 @@ Thus in deployment environments with connection proxies it may be better to set 
 
 The `postgres` extension supports running a background thread (so called “reaper thread”) that periodically scans idle connections in the pool and closes the ones of them that exceed `idle_timeout_millis` or `max_lifetime_millis` values.
 
-Separate thread is run for each connections pool, it can be enabled/disabled using `pg_pool_enable_reaper_thread` configuraton option.
+Separate thread is run for each connections pool, it can be enabled/disabled using `pg_pool_enable_reaper_thread` configuration option.
 
 When the reaper thread is not running, `idle_timeout_millis` or `max_lifetime_millis` values of the connections still can be checked, but they are only checked when a connection is taken from the pool or returned to the pool.
 

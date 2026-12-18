@@ -140,7 +140,7 @@ The `duckdb_coordinate_systems()` function lists the available [coordinate refer
 | `schema_oid` | Internal identifier of the schema that stores the CRS definition. | `BIGINT` |
 | `crs_oid` | Unique internal identifier for the CRS. | `BIGINT` |
 | `crs_name` | A unique name that identifies the CRS. (Typically, this value is identical to the `auth_name` and `auth_code`, separated by a colon) | `VARCHAR` |
-| `auth_name` | The name of the authorithy that defined the CRS. | `VARCHAR` |
+| `auth_name` | The name of the authority that defined the CRS. | `VARCHAR` |
 | `auth_code` | The code that defined the CRS within its authority. | `VARCHAR` |
 | `projjson` | The projjson encoding of the CRS. | `VARCHAR` |
 | `wkt2_2019` | The Well-Known Text (WKT) representation of the CRS. | `VARCHAR` |
