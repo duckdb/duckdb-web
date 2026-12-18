@@ -263,6 +263,8 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `http_proxy` | The HTTP proxy host. Defaults to the HTTP_PROXY environment variable. | `VARCHAR` |  |
 | `http_retries` | HTTP retries on I/O error | `UBIGINT` | `3` |
 | `http_retry_backoff` | Backoff factor for exponentially increasing retry wait time | `FLOAT` | `4.0` |
+| `http_retry_quota_throttled` | Whether the per-host retry quota can refuse the retry of a throttled request (HTTP 429 or 503). When false, a throttled retry is still charged to the quota but is not refused when the quota is empty. | `BOOLEAN` | `true` |
+| `http_retry_throttled_wait_ms` | Smallest base wait, in milliseconds, of the back-off between retries of a throttled request (HTTP 429 or 503). Throttled retries back off from the larger of this and http_retry_wait_ms. | `UBIGINT` | `0` |
 | `http_retry_wait_ms` | Time between retries | `UBIGINT` | `100` |
 | `http_timeout` | HTTP timeout read/write/connection/retry (in seconds) | `UBIGINT` | `30` |
 | `httpfs_client_implementation` | Select which HTTP client implementation is used | `VARCHAR` | `default` |
