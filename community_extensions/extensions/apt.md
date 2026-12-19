@@ -84,8 +84,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 37
-extension_download_count_pretty: 37
+extension_download_count: 34
+extension_download_count_pretty: 34
 image: '/images/community_extensions/social_preview/preview_community_extension_apt.png'
 layout: community_extension_doc
 ---

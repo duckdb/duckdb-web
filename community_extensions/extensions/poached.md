@@ -79,8 +79,8 @@ docs:
 
 extension_star_count: 12
 extension_star_count_pretty: 12
-extension_download_count: 60
-extension_download_count_pretty: 60
+extension_download_count: 57
+extension_download_count_pretty: 57
 image: '/images/community_extensions/social_preview/preview_community_extension_poached.png'
 layout: community_extension_doc
 ---

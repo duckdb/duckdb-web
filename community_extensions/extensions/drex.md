@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: drex
   description: "Ask typed questions about each row in SQL: yes/no probabilities, labels and scores from Nace's Drex decision models"
-  version: 0.1.0
+  version: 0.1.1
   language: C++
   build: cmake
   license: MIT
@@ -19,8 +19,8 @@ extension:
 
 repo:
   github: nace-ai/drex-duckdb
-  # v0.1.0, the commit the tag points at (a SHA rather than the tag name: a tag can be moved)
-  ref: 8b48eac1ec6e2c625fdf1f8a5b4add27c3570f56
+  # v0.1.1, the commit the tag points at (a SHA rather than the tag name: a tag can be moved)
+  ref: 26a45a9ed29cba8c1b2acd3e7027e6c11f06e8e3
 
 docs:
   hello_world: |
@@ -48,7 +48,7 @@ docs:
 
     The arguments and result types follow MotherDuck's `prompt_jev`, plus `model :=` (the default is
     `drex-v2.0`). Inputs can be `VARCHAR`, `JSON`, or a `BLOB` or `BLOB[]` of PNG, JPEG or WebP images on an
-    image-capable model such as `drex-max`. `drex_decide` sends JSON state and questions and returns the
+    image-capable model such as `drex-latest`. `drex_decide` sends JSON state and questions and returns the
     API's answer as JSON.
 
     **Credentials.** `CREATE SECRET (TYPE nace, PROVIDER env)` reads `NACE_API_KEY` (and an optional
@@ -61,13 +61,13 @@ docs:
     with a warning; authentication, billing and unknown models fail the query.
 
     - README: https://github.com/nace-ai/drex-duckdb
-    - SQL API reference: https://github.com/nace-ai/drex-duckdb/blob/v0.1.0/docs/API.md
+    - SQL API reference: https://github.com/nace-ai/drex-duckdb/blob/v0.1.1/docs/API.md
     - Issues: https://github.com/nace-ai/drex-duckdb/issues
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 59
-extension_download_count_pretty: 59
+extension_download_count: 49
+extension_download_count_pretty: 49
 image: '/images/community_extensions/social_preview/preview_community_extension_drex.png'
 layout: community_extension_doc
 ---

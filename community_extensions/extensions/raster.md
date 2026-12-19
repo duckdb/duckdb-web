@@ -383,8 +383,8 @@ docs:
 
 extension_star_count: 64
 extension_star_count_pretty: 64
-extension_download_count: 220
-extension_download_count_pretty: 220
+extension_download_count: 246
+extension_download_count_pretty: 246
 image: '/images/community_extensions/social_preview/preview_community_extension_raster.png'
 layout: community_extension_doc
 ---

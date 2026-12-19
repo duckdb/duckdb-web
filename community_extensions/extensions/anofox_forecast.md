@@ -20,10 +20,10 @@ repo:
   github: DataZooDE/anofox-forecast
   ref: 4d4728e658cf01b14dd7711e8660338c380f3134
 
-extension_star_count: 49
-extension_star_count_pretty: 49
-extension_download_count: 12056
-extension_download_count_pretty: 12.1k
+extension_star_count: 50
+extension_star_count_pretty: 50
+extension_download_count: 4901
+extension_download_count_pretty: 4.9k
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_forecast.png'
 layout: community_extension_doc
 ---
