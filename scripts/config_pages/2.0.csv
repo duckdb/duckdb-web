@@ -3,4 +3,5 @@ docs/2.0/core_extensions/delta.md,delta,
 docs/2.0/core_extensions/postgres/settings.md,postgres_scanner,
 docs/2.0/core_extensions/spatial/settings.md,spatial,
 docs/2.0/core_extensions/sqlite.md,sqlite_scanner,
+docs/2.0/core_extensions/ui.md,ui,
 docs/2.0/extensions/thirdparty_extensions/aws/athena/settings.md,athena,aws.amazon.com
