@@ -349,12 +349,12 @@ For an attached table, `duckdb_tables()` shows the same pairs in its `tags` colu
 
 Delta tables with [column mapping](https://github.com/delta-io/delta/blob/master/PROTOCOL.md#column-mapping) enabled are read as the Delta protocol specifies for each mode: in `id` mode, columns are matched by Parquet field ID; in `name` mode, by physical column name.
 
-The protocol requires every data file of an `id`-mode table to carry Parquet field IDs, but some writers omit them, including DuckDB 1.5.5 and earlier. Since v1.5.6, the `delta_column_mapping_policy` setting decides how such files are read:
+The protocol requires every data file of an `id`-mode table to carry Parquet field IDs, but some writers omit them, including DuckDB 1.5.5 and earlier. Since v1.5.6, the [`delta_column_mapping_policy`](#delta_column_mapping_policy) setting decides how such files are read:
 
-* `strict`: fail with an error that names the file.
-* `lenient`: match the file's columns by physical name, or failing that by logical name, and log a warning under the `delta.ColumnMapping` log type. The names must cover every column in the file, otherwise the read fails.
+* `'strict'`: fail with an error that names the file.
+* `'lenient'`: match the file's columns by physical name, or failing that by logical name, and log a warning under the `delta.ColumnMapping` log type. The names must cover every column in the file, otherwise the read fails.
 
-> Warning The default changed from `lenient` in DuckDB 1.5 to `strict` in v2.0. To read such files as v1.5 did, run `SET delta_column_mapping_policy = 'lenient';`{:.language-sql .highlight}.
+> Warning The default changed from `'lenient'` in DuckDB 1.5 to `'strict'` in v2.0. To read such files as v1.5 did, run `SET delta_column_mapping_policy = 'lenient';`{:.language-sql .highlight}.
 
 Since v2.0.1, DuckDB writes to column-mapped tables with partition columns or nested (struct, list, and map) columns, in both modes: `INSERT` into such a table works, whoever created it (except as listed under [Limitations](#limitations)), and `CREATE TABLE` and `CREATE TABLE ... AS SELECT` can create one. Spark reads and appends to the files that DuckDB writes. Each partition of a column-mapped table goes to a directory named `part-` followed by a hash of the partition values, not to a Hive-style `⟨column⟩=⟨value⟩` directory: readers take the partition values from the Delta log.
 
@@ -514,10 +514,16 @@ How to read a data file of a column-mapped table that does not conform to the De
 * Default: `strict`
 <!-- End of setting description -->
 
-Decides how a data file of an `id`-mode table that has no Parquet field IDs is read: `strict` refuses the file, `lenient` matches its columns by name.
+`delta_column_mapping_policy` decides how DuckDB reads a data file of an `id`-mode table that has no Parquet field IDs.
 See [Column Mapping](#column-mapping).
+The values are:
 
-The value is checked when such a file is read, not when it is set: `SET` accepts any string, and reading a file without field IDs then raises an Invalid Input Error that names the allowed values.
+* `'strict'`: reading such a file raises an `Invalid Input Error`.
+* `'lenient'`: DuckDB matches the columns of such a file by name.
+
+`SET` accepts any value for `delta_column_mapping_policy`.
+DuckDB checks the value when it reads a data file without Parquet field IDs.
+If the value is neither `'strict'` nor `'lenient'`, reading such a file raises an `Invalid Input Error`.
 
 ### `delta_kernel_logging`
 
@@ -528,9 +534,14 @@ Forwards the internal logging of the Delta Kernel to the duckdb logger. Warning:
 * Default: `false`
 <!-- End of setting description -->
 
-When `true`, the log events of the [Delta Kernel](https://github.com/delta-io/delta-kernel-rs) are written to the [DuckDB log]({% link docs/2.0/operations_manual/logging/overview.md %}) under the log type `DeltaKernel`, each with the log level the Delta Kernel gives it.
-As for any log type, they are only recorded when logging is enabled and `logging_level` lets their level through.
-To query them, the log sink must be one that can be queried, such as `memory`; the CLI writes the log to the terminal by default:
+When `delta_kernel_logging` is `true`, DuckDB writes the log events of the [Delta Kernel](https://github.com/delta-io/delta-kernel-rs) to the [DuckDB log]({% link docs/2.0/operations_manual/logging/overview.md %}).
+These log entries have the log type `DeltaKernel`.
+Each log entry has the log level that the Delta Kernel gave the event.
+Like other log entries, `DeltaKernel` entries are only recorded when logging is enabled.
+Only entries at or above the level set by `logging_level` are recorded.
+
+The default log sink of the CLI writes to the terminal and cannot be queried.
+The following example queries the `DeltaKernel` log entries in the CLI:
 
 ```sql
 SET enable_logging = true;
@@ -542,8 +553,10 @@ SELECT log_level, target, file, line
 FROM duckdb_logs_parsed('DeltaKernel');
 ```
 
-Once the setting has been `true`, the Delta Kernel keeps producing its log events until the process ends; setting it back to `false` only stops them from being written to the log.
-This is why the setting may impact performance even when DuckDB logging is disabled.
+After `delta_kernel_logging` has been `true` once, the Delta Kernel produces log events until the process ends.
+Setting `delta_kernel_logging` back to `false` stops DuckDB from writing these events to the log.
+The Delta Kernel still produces the events.
+Producing the events takes time, whether or not DuckDB logging is enabled.
 
 ### `delta_scan_explain_files_filtered`
 
@@ -554,8 +567,13 @@ Adds the filtered files to the explain output. Warning: this may impact performa
 * Default: `true`
 <!-- End of setting description -->
 
-When `true`, the profiler output of a Delta scan, e.g., of `EXPLAIN ANALYZE`, shows how many of the table's data files are left after filter pushdown, as `Scanning Files: ⟨files left⟩/⟨all files⟩`.
-The `delta.FilterPushdown` log entries then also have the fields `files_before` and `files_after`.
-Counting all files lists every data file of the table, which may take time on a large table.
-When `false`, the line and the fields are left out; the pushed-down filters are still shown and logged.
-A plain `EXPLAIN` shows no file count, whatever the setting.
+When `delta_scan_explain_files_filtered` is `true`, the profiler output and the log report how many data files of the table are left after filter pushdown.
+The profiler output of `EXPLAIN ANALYZE` shows the count as `Scanning Files: ⟨files left⟩/⟨all files⟩`.
+The `delta.FilterPushdown` log entries have the fields `files_before` and `files_after`.
+To count all files, DuckDB lists every data file of the table.
+Listing every data file can take time on a large table.
+
+When `delta_scan_explain_files_filtered` is `false`, the counts are left out.
+The pushed-down filters are still shown in the profiler output and written to the log.
+
+Plain `EXPLAIN` never shows the counts.
