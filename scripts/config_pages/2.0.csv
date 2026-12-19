@@ -1,5 +1,6 @@
 page,extension,repository
 docs/2.0/core_extensions/delta.md,delta,
+docs/2.0/core_extensions/lance.md,lance,
 docs/2.0/core_extensions/legacy_parser.md,legacy_parser,
 docs/2.0/core_extensions/postgres/settings.md,postgres_scanner,
 docs/2.0/core_extensions/spatial/settings.md,spatial,
