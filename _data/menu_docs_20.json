@@ -1522,6 +1522,10 @@
                 {
                   "page": "Functions",
                   "path": "/docs/2.0/core_extensions/postgres/functions"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/postgres/settings"
                 }
               ]
             },
