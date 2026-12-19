@@ -1454,6 +1454,10 @@
                   "path": "/docs/2.0/core_extensions/iceberg/iceberg_options"
                 },
                 {
+                  "page": "Iceberg Settings",
+                  "path": "/docs/2.0/core_extensions/iceberg/settings"
+                },
+                {
                   "page": "Iceberg REST Catalogs",
                   "path": "/docs/2.0/core_extensions/iceberg/catalogs"
                 },
