@@ -1522,6 +1522,10 @@
                 {
                   "page": "Functions",
                   "path": "/docs/2.0/core_extensions/postgres/functions"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/postgres/settings"
                 }
               ]
             },
@@ -1547,6 +1551,10 @@
                 {
                   "page": "GDAL Integration",
                   "path": "/docs/2.0/core_extensions/spatial/gdal"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/spatial/settings"
                 }
               ]
             },
