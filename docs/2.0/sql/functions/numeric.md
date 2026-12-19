@@ -76,8 +76,8 @@ The following configuration options change the default behavior described above:
 
 | Configuration option | Default | Description |
 |:--|:--|:--|
-| [`ieee_floating_point_ops`]({% link docs/2.0/configuration/overview.md %}#global-configuration-options) | `true` | When `false`, division by zero does not result in special floating-point values like `inf`, `-inf` and `nan`. An `Invalid Input Error` is raised instead. |
-| [`integer_division`]({% link docs/2.0/configuration/overview.md %}#global-configuration-options) | `false` | When `true`, every `/` is rewritten to `//`. As a consequence, `/` performs integer division if both operands have an integer type: `5 / 2` returns `2`. Division by zero with `/` raises an `Invalid Input Error` regardless of the operand data types. |
+| [`ieee_floating_point_ops`]({% link docs/2.0/configuration/overview.md %}#ieee_floating_point_ops) | `true` | When `false`, division by zero does not result in special floating-point values like `inf`, `-inf` and `nan`. An `Invalid Input Error` is raised instead. |
+| [`integer_division`]({% link docs/2.0/configuration/overview.md %}#integer_division) | `false` | When `true`, every `/` is rewritten to `//`. As a consequence, `/` performs integer division if both operands have an integer type: `5 / 2` returns `2`. Division by zero with `/` raises an `Invalid Input Error` regardless of the operand data types. |
 
 ### Supported Types
 

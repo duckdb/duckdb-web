@@ -184,7 +184,7 @@ The `duckdb_dependencies()` function provides metadata about the [dependencies](
 
 > New The `duckdb_dialects()` function was introduced in DuckDB 2.0.0.
 
-The `duckdb_dialects()` function lists the SQL dialects that are registered in the DuckDB instance, e.g., by extensions. The [`current_dialect` setting]({% link docs/2.0/configuration/overview.md %}#local-configuration-options) selects the dialect that the parser uses.
+The `duckdb_dialects()` function lists the SQL dialects that are registered in the DuckDB instance, e.g., by extensions. The [`current_dialect` setting]({% link docs/2.0/configuration/overview.md %}#current_dialect) selects the dialect that the parser uses.
 
 | Column | Description | Type |
 |:-|:---|:-|

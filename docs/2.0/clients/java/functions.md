@@ -303,7 +303,7 @@ DuckDB calls `close()` after the function is exhausted, after a `LIMIT`, or on a
 
 ### Parallel Execution
 
-To run a table function on multiple threads, set the thread count with `info.setMaxThreads()` in the `init` callback. Parallel output may also require the [`preserve_insertion_order`]({% link docs/2.0/configuration/overview.md %}) option set to `false`, in the connection string or the connection properties.
+To run a table function on multiple threads, set the thread count with `info.setMaxThreads()` in the `init` callback. Parallel output may also require the [`preserve_insertion_order`]({% link docs/2.0/configuration/overview.md %}#preserve_insertion_order) option set to `false`, in the connection string or the connection properties.
 
 ### Projection Pushdown
 

@@ -26,7 +26,7 @@ CALL enable_logging(storage = 'memory');
 SELECT * FROM duckdb_logs;
 ```
 
-> In the [CLI client]({% link docs/2.0/clients/cli/overview.md %}), the default log storage is `shell_log_storage`, which prints log messages to the console but does not support querying. Therefore, the example above passes `storage = 'memory'`. In other clients, the default log storage is `memory`, so `CALL enable_logging();` suffices. See [Log Storages](#log-storages) for details.
+> In the [CLI client]({% link docs/2.0/clients/cli/overview.md %}), the default log storage is `shell_log_sink`, which prints log messages to the console but does not support querying. Therefore, the example above passes `storage = 'memory'`. In other clients, the default log storage is `memory`, so `CALL enable_logging();` suffices. See [Log Storages](#log-storages) for details.
 
 To disable logging, run
 
@@ -71,7 +71,7 @@ WHERE log_level = 'WARNING';
 
 The default log level is `INFO`, which already includes warnings, so calling `enable_logging()` without a `level` also captures warnings. Setting `level = 'warning'` excludes lower-severity `INFO` messages.
 
-> Note Switching the CLI to a log storage other than `shell_log_storage` means that warnings are no longer printed to the console. To restore the default behavior, run `CALL enable_logging(storage = 'shell_log_storage')`.
+> Note Switching the CLI to a log storage other than `shell_log_sink` means that warnings are no longer printed to the console. To restore the default behavior, run `CALL enable_logging(storage = 'shell_log_sink')`.
 
 ## Log Types
 
@@ -139,7 +139,7 @@ The structured log types expose the following schemas, which you can inspect at 
 
 ## Log Storages
 
-By default, DuckDB logs to an in-memory log storage (`memory`), except in the CLI client, which uses `shell_log_storage`. DuckDB supports different types of log storage. Currently,
+By default, DuckDB logs to an in-memory log storage (`memory`), except in the CLI client, which uses `shell_log_sink`. DuckDB supports different types of log storage. Currently,
 the following log storage types are implemented in core DuckDB.
 
 | Log storage         | Description                                                               |
@@ -147,9 +147,9 @@ the following log storage types are implemented in core DuckDB.
 | `memory`            | Log to an in-memory buffer (default in clients other than the CLI)        |
 | `stdout`            | Log to the stdout of the current process (in CSV format)                  |
 | `file`              | Log to (a) csv file(s)                                                    |
-| `shell_log_storage` | Print log messages to the console (default in the CLI)                    |
+| `shell_log_sink`    | Print log messages to the console (default in the CLI)                    |
 
-The `shell_log_storage` cannot be queried: `duckdb_logs`, `duckdb_logs_parsed()`, and `truncate_duckdb_logs()` all return an error. It also does not accept configuration options such as `storage_config` or `storage_buffer_size`. To query logs in the CLI, switch to a queryable storage such as `memory` or `file`:
+The `shell_log_sink` cannot be queried: `duckdb_logs`, `duckdb_logs_parsed()`, and `truncate_duckdb_logs()` all return an error. It also does not accept configuration options such as `storage_config` or `storage_buffer_size`. To query logs in the CLI, switch to a queryable storage such as `memory` or `file`:
 
 ```sql
 CALL enable_logging(storage = 'memory');

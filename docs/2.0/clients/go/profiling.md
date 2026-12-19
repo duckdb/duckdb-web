@@ -76,11 +76,11 @@ check(err)
 db := sql.OpenDB(connector)
 _, err = db.Exec(`CALL enable_logging(level = 'info')`)
 check(err)
-_, err = db.Exec(`SET logging_storage = 'my_log_storage'`)
+_, err = db.Exec(`SET logging_sink = 'my_log_storage'`)
 check(err)
 ```
 
-Logging is off by default, so enable it with `CALL enable_logging()` in addition to selecting the storage with `SET logging_storage`. Once both are set, DuckDB forwards all log calls to the callback.
+Logging is off by default, so enable it with `CALL enable_logging()` in addition to selecting the storage with `SET logging_sink`. Once both are set, DuckDB forwards all log calls to the callback.
 
 ## Further Reading
 
