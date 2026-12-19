@@ -146,7 +146,7 @@ As with other attached databases, the [`CONNECT` statement]({% link docs/2.0/sql
 While connected, DuckDB sends every SQL statement except `DISCONNECT` to Redshift.
 `CONNECT` does not accept a connection string, such as `CONNECT 'redshift:…'`, for the `redshift` type.
 
-When [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is `false`, `ATTACH` raises an error.
+When [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is `false`, `ATTACH` raises an error.
 Redshift handles attached before the setting was changed can still be used.
 
 ### Targets
@@ -208,7 +208,7 @@ The region of the target is taken from the first of these that is set:
 * The `REGION` connection option.
 * The region in the path.
 * When `SECRET` is given: the region of that secret.
-* When `SECRET` is not given: the [`s3_region` setting]({% link docs/2.0/configuration/overview.md %}#configuration-reference), then the environment variables `AWS_REGION` and `AWS_DEFAULT_REGION`.
+* When `SECRET` is not given: the [`s3_region` setting]({% link docs/2.0/configuration/overview.md %}#s3_region), then the environment variables `AWS_REGION` and `AWS_DEFAULT_REGION`.
 
 If `REGION` and the path name different regions, `ATTACH` raises an error.
 If no region is found, `ATTACH` raises an error.

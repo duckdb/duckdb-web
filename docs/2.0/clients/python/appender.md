@@ -80,7 +80,7 @@ print(con.sql("SELECT * FROM stock ORDER BY sku").fetchall())
 * `update` matches rows on the `key` columns and sets every other appended column. Use `columns` to choose the appended columns.
 * `delete` appends only the `key` columns, in the order of `key`, and deletes the rows that match.
 * A `NULL` key matches nothing.
-* A plain insert writes the rows in append order while [`preserve_insertion_order`]({% link docs/2.0/configuration/overview.md %}) is on, which is the default. An upsert does not keep append order.
+* A plain insert writes the rows in append order while [`preserve_insertion_order`]({% link docs/2.0/configuration/overview.md %}#preserve_insertion_order) is on, which is the default. An upsert does not keep append order.
 * When a flush contains duplicate keys, an upsert keeps one row per key value, including `NULL`; an update applies one input row; and `MERGE INTO` raises an error.
 
 ## Custom Statements

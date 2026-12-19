@@ -43,7 +43,7 @@ The `sirius` extension is a small loader without a CUDA dependency.
 | CUDA 12.8 or a later 12.x  | `sirius_cuda12` |
 | CUDA 13.0 or newer         | `sirius_cuda13` |
 
-If the backend is not installed yet and [`autoinstall_known_extensions`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is enabled (the default), the first `LOAD sirius` downloads it from the [community extensions repository]({% link community_extensions/index.md %}) (or the configured auto-install repository).
+If the backend is not installed yet and [`autoinstall_known_extensions`]({% link docs/2.0/configuration/overview.md %}#autoinstall_known_extensions) is enabled (the default), the first `LOAD sirius` downloads it from the [community extensions repository]({% link community_extensions/index.md %}) (or the configured auto-install repository).
 The backend is large, so the loader prints a line to `stderr` when the download starts and another when it finishes or fails.
 Later loads reuse the installed backend.
 

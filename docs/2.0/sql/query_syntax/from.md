@@ -623,7 +623,7 @@ The join type name is case-insensitive and it can optionally have a `_join` suff
 | `right_semi` | Returns the rows of the right side that have a match. |
 | `right_anti` | Returns the rows of the right side that have no match. |
 | `mark`       | Returns all rows of the left side along with a `BOOLEAN` column `__mark_join_marker`, which has the same three-valued result as an [`IN` expression]({% link docs/2.0/sql/expressions/in.md %}). |
-| `single`     | Returns all rows of the left side paired with their matching row from the right side (or `NULL` if there is no match). Similarly to scalar subqueries, it throws an error if a left row has more than one match (see the [`scalar_subquery_error_on_multiple_rows` setting]({% link docs/2.0/configuration/overview.md %})). |
+| `single`     | Returns all rows of the left side paired with their matching row from the right side (or `NULL` if there is no match). Similarly to scalar subqueries, it throws an error if a left row has more than one match (see the [`scalar_subquery_error_on_multiple_rows` setting]({% link docs/2.0/configuration/overview.md %}#scalar_subquery_error_on_multiple_rows)). |
 
 For example, to run a mark join:
 

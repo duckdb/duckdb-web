@@ -35,7 +35,7 @@ When importing or exporting datasets (from/to the Parquet or CSV formats), which
 Out of Memory Error: failed to allocate data of size ... (.../... used)
 ```
 
-In these cases, consider setting the [`preserve_insertion_order` configuration option]({% link docs/2.0/configuration/overview.md %}) to `false`:
+In these cases, consider setting the [`preserve_insertion_order` configuration option]({% link docs/2.0/configuration/overview.md %}#preserve_insertion_order) to `false`:
 
 ```sql
 SET preserve_insertion_order = false;
