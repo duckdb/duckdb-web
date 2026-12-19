@@ -369,15 +369,6 @@ This function is available in development builds containing [duckdb/duckdb#29639
 | `is_structured` | Whether the type produces structured log messages. | `BOOLEAN` |
 | `extension_name` | Name under which the registering extension was loaded, or `NULL` for built-in types. | `VARCHAR` |
 
-To list the log types registered by extensions:
-
-```sql
-SELECT name, level, extension_name
-FROM duckdb_log_types()
-WHERE extension_name IS NOT NULL
-ORDER BY extension_name, name;
-```
-
 ## `duckdb_logs`
 
 The `duckdb_logs()` function returns a table of DuckDB log entries.
