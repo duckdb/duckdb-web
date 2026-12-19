@@ -1547,6 +1547,10 @@
                 {
                   "page": "GDAL Integration",
                   "path": "/docs/2.0/core_extensions/spatial/gdal"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/spatial/settings"
                 }
               ]
             },
