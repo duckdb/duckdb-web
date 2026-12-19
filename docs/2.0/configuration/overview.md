@@ -174,7 +174,7 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `allocator_flush_threshold` | Peak allocation threshold at which to flush the allocator after completing a task. | `VARCHAR` | `134217728B` |
 | `allow_asterisks_in_http_paths` | Allow '*' character in URLs users can query | `BOOLEAN` | `false` |
 | `allow_community_extensions` | Allow loading extensions build by the community. | `BOOLEAN` | `true` |
-| `allow_extension_repositories` | Whether custom trusted extension repositories are 'allowed', 'forbidden' (which also distrusts existing repositories) or 'undecided' (the default: blocks adding new repositories, but keeps trusting existing ones). While the database is running the setting can only move from 'undecided' to 'allowed' or 'forbidden', or from 'allowed' to 'forbidden'. | `VARCHAR` | `undecided` |
+| `allow_extension_repositories` | Which custom trusted extension repositories can be added, and which are trusted: 'hosts' (the default: a repository named by its host can be added with CREATE EXTENSION REPOSITORY <host>, adding one by prefix needs 'allowed', existing repositories stay trusted), 'allowed' (repositories can be added by host or by prefix), 'hosts_only' (only repositories resolved from their host can be added, and only those are trusted) or 'forbidden' (nothing can be added, and existing repositories are distrusted). While the database is running the setting can only be tightened: 'hosts' -> 'allowed' -> 'hosts_only' -> 'forbidden'. | `VARCHAR` | `hosts` |
 | `allow_extensions_metadata_mismatch` | Allow to load extensions with no compatible metadata. | `BOOLEAN` | `false` |
 | `allow_parser_override_extension` | Allow extensions to override the current parser. | `VARCHAR` | `DEFAULT` |
 | `allow_persistent_secrets` | Allow the creation of persistent secrets that are stored and loaded on restarts. | `BOOLEAN` | `true` |
@@ -211,7 +211,6 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `default_order` | The order type used when none is specified (`ASC` or `DESC`). | `VARCHAR` | `ASCENDING` |
 | `default_secret_storage` | Allows switching the default storage for secrets. | `VARCHAR` | `local_file` |
 | `default_transaction_invalidation_policy` | When to invalidate transactions when errors occur. SYNTACTIC_ERRORS_DO_NOT_INVALIDATE means that parser and binder exceptions do not invalidate. `ALL`_ERRORS_INVALIDATE_TRANSACTION means all errors invalidate a transaction. | `VARCHAR` | `ALL_ERRORS_INVALIDATE_TRANSACTION` |
-| `delim_join_as_cte` | Rewrite delim joins to materialized CTEs during dependent join flattening. | `BOOLEAN` | `true` |
 | `dialect_compatibility_mode` | Enable SQL dialect compatibility for a certain engine, e.g., `SET dialect_compatibility_mode='spark'`. | `VARCHAR` | `NONE` |
 | `disable_database_invalidation` | Disables invalidating the database instance when encountering a fatal error. Should be used with great care, as DuckDB cannot guarantee correct behavior after a fatal error. | `BOOLEAN` | `false` |
 | `disable_parquet_prefetching` | Disable the prefetching mechanism in Parquet | `BOOLEAN` | `false` |
@@ -235,9 +234,7 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `enable_server_cert_verification` | Enable server side certificate verification. | `BOOLEAN` | `false` |
 | `enable_view_dependencies` | Enable created VIEWs to create dependencies on the referenced objects, such as tables. | `BOOLEAN` | `false` |
 | `enabled_log_types` | Sets the list of enabled log types. | `VARCHAR` |  |
-| `error_on_division_by_zero` | Throw an error instead of returning NULL when dividing by zero. | `BOOLEAN` | `true` |
 | `errors_as_json` | Output error messages as structured `JSON` instead of as a raw string. | `BOOLEAN` | `false` |
-| `experimental_metadata_reuse` | EXPERIMENTAL: Re-use row group and table metadata when checkpointing. | `BOOLEAN` | `true` |
 | `explain_output` | Configure the output of EXPLAIN statements (`ALL`, `OPTIMIZED_ONLY`, `PHYSICAL_ONLY`). | `VARCHAR` | `PHYSICAL_ONLY` |
 | `extension_directories` | Set the directories to store extensions in. | `VARCHAR[]` | `[]` |
 | `extension_repository_directory` | Set the directory in which trusted extension repositories are stored. This is the trust anchor for user-provided repositories, so while signature checking is enabled (allow_unsigned_extensions=false) it can only be set at startup, not while the database is running. | `VARCHAR` |  |
@@ -249,7 +246,6 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `external_threads` | The number of external threads that work on DuckDB tasks. | `UBIGINT` | `1` |
 | `extra_http_headers` | Extra HTTP headers added to every request | `MAP(VARCHAR, VARCHAR)` | `{}` |
 | `file_search_path` | A comma separated list of directories to search for input files. | `VARCHAR` |  |
-| `force_column_metadata_reuse` | Force re-use of row group metadata on a column-level when checkpointing on older storage versions 6 and 7. This breaks storage backward-compatibility with older DuckDB versions. | `BOOLEAN` | `false` |
 | `force_compression` | Forces the usage of a specific compression method. | `VARCHAR` | `auto` |
 | `force_download_threshold` | Forces upfront download of files smaller than the given size in bytes | `UBIGINT` | `0` |
 | `force_download` | Forces upfront download of file | `BOOLEAN` | `false` |
@@ -263,6 +259,8 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `http_proxy` | The HTTP proxy host. Defaults to the HTTP_PROXY environment variable. | `VARCHAR` |  |
 | `http_retries` | HTTP retries on I/O error | `UBIGINT` | `3` |
 | `http_retry_backoff` | Backoff factor for exponentially increasing retry wait time | `FLOAT` | `4.0` |
+| `http_retry_quota_throttled` | Whether the per-host retry quota can refuse the retry of a throttled request (HTTP 429 or 503). When false, a throttled retry is still charged to the quota but is not refused when the quota is empty. | `BOOLEAN` | `true` |
+| `http_retry_throttled_wait_ms` | Smallest base wait, in milliseconds, of the back-off between retries of a throttled request (HTTP 429 or 503). Throttled retries back off from the larger of this and http_retry_wait_ms. | `UBIGINT` | `0` |
 | `http_retry_wait_ms` | Time between retries | `UBIGINT` | `100` |
 | `http_timeout` | HTTP timeout read/write/connection/retry (in seconds) | `UBIGINT` | `30` |
 | `httpfs_client_implementation` | Select which HTTP client implementation is used | `VARCHAR` | `default` |
@@ -277,12 +275,11 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `integer_division` | Whether or not the / operator defaults to integer division, or to floating point division. | `BOOLEAN` | `false` |
 | `json_geometry_format` | How GEOMETRY values are written to `JSON`: 'wkt' for Well-Known Text, or 'geojson' for Geo`JSON` geometry objects. COPY ... TO ... (FORMAT GEO`JSON`) always writes Geo`JSON` regardless of this setting. | `VARCHAR` | `wkt` |
 | `late_materialization_max_rows` | The maximum amount of rows in the LIMIT/SAMPLE operator for which we trigger late materialization. | `UBIGINT` | `50` |
-| `legacy_disable_null_type` | When enabled, prevent the NULL type from leaving the binder. This was the default behavior prior to DuckDB v2.0. | `BOOLEAN` | `false` |
 | `lock_configuration` | Whether configurations can be altered. | `BOOLEAN` | `false` |
 | `log_query_path` | Specifies the path to which queries should be logged. The default is NULL, meaning queries are not logged. | `VARCHAR` |  |
 | `logging_level` | Determines which 'severity' of log messages will be logged. | `VARCHAR` | `INFO` (`WARNING` in the CLI) |
 | `logging_mode` | Determines which types of log messages are logged. | `VARCHAR` | `LEVEL_ONLY` |
-| `logging_storage` | Set the logging storage, options are 'memory', 'stdout', 'file', '<custom>'. | `VARCHAR` | `memory` (`shell_log_storage` in the CLI) |
+| `logging_sink` | Set the logging sink, options are 'memory', 'stdout', 'file', '<custom>'. | `VARCHAR` | `memory` (`shell_log_sink` in the CLI) |
 | `max_execution_time` | The maximum execution time per query in milliseconds (0 = no limit). | `BIGINT` | `0` |
 | `max_expression_depth` | The maximum expression depth limit in the parser. WARNING: increasing this setting and using very deep expressions might lead to stack overflow errors. | `UBIGINT` | `1000` |
 | `max_memory`, `memory_limit` | The maximum memory of the system (e.g., 1GB). | `VARCHAR` | 80% of RAM |
@@ -293,8 +290,10 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `nested_loop_join_threshold` | The maximum number of rows on either table to choose a nested loop join. | `UBIGINT` | `5` |
 | `order_by_non_integer_literal` | Allow ordering by non-integer literals. Ordering by such literals has no effect. Enabling this relaxes the check to a silent no-op instead of a binder error. | `BOOLEAN` | `false` |
 | `ordered_aggregate_threshold` | The number of rows to accumulate before sorting. | `UBIGINT` | `262144` |
+| `parquet_can_have_nan` | In Parquet files without a nan_count, assume FLOAT/DOUBLE columns can hold NaN outside their min/max. The default for the can_have_nan option of Parquet scans. | `BOOLEAN` | `false` |
 | `parquet_metadata_cache` | Cache Parquet metadata - useful when reading the same files multiple times | `BOOLEAN` | `false` |
 | `parquet_prefetch_column_gap` | Byte gap under which Parquet prefetch I/O ranges are coalesced (NULL lets the cost model adapt it) | `UBIGINT` | NULL |
+| `parquet_use_page_index` | Use the page index (ColumnIndex and OffsetIndex) of Parquet files to skip the pages that cannot contain rows matching the filters | `BOOLEAN` | `true` |
 | `partitioned_write_flush_threshold` | The number of rows threshold after which a thread state is flushed when writing using `PARTITION_BY`. | `UBIGINT` | `524288` |
 | `partitioned_write_max_open_files` | The maximum amount of files the system can keep open before flushing to disk when writing using `PARTITION_BY`. | `UBIGINT` | `100` |
 | `password` | The password to use. Kept for legacy compatibility. | `VARCHAR` |  |
@@ -308,13 +307,13 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `preserve_insertion_order` | Whether or not to preserve insertion order. If set to false, then the system is allowed to re-order any results that do not contain ORDER BY clauses. | `BOOLEAN` | `true` |
 | `read_ahead_depth` | The number of scan jobs prefetched ahead of decoding. -1 = automatic, with the backlog being bound by a memory budget, 0 = disabled. | `BIGINT` | `-1` |
 | `redact_http_logs` | Redact HTTP header values in logs unless their names are explicitly allowed. | `BOOLEAN` | `true` |
-| `regex_match_operator_semantics` | Configures whether regex match operators use partial or full string matching. | `VARCHAR` | `partial` |
 | `s3_allow_recursive_globbing` | Whether globs on S3-like storage are optimized with recursive strategy (alternative is listing) | `BOOLEAN` | `true` |
 | `s3_enable_deprecated_url_parameters` | Enable deprecated S3 URL parameters. NULL disables them by default; false permanently disables them for this database instance. | `BOOLEAN` | NULL |
 | `s3_list_concurrency` | Maximum number of concurrent LIST requests issued while expanding an S3 glob. The window is also bounded by async_threads + 1 and shrinks automatically when the server throttles. | `UBIGINT` | `256` |
 | `s3_uploader_max_filesize` | Maximum size of an S3 upload | `VARCHAR` | `80GB` |
 | `s3_uploader_max_parts_per_file` | Maximum number of parts in an S3 multipart upload | `UBIGINT` | `10000` |
 | `s3_url_scheme_aliases` | Additional URL schemes routed to the S3-compatible filesystem (e.g., ['oss', 'cos']). Can only be set globally; secrets for aliased schemes need an explicit SCOPE. | `VARCHAR[]` | `[]` |
+| `s3_use_global_endpoint` | Address S3 buckets of unknown region through s3.amazonaws.com, which routes to their region and reports a wrong region in a way a browser can read | `BOOLEAN` | `false` |
 | `s3_version_id_pinning` | Pin S3 reads to a specific object version for consistency | `BOOLEAN` | `false` |
 | `scalar_subquery_error_on_multiple_rows` | Deprecated setting. Throw an error when a scalar subquery returns more than one row. This will become the default behavior. When disabled, an arbitrary row is returned instead. | `BOOLEAN` | `true` |
 | `scheduler_process_partial` | Partially process tasks before rescheduling. Enabling this allows for more scheduler fairness between separate queries. | `BOOLEAN` | `false` |
@@ -323,7 +322,6 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `standard_vector_size` | The compiled-in `STANDARD`_VECTOR_SIZE (read-only). | `UBIGINT` | `2048` |
 | `storage_block_prefetch` | Configures the scenario in which to use storage block prefetching. | `VARCHAR` | `REMOTE_ONLY` |
 | `storage_compatibility_version` | Sets the DuckDB version for which data is serialized to the DuckDB file during checkpointing. Can differ from the version of the DuckDB instance. | `VARCHAR` | `latest` |
-| `table_function_identifier_conversion` | Configures the use of deprecated implicit conversion of unbound identifiers to strings in table function arguments. | `VARCHAR` | `DEFAULT` |
 | `temp_directory` | Set the directory to which temporary files are written. | `VARCHAR` | `⟨database_name⟩.tmp` or `.tmp` (in in-memory mode) |
 | `temp_file_encryption` | Encrypt all temporary files, if the database is encrypted. | `BOOLEAN` | `false` |
 | `threads`, `worker_threads` | The number of total background threads used by the system. | `BIGINT` | # CPU cores |
@@ -360,16 +358,23 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 The following configuration options are deprecated and will be removed in a future release.
 
 | Name | Description | Type | Default value | Scope |
-|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|---------------|--------|
+|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|----------------------------------------|--------|
+| `delim_join_as_cte` | Rewrite delim joins to materialized CTEs during dependent join flattening. | `BOOLEAN` | `true` | GLOBAL |
 | `enable_curl_server_cert_verification` | Enable server side certificate verification for CURL backend. | `BOOLEAN` | `true` | GLOBAL |
 | `enable_object_cache` | Deprecated legacy setting, does nothing. | `BOOLEAN` | `false` | GLOBAL |
+| `error_on_division_by_zero` | Throw an error instead of returning NULL when dividing by zero. | `BOOLEAN` | `true` | GLOBAL |
+| `experimental_metadata_reuse` | EXPERIMENTAL: Re-use row group and table metadata when checkpointing. | `BOOLEAN` | `true` | GLOBAL |
 | `extension_directory` | Deprecated setting. Use extension_directories instead | `VARCHAR` |  | GLOBAL |
+| `force_column_metadata_reuse` | Force re-use of row group metadata on a column-level when checkpointing on older storage versions 6 and 7. This breaks storage backward-compatibility with older DuckDB versions. | `BOOLEAN` | `false` | GLOBAL |
 | `gcs_user_project` | GCS billing project for Requester Pays | `VARCHAR` | NULL | GLOBAL |
 | `lambda_syntax` | Deprecated setting. Configures the use of the deprecated single arrow operator (->) for lambda functions. | `VARCHAR` | `DEFAULT` | GLOBAL |
+| `legacy_disable_null_type` | When enabled, prevent the NULL type from leaving the binder. This was the default behavior prior to DuckDB v2.0. | `BOOLEAN` | `false` | GLOBAL |
 | `legacy_metrics_format` | Deprecated setting. When enabled, profiling output uses the legacy flat format instead of the current grouped format. | `BOOLEAN` | `false` | GLOBAL |
+| `logging_storage` | Deprecated setting. Use logging_sink instead. | `VARCHAR` | `memory` (`shell_log_sink` in the CLI) | GLOBAL |
 | `old_implicit_casting` | Deprecated setting. Used for compatibility for the pre-0.10 implicit VARCHAR casting behavior. | `BOOLEAN` | `false` | GLOBAL |
 | `produce_arrow_string_view` | Deprecated setting. Controlled via enable_arrow_string_view. | `BOOLEAN` | `false` | GLOBAL |
 | `profiling_mode` | Deprecated setting. Use enable_profiling and profiling_coverage instead. | `VARCHAR` | NULL | LOCAL |
+| `regex_match_operator_semantics` | Configures whether regex match operators use partial or full string matching. | `VARCHAR` | `partial` | GLOBAL |
 | `s3_access_key_id` | S3 Access Key ID | `VARCHAR` | NULL | GLOBAL |
 | `s3_endpoint` | S3 Endpoint | `VARCHAR` | NULL | GLOBAL |
 | `s3_kms_key_id` | S3 KMS Key ID | `VARCHAR` | NULL | GLOBAL |
@@ -380,4 +385,5 @@ The following configuration options are deprecated and will be removed in a futu
 | `s3_url_compatibility_mode` | Disable Globs and Query Parameters on S3 URLs | `BOOLEAN` | `false` | GLOBAL |
 | `s3_url_style` | S3 URL style | `VARCHAR` | `vhost` | GLOBAL |
 | `s3_use_ssl` | S3 use SSL | `BOOLEAN` | `true` | GLOBAL |
+| `table_function_identifier_conversion` | Configures the use of deprecated implicit conversion of unbound identifiers to strings in table function arguments. | `VARCHAR` | `DEFAULT` | GLOBAL |
 | `vacuum_rebuild_indexes` | Deprecated compatibility setting: maximum table row count for rebuilding bound ART indexes when checkpoint vacuum cannot remap their row IDs. 0 disables the rebuild fallback but does not disable index remapping on v2.0 storage. The 'vacuum_rebuild_indexes' ATTACH option overrides this default per database. | `UBIGINT` | `0` | GLOBAL |

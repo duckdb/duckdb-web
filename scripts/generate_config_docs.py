@@ -91,8 +91,8 @@ FROM (
         THEN '`false` (`true` in the CLI)'
         WHEN name='logging_level'
         THEN '`INFO` (`WARNING` in the CLI)'
-        WHEN name='logging_storage'
-        THEN '`memory` (`shell_log_storage` in the CLI)'
+        WHEN name IN ('logging_sink', 'logging_storage')
+        THEN '`memory` (`shell_log_sink` in the CLI)'
         WHEN lower(value) IN ('null', 'nulls_last', 'asc', 'desc')
         THEN surround_with_backticks(upper(value))
         WHEN name='temp_directory'
