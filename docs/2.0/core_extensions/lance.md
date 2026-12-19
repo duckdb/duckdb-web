@@ -178,10 +178,10 @@ ORDER BY _hybrid_score DESC;
 
 The `lance` extension is currently available for the following [platforms]({% link docs/2.0/dev/building/overview.md %}#platforms):
 
-- `linux_amd64`
-- `linux_arm64`
-- `osx_arm64`
-- `windows_amd64`
+* `linux_amd64`
+* `linux_arm64`
+* `osx_arm64`
+* `windows_amd64`
 
 ## Settings
 
