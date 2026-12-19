@@ -66,6 +66,48 @@ For example, the following call returns a `Parser Error`:
 SELECT * FROM ('my_file.parquet').read_parquet(); -- does not work
 ```
 
+## Function Stability
+
+A scalar function is *volatile* if it can return different results for the same arguments within a single query. For example, each call to `nextval` advances a sequence, even when the sequence name stays the same. DuckDB cannot reuse the first result for every row.
+
+The following query compares `nextval` with `now()`, which returns the start time of the current transaction. Across three rows, the query sees one timestamp and three distinct sequence values.
+
+```sql
+CREATE TEMP SEQUENCE example_seq;
+
+SELECT
+    count(DISTINCT now()) AS timestamps,
+    count(DISTINCT nextval('example_seq')) AS sequence_values
+FROM range(3);
+```
+
+| timestamps | sequence_values |
+|-----------:|----------------:|
+|          1 |               3 |
+
+To check a function's stability, query the [`duckdb_functions()` table function]({% link docs/2.0/sql/meta/duckdb_table_functions.md %}#duckdb_functions).
+
+```sql
+SELECT DISTINCT function_name, stability
+FROM duckdb_functions()
+WHERE function_type = 'scalar'
+  AND function_name IN ('abs', 'nextval', 'now', 'random')
+ORDER BY function_name;
+```
+
+<div class="monospace_table"></div>
+
+| function_name | stability               |
+|:--------------|:------------------------|
+| abs           | CONSISTENT              |
+| nextval       | VOLATILE                |
+| now           | CONSISTENT_WITHIN_QUERY |
+| random        | VOLATILE                |
+
+For the same arguments, a `CONSISTENT` function always returns the same result. A `CONSISTENT_WITHIN_QUERY` function guarantees the same result within a query but may return a different result in another query.
+
+Volatility also affects where you can use a function. For example, the [`TRY` expression]({% link docs/2.0/sql/expressions/try.md %}#limitations) rejects `TRY(random())` because `random()` is `VOLATILE`.
+
 ## Query Functions
 
 The `duckdb_functions()` table function shows the list of functions currently built into the system.

@@ -56,7 +56,7 @@ DuckDB can _inline_ the CTE into the main query, which means that the CTE is not
 materialized and its definition is duplicated in each place it is referenced.
 Inlining is done using the following heuristics:
 * The CTE is not referenced more than once.
-* The CTE does not contain a `VOLATILE` function.
+* The CTE does not contain a [`VOLATILE` function]({% link docs/2.0/sql/functions/overview.md %}#function-stability).
 * The CTE is using `AS NOT MATERIALIZED` and does not use `AS MATERIALIZED`.
 * The CTE does not perform a grouped aggregation.
 
