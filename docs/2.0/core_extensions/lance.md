@@ -22,8 +22,8 @@ INSTALL AND LOAD lance;
 
 ## Usage
 
-- [Full SQL reference](https://github.com/lance-format/lance-duckdb/blob/main/docs/sql.md)
-- [Cloud storage reference](https://github.com/lance-format/lance-duckdb/blob/main/docs/cloud.md)
+* [Full SQL reference](https://github.com/lance-format/lance-duckdb/blob/main/docs/sql.md)
+* [Cloud storage reference](https://github.com/lance-format/lance-duckdb/blob/main/docs/cloud.md)
 
 ### Query a Lance Dataset
 
