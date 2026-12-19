@@ -419,6 +419,23 @@ body.documentation {
                 width: $docs-sidebar-width;
                 padding: 20px;
                 border-right-color: var(--doc-codebox-background-color-secondary, #EDEDED);
+
+                // Pin the search box to the top of the nav, so it stays
+                // visible when the nav is scrolled down. The negative margins
+                // extend it over the nav's 20px padding and the 16px flex gap,
+                // so items scrolling under it are covered.
+                // The sticky offset is measured from inside the nav's padding,
+                // so top: -20px is what puts the row's edge at the nav's edge.
+                .sidenav-tools {
+                    position: sticky;
+                    top: -20px;
+                    // above the selected item's indicator (::before, z-index: 1
+                    // in the nav-element-indicator mixin)
+                    z-index: 2;
+                    margin: -20px -20px -16px;
+                    padding: 20px 20px 16px;
+                    background: var(--main-body-background-color, #FCFCFC);
+                }
             }
 
             .sidenav-search {
