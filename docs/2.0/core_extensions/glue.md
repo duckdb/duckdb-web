@@ -118,7 +118,7 @@ Text tables are read following the semantics of their SerDe as closely as possib
 * An empty field is an empty string: there is no `NULL`.
 * A `boolean` field is `true` when it is `true` in any case, and `false` otherwise.
 * A `timestamp` field is a number of milliseconds since the epoch (`1579059880000` is `2020-01-15 03:44:40`) and a `date` field is a number of days since the epoch (`18276` is `2020-01-15`). Text such as `2020-01-15` does not parse.
-* Unlike Hive, which reads files line by line, DuckDB reads a quoted field across line breaks. A quoted line break fails a parallel scan; `SET hive_csv_parallel = false` reads each file with a single thread, which supports quoted line breaks.
+* Unlike Hive, which reads files line by line, DuckDB reads a quoted field across line breaks. A quoted line break fails a parallel scan. When [`hive_csv_parallel`](#hive_csv_parallel) is `false`, each file is read with a single thread. A scan with a single thread per file supports quoted line breaks.
 
 Both SerDes:
 
@@ -126,7 +126,7 @@ Both SerDes:
 * Short rows are padded with `NULL` values and extra fields are ignored.
 * Values that do not parse as their column type are `NULL`. In `OpenCSVSerde` tables, they fail the query unless the `use.null.for.invalid.data` property is `true`.
 * Fields are converted with `TRY_CAST`, which differs from Hive in details: surrounding spaces are ignored, `'1.5'` in an `int` column is `2` (Hive: `1`), and blank lines are skipped (Hive: a row of `NULL` values).
-* A line may be up to `hive_csv_max_line_size` bytes long (default: 8,000,000; Hive has no limit). A longer line fails the query.
+* A line may be up to [`hive_csv_max_line_size`](#hive_csv_max_line_size) bytes long (default: 8,000,000; Hive has no limit). A longer line fails the query.
 * As in Hive, a table property overrides the SerDe property of the same name. Keys are case-sensitive.
 
 The following features are not supported for reads and writes: footer lines (`skip.footer.line.count`), header lines in JSON tables, nested columns in text tables, multi-byte quote or escape characters, and, for `LazySimpleSerDe`, `serialization.escape.crlf`, `serialization.last.column.takes.rest`, non-UTF-8 `serialization.encoding`, and `NUL` or line-break delimiters.
@@ -161,9 +161,9 @@ GROUP BY ALL;
 
 Within a DuckDB transaction, a table's definition and its list of partitions are fetched from Glue once and reused, while the files inside the partitions are listed at each scan. Therefore, a partition added outside the transaction becomes visible only after the transaction ends, while a file added to an existing partition is seen by the next query.
 
-With `SET glue_metadata_cache_scope = 'connection'`, the metadata cache also serves the connection's later transactions. The cache is per connection, so another connection's writes stay unseen until something clears this connection's cache: a write through it, a rollback, or `DETACH`.
+When [`glue_metadata_cache_scope`](#glue_metadata_cache_scope) is `'connection'`, the metadata cache also serves the connection's later transactions. The cache is per connection, so another connection's writes stay unseen until something clears this connection's cache: a write through it, a rollback, or `DETACH`.
 
-With `SET glue_cache_listings = true`, S3 listings are also kept for later statements of the connection, and are cleared like the metadata cache. Files added any other way (e.g., by another writer) appear only after the next clear, and files removed any other way (e.g., by compaction) make scans fail until then. This setting is suitable for hosts that run one query per connection.
+When [`glue_cache_listings`](#glue_cache_listings) is `true`, S3 listings are also kept for later statements of the connection, and are cleared like the metadata cache. Files added any other way (e.g., by another writer) appear only after the next clear, and files removed any other way (e.g., by compaction) make scans fail until then. This setting is suitable for hosts that run one query per connection.
 
 ## Writing Tables
 
@@ -212,7 +212,7 @@ Partition keys must be plain column names. They become Glue partition keys and a
 
 Column types are stored as Hive types. DuckDB types without a Hive type are refused, e.g., `UBIGINT`, `HUGEINT`, and `TIMESTAMP_NS` (Hive's `timestamp` corresponds to DuckDB's microsecond-precision `TIMESTAMP`).
 
-Bucketed (clustered) tables can be created with the `BucketColumns`, `NumberOfBuckets`, and `SortColumns` options after setting `SET glue_create_bucketed_tables = true`. DuckDB reads such tables, but does not write to them.
+Bucketed (clustered) tables can be created with the `BucketColumns`, `NumberOfBuckets`, and `SortColumns` options when [`glue_create_bucketed_tables`](#glue_create_bucketed_tables) is `true`. DuckDB reads such tables, but does not write to them.
 
 ### Inserting Data
 
@@ -241,7 +241,7 @@ WITH (format = 'csv', delimiter = '|') AS
 
 Writes are refused to bucketed tables, to tables with the OpenX JSON SerDe, and to tables whose `InputFormat` is not one that Hive uses for its file formats.
 
-With `SET glue_store_written_files = true`, every write adds the data files it wrote to the temporary table `temp.main.glue_written_files`, with one row per file containing the statement's `query_id`, the `table`, and the `file_path`:
+When [`glue_store_written_files`](#glue_store_written_files) is `true`, every write adds the data files it wrote to the temporary table `temp.main.glue_written_files`, with one row per file containing the statement's `query_id`, the `table`, and the `file_path`:
 
 ```sql
 SET glue_store_written_files = true;
@@ -310,7 +310,7 @@ CREATE VIEW lake.sales.orders_by_customer AS
 
 Configure both attachments for the same region and endpoint.
 
-With `SET experimental_glue_view_external_catalog_types = ['duckdb', 'iceberg']`, views can also read tables of catalogs of the given types. Such tables are stored by catalog type and alias, and are read wherever a catalog of that type is attached under that alias. This setting is global and is empty by default.
+When [`experimental_glue_view_external_catalog_types`](#experimental_glue_view_external_catalog_types) lists catalog types, views can also read tables of catalogs of these types. Such tables are stored by catalog type and alias, and are read wherever a catalog of that type is attached under that alias. This setting is global and is empty by default.
 
 ## Partitions
 
@@ -434,25 +434,6 @@ FROM duckdb_logs_parsed('GlueRetry')
 GROUP BY ALL;
 ```
 
-## Settings
-
-| Setting | Default | Description |
-| --- | --- | --- |
-| `experimental_glue_view_external_catalog_types` | `[]` | Types of non-Glue catalogs (e.g., `['duckdb', 'iceberg']`) whose tables Glue views may read. Global only. |
-| `glue_batch_table_lookup` | `true` | After the first table of a database is looked up, fetch one `GetTables` page of the database instead of a `GetTable` call per table. |
-| `glue_cache_listings` | `false` | Keep the S3 listings of tables for later statements of the connection, see [Caching and Consistency](#caching-and-consistency). |
-| `glue_create_bucketed_tables` | `false` | Allow `CREATE TABLE` to create bucketed (clustered) Hive tables. |
-| `glue_enable_partition_key_statistics` | `false` | Give the optimizer the bounds and distinct count of partition keys, from the partitions a scan reads. |
-| `glue_get_partitions_segments` | `0` | Number of `GetPartitions` requests to run concurrently when listing a table's partitions (at most 10). `0` uses 8 against AWS and 1 against a custom `ENDPOINT`. |
-| `glue_max_retries` | `-1` | Retry limit for Glue API calls (at most 10). `-1` uses the AWS SDK's retry policy. |
-| `glue_metadata_cache_scope` | `'transaction'` | How long Glue metadata is reused: `'transaction'` or `'connection'`, see [Caching and Consistency](#caching-and-consistency). |
-| `glue_network_calls_via_duckdb` | `true` | Route Glue API calls through DuckDB's HTTP layer instead of the AWS SDK's own HTTP client. |
-| `glue_store_written_files` | `false` | Record the files written by each write in `temp.main.glue_written_files`. |
-| `hive_csv_max_line_size` | `8000000` | Maximum line length in bytes when reading CSV tables. |
-| `hive_csv_parallel` | `true` | Read each file of a CSV table with multiple threads. Set to `false` to read files with quoted line breaks. |
-| `hive_footer_statistics_max_files` | `16` | For unpartitioned Parquet tables with at most this many files, read the row count and column statistics from the footers of all files (at most 25). `0` disables it. |
-| `hive_partition_listing_threshold` | `NULL` | When set, a scan reading at least this many partitions below the table location lists the location once instead of each partition. |
-
 ## Limitations
 
 * Only Hive tables (Parquet, CSV, JSON, and Avro) can be read and written. Iceberg, Delta Lake, Hudi, and symlink manifest tables are listed but cannot be read.
@@ -461,3 +442,329 @@ GROUP BY ALL;
 * Glue has no transactions: DDL statements and writes cannot be part of an explicit transaction, and they are not rolled back on failure.
 * Writes to bucketed tables and to OpenX JSON tables are not supported.
 * Tables with Athena partition projection cannot be read.
+
+## Settings
+
+The `glue` extension adds the following [settings]({% link docs/2.0/configuration/overview.md %}).
+
+<!-- Start of section generated by scripts/generate_config_docs.py; edit the extension's setting descriptions instead -->
+
+| Name | Description | Type | Default value |
+|----|--------|--|---|
+| [`experimental_glue_view_external_catalog_types`](#experimental_glue_view_external_catalog_types) | Types of non-Glue catalogs (e.g., ['duckdb', 'iceberg']) whose tables Glue views may store, by type and alias, and read | `VARCHAR[]` | `[]` |
+| [`glue_batch_table_lookup`](#glue_batch_table_lookup) | After the first table of a database is looked up one at a time, fetch one GetTables page of the database into the metadata cache instead of a GetTable per table | `BOOLEAN` | `true` |
+| [`glue_cache_listings`](#glue_cache_listings) | Keep the S3 listing of a Glue table's directory for later statements of the connection (within one statement every scan and the cardinality sample share a listing already). | `BOOLEAN` | `false` |
+| [`glue_create_bucketed_tables`](#glue_create_bucketed_tables) | Allow CREATE TABLE ... WITH (BucketColumns = [...], NumberOfBuckets = n, SortColumns = [...]) to create a bucketed (clustered) Hive table. | `BOOLEAN` | `false` |
+| [`glue_enable_partition_key_statistics`](#glue_enable_partition_key_statistics) | Give the optimizer the bounds and distinct count of a Hive table's partition keys, from the partitions a scan reads. | `BOOLEAN` | `false` |
+| [`glue_get_partitions_segments`](#glue_get_partitions_segments) | How many GetPartitions requests to run at the same time when listing the partitions of a table (Glue's Segment API splits them over non overlapping segments). | `UBIGINT` | `0` |
+| [`glue_max_retries`](#glue_max_retries) | Set a custom retry limit for AWS SDK Glue API calls | `BIGINT` | `-1` |
+| [`glue_metadata_cache_scope`](#glue_metadata_cache_scope) | How long resolved Glue metadata (tables, partitions) is reused | `VARCHAR` | `transaction` |
+| [`glue_network_calls_via_duckdb`](#glue_network_calls_via_duckdb) | Route the Glue API calls of the AWS SDK through DuckDB's HTTP layer (httpfs) instead of the AWS SDK's own HTTP client, so they use DuckDB's proxy / certificate settings and show up in the HTTP log. | `BOOLEAN` | `true` |
+| [`glue_store_written_files`](#glue_store_written_files) | Add the data files each INSERT or CREATE TABLE AS into a Hive table wrote to the temporary table glue_written_files | `BOOLEAN` | `false` |
+| [`hive_csv_max_line_size`](#hive_csv_max_line_size) | The longest line, in bytes, a scan of a csv table reads | `UBIGINT` | `8000000` |
+| [`hive_csv_parallel`](#hive_csv_parallel) | Read each file of an OpenCSVSerde table with several threads when a scan has at most twice `threads` files. | `BOOLEAN` | `true` |
+| [`hive_footer_statistics_max_files`](#hive_footer_statistics_max_files) | An unpartitioned parquet scan that reads at most this many files gives the optimizer its row count and each column's min, max and NULLs, from the footers of all of them, which it reads at bind | `UBIGINT` | `16` |
+| [`hive_partition_listing_threshold`](#hive_partition_listing_threshold) | When set, a scan reading at least this many partitions below the table location lists the location once (recursively) instead of one listing per partition. | `UBIGINT` |  |
+
+<!-- End of section generated by scripts/generate_config_docs.py -->
+
+### Glue API Calls
+
+#### `glue_max_retries`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Set a custom retry limit for AWS SDK Glue API calls: the number of retries after the first attempt fails, 0 meaning no retries (single attempt), at most 10. -1, the default, leaves the SDK's own retry policy in place.
+
+* Type: `BIGINT`
+* Default: `-1`
+<!-- End of setting description -->
+
+`glue_max_retries` sets how many times DuckDB retries a Glue API call after the first attempt fails.
+The values are:
+
+* `-1`: the retry policy of the AWS SDK applies.
+* `0`: DuckDB does not retry a failed Glue API call.
+* `1` to `10`: DuckDB retries a failed Glue API call up to that many times.
+
+A value above `10` is used as `10`.
+Each retry is recorded under the `GlueRetry` log type.
+See [Logging](#logging).
+
+`glue_max_retries` is used each time DuckDB makes a Glue API call.
+A change of `glue_max_retries` therefore affects the next Glue API call.
+
+#### `glue_network_calls_via_duckdb`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Route the Glue API calls of the AWS SDK through DuckDB's HTTP layer (httpfs) instead of the AWS SDK's own HTTP client, so they use DuckDB's proxy / certificate settings and show up in the HTTP log. Default true, and always on under WebAssembly, where the SDK has no HTTP client of its own.
+
+* Type: `BOOLEAN`
+* Default: `true`
+<!-- End of setting description -->
+
+When `glue_network_calls_via_duckdb` is `true`, DuckDB sends the Glue API calls of the AWS SDK through its own HTTP layer.
+DuckDB only does so when the `httpfs` extension is loaded.
+The Glue API calls then use the proxy and certificate settings of DuckDB.
+The Glue API calls also appear in the HTTP log.
+See [Logging](#logging).
+
+When `glue_network_calls_via_duckdb` is `false`, the AWS SDK sends the Glue API calls with its own HTTP client.
+In DuckDB-Wasm, the Glue API calls always go through the HTTP layer of DuckDB.
+
+`glue_network_calls_via_duckdb` is used each time DuckDB makes a Glue API call.
+
+### Metadata Lookups
+
+#### `glue_metadata_cache_scope`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+How long resolved Glue metadata (tables, partitions) is reused: 'transaction' (default) re-resolves per transaction, so writes from other sessions become visible between statements; 'connection' serves both binds of a prepared statement and later statements from one cache until a write through this connection invalidates it. A change takes effect on the next transaction.
+
+* Type: `VARCHAR`
+* Default: `transaction`
+<!-- End of setting description -->
+
+`glue_metadata_cache_scope` decides how long DuckDB reuses the table definitions and partition lists it has fetched from Glue.
+See [Caching and Consistency](#caching-and-consistency).
+The values are:
+
+* `'transaction'`: DuckDB fetches the metadata again in each transaction. Writes of other connections become visible between transactions.
+* `'connection'`: DuckDB reuses the metadata in later transactions of the connection. A write through the connection, a rollback, or `DETACH` clears the cache.
+
+`SET` accepts any value for `glue_metadata_cache_scope`.
+A value other than `'connection'` has the effect of `'transaction'`.
+
+`glue_metadata_cache_scope` is used when a transaction starts.
+A change of `glue_metadata_cache_scope` therefore affects the next transaction.
+
+#### `glue_batch_table_lookup`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+After the first table of a database is looked up one at a time, fetch one GetTables page of the database into the metadata cache instead of a GetTable per table; larger databases keep per-table lookups for the remainder. Default true.
+
+* Type: `BOOLEAN`
+* Default: `true`
+<!-- End of setting description -->
+
+`glue_batch_table_lookup` decides how DuckDB looks up the tables of a Glue database.
+DuckDB looks up the first table of a Glue database with a `GetTable` call.
+When `glue_batch_table_lookup` is `true`, the next lookup that needs Glue fetches one `GetTables` page of the database instead.
+The tables on that page are added to the metadata cache.
+DuckDB fetches this page once per metadata cache.
+When [`glue_metadata_cache_scope`](#glue_metadata_cache_scope) is `'transaction'`, DuckDB fetches the page once per transaction.
+In a database with more tables than one page holds, DuckDB looks up the other tables with a `GetTable` call each.
+If the `GetTables` call fails, DuckDB logs a warning.
+DuckDB then looks up the table with a `GetTable` call.
+
+When `glue_batch_table_lookup` is `false`, DuckDB looks up every table with a `GetTable` call.
+
+`glue_batch_table_lookup` is used each time DuckDB looks up a table that is not in the metadata cache.
+
+#### `glue_get_partitions_segments`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+How many GetPartitions requests to run at the same time when listing the partitions of a table (Glue's Segment API splits them over non overlapping segments). 0, the default, uses 8 against AWS and 1 against a Glue compatible server given with ENDPOINT. At most 10.
+
+* Type: `UBIGINT`
+* Default: `0`
+<!-- End of setting description -->
+
+`glue_get_partitions_segments` sets how many `GetPartitions` requests DuckDB runs at the same time when it fetches the partitions of a table.
+Each request fetches one segment of the partitions.
+The values are:
+
+* `0`: DuckDB runs 8 requests against AWS. DuckDB runs 1 request against a server given with the `ENDPOINT` [attach option](#attach-options).
+* `1` to `10`: DuckDB runs that many requests.
+
+A value above `10` is used as `10`.
+
+`glue_get_partitions_segments` is used each time DuckDB fetches the partitions of a table from Glue.
+
+### Scans of Hive Tables
+
+#### `glue_cache_listings`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Keep the S3 listing of a Glue table's directory for later statements of the connection (within one statement every scan and the cardinality sample share a listing already). Kept like the metadata cache (glue_metadata_cache_scope) and cleared by the same writes; files added any other way (another writer, COPY TO the table location) are not seen until then. Files removed any other way (compaction, an overwrite, dropping and recreating the table at the same location) make scans under the cached listing fail, or read the superseded files, until then. Default false.
+
+* Type: `BOOLEAN`
+* Default: `false`
+<!-- End of setting description -->
+
+When `glue_cache_listings` is `true`, DuckDB keeps the S3 listings of the files of a Glue table for later statements of the connection.
+See [Caching and Consistency](#caching-and-consistency).
+The listings are cleared together with the metadata cache.
+Files that are added in another way, for example by another writer, are not seen until the listings are cleared.
+Files that are removed in another way, for example by compaction, make scans fail until the listings are cleared.
+Within one statement, the scans of a table always share a listing.
+
+When `glue_cache_listings` is `false`, DuckDB clears the listings at the end of each statement.
+`glue_cache_listings` does not apply to `hive_scan`.
+
+`glue_cache_listings` is used each time a scan lists the files of a table.
+`glue_cache_listings` is also used at the end of each statement.
+
+#### `glue_enable_partition_key_statistics`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Give the optimizer the bounds and distinct count of a Hive table's partition keys, from the partitions a scan reads. Default false, as for read_parquet with hive partitioning.
+
+* Type: `BOOLEAN`
+* Default: `false`
+<!-- End of setting description -->
+
+When `glue_enable_partition_key_statistics` is `true`, DuckDB gives the optimizer statistics of the partition keys of a scan.
+The statistics are the minimum, the maximum and the number of distinct values of each partition key.
+DuckDB computes the statistics from the partitions that the scan reads.
+These statistics can keep a join from pruning partitions at run time.
+`glue_enable_partition_key_statistics` is therefore `false` by default.
+`read_parquet` with Hive partitioning gives no partition key statistics by default either.
+
+`glue_enable_partition_key_statistics` also applies to `hive_scan`.
+`glue_enable_partition_key_statistics` is used each time the optimizer asks a scan for the statistics of a partition key.
+
+#### `hive_csv_max_line_size`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+The longest line, in bytes, a scan of a csv table reads; a longer line fails the query. Hive reads a line of any length. Up to 8000000 the reader's buffers and how a file is split between threads are unchanged; a larger limit makes each thread read at least this many bytes. Default 8000000.
+
+* Type: `UBIGINT`
+* Default: `8000000` (8 MB)
+<!-- End of setting description -->
+
+`hive_csv_max_line_size` sets the length of the longest line, in bytes, that a scan of a CSV table reads.
+A longer line fails the query.
+Hive reads lines of any length.
+See [Text Tables](#text-tables).
+
+`hive_csv_max_line_size` also applies to `hive_scan` with `format := 'csv'`.
+`hive_csv_max_line_size` is used each time a scan of a CSV table starts.
+
+#### `hive_csv_parallel`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Read each file of an OpenCSVSerde table with several threads when a scan has at most twice `threads` files. False reads one thread per file, which a file that holds a line break inside a quoted field needs: the parallel scanner refuses such a field together with the NULL padding of short rows. Default true.
+
+* Type: `BOOLEAN`
+* Default: `true`
+<!-- End of setting description -->
+
+`hive_csv_parallel` applies to `OpenCSVSerde` tables.
+When `hive_csv_parallel` is `true`, DuckDB can read each file of such a table with several threads.
+A parallel scan fails on a line break inside a quoted field.
+
+When `hive_csv_parallel` is `false`, DuckDB reads each file with a single thread.
+Such a scan reads line breaks inside quoted fields.
+See [Text Tables](#text-tables).
+
+`hive_csv_parallel` is used each time a scan of a CSV table starts.
+
+#### `hive_footer_statistics_max_files`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+An unpartitioned parquet scan that reads at most this many files gives the optimizer its row count and each column's min, max and NULLs, from the footers of all of them, which it reads at bind; a scan of more files gives a sampled estimate and no column statistics. 0 turns it off. Default 16, at most 25.
+
+* Type: `UBIGINT`
+* Default: `16`
+<!-- End of setting description -->
+
+`hive_footer_statistics_max_files` applies to scans of unpartitioned Parquet tables.
+When such a scan reads at most `hive_footer_statistics_max_files` files, DuckDB reads the footers of all these files when the query is bound.
+DuckDB then gives the optimizer the row count of the scan.
+DuckDB also gives the optimizer the minimum, the maximum and the `NULL` statistics of each column.
+A scan of more files gives the optimizer an estimated row count from a sample, and no column statistics.
+
+The value `0` turns the footer statistics off.
+The largest value is `25`.
+Setting a larger value raises an `Invalid Input Error`.
+
+`hive_footer_statistics_max_files` also applies to `hive_scan`.
+`hive_footer_statistics_max_files` is used each time a query with such a scan is bound.
+
+#### `hive_partition_listing_threshold`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+When set, a scan reading at least this many partitions below the table location lists the location once (recursively) instead of one listing per partition. Unset (default), the location is listed when that takes fewer rounds of requests than listing the partitions read, or as many rounds and a tenth of the requests.
+
+* Type: `UBIGINT`
+* Default: empty
+<!-- End of setting description -->
+
+`hive_partition_listing_threshold` decides how a scan of a partitioned table lists the files of the partitions below the table location.
+When `hive_partition_listing_threshold` is set, a scan that reads at least that many partitions lists the table location once.
+A scan that reads fewer partitions lists each partition.
+
+When `hive_partition_listing_threshold` is `NULL`, DuckDB chooses for each scan.
+DuckDB lists the table location when that takes fewer rounds of requests than listing the partitions that the scan reads.
+DuckDB also lists the table location when both take as many rounds and listing the table location takes a tenth of the requests.
+
+`hive_partition_listing_threshold` is used each time a scan lists the files of a partitioned table.
+
+### Writes
+
+#### `glue_create_bucketed_tables`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Allow CREATE TABLE ... WITH (BucketColumns = [...], NumberOfBuckets = n, SortColumns = [...]) to create a bucketed (clustered) Hive table. DuckDB reads such a table but does not write one: INSERT into it and CREATE TABLE ... AS with these options are refused. Default false.
+
+* Type: `BOOLEAN`
+* Default: `false`
+<!-- End of setting description -->
+
+When `glue_create_bucketed_tables` is `true`, `CREATE TABLE` accepts the `BucketColumns`, `NumberOfBuckets`, and `SortColumns` options.
+These options create a bucketed (clustered) Hive table.
+DuckDB reads bucketed tables but does not write to them.
+`INSERT` into a bucketed table is refused.
+`CREATE TABLE ... AS` with these options is refused as well.
+See [Creating Tables](#creating-tables).
+
+When `glue_create_bucketed_tables` is `false`, `CREATE TABLE` with these options raises a `Binder Error`.
+
+`glue_create_bucketed_tables` is used each time a `CREATE TABLE` statement is bound.
+
+#### `glue_store_written_files`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Add the data files each INSERT or CREATE TABLE AS into a Hive table wrote to the temporary table glue_written_files
+
+* Type: `BOOLEAN`
+* Default: `false`
+<!-- End of setting description -->
+
+When `glue_store_written_files` is `true`, each `INSERT` or `CREATE TABLE ... AS` into a Hive table adds the data files it wrote to the temporary table `temp.main.glue_written_files`.
+DuckDB adds the files once the partitions of the write are registered in Glue.
+The table has one row per file.
+The columns are:
+
+* `query_id` (`UBIGINT`): the ID of the statement that wrote the file.
+* `table` (`VARCHAR`): the table that the statement wrote to.
+* `file_path` (`VARCHAR`): the path of the file.
+
+See [Inserting Data](#inserting-data) for an example.
+
+`glue_store_written_files` is used each time an `INSERT` or `CREATE TABLE ... AS` into a Hive table finishes.
+
+### Views and External Catalogs
+
+#### `experimental_glue_view_external_catalog_types`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Types of non-Glue catalogs (e.g., ['duckdb', 'iceberg']) whose tables Glue views may store, by type and alias, and read; never catalogs in memory, temporary, system or hidden. Global only. Default empty.
+
+* Type: `VARCHAR[]`
+* Default: `[]`
+<!-- End of setting description -->
+
+`experimental_glue_view_external_catalog_types` lists the types of non-Glue catalogs whose tables Glue views can read.
+An example value is `['duckdb', 'iceberg']`.
+See [Views](#views).
+A Glue view stores such a table by catalog type and alias.
+The view reads the table wherever a catalog of that type is attached under that alias.
+In-memory, temporary, system and hidden catalogs are never allowed.
+
+When the type of a catalog is not in the list, creating a view that reads one of its tables raises a `Binder Error`.
+Querying a view that stores a table of such a catalog fails.
+
+`experimental_glue_view_external_catalog_types` can only be set globally.
+`SET SESSION` raises an `Invalid Input Error`.
+`experimental_glue_view_external_catalog_types` is used each time a Glue view is created or queried.
