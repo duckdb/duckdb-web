@@ -120,7 +120,8 @@ This error can be avoided with the [`sqlite_all_varchar`](#sqlite_all_varchar) s
 SET GLOBAL sqlite_all_varchar = true;
 ```
 
-When it is `true`, all SQLite columns are read as `VARCHAR` columns, instead of following the type conversion rules above.
+When `sqlite_all_varchar` is `true`, DuckDB reads all SQLite columns as `VARCHAR` columns.
+The type conversion rules above then do not apply.
 
 ## Opening SQLite Databases Directly
 
@@ -316,11 +317,13 @@ Load all SQLite columns as VARCHAR columns
 * Default: `false`
 <!-- End of setting description -->
 
-When `sqlite_all_varchar` is `true`, all columns of SQLite tables are read as `VARCHAR`.
-The type conversions described in [Data Types](#data-types) are skipped, so a value that does not match the declared type of its column does not raise a Mismatch Type Error.
+When `sqlite_all_varchar` is `true`, DuckDB reads all columns of SQLite tables as `VARCHAR`.
+DuckDB then skips the type conversions described in [Data Types](#data-types).
+Reading a value that does not match the declared type of its column then raises no `Mismatch Type Error`.
 
-The setting is used each time a SQL statement reads a table of an attached SQLite database, and each time `sqlite_scan` is called.
-A change also affects databases that are already attached.
+`sqlite_all_varchar` is used each time a SQL statement reads a table of an attached SQLite database.
+`sqlite_all_varchar` is also used each time `sqlite_scan` is called.
+A change of `sqlite_all_varchar` therefore also affects SQLite databases that are already attached.
 
 ### `sqlite_disable_multithreaded_scans`
 
@@ -331,11 +334,12 @@ Make all scans over the SQLite DB to be performed using a single worker thread
 * Default: `false`
 <!-- End of setting description -->
 
-By default, a scan of a table in an attached SQLite database file can be split over several threads.
-This only happens for a read-only SQL statement that runs in its own transaction, when [`threads`]({% link docs/2.0/configuration/overview.md %}#threads) is more than 1.
-When `sqlite_disable_multithreaded_scans` is `true`, every scan uses a single thread.
+DuckDB can split the scan of a table in an attached SQLite database file over several threads.
+DuckDB does so only for a read-only SQL statement that runs in its own transaction.
+The scan uses several threads only when [`threads`]({% link docs/2.0/configuration/overview.md %}#threads) is more than 1.
+When `sqlite_disable_multithreaded_scans` is `true`, every scan of a SQLite table uses a single thread.
 
-The setting is used each time a SQL statement scans a table.
+`sqlite_disable_multithreaded_scans` is used each time a SQL statement scans a SQLite table.
 
 ### `sqlite_enable_filter_pushdown`
 
@@ -346,13 +350,15 @@ Whether or not to use filter pushdown
 * Default: `true`
 <!-- End of setting description -->
 
-When `sqlite_enable_filter_pushdown` is `true`, filters on the columns of an attached SQLite table are sent to SQLite with the scan.
-SQLite then returns only the rows that match.
-Filters that SQLite cannot evaluate as DuckDB does, such as filters on `DOUBLE` columns, are evaluated in DuckDB.
-In the output of `EXPLAIN`, the filters sent to SQLite are listed under `Filters` of the `Sqlite Scan` operator.
+When `sqlite_enable_filter_pushdown` is `true`, DuckDB sends the filters on the columns of an attached SQLite table to SQLite with the scan.
+SQLite then returns only the rows that match these filters.
+Some filters are always evaluated in DuckDB.
+Filters on `DOUBLE` columns are one example.
+The `Sqlite Scan` operator in the output of `EXPLAIN` lists the filters sent to SQLite under `Filters`.
 
-When `sqlite_enable_filter_pushdown` is `false`, all filters are evaluated in DuckDB.
-The setting is used each time a SQL statement scans a table.
+When `sqlite_enable_filter_pushdown` is `false`, DuckDB evaluates all filters itself.
+
+`sqlite_enable_filter_pushdown` is used each time a SQL statement scans a SQLite table.
 
 ### `sqlite_enable_remote_pushdown`
 
@@ -363,10 +369,13 @@ Whether or not to push down whole queries and statements into SQLite for newly a
 * Default: `false`
 <!-- End of setting description -->
 
-When `sqlite_enable_remote_pushdown` is `true`, DuckDB sends whole queries and SQL statements on an attached SQLite database to SQLite, not only the scans of its tables.
-In the output of `EXPLAIN`, such a query is a `Sqlite Query` operator, with the SQL that SQLite runs.
+When `sqlite_enable_remote_pushdown` is `true`, DuckDB sends whole queries and SQL statements on an attached SQLite database to SQLite.
+When `sqlite_enable_remote_pushdown` is `false`, DuckDB sends only the scans of the tables to SQLite.
+A query that is sent to SQLite appears in the output of `EXPLAIN` as a `Sqlite Query` operator.
+The `Sqlite Query` operator shows the SQL that SQLite runs.
 
-The setting is used when a SQLite database is attached: a change only affects databases attached after it.
+`sqlite_enable_remote_pushdown` is used when a SQLite database is attached.
+A change of `sqlite_enable_remote_pushdown` only affects SQLite databases attached after the change.
 
 ### `sqlite_keep_database_open`
 
@@ -377,13 +386,17 @@ Keep one SQLite handle open per attached on-disk database until DETACH, so that 
 * Default: `false`
 <!-- End of setting description -->
 
-By default, every transaction on an attached SQLite database file opens its own SQLite connection, and closes it when the transaction ends.
-In WAL [journal mode](#attach-options), SQLite checkpoints the database when its last connection is closed, and removes the WAL file.
-So by default, this happens after every transaction.
+Each transaction on an attached SQLite database file opens a SQLite connection of its own.
+The connection is closed when the transaction ends.
+In WAL [journal mode](#attach-options), SQLite checkpoints the database when the last connection to the database is closed.
+SQLite then removes the WAL file.
+When `sqlite_keep_database_open` is `false`, this checkpoint therefore happens after every transaction.
 
-When `sqlite_keep_database_open` is `true`, one more connection stays open until the database is detached.
-The WAL file then stays in place, and SQLite's automatic checkpoints keep it from growing without bound.
+When `sqlite_keep_database_open` is `true`, DuckDB keeps one more connection open until the database is detached.
+The WAL file then stays in place.
+SQLite's automatic checkpoints keep the WAL file from growing without bound.
 The last checkpoint happens at `DETACH`.
 
-The setting is used when a SQLite database is attached: a change only affects databases attached after it.
-It does not apply to in-memory and remote databases.
+`sqlite_keep_database_open` is used when a SQLite database is attached.
+A change of `sqlite_keep_database_open` only affects SQLite databases attached after the change.
+`sqlite_keep_database_open` does not apply to in-memory and remote SQLite databases.
