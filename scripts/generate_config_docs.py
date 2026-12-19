@@ -591,8 +591,23 @@ ORDER BY name;
     return deps, settings
 
 
+# A URL in a description is written as an autolink, <https://...>: a bare URL
+# fails markdownlint (MD034). Punctuation at its end belongs to the sentence.
+# A URL with a placeholder (https://athena.<region>.amazonaws.com) is no link
+# and stays as it is.
+BARE_URL = re.compile(r'(?<![<(\w])https?://\S+')
+
+
+def autolink(m):
+    url = m.group(0).rstrip('.,;:!?)\'"')
+    if '<' in url or '>' in url or '&lt;' in url:
+        return m.group(0)
+    return f'<{url}>' + m.group(0)[len(url) :]
+
+
 def describe(text, keywords):
     text = text.replace('e.g. ', 'e.g., ').replace('<', '&lt;')
+    text = BARE_URL.sub(autolink, text)
     # whole words only: a plain replace turns CALL into C`ALL`
     for keyword in keywords:
         text = re.sub(rf'(?<![\w`]){re.escape(keyword)}(?![\w`])', f'`{keyword}`', text)
