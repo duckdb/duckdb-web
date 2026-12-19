@@ -1454,6 +1454,10 @@
                   "path": "/docs/2.0/core_extensions/iceberg/iceberg_options"
                 },
                 {
+                  "page": "Iceberg Settings",
+                  "path": "/docs/2.0/core_extensions/iceberg/settings"
+                },
+                {
                   "page": "Iceberg REST Catalogs",
                   "path": "/docs/2.0/core_extensions/iceberg/catalogs"
                 },
@@ -1522,6 +1526,10 @@
                 {
                   "page": "Functions",
                   "path": "/docs/2.0/core_extensions/postgres/functions"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/postgres/settings"
                 }
               ]
             },
@@ -1547,6 +1555,10 @@
                 {
                   "page": "GDAL Integration",
                   "path": "/docs/2.0/core_extensions/spatial/gdal"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/spatial/settings"
                 }
               ]
             },

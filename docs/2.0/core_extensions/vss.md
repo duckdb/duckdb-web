@@ -116,17 +116,17 @@ Besides the `metric` option, the `HNSW` index creation statement also supports t
 | `M`               | 16      | The maximum number of neighbors to keep for each vertex in the graph. A higher value will result in a more accurate index, but will also increase the time it takes to build the index.                                        |
 | `M0`              | 2 * `M` | The base connectivity, or the number of neighbors to keep for each vertex in the zero-th level of the graph. A higher value will result in a more accurate index, but will also increase the time it takes to build the index. |
 
-Additionally, you can also override the `ef_search` parameter set at index construction time by setting the `SET hnsw_ef_search = ⟨int⟩`{:.language-sql .highlight} configuration option at runtime. This can be useful if you want to trade search performance for accuracy or vice-versa on a per-connection basis. You can also unset the override by calling `RESET hnsw_ef_search`{:.language-sql .highlight}.
+The [`hnsw_ef_search`](#hnsw_ef_search) setting overrides the `ef_search` option of every `HNSW` index that is searched.
 
 ## Persistence
 
-Due to some known issues related to persistence of custom extension indexes, the `HNSW` index can only be created on tables in in-memory databases by default, unless the `SET hnsw_enable_experimental_persistence = ⟨bool⟩`{:.language-sql .highlight} configuration option is set to `true`.
+Due to some known issues related to persistence of custom extension indexes, the `HNSW` index can only be created on tables in in-memory databases by default, unless the [`hnsw_enable_experimental_persistence`](#hnsw_enable_experimental_persistence) setting is `true`.
 
 The reasoning for locking this feature behind an experimental flag is that “WAL” recovery is not yet properly implemented for custom indexes, meaning that if a crash occurs or the database is shut down unexpectedly while there are uncommitted changes to a `HNSW`-indexed table, you can end up with **data loss or corruption of the index**.
 
 If you enable this option and experience an unexpected shutdown, you can try to recover the index by first starting DuckDB separately, loading the `vss` extension, and then `ATTACH`ing the database file, which ensures that the `HNSW` index functionality is available during WAL-playback, allowing DuckDB's recovery process to proceed without issues. But we still recommend that you do not use this feature in production environments.
 
-With the `hnsw_enable_experimental_persistence` option enabled, the index will be persisted into the DuckDB database file (if you run DuckDB with a disk-backed database file), which means that after a database restart, the index can be loaded back into memory from disk instead of having to be re-created. With that in mind, there are no incremental updates to persistent index storage, so every time DuckDB performs a checkpoint the entire index will be serialized to disk and overwrite itself. Similarly, after a restart of the database, the index will be deserialized back into main memory in its entirety. Although this will be deferred until you first access the table associated with the index. Depending on how large the index is, the deserialization process may take some time, but it should still be faster than simply dropping and re-creating the index.
+With the [`hnsw_enable_experimental_persistence`](#hnsw_enable_experimental_persistence) setting enabled, the index will be persisted into the DuckDB database file (if you run DuckDB with a disk-backed database file), which means that after a database restart, the index can be loaded back into memory from disk instead of having to be re-created. With that in mind, there are no incremental updates to persistent index storage, so every time DuckDB performs a checkpoint the entire index will be serialized to disk and overwrite itself. Similarly, after a restart of the database, the index will be deserialized back into main memory in its entirety. Although this will be deferred until you first access the table associated with the index. Depending on how large the index is, the deserialization process may take some time, but it should still be faster than simply dropping and re-creating the index.
 
 ## Inserts, Updates, Deletes, and Re-Compaction
 
@@ -201,5 +201,86 @@ FROM needle, vss_match(haystack, search_vec, vec, 3) res;
 * Only vectors consisting of `FLOAT`s (32-bit, single precision) are supported at the moment.
 * The index itself is not buffer managed and must be able to fit into RAM memory.
 * The size of the index in memory does not count towards DuckDB's `memory_limit` configuration parameter.
-* `HNSW` indexes can only be created on tables in in-memory databases, unless the `SET hnsw_enable_experimental_persistence = ⟨bool⟩`{:.language-sql .highlight} configuration option is set to `true`, see [Persistence](#persistence) for more information.
+* `HNSW` indexes can only be created on tables in in-memory databases, unless the [`hnsw_enable_experimental_persistence`](#hnsw_enable_experimental_persistence) setting is `true`, see [Persistence](#persistence) for more information.
 * The vector join table macros (`vss_join` and `vss_match`) do not require or make use of the `HNSW` index.
+
+## Settings
+
+The `vss` extension adds the following [settings]({% link docs/2.0/configuration/overview.md %}).
+
+<!-- Start of section generated by scripts/generate_config_docs.py; edit the extension's setting descriptions instead -->
+
+| Name | Description | Type | Default value |
+|----|--------|--|---|
+| [`hnsw_ef_search`](#hnsw_ef_search) | experimental: override the ef_search parameter when scanning HNSW indexes | `BIGINT` |  |
+| [`hnsw_enable_experimental_persistence`](#hnsw_enable_experimental_persistence) | experimental: enable creating HNSW indexes in persistent databases | `BOOLEAN` | `false` |
+| [`hnsw_prefilter`](#hnsw_prefilter) | experimental: apply static table filters before searching HNSW indexes | `BOOLEAN` | `true` |
+
+<!-- End of section generated by scripts/generate_config_docs.py -->
+
+### `hnsw_ef_search`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+experimental: override the ef_search parameter when scanning HNSW indexes
+
+* Type: `BIGINT`
+* Default: empty
+<!-- End of setting description -->
+
+When `hnsw_ef_search` is set, a search of an `HNSW` index uses the value of `hnsw_ef_search` instead of the `ef_search` option of the index.
+The `ef_search` option is described in [Index Options](#index-options).
+A higher value makes the search more accurate.
+A higher value also makes the search slower.
+
+`hnsw_ef_search` has no default value.
+When `hnsw_ef_search` is not set, each `HNSW` index uses its own `ef_search` option.
+`SET` also accepts a value of `0` or less.
+Such a value is ignored.
+
+`hnsw_ef_search` is used each time a SQL statement searches an `HNSW` index.
+A change of `hnsw_ef_search` therefore also affects indexes that already exist.
+`RESET` removes the override:
+
+```sql
+SET hnsw_ef_search = 100;
+RESET hnsw_ef_search;
+```
+
+### `hnsw_enable_experimental_persistence`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+experimental: enable creating HNSW indexes in persistent databases
+
+* Type: `BOOLEAN`
+* Default: `false`
+<!-- End of setting description -->
+
+When `hnsw_enable_experimental_persistence` is `false`, creating an `HNSW` index on a table of a disk-backed database raises a `Binder Error`.
+`HNSW` indexes can then only be created in in-memory databases.
+
+When `hnsw_enable_experimental_persistence` is `true`, `HNSW` indexes can also be created in disk-backed databases.
+Such an index is stored in the database file.
+[Persistence](#persistence) describes the risks of persistent `HNSW` indexes.
+
+`hnsw_enable_experimental_persistence` is used when an `HNSW` index is created.
+Setting `hnsw_enable_experimental_persistence` back to `false` does not affect indexes that already exist.
+
+### `hnsw_prefilter`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+experimental: apply static table filters before searching HNSW indexes
+
+* Type: `BOOLEAN`
+* Default: `true`
+<!-- End of setting description -->
+
+A query that searches an `HNSW` index can also have a `WHERE` clause that filters the rows of the table.
+When `hnsw_prefilter` is `true`, DuckDB applies these filters before the index is searched.
+The search then returns the nearest rows among the rows that match the filters.
+
+When `hnsw_prefilter` is `false`, DuckDB applies the filters to the rows that the search returns.
+The query can then return fewer rows than its `LIMIT`.
+The result can even be empty.
+A query whose filter compares a column with a list of constants (`IN`) then does not use the `HNSW` index.
+
+`hnsw_prefilter` is used each time DuckDB plans a SQL statement that can use an `HNSW` index.
