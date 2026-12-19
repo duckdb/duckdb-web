@@ -41,8 +41,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 94
-extension_download_count_pretty: 94
+extension_download_count: 98
+extension_download_count_pretty: 98
 image: '/images/community_extensions/social_preview/preview_community_extension_privacy.png'
 layout: community_extension_doc
 ---

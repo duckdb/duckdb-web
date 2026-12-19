@@ -187,8 +187,8 @@ docs:
 
 extension_star_count: 8
 extension_star_count_pretty: 8
-extension_download_count: 125
-extension_download_count_pretty: 125
+extension_download_count: 117
+extension_download_count_pretty: 117
 image: '/images/community_extensions/social_preview/preview_community_extension_quackapi.png'
 layout: community_extension_doc
 ---

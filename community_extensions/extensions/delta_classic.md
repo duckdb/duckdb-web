@@ -73,8 +73,8 @@ docs:
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 143
-extension_download_count_pretty: 143
+extension_download_count: 150
+extension_download_count_pretty: 150
 image: '/images/community_extensions/social_preview/preview_community_extension_delta_classic.png'
 layout: community_extension_doc
 ---
