@@ -67,8 +67,8 @@ extended_description: |
 
 extension_star_count: 27
 extension_star_count_pretty: 27
-extension_download_count: 10
-extension_download_count_pretty: 10
+extension_download_count: 774
+extension_download_count_pretty: 774
 image: '/images/community_extensions/social_preview/preview_community_extension_quackscale.png'
 layout: community_extension_doc
 ---
