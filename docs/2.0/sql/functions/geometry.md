@@ -83,6 +83,8 @@ The table below lists the operators that can be used with `GEOMETRY` values.
 | **Example** | `typeof(ST_SetCRS('POINT(1 2)'::GEOMETRY, 'OGC:CRS84'))` |
 | **Result** | `GEOMETRY('OGC:CRS84')` |
 
+<!-- ref: duckdb/duckdb#23252 duckdb/duckdb-web#6920 -->
+
 ### `vertex_extract` Function
 
 <div class="nostroke_table"></div>
@@ -91,8 +93,12 @@ The table below lists the operators that can be used with `GEOMETRY` values.
 | **Example** | `vertex_extract('POINT Z(1 2 3)'::GEOMETRY, 'z')` |
 | **Result** | `3.0` |
 
-The coordinate name is case-insensitive, and any other value raises an error.
-Only point geometries have coordinates to extract: any other geometry type, an empty point, a `NULL` geometry, and a point that does not have the requested coordinate axis all return `NULL`.
+`vertex_extract` returns the coordinate as a `DOUBLE`.
+The coordinate name is a constant `VARCHAR`: `'x'`, `'y'`, `'z'` or `'m'`, case-insensitive.
+Any other name, a `NULL` name and a name that is not a constant raise a `Binder Error`.
+
+Only a non-empty point has coordinates.
+For any other geometry type, an empty point, a `NULL` geometry, and a point without the requested coordinate, `vertex_extract` returns `NULL`:
 
 ```sql
 SELECT vertex_extract('POINT(1 2)'::GEOMETRY, 'x') AS x,
@@ -104,7 +110,7 @@ SELECT vertex_extract('POINT(1 2)'::GEOMETRY, 'x') AS x,
 |--:|--:|--:|
 | 1.0 | 2.0 | NULL |
 
-The same coordinates can be accessed with the `x`, `y`, `z` and `m` fields of a [`GEOMETRY`]({% link docs/2.0/sql/data_types/geometry.md %}) value, which is equivalent to calling `vertex_extract` with the respective coordinate name:
+The `.x`, `.y`, `.z` and `.m` syntax on a `GEOMETRY` value is shorthand for `vertex_extract` with that coordinate name:
 
 ```sql
 SELECT ('POINT(1 2)'::GEOMETRY).x AS x,
@@ -116,4 +122,4 @@ SELECT ('POINT(1 2)'::GEOMETRY).x AS x,
 |--:|--:|--:|
 | 1.0 | 2.0 | NULL |
 
-> New The `vertex_extract` function was added in DuckDB 2.0.
+> New The `vertex_extract` function was introduced in DuckDB 2.0.0.
