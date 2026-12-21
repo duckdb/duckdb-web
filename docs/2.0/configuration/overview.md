@@ -297,7 +297,7 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | <span id="partitioned_write_flush_threshold"></span>`partitioned_write_flush_threshold` | The number of rows threshold after which a thread state is flushed when writing using `PARTITION_BY`. | `UBIGINT` | `524288` |
 | <span id="partitioned_write_max_open_files"></span>`partitioned_write_max_open_files` | The maximum amount of files the system can keep open before flushing to disk when writing using `PARTITION_BY`. | `UBIGINT` | `100` |
 | <span id="password"></span>`password` | The password to use. Kept for legacy compatibility. | `VARCHAR` |  |
-| <span id="perfect_ht_threshold"></span>`perfect_ht_threshold` | Threshold in bytes for when to use a perfect hash table. | `UBIGINT` | `12` |
+| <span id="perfect_ht_threshold"></span>`perfect_ht_threshold` | Threshold in bits for when to use a perfect hash table. | `UBIGINT` | `12` |
 | <span id="pin_threads"></span>`pin_threads` | Whether to pin threads to cores. Linux only, and the default is AUTO. AUTO means the setting is on when there are more than 64 cores. | `VARCHAR` | `auto` |
 | <span id="pivot_filter_threshold"></span>`pivot_filter_threshold` | The threshold determining when a dedicated pivot operator switches from using filtered aggregates to LIST. | `UBIGINT` | `20` |
 | <span id="pivot_limit"></span>`pivot_limit` | The maximum number of pivot columns in a pivot statement. | `UBIGINT` | `100000` |
