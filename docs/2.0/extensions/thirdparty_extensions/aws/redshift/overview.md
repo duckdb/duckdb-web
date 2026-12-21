@@ -89,7 +89,7 @@ If neither is given, `ATTACH` raises an error.
 A profile that assumes a role, with `role_arn` and `source_profile`, is not read by the default credential chain.
 Such a profile is named with `CREDENTIAL_PROVIDER profile` and `PROFILE`.
 
-A secret can be created with the [`credential_chain` provider]({% link docs/2.0/core_extensions/aws.md %}#credential_chain-provider) of the `aws` extension, or with the [`config` provider]({% link docs/2.0/core_extensions/httpfs/s3api.md %}#config-provider):
+A secret can be created with the [`credential_chain` provider]({% link docs/2.0/core_extensions/aws/credential_chain.md %}) of the `aws` extension, or with the [`config` provider]({% link docs/2.0/core_extensions/httpfs/s3api.md %}#config-provider):
 
 ```sql
 LOAD aws;

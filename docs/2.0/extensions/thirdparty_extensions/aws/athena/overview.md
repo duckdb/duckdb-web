@@ -52,7 +52,7 @@ The `athena` extension signs its requests to AWS with the credentials of a DuckD
 The secret must contain credentials and must not have a `SCOPE`.
 The `athena` extension does not read credentials from environment variables or AWS configuration files itself.
 
-A secret with the [`credential_chain` provider]({% link docs/2.0/core_extensions/aws.md %}#credential_chain-provider) of the `aws` extension reads credentials from the environment, the AWS configuration files, SSO, roles and instance metadata:
+A secret with the [`credential_chain` provider]({% link docs/2.0/core_extensions/aws/credential_chain.md %}) of the `aws` extension reads credentials from the environment, the AWS configuration files, SSO, roles and instance metadata:
 
 ```sql
 LOAD aws;

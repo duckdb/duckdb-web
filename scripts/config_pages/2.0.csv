@@ -1,6 +1,6 @@
 page,extension,repository
 docs/2.0/core_extensions/azure.md,azure,
-docs/2.0/core_extensions/aws.md,aws,
+docs/2.0/core_extensions/aws/settings.md,aws,
 docs/2.0/core_extensions/delta.md,delta,
 docs/2.0/core_extensions/glue.md,glue,
 docs/2.0/core_extensions/mysql.md,mysql_scanner,
