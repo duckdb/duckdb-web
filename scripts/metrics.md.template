@@ -22,6 +22,8 @@ SELECT metric_name, metric_type, unit
 FROM duckdb_available_metrics();
 ```
 
+To list the current metrics of each connection's running or most recent query, use the [`duckdb_live_query_metrics()` table function]({% link docs/2.0/sql/meta/duckdb_table_functions.md %}#duckdb_live_query_metrics).
+
 <!-- METRICS -->
 
 ## Examples
