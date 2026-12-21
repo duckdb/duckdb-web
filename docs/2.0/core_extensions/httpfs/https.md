@@ -143,3 +143,23 @@ CREATE SECRET enable_ssl_for_your_website (
     VERIFY_SSL 1
 );
 ```
+
+## Throttled Request Retries
+
+A throttled request is a request that the server answers with HTTP status `429` or `503`.
+DuckDB retries a throttled request up to five more times than [`http_retries`]({% link docs/2.0/configuration/overview.md %}#http_retries) allows.
+When `http_retries` is `0`, DuckDB does not retry throttled requests either.
+
+Each retry is charged to a per-host retry quota.
+By default, DuckDB refuses a retry when the quota of its host is empty.
+Two settings change how DuckDB retries throttled requests:
+
+* [`http_retry_quota_throttled`]({% link docs/2.0/configuration/overview.md %}#http_retry_quota_throttled): when `false`, an empty quota does not refuse the retry of a throttled request. The retry is still charged to the quota. Retries after other errors are still refused when the quota is empty.
+* [`http_retry_throttled_wait_ms`]({% link docs/2.0/configuration/overview.md %}#http_retry_throttled_wait_ms): the smallest base wait, in milliseconds, of the back-off between retries of a throttled request. Throttled retries back off from the larger of `http_retry_throttled_wait_ms` and [`http_retry_wait_ms`]({% link docs/2.0/configuration/overview.md %}#http_retry_wait_ms).
+
+The following example lets DuckDB retry throttled requests when the quota is empty, with a base wait of at least 1000 milliseconds:
+
+```sql
+SET http_retry_quota_throttled = false;
+SET http_retry_throttled_wait_ms = 1000;
+```
