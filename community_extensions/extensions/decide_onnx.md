@@ -79,8 +79,8 @@ docs:
 
 extension_star_count: 8
 extension_star_count_pretty: 8
-extension_download_count: 689
-extension_download_count_pretty: 689
+extension_download_count: 770
+extension_download_count_pretty: 770
 image: '/images/community_extensions/social_preview/preview_community_extension_decide_onnx.png'
 layout: community_extension_doc
 ---

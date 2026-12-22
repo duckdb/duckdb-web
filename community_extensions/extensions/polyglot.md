@@ -296,8 +296,8 @@ docs:
 
 extension_star_count: 51
 extension_star_count_pretty: 51
-extension_download_count: 7665
-extension_download_count_pretty: 7.7k
+extension_download_count: 6783
+extension_download_count_pretty: 6.8k
 image: '/images/community_extensions/social_preview/preview_community_extension_polyglot.png'
 layout: community_extension_doc
 ---

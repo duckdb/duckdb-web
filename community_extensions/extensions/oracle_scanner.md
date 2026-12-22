@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: oracle_scanner
   description: Read and write Oracle Database with no Oracle client
-  version: '0.9.0'
+  version: '0.9.1'
   language: C++
   build: cmake
   license: Apache-2.0
@@ -19,9 +19,9 @@ extension:
 
 repo:
   github: krokozyab/quack-oracle
-  # The commit tagged v0.9.0, built for DuckDB v2.0.1, pinned by SHA so what is
+  # The commit tagged v0.9.1, built for DuckDB v2.0.1, pinned by SHA so what is
   # built cannot move.
-  ref: 57de4095cca6840038bb89ca436f1aeba7b4a0df
+  ref: da3d7fae19e5fd1793de2e42ce7a339914548285
   # DuckDB 1.5.6 stays on v0.4.0, the last release built for that line.
   variegata: d4aa50f9bf23ca44b44f0df48fb0065ba751f5be
 
@@ -91,8 +91,8 @@ docs:
 
 extension_star_count: 15
 extension_star_count_pretty: 15
-extension_download_count: 2298
-extension_download_count_pretty: 2.3k
+extension_download_count: 2480
+extension_download_count_pretty: 2.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_oracle_scanner.png'
 layout: community_extension_doc
 ---

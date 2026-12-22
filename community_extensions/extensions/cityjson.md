@@ -97,10 +97,10 @@ docs:
     [cityjson.github.io/duckdb-cityjson](https://cityjson.github.io/duckdb-cityjson/).
     For more information on the CityJSON format, see https://www.cityjson.org/.
 
-extension_star_count: 12
-extension_star_count_pretty: 12
-extension_download_count: 974
-extension_download_count_pretty: 974
+extension_star_count: 13
+extension_star_count_pretty: 13
+extension_download_count: 1011
+extension_download_count_pretty: 1.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_cityjson.png'
 layout: community_extension_doc
 ---

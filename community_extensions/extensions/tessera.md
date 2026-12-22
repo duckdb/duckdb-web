@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: tessera
   description: Fast join-aggregates (pair counts and sums of self-joins and two-relation joins) over skewed sparse relations, with a sparse product and a CPU matrix accelerator
-  version: 1.4.4
+  version: 1.5.1
   language: C++
   build: cmake
   license: Apache-2.0
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: GyuyeongKim/Tessera-public
-  ref: 2557a25a7088416eb6faeaa06d133ef9581a7c96
+  ref: 94918fdb8b82c88b978258e469ce57f14c6e5be0
 
 docs:
   hello_world: |
@@ -35,10 +35,12 @@ docs:
   extended_description: |
     Tessera is an optimizer rule and operator for join-aggregates, queries that count or sum the joined rows of each
     pair of values: `SELECT a.x, b.x, COUNT(*) FROM R a JOIN R b ON a.k = b.k GROUP BY a.x, b.x`, also with
-    `SUM(a.v * b.v)`, `AVG`, `COUNT(DISTINCT a.k)`, `a.x < b.x`, `a.x <> b.x`, `HAVING`, `ORDER BY ... LIMIT`, the top
-    values of each group (`RANK() OVER (PARTITION BY a.x ORDER BY ...) <= k`), several sums in one query such as a
-    cosine, further group columns, keys of several columns, NULLs in group and summed columns, filters on the inputs, or
-    a second relation, over tables, pandas DataFrames, and Parquet and CSV files. It never builds the joined rows. It
+    `SUM(a.v * b.v)`, `AVG`, `MIN`, `MAX`, `COUNT(DISTINCT)`, `SUM(DISTINCT)`, `FILTER (WHERE ...)`, variances and
+    correlations, `a.x < b.x`, comparisons between other columns of the two sides, `HAVING`, `ORDER BY ... LIMIT`, the
+    top values of each group (`RANK() OVER (PARTITION BY a.x ORDER BY ...) <= k`), several sums in one query such as a
+    cosine, further group columns, keys of several columns, NULLs in group and summed columns, filters on the inputs,
+    `LEFT` and `RIGHT` joins, names looked up in other tables, or chains of three and four relations, over tables,
+    pandas DataFrames, and Parquet and CSV files. It never builds the joined rows. It
     computes each pair once on a sparse path, drops the values that cannot reach a `HAVING` or top-k threshold before
     any product, and runs the dense block of the most frequent values on Intel AMX where the CPU has it. The rule
     replaces matching plans by itself, so the SQL stays unchanged. Settings: `tessera_enabled`, `tessera_frontier`,
@@ -46,10 +48,10 @@ docs:
     https://github.com/GyuyeongKim/Tessera-public for the supported queries, the PostgreSQL, SQLite, and Spark adapters,
     and the C interface.
 
-extension_star_count: 7
-extension_star_count_pretty: 7
-extension_download_count: 608
-extension_download_count_pretty: 608
+extension_star_count: 8
+extension_star_count_pretty: 8
+extension_download_count: 696
+extension_download_count_pretty: 696
 image: '/images/community_extensions/social_preview/preview_community_extension_tessera.png'
 layout: community_extension_doc
 ---
@@ -61,10 +63,10 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ❌ | ❌ | ✅ | ❌ |
+| Linux AMD64 | ❌ | ❌ | ✅ | ✅ |
 | Linux ARM64 | ❌ | ❌ | ❌ | ❌ |
 | macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
-| macOS ARM64 | ❌ | ❌ | ✅ | ❌ |
+| macOS ARM64 | ❌ | ❌ | ✅ | ✅ |
 | Windows AMD64 | ❌ | ❌ | ❌ | ❌ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |

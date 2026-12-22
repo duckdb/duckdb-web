@@ -27,8 +27,8 @@ docs:
 
 extension_star_count: 73
 extension_star_count_pretty: 73
-extension_download_count: 21725
-extension_download_count_pretty: 21.7k
+extension_download_count: 22797
+extension_download_count_pretty: 22.8k
 image: '/images/community_extensions/social_preview/preview_community_extension_zipfs.png'
 layout: community_extension_doc
 ---

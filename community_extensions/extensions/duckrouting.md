@@ -94,8 +94,8 @@ docs:
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 886
-extension_download_count_pretty: 886
+extension_download_count: 972
+extension_download_count_pretty: 972
 image: '/images/community_extensions/social_preview/preview_community_extension_duckrouting.png'
 layout: community_extension_doc
 ---

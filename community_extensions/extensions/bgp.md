@@ -54,8 +54,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 692
-extension_download_count_pretty: 692
+extension_download_count: 760
+extension_download_count_pretty: 760
 image: '/images/community_extensions/social_preview/preview_community_extension_bgp.png'
 layout: community_extension_doc
 ---

@@ -29,8 +29,8 @@ docs:
 
 extension_star_count: 16
 extension_star_count_pretty: 16
-extension_download_count: 707
-extension_download_count_pretty: 707
+extension_download_count: 768
+extension_download_count_pretty: 768
 image: '/images/community_extensions/social_preview/preview_community_extension_vgi.png'
 layout: community_extension_doc
 ---

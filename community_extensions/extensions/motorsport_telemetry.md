@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: motorsport_telemetry
   description: Query AiM MP4, Cosworth PDS, MoTeC LD, Racelogic VBOX and .telemetry recordings directly in DuckDB, with stint-aware laps
-  version: 2.0.0
+  version: 2.0.2
   language: Rust
   build: cargo
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: tobi/duckdb_motorsport_telemetry
-  ref: 11895b4c1ffd9d217b57c45c02720010908cf693
+  ref: 61360cb77b1eb8e6a5e62ee7fcacb12bebed32bf
 
 docs:
   hello_world: |
@@ -44,6 +44,9 @@ docs:
     `motorsport_telemetry` reads AiM `aimd` telemetry embedded in MP4, Pi
     Research/Cosworth PDS, MoTeC i2 LD, Racelogic VBOX VBO, and
     motorsport-telemetry-rs `.telemetry` recordings (zstd-compressed MTJ JSONL) without an export step.
+    Native session and normalized readers expose driver_id, driver_name and
+    driver_license using embedded metadata and adjacent TRACK.yml mappings.
+    Missing FIA ratings default to Not Rated.
     `telemetry_laps` returns each lap with a session-monotonic virtual lap
     number, stint index, the dash's own stint lap counter, and a normalized
     kind (flying, out, in, out-in, pit); `telemetry_file_metadata` reports
@@ -61,8 +64,8 @@ docs:
 
 extension_star_count: 10
 extension_star_count_pretty: 10
-extension_download_count: 1461
-extension_download_count_pretty: 1.5k
+extension_download_count: 1595
+extension_download_count_pretty: 1.6k
 image: '/images/community_extensions/social_preview/preview_community_extension_motorsport_telemetry.png'
 layout: community_extension_doc
 ---

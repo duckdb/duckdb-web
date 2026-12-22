@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: stats_duck
   description: A statistical computing toolkit for DuckDB, with descriptive statistics, hypothesis tests, R-style distribution functions (d/p/q/r), linear and generalized linear models with robust and cluster-robust standard errors, linear hypotheses and estimated marginal means, grammar-of-graphics charts (VISUALIZE to Vega-Lite), and readers and writers for SAS, SPSS and Stata files, all in SQL.
-  version: 0.9.0
+  version: 0.9.1
   language: C++
   build: cmake
   license: Apache-2.0
@@ -20,9 +20,9 @@ extension:
 
 repo:
   github: KoliStat/the-stats-duck
-  ref: 98aa4e305ddd426ba94a1aca0e835edd707e949f
-  variegata: 98aa4e305ddd426ba94a1aca0e835edd707e949f
-  andium: 98aa4e305ddd426ba94a1aca0e835edd707e949f
+  ref: f2a7d8638243cc5c30d38e1264bb7a5c6c3e0b6e
+  variegata: f2a7d8638243cc5c30d38e1264bb7a5c6c3e0b6e
+  andium: f2a7d8638243cc5c30d38e1264bb7a5c6c3e0b6e
 
 docs:
   hello_world: |
@@ -102,8 +102,8 @@ docs:
 
 extension_star_count: 66
 extension_star_count_pretty: 66
-extension_download_count: 882
-extension_download_count_pretty: 882
+extension_download_count: 953
+extension_download_count_pretty: 953
 image: '/images/community_extensions/social_preview/preview_community_extension_stats_duck.png'
 layout: community_extension_doc
 ---

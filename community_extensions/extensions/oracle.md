@@ -65,10 +65,10 @@ docs:
     - **Rich type mapping**: Maps Oracle numeric, temporal, `CLOB`/`BLOB`, `RAW`, `JSON`, 23ai `VECTOR` embeddings (`LIST(FLOAT)`), and `SDO_GEOMETRY` spatial geometries (`GEOMETRY`).
     - **Batched reads & writes**: Uses array fetching for scans and array binding for `INSERT INTO` writes.
 
-extension_star_count: 16
-extension_star_count_pretty: 16
-extension_download_count: 1106
-extension_download_count_pretty: 1.1k
+extension_star_count: 17
+extension_star_count_pretty: 17
+extension_download_count: 1244
+extension_download_count_pretty: 1.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_oracle.png'
 layout: community_extension_doc
 ---
