@@ -38,7 +38,7 @@ Marco found DuckDB this way, not through a database forum or a technical blog po
 
 ## The Architecture
 
-Ziran uses DuckDB for data preparation and statistical computation. Python handles machine learning and causal-analysis workflows. Small language models, run locally through [LM Studio](https://lmstudio.ai/), provide explanations and suggestions without uploading data to the cloud.
+Ziran uses DuckDB for data preparation and statistical computation. Python handles machine learning and causal-analysis workflows. Small language models, run locally through [LM Studio](https://lmstudio.ai/), provide explanations and suggestions without uploading data to the Cloud.
 
 The Assisted Modeling Wizard configures an AutoML training run without requiring the user to write any code.
 
@@ -71,11 +71,11 @@ The visual workflow builder joins several source tables and shows the exact Duck
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;"><a href="https://www.dataziran.com/" target="_blank" style="text-decoration: none;">Ziran ADI's visual workflow builder, showing the DuckDB SQL it generates</a></p>
 
-The visual interface offers more than 100 tools, including data connectors, preparation workflows, exploratory analysis, model building, and decision-support features. It draws inspiration from Alteryx's approachability: formulas are guided, visual nodes represent SQL operations, and Excel users can recognize the pattern. **"The workflows are, of course, based on DuckDB SQL,"** Marco says. **"They use DuckDB query optimizer, but they are fully guided."**
+The visual interface offers more than 100 tools, including data connectors, preparation workflows, exploratory analysis, model building, and decision-support features. It draws inspiration from Alteryx's approachability: formulas are guided, visual nodes represent SQL operations, and Excel users can recognize the pattern. **"The workflows are, of course, based on DuckDB SQL,"** Marco says. **"They use the [DuckDB query optimizer](https://duckdb.org/2024/11/14/optimizers), significantly improving performance further, and they are fully guided."**
 
 ## The Use Case: Statistical Triage in Decision Analysis
 
-The strongest engineering example is what Marco calls statistical triage in causal discovery. When a business analyst wants to understand what causes an outcome, such as customer churn, they can build a statistical model to explore relationships in the data. That exploration requires testing many candidate variables and relationships. It is computationally intensive.
+The strongest engineering example is what Marco calls "statistical triage in causal discovery". When a business analyst wants to understand what causes an outcome, such as customer churn, they can build a statistical model to explore relationships in the data. That exploration requires testing many candidate variables and relationships, which is computationally intensive.
 
 An earlier Python-only implementation of this workflow took several minutes. With DuckDB handling the statistical preprocessing, Marco reports the same workflow now takes seconds. DuckDB's vectorized execution and optimized group-by operations make the difference.
 
@@ -88,9 +88,9 @@ The Decision Lab classifies customers into uplift quadrants and lets an analyst 
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;"><a href="https://www.dataziran.com/" target="_blank" style="text-decoration: none;">Ziran ADI's Decision Lab, classifying customers into uplift quadrants</a></p>
 
-That speedup enables a different workflow. **"This used to run using Python in several minutes,"** Marco says. **"With DuckDB, as you've seen, takes seconds."** When an analyst can test hypotheses in seconds instead of waiting minutes, they can simply try more of them.
+That speedup enables a different workflow. **"This used to run using Python in several minutes,"** Marco says. **"With DuckDB, it takes seconds."** When an analyst can test hypotheses in seconds instead of waiting minutes, they can simply try more of them.
 
-The causal analysis itself still requires human judgment. The statistical hypotheses must be validated. The choice of variables and the assumptions behind the model matter. But DuckDB's performance means those decisions can be made interactively, with feedback, rather than in batch.
+The causal analysis itself still requires human judgment. The statistical hypotheses must be validated. The choice of variables and the assumptions behind the model are important and require human judgement. But DuckDB's performance means those decisions can be made interactively, with feedback, rather than in batch.
 
 ## From Local to Portable
 
@@ -104,9 +104,9 @@ The user remains in control throughout. They build workflows visually, they insp
 
 Marco is releasing Ziran as a free Windows desktop application, distributed through the Windows Store. He envisions revenue from support, training, and customization, following a model similar to free and open-source software. **"My aim is not to sell software,"** he says. **"What I think is going to be a revenue creator is support, with training and support on one side, and customization on the other side."**
 
-He is deliberately avoiding a server offering, both for philosophical reasons and because he does not consider himself ready to build a sufficiently secure server infrastructure. Local execution is intentional. It keeps data and processing on the user's machine. It removes dependencies on cloud infrastructure. And it aligns with DuckDB's design as an embedded analytical engine.
+He is deliberately avoiding a server offering, both for philosophical reasons and because he does not consider himself ready to build a sufficiently secure server infrastructure. Local execution is intentional. It keeps data and processing on the user's machine. It removes dependencies on Cloud infrastructure. And it aligns with DuckDB's design as an embedded analytical engine.
 
-Ziran's open beta is now available. Some tools are still being refined, and the generative BI features in particular are a work in progress: working with small language models rather than frontier cloud services requires careful tuning.
+Ziran's open beta is now available. Some tools are still being refined, and the generative BI features in particular are a work in progress: working with small language models rather than frontier Cloud services requires careful tuning.
 
 ## The DuckDB Fit
 
@@ -122,5 +122,6 @@ If you use DuckDB with Ziran or similar applications, we would like to hear from
 * [DuckDB WASM documentation]({% link docs/2.0/clients/wasm/overview.md %})
 * [DuckDB Python Client documentation]({% link docs/2.0/clients/python/overview.md %})
 * [DuckDB SQL Introduction]({% link docs/2.0/sql/introduction.md %})
+* [DuckDB query optimizer](https://duckdb.org/2024/11/14/optimizers)
 
 We would like to thank Marco for the conversation. If you are using DuckDB and would like to share your story, reach out to us at [geertjan@ducklabs.com](mailto:geertjan@ducklabs.com).
