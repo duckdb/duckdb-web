@@ -16,8 +16,12 @@ title: PIVOT Statement
 The `PIVOT` statement allows distinct values within a column to be separated into their own columns.
 The values within those new columns are calculated using an aggregate function on the subset of rows that match each distinct value.
 
-DuckDB implements both the SQL Standard `PIVOT` syntax and a simplified `PIVOT` syntax that automatically detects the columns to create while pivoting.
-`PIVOT_WIDER` may also be used in place of the `PIVOT` keyword.
+<!-- ref: duckdb/duckdb-web#8013 -->
+DuckDB has two syntaxes for `PIVOT`: the simplified `PIVOT` syntax and the `PIVOT` table clause, or `PIVOT` clause for short.
+The simplified `PIVOT` syntax is a query of its own, and can detect the columns to create from the data.
+The `PIVOT` clause follows a table in the `FROM` clause, and lists the columns to create.
+DuckDB turns the simplified `PIVOT` syntax into a `PIVOT` clause before it runs the query.
+`PIVOT_WIDER` may also be used in place of the `PIVOT` keyword in the simplified `PIVOT` syntax.
 
 For details on how the `PIVOT` statement is implemented, see the [Pivot Internals site]({% link docs/2.0/internals/pivot.md %}#pivot).
 
@@ -53,6 +57,7 @@ INSERT INTO cities VALUES
     ('US', 'Seattle', 2000, 564),
     ('US', 'Seattle', 2010, 608),
     ('US', 'Seattle', 2020, 738),
+    ('US', 'Seattle', NULL, 750),
     ('US', 'New York City', 2000, 8015),
     ('US', 'New York City', 2010, 8175),
     ('US', 'New York City', 2020, 8772);
@@ -71,6 +76,7 @@ FROM cities;
 | US      | Seattle       | 2000 | 564        |
 | US      | Seattle       | 2010 | 608        |
 | US      | Seattle       | 2020 | 738        |
+| US      | Seattle       | NULL | 750        |
 | US      | New York City | 2000 | 8015       |
 | US      | New York City | 2010 | 8175       |
 | US      | New York City | 2020 | 8772       |
@@ -110,8 +116,24 @@ ON year
 USING first(population);
 ```
 
-> Note The SQL syntax permits [`FILTER` clauses]({% link docs/2.0/sql/query_syntax/filter.md %}) with aggregate functions in the `USING` clause.
-> In DuckDB, the `PIVOT` statement currently does not support these and they are silently ignored.
+<!-- ref: duckdb/duckdb#27284 -->
+Since DuckDB 2.0.1, a [`FILTER` clause]({% link docs/2.0/sql/query_syntax/filter.md %}) on an aggregate expression in the `USING` clause is applied.
+Only the rows that match both the `FILTER` clause and the pivot value are aggregated:
+
+```sql
+PIVOT cities
+ON year
+USING sum(population) FILTER (WHERE population > 1000)
+ORDER BY name;
+```
+
+| country |     name      | 2000 | 2010 | 2020 |
+|---------|---------------|-----:|-----:|-----:|
+| NL      | Amsterdam     | 1005 | 1065 | 1158 |
+| US      | New York City | 8015 | 8175 | 8772 |
+| US      | Seattle       | NULL | NULL | NULL |
+
+In DuckDB 2.0.0 and earlier, the `FILTER` clause is ignored if the number of pivot values does not exceed [`pivot_filter_threshold`]({% link docs/2.0/configuration/overview.md %}#pivot_filter_threshold).
 
 ### `PIVOT ON`, `USING`, and `GROUP BY`
 
@@ -135,7 +157,8 @@ GROUP BY country;
 
 ### `IN` Filter for `ON` Clause
 
-To only create a separate column for specific values within a column in the `ON` clause, use an optional `IN` expression.
+<!-- ref: duckdb/duckdb-web#8013 -->
+To create columns only for specific values of an item in the `ON` clause, list those values after `IN`.
 Let's say for example that we wanted to forget about the year 2020 for no particular reason...
 
 ```sql
@@ -150,17 +173,29 @@ GROUP BY country;
 | NL      | 1005 | 1065 |
 | US      | 8579 | 8783 |
 
+The `IN` list in the `ON` clause of a `PIVOT` statement treats `NULL` like a regular value: if the list includes `NULL`, the rows whose value is `NULL` are pivoted into a column named `NULL`.
+This differs from the `IN` operator, for which a `NULL` in the list never matches a row.
+
 ### Multiple Expressions per Clause
 
-Multiple columns can be specified in the `ON` and `GROUP BY` clauses, and multiple aggregate expressions can be included in the `USING` clause.
+The `ON` and `GROUP BY` clauses can each contain multiple columns.
+The `USING` clause can contain multiple aggregate expressions.
 
-#### Multiple `ON` Columns and `ON` Expressions
+#### Multiple `ON` Columns
 
-Multiple columns can be pivoted out into their own columns.
-DuckDB will find the distinct values in each `ON` clause column and create one new column for all combinations of those values (a Cartesian product).
+<!-- ref: duckdb/duckdb-web#8013 duckdb/duckdb#29989 -->
+Multiple columns in the `ON` clause still produce a single set of values, and each value becomes a column.
+DuckDB finds the distinct values of each `ON` column, leaving out `NULL`, and takes every combination of those values (a Cartesian product).
+For each combination, a column is created.
+Its name is formed by concatenating the values of the combination, separated by an underscore (`_`).
 
-In the below example, all combinations of unique countries and unique cities receive their own column.
-Some combinations may not be present in the underlying data, so those columns are populated with `NULL` values.
+The aggregate in the `USING` clause is calculated, for each created column and each result row, over the rows of the underlying data that have the combination of values of that column and the group values of that result row.
+Not every combination corresponds to rows in the underlying data.
+For such a combination, the column holds the value that the aggregate function returns for an empty set of rows, for example `NULL` for `sum` and `0` for `count(*)`.
+
+In the below example, every combination of a country and a city name receives its own column.
+The result is grouped by the columns that are in neither the `ON` nor the `USING` clause, here `year`, as in the earlier examples without a `GROUP BY` clause.
+The row whose `year` is `NULL` forms a group of its own.
 
 ```sql
 PIVOT cities
@@ -170,16 +205,17 @@ USING sum(population);
 
 | year | NL_Amsterdam | NL_New York City | NL_Seattle | US_Amsterdam | US_New York City | US_Seattle |
 |-----:|-------------:|------------------|------------|--------------|-----------------:|-----------:|
+| NULL | NULL         | NULL             | NULL       | NULL         | NULL             | 750        |
 | 2000 | 1005         | NULL             | NULL       | NULL         | 8015             | 564        |
 | 2010 | 1065         | NULL             | NULL       | NULL         | 8175             | 608        |
 | 2020 | 1158         | NULL             | NULL       | NULL         | 8772             | 738        |
 
-To pivot only the combinations of values that are present in the underlying data, use an expression in the `ON` clause.
-Multiple expressions and/or columns may be provided.
+#### `ON` Expressions
 
-Here, `country` and `name` are concatenated together and the resulting concatenations each receive their own column.
-Any arbitrary non-aggregating expression may be used.
-In this case, concatenating with an underscore is used to imitate the naming convention the `PIVOT` clause uses when multiple `ON` columns are provided (like in the prior example).
+<!-- ref: duckdb/duckdb-web#8013 duckdb/duckdb#29989 -->
+To pivot only the combinations that are present in the underlying data, combine the columns into a single expression in the `ON` clause.
+The expression is evaluated for each row before the distinct values are taken, so its distinct values are only the combinations that occur in the data.
+Here, `country` and `name` are concatenated with an underscore:
 
 ```sql
 PIVOT cities
@@ -189,9 +225,44 @@ USING sum(population);
 
 | year | NL_Amsterdam | US_New York City | US_Seattle |
 |-----:|-------------:|-----------------:|-----------:|
+| NULL | NULL         | NULL             | 750        |
 | 2000 | 1005         | 8015             | 564        |
 | 2010 | 1065         | 8175             | 608        |
 | 2020 | 1158         | 8772             | 738        |
+
+If `country` or `name` is `NULL`, the `||` operator returns `NULL`.
+Such a row gets no column, as with `ON country, name`.
+Because of this, and because the underscore imitates the column names of the previous example, the result has the same columns as the previous example, minus the combinations that occur in no row.
+
+Expressions are also useful to control how `NULL` values are pivoted.
+A row whose `ON` value is `NULL` gets no column, so its values are left out of the result.
+In the [`PIVOT ON`, `USING`, and `GROUP BY` example](#pivot-on-using-and-group-by), the population of the row whose `year` is `NULL` is left out for this reason.
+To keep it, replace `NULL` with a value of its own.
+The cast to `VARCHAR` gives both arguments of `coalesce` the same type:
+
+```sql
+PIVOT cities
+ON coalesce(year::VARCHAR, 'unknown')
+USING sum(population)
+GROUP BY country
+ORDER BY country;
+```
+
+| country | 2000 | 2010 | 2020 | unknown |
+|---------|-----:|-----:|-----:|--------:|
+| NL      | 1005 | 1065 | 1158 | NULL    |
+| US      | 8579 | 8783 | 9510 | 750     |
+
+An [`IN` filter](#in-filter-for-on-clause) that lists `NULL` also keeps such rows.
+Conversely, an expression that returns `NULL` for some rows leaves those rows out, for example `CASE WHEN country = 'NL' THEN NULL ELSE country END`.
+
+An item in the `ON` clause can be a column or an expression that is calculated from columns, such as a function call, an operator or a `CASE` expression.
+Columns and expressions can be combined in one `ON` clause.
+The following expressions are refused:
+
+* An expression that references no column, such as a constant or `random()`, raises a `Parser Error`.
+* An expression that contains a subquery raises a `Parser Error`.
+* An expression that contains an aggregate function or a window function raises a `Binder Error`.
 
 #### Multiple `USING` Expressions
 
@@ -249,7 +320,7 @@ SELECT * FROM pivot_alias;
 ```
 
 A `PIVOT` may be used in a subquery and must be wrapped in parentheses.
-Note that this behavior is different than the SQL Standard Pivot, as illustrated in subsequent examples.
+The `PIVOT` clause differs: it follows a table in the `FROM` clause, as illustrated in subsequent examples.
 
 ```sql
 SELECT *
@@ -265,19 +336,28 @@ FROM (
 
 Each `PIVOT` can be treated as if it were a `SELECT` node, so they can be joined together or manipulated in other ways.
 
-For example, if two `PIVOT` statements share the same `GROUP BY` expression, they can be joined together using the columns in the `GROUP BY` clause into a wider pivot.
+<!-- ref: duckdb/duckdb-web#8013 -->
+The result of a `PIVOT` statement has ordinary columns, including the columns that the pivoting creates.
+A join can use any of these columns.
+In the below example, two `PIVOT` statements are joined on their `GROUP BY` column `country` into a wider pivot:
 
 ```sql
 SELECT *
 FROM (PIVOT cities ON year USING sum(population) GROUP BY country) year_pivot
 JOIN (PIVOT cities ON name USING sum(population) GROUP BY country) name_pivot
-USING (country);
+USING (country)
+ORDER BY country;
 ```
 
 | country | 2000 | 2010 | 2020 | Amsterdam | New York City | Seattle |
 |---------|-----:|-----:|-----:|----------:|--------------:|--------:|
 | NL      | 1005 | 1065 | 1158 | 3228      | NULL          | NULL    |
-| US      | 8579 | 8783 | 9510 | NULL      | 24962         | 1910    |
+| US      | 8579 | 8783 | 9510 | NULL      | 24962         | 2660    |
+
+A join condition can also refer to the columns that the pivoting creates.
+A created column whose name is not a valid unquoted identifier is written in double quotes, for example `year_pivot."2000"`.
+A column that a `PIVOT` statement uses in its `ON` or `USING` clause, such as `year` in `year_pivot`, is not part of its result, so a join on that column raises a `Binder Error`.
+Without a `GROUP BY` clause, each `PIVOT` statement keeps all columns that are in neither its `ON` nor its `USING` clause, so a join on `country` alone pairs every row of one result with every row of the other result that has the same `country`.
 
 ## Simplified `PIVOT` Full Syntax Diagram
 
@@ -285,9 +365,9 @@ Below is the full syntax diagram of the `PIVOT` statement.
 
 <div id="rrdiagram"></div>
 
-## SQL Standard `PIVOT` Syntax
+## `PIVOT` Table Clause
 
-The full syntax diagram is below, but the SQL Standard `PIVOT` syntax can be summarized as:
+The full syntax diagram is below, but the `PIVOT` clause can be summarized as:
 
 ```sql
 SELECT *
@@ -302,7 +382,7 @@ PIVOT (
 );
 ```
 
-Unlike the simplified syntax, the `IN` clause must be specified for each column to be pivoted.
+The `PIVOT` clause requires an `IN` list for each column to be pivoted, unlike the simplified `PIVOT` syntax.
 If you are interested in dynamic pivoting, the simplified syntax is recommended.
 
 Note that no commas separate the expressions in the `FOR` clause, but that `value` and `GROUP BY` expressions must be comma-separated!
@@ -347,9 +427,9 @@ PIVOT (
 | Seattle       | NULL          | 0             | 564           | 1             | NULL          | 0             | 608           | 1             |
 | New York City | NULL          | 0             | 8015          | 1             | NULL          | 0             | 8175          | 1             |
 
-### SQL Standard `PIVOT` Full Syntax Diagram
+### `PIVOT` Clause Full Syntax Diagram
 
-Below is the full syntax diagram of the SQL Standard version of the `PIVOT` statement.
+Below is the full syntax diagram of the `PIVOT` clause.
 
 <div id="rrdiagram2"></div>
 
