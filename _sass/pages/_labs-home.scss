@@ -6,20 +6,27 @@ $bento-anim-easing: cubic-bezier(0.32, 0.72, 0, 1);
 $duck-stack-lift: -78px;
 
 .bento-anim{
-	--bento-anim-fill: var(--main-body-background-color);
-	--bento-anim-line: var(--grey-80);
-	--bento-anim-line-strong: var(--grey-50);
+	--bento-anim-fill: var(--grey-100);
+	--bento-anim-line: var(--grey-70);
+	--bento-anim-line-strong: var(--grey-30);
 	--bento-anim-link: var(--grey-60);
 	--bento-anim-muted: var(--grey-70);
 	--bento-anim-accent: var(--grey-20);
+	--bento-anim-logo: var(--grey-05);
+	--bento-anim-logo-ducklake: var(--grey-05);
+	--bento-anim-logo-muted: var(--grey-80);
 }
 
 html.darkmode .bento-anim{
+	--bento-anim-fill: var(--grey-05);
 	--bento-anim-line: var(--grey-30);
 	--bento-anim-line-strong: var(--grey-70);
 	--bento-anim-link: var(--grey-70);
 	--bento-anim-muted: var(--grey-40);
 	--bento-anim-accent: var(--grey-70);
+	--bento-anim-logo: var(--yellow-50);
+	--bento-anim-logo-ducklake: var(--blue-70);
+	--bento-anim-logo-muted: var(--grey-40);
 }
 
 /** DUCK STACK **/
@@ -47,8 +54,12 @@ html.darkmode .bento-anim{
 	}
 
 	.ds-mark{
-		fill: var(--bento-anim-accent);
+		fill: var(--bento-anim-logo);
 		transition: fill $bento-anim-duration $bento-anim-easing;
+	}
+
+	.ds-slate-4 .ds-mark{
+		fill: var(--bento-anim-logo-ducklake);
 	}
 
 	.ds-logo{
@@ -87,7 +98,7 @@ html.darkmode .bento-anim{
 					stroke: var(--bento-anim-line);
 				}
 				.ds-mark{
-					fill: var(--bento-anim-muted);
+					fill: var(--bento-anim-logo-muted);
 				}
 			}
 			.ds-slate-#{$zone}{
