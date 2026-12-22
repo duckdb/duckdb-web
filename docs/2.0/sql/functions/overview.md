@@ -106,7 +106,7 @@ ORDER BY function_name;
 
 For the same arguments, a `CONSISTENT` function always returns the same result. A `CONSISTENT_WITHIN_QUERY` function guarantees the same result within a query but may return a different result in another query.
 
-Volatility also affects where you can use a function. For example, the [`TRY` expression]({% link docs/2.0/sql/expressions/try.md %}#limitations) rejects `TRY(random())` because `random()` is `VOLATILE`.
+Volatility also restricts where a function can be used. For example, the [`TRY` expression]({% link docs/2.0/sql/expressions/try.md %}#limitations) rejects `TRY(random())` because `random()` is `VOLATILE`.
 
 ## Query Functions
 
