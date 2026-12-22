@@ -16,9 +16,13 @@ title: UNPIVOT Statement
 The `UNPIVOT` statement allows multiple columns to be stacked into fewer columns.
 In the basic case, multiple columns are stacked into two columns: a `NAME` column (which contains the name of the source column) and a `VALUE` column (which contains the value from the source column).
 
-DuckDB implements both the SQL Standard `UNPIVOT` syntax and a simplified `UNPIVOT` syntax.
+<!-- ref: duckdb/duckdb-web#8013 -->
+DuckDB has two syntaxes for `UNPIVOT`: the simplified `UNPIVOT` syntax and the `UNPIVOT` table clause, or `UNPIVOT` clause for short.
+The simplified `UNPIVOT` syntax is a query of its own.
+The `UNPIVOT` clause follows a table in the `FROM` clause.
+DuckDB turns the simplified `UNPIVOT` syntax into an `UNPIVOT` clause before it runs the query.
 Both can utilize a [`COLUMNS` expression]({% link docs/2.0/sql/expressions/star.md %}#columns-expression) to automatically detect the columns to unpivot.
-`PIVOT_LONGER` may also be used in place of the `UNPIVOT` keyword.
+`PIVOT_LONGER` may also be used in place of the `UNPIVOT` keyword in the simplified `UNPIVOT` syntax.
 
 For details on how the `UNPIVOT` statement is implemented, see the [Pivot Internals site]({% link docs/2.0/internals/pivot.md %}#unpivot).
 
@@ -184,7 +188,7 @@ SELECT * FROM unpivot_alias;
 ```
 
 An `UNPIVOT` may be used in a subquery and must be wrapped in parentheses.
-Note that this behavior is different than the SQL Standard Unpivot, as illustrated in subsequent examples.
+The `UNPIVOT` clause differs: it follows a table in the `FROM` clause, as illustrated in subsequent examples.
 
 ```sql
 SELECT *
@@ -220,9 +224,9 @@ Below is the full syntax diagram of the `UNPIVOT` statement.
 
 <div id="rrdiagram"></div>
 
-## SQL Standard `UNPIVOT` Syntax
+## `UNPIVOT` Table Clause
 
-The full syntax diagram is below, but the SQL Standard `UNPIVOT` syntax can be summarized as:
+The full syntax diagram is below, but the `UNPIVOT` clause can be summarized as:
 
 <!-- test:skip syntax summary in square brackets, not a runnable statement -->
 
@@ -236,9 +240,9 @@ UNPIVOT [INCLUDE NULLS] (
 
 Note that only one column can be included in the `name-column-name` expression.
 
-### SQL Standard `UNPIVOT` Manually
+### `UNPIVOT` Clause Manually
 
-To complete the basic `UNPIVOT` operation using the SQL standard syntax, only a few additions are needed.
+To complete the basic `UNPIVOT` operation using the `UNPIVOT` clause, only a few additions are needed.
 
 ```sql
 FROM monthly_sales UNPIVOT (
@@ -268,7 +272,7 @@ FROM monthly_sales UNPIVOT (
 | 3     | cars        | May   | 500   |
 | 3     | cars        | Jun   | 600   |
 
-### SQL Standard `UNPIVOT` Dynamically Using the `COLUMNS` Expression
+### `UNPIVOT` Clause Dynamically Using the `COLUMNS` Expression
 
 The [`COLUMNS` expression]({% link docs/2.0/sql/expressions/star.md %}#columns-expression) can be used to determine the `IN` list of columns dynamically.
 This will continue to work even if additional `month` columns are added to the dataset.
@@ -281,7 +285,7 @@ FROM monthly_sales UNPIVOT (
 );
 ```
 
-### SQL Standard `UNPIVOT` into Multiple Value Columns
+### `UNPIVOT` Clause into Multiple Value Columns
 
 The `UNPIVOT` statement has additional flexibility: more than 2 destination columns are supported.
 This can be useful when the goal is to reduce the extent to which a dataset is pivoted, but not completely stack all pivoted columns.
@@ -313,8 +317,8 @@ UNPIVOT (
 | 3     | cars        | q1      | 100           | 200           | 300           |
 | 3     | cars        | q2      | 400           | 500           | 600           |
 
-### SQL Standard `UNPIVOT` Full Syntax Diagram
+### `UNPIVOT` Clause Full Syntax Diagram
 
-Below is the full syntax diagram of the SQL Standard version of the `UNPIVOT` statement.
+Below is the full syntax diagram of the `UNPIVOT` clause.
 
 <div id="rrdiagram2"></div>
