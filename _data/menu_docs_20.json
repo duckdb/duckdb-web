@@ -1375,7 +1375,32 @@
             },
             {
               "page": "AWS",
-              "path": "/docs/2.0/core_extensions/aws"
+              "subsubfolderitems": [
+                {
+                  "page": "Overview",
+                  "path": "/docs/2.0/core_extensions/aws/overview"
+                },
+                {
+                  "page": "AWS Secret Type",
+                  "path": "/docs/2.0/core_extensions/aws/secret_type"
+                },
+                {
+                  "page": "AWS Secret Type: credential_chain Provider",
+                  "path": "/docs/2.0/core_extensions/aws/credential_chain"
+                },
+                {
+                  "page": "Interacting with AWS SDK from SQL",
+                  "path": "/docs/2.0/core_extensions/aws/interact_with_aws_sdk"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/aws/settings"
+                },
+                {
+                  "page": "Legacy Functions",
+                  "path": "/docs/2.0/core_extensions/aws/legacy"
+                }
+              ]
             },
             {
               "page": "Azure",

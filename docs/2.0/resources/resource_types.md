@@ -51,7 +51,7 @@ An extension can register external resource types when it is loaded; their `orig
 
 ## External Resource Type Kinds
 
-The `kind` of an external resource type is a label, chosen when the external resource type is registered and shown in the listings of external resource types. The external resource types of the [`aws` extension]({% link docs/2.0/core_extensions/aws.md %}), for example, have the following kinds:
+The `kind` of an external resource type is a label, chosen when the external resource type is registered and shown in the listings of external resource types. The external resource types of the [`aws` extension]({% link docs/2.0/core_extensions/aws/overview.md %}), for example, have the following kinds:
 
 | External resource type | Kind |
 |:--|:--|

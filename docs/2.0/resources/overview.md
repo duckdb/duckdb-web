@@ -20,7 +20,7 @@ Managing a resource outside DuckDB means taking it through its lifecycle: it is 
 
 ## External Resources in DuckDB
 
-Extensions provide access to such APIs. The [`aws` extension]({% link docs/2.0/core_extensions/aws.md %}), for example, provides the functions `s3_create_bucket` and `s3_delete_bucket`, which create and delete buckets in Amazon S3. The external resources feature adds a layer on top of such functions. It defines one lifecycle for every kind of resource, gives the functions that implement it a fixed contract, and lets DuckDB's SQL statements create a resource, attach it as a database, and dispose of it through that contract. These functions can come from an extension, or be written in SQL as table macros.
+Extensions provide access to such APIs. The [`aws` extension]({% link docs/2.0/core_extensions/aws/overview.md %}), for example, provides the functions `s3_create_bucket` and `s3_delete_bucket`, which create and delete buckets in Amazon S3. The external resources feature adds a layer on top of such functions. It defines one lifecycle for every kind of resource, gives the functions that implement it a fixed contract, and lets DuckDB's SQL statements create a resource, attach it as a database, and dispose of it through that contract. These functions can come from an extension, or be written in SQL as table macros.
 
 ## Terms
 

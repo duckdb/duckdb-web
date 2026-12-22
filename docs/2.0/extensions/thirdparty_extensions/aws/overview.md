@@ -2,13 +2,8 @@
 layout: docu
 redirect_from:
 - /docs/2.0/aws_extensions/overview
-- /docs/2.0/core_extensions/aws/overview
 - /docs/2.0/aws_extensions/aws_service_repository
 - /docs/2.0/core_extensions/aws/aws_service_repository
-- /docs/current/core_extensions/aws/overview
-- /docs/lts/core_extensions/aws/overview
-- /docs/preview/core_extensions/aws/overview
-- /docs/stable/core_extensions/aws/overview
 - /docs/current/extensions/thirdparty_extensions/aws/overview
 - /docs/lts/extensions/thirdparty_extensions/aws/overview
 - /docs/preview/extensions/thirdparty_extensions/aws/overview
@@ -64,7 +59,7 @@ FORCE INSTALL redshift FROM aws.amazon.com;
 
 DuckDB also has two AWS-related core extensions, maintained by the DuckDB team:
 
-* The [`aws` extension]({% link docs/2.0/core_extensions/aws.md %}) provides AWS authentication (via the AWS SDK credential chain) on top of the [`httpfs` extension]({% link docs/2.0/core_extensions/httpfs/overview.md %})'s S3 support.
+* The [`aws` extension]({% link docs/2.0/core_extensions/aws/overview.md %}) provides AWS authentication (via the AWS SDK credential chain) on top of the [`httpfs` extension]({% link docs/2.0/core_extensions/httpfs/overview.md %})'s S3 support.
 * The [`glue` extension]({% link docs/2.0/core_extensions/glue.md %}) attaches an [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html) as a DuckDB database.
 
 For an overview of authentication methods, see the [S3 and AWS Authentication]({% link docs/2.0/core_extensions/httpfs/authentication.md %}) page.
