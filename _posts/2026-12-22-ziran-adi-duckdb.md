@@ -110,11 +110,9 @@ Ziran's open beta is now available. Some tools are still being refined, and the 
 
 ## The DuckDB Fit
 
-For Marco's requirements, which include local analytics, data wrangling, statistical preprocessing, portable SQL, DuckDB was the right choice. It runs in process. It handles complex analytical queries efficiently. It compiles to a WASM target and can be embedded in many languages. And it performs well enough that workflows that took minutes in Python became interactive at the second scale.
+For Marco's requirements, which include local analytics, data wrangling, statistical preprocessing, and portable SQL, DuckDB was the right choice. It runs in process. It handles complex analytical queries efficiently. It compiles to a WASM target and can be embedded in many languages. And it performs so well that workflows that took minutes in Python became interactive down to seconds.
 
 Ziran puts a visual, guided interface on top of that engine, so a business analyst can go from raw data to a decision without anything leaving their machine.
-
-If you use DuckDB with Ziran or similar applications, we would like to hear from you, as would Marco. Ziran ADI's open beta is available now at [dataziran.com](https://www.dataziran.com/).
 
 ## Further Reading
 
@@ -124,4 +122,4 @@ If you use DuckDB with Ziran or similar applications, we would like to hear from
 * [DuckDB SQL Introduction]({% link docs/2.0/sql/introduction.md %})
 * [DuckDB query optimizer](https://duckdb.org/2024/11/14/optimizers)
 
-We would like to thank Marco for the conversation. If you are using DuckDB and would like to share your story, reach out to us at [geertjan@ducklabs.com](mailto:geertjan@ducklabs.com).
+If you use DuckDB with Ziran or similar applications, we would like to hear from you, as would Marco. We would like to thank Marco for the conversation. If you are using DuckDB and would like to share your story, reach out to us at [geertjan@ducklabs.com](mailto:geertjan@ducklabs.com).
