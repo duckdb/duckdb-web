@@ -13,7 +13,7 @@ tag: case-study
 
 > Quote
 >
-> You should own your data. It can live on your computer, not everything has to live in the Cloud. It can be synced via the cloud, but you decide when to keep it local and when not.
+> You should own your data. It can live on your computer, not everything has to live in the Cloud. It can be synced via the Cloud, but you decide when to keep it local and when not.
 >
 > — Ilya Boyandin, creator of [SQLRooms](https://sqlrooms.org)
 {: .quote-large}
@@ -43,11 +43,11 @@ These components work together within a _Room_: a workspace containing datasets,
 
 DuckDB can run directly in the browser through WebAssembly or natively on the user’s machine in a desktop application, allowing data analysis without a remote database server.
 
-Ilya’s interest in local-first software shaped the framework. **“You should own your data. It can live on your computer, not everything has to live in the Cloud. It can be synced via the cloud, but you decide when to keep it local and when not.”**
+Ilya’s interest in local-first software shaped the framework. **“You should own your data. It can live on your computer, not everything has to live in the Cloud. It can be synced via the Cloud, but you decide when to keep it local and when not.”**
 
 ## Putting SQLRooms to Work at Foursquare
 
-At Foursquare, Ilya’s team has been developing [Foursquare Spatial Desktop](https://ilya.boyandin.me/p/fsq-spatial-desktop), a desktop application for exploring geospatial data built with SQLRooms. It combines DuckDB’s analytical engine with [kepler.gl](https://kepler.gl/)’s visualization tools. The app builds on the team’s experience with kepler.gl and [Foursquare Studio](https://studio.foursquare.com), its cloud-hosted geospatial analytics platform.
+At Foursquare, Ilya’s team has been developing [Foursquare Spatial Desktop](https://ilya.boyandin.me/p/fsq-spatial-desktop), a desktop application for exploring geospatial data built with SQLRooms. It combines DuckDB’s analytical engine with [kepler.gl](https://kepler.gl/)’s visualization tools. The app builds on the team’s experience with kepler.gl and [Foursquare Studio](https://studio.foursquare.com), its Cloud-hosted geospatial analytics platform.
 
 Ilya explains: **“For this particular product, DuckDB embedded into the desktop app is just the perfect fit. It enables analysis workflows which users can execute locally.”** SQLite is embeddable too, he says, but it is not column-oriented and was not designed for analytics on larger datasets.
 
