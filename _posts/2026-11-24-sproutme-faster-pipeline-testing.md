@@ -64,11 +64,21 @@ Running the same pipeline on DuckDB shortens the wait between changes. In Sprout
 
 SproutMe’s platform uses AI agents to generate recommendations like those shown in the dashboard below, which displays performance metrics, trends, and recommended actions across multiple channels.
 
-![SproutMe dashboard showing campaign performance and recommendations](/images/blog/sproutme_dashboard.png)
+<div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
+  <a href="https://sproutme.ai/" target="_blank">
+    <img src="/images/blog/sproutme_dashboard.png" alt="SproutMe dashboard showing campaign performance and recommendations" style="display: block; max-width: 100%;">
+  </a>
+</div>
+<p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;"><a href="https://sproutme.ai/" target="_blank" style="text-decoration: none;">SproutMe dashboard showing campaign performance and recommendations</a></p>
 
 SproutMe’s AI companion can also run analysis tasks like competitor research, producing structured reports with executive summaries and actionable insights, as shown below.
 
-![SproutMe AI companion generating a competitor analysis report](/images/blog/sproutme_companion.png)
+<div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
+  <a href="https://sproutme.ai/" target="_blank">
+    <img src="/images/blog/sproutme_companion.png" alt="SproutMe AI companion generating a competitor analysis report" style="display: block; max-width: 100%;">
+  </a>
+</div>
+<p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;"><a href="https://sproutme.ai/" target="_blank" style="text-decoration: none;">SproutMe AI companion generating a competitor analysis report</a></p>
 
 In CI, dbt build runs with the duckdb target over the whole project, seeded from committed fixtures. The integration tests then compare selected models’ output with committed golden files, so a regression fails the build before it reaches main.
 
