@@ -49,7 +49,7 @@ The Assisted Modeling Wizard configures an AutoML training run without requiring
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;"><a href="https://www.dataziran.com/" target="_blank" style="text-decoration: none;">Ziran ADI's Assisted Modeling Wizard, configuring a FLAML AutoML training run</a></p>
 
-Data flows in from local files, databases via ODBC, PostgreSQL, MySQL, or cloud storage. DuckDB executes SQL, handles data wrangling, and computes statistics. Where Python is needed—machine-learning feature engineering or causal discovery—it takes over. When a suggestion or explanation is useful, the local language model turns deterministic computations into natural language.
+Data flows in from local files, databases via ODBC, PostgreSQL, MySQL, or cloud storage. DuckDB executes SQL, handles data wrangling, and computes statistics. Where Python is needed, for machine-learning feature engineering or causal discovery, it takes over. When a suggestion or explanation is useful, the local language model turns deterministic computations into natural language.
 
 The key design choice is this separation: **"DuckDB does the descriptive statistics and feeds it to the model,"** Marco explains, **"and the model transforms this into natural-language suggestions."** The user sees guidance, not a black box. Generated SQL is visible, auditable, and portable. Workflow steps can be inspected. Local language-model inference is a tool for explanation, not decision-making.
 
@@ -71,11 +71,11 @@ The visual workflow builder joins several source tables and shows the exact Duck
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;"><a href="https://www.dataziran.com/" target="_blank" style="text-decoration: none;">Ziran ADI's visual workflow builder, showing the DuckDB SQL it generates</a></p>
 
-The visual interface offers more than 100 tools—data connectors, preparation workflows, exploratory analysis, model building, and decision-support features. It draws inspiration from Alteryx's approachability: formulas are guided, visual nodes represent SQL operations, and Excel users can recognize the pattern. **"The workflows are, of course, based on DuckDB SQL,"** Marco says. **"They use DuckDB query optimizer, but they are fully guided."**
+The visual interface offers more than 100 tools, including data connectors, preparation workflows, exploratory analysis, model building, and decision-support features. It draws inspiration from Alteryx's approachability: formulas are guided, visual nodes represent SQL operations, and Excel users can recognize the pattern. **"The workflows are, of course, based on DuckDB SQL,"** Marco says. **"They use DuckDB query optimizer, but they are fully guided."**
 
 ## The Use Case: Statistical Triage in Decision Analysis
 
-The strongest engineering example is what Marco calls statistical triage in causal discovery. When a business analyst wants to understand what causes an outcome—say, customer churn—they can build a statistical model to explore relationships in the data. That exploration requires testing many candidate variables and relationships. It is computationally intensive.
+The strongest engineering example is what Marco calls statistical triage in causal discovery. When a business analyst wants to understand what causes an outcome, such as customer churn, they can build a statistical model to explore relationships in the data. That exploration requires testing many candidate variables and relationships. It is computationally intensive.
 
 An earlier Python-only implementation of this workflow took several minutes. With DuckDB handling the statistical preprocessing, Marco reports the same workflow now takes seconds. DuckDB's vectorized execution and optimized group-by operations make the difference.
 
@@ -102,7 +102,7 @@ The user remains in control throughout. They build workflows visually, they insp
 
 ## The Business Model
 
-Marco is releasing Ziran as a free Windows desktop application, distributed through the Windows Store. He envisions revenue from support, training, and customization, following a model similar to free and open-source software. **"My aim is not to sell software,"** he says. **"What I think is going to be a revenue creator is support—training and support on one side, and customization on the other side."**
+Marco is releasing Ziran as a free Windows desktop application, distributed through the Windows Store. He envisions revenue from support, training, and customization, following a model similar to free and open-source software. **"My aim is not to sell software,"** he says. **"What I think is going to be a revenue creator is support, with training and support on one side, and customization on the other side."**
 
 He is deliberately avoiding a server offering, both for philosophical reasons and because he does not consider himself ready to build a sufficiently secure server infrastructure. Local execution is intentional. It keeps data and processing on the user's machine. It removes dependencies on cloud infrastructure. And it aligns with DuckDB's design as an embedded analytical engine.
 
@@ -110,7 +110,7 @@ Ziran's open beta is now available. Some tools are still being refined, and the 
 
 ## The DuckDB Fit
 
-For Marco's requirements—local analytics, data wrangling, statistical preprocessing, portable SQL—DuckDB was the right choice. It runs in process. It handles complex analytical queries efficiently. It compiles to a WASM target and can be embedded in many languages. And it performs well enough that workflows that took minutes in Python became interactive at the second scale.
+For Marco's requirements, which include local analytics, data wrangling, statistical preprocessing, portable SQL, DuckDB was the right choice. It runs in process. It handles complex analytical queries efficiently. It compiles to a WASM target and can be embedded in many languages. And it performs well enough that workflows that took minutes in Python became interactive at the second scale.
 
 Ziran puts a visual, guided interface on top of that engine, so a business analyst can go from raw data to a decision without anything leaving their machine.
 
