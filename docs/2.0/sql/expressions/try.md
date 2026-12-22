@@ -95,7 +95,7 @@ SELECT TRY(a::INTEGER) AS x FROM cte;
 
 ## Limitations
 
-`TRY` cannot be used in combination with a volatile function, an aggregate function, or a [scalar subquery]({% link docs/2.0/sql/expressions/subqueries.md %}#scalar-subquery).
+`TRY` cannot be used in combination with a [volatile function]({% link docs/2.0/sql/functions/overview.md %}#function-stability), an aggregate function, or a [scalar subquery]({% link docs/2.0/sql/expressions/subqueries.md %}#scalar-subquery).
 For example:
 
 ```sql
