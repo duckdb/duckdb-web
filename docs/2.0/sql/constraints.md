@@ -21,7 +21,7 @@ In SQL, constraints can be specified for tables. Constraints enforce certain pro
 
 ## Check Constraint
 
-Check constraints allow you to specify an arbitrary Boolean expression. Any columns that *do not* satisfy this expression violate the constraint. For example, we could enforce that the `name` column does not contain spaces using the following `CHECK` constraint.
+Check constraints allow you to specify a Boolean expression over the columns of the table. Any rows that *do not* satisfy this expression violate the constraint. For example, we could enforce that the `name` column does not contain spaces using the following `CHECK` constraint.
 
 ```sql
 CREATE TABLE students (name VARCHAR CHECK (NOT contains(name, ' ')));
@@ -30,7 +30,19 @@ INSERT INTO students VALUES ('this name contains spaces');
 
 ```console
 Constraint Error:
-CHECK constraint failed on table students with expression CHECK((NOT contains("name", ' ')))
+CHECK constraint failed on table "students" with expression CHECK((NOT contains("name", ' ')))
+```
+
+<!-- ref: duckdb/duckdb#30129 duckdb/duckdb-web#8015 -->
+The expression cannot contain subqueries, aggregate functions, window functions or lambda functions. For example, a subquery is rejected when the table is created:
+
+```sql
+CREATE TABLE t (a INTEGER CHECK (a IN (SELECT 1)));
+```
+
+```console
+Parser Error:
+subqueries prohibited in CHECK constraints
 ```
 
 ## Not Null Constraint
