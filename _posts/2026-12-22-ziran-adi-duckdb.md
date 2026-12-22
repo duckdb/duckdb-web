@@ -20,15 +20,15 @@ tag: case-study
 
 ## The Gap Between Tools
 
-Marco worked at Fastweb, an Italian telecommunications company, when analytics software was expanding but still accessible. He saw how [Alteryx](https://www.alteryx.com/) let business users run machine-learning models without writing code. Analysts could move beyond spreadsheets without becoming data engineers.
+Marco worked at Fastweb, an Italian telecommunications company, when analytics software was expanding but still accessible. He saw how platforms and technologies such as [Alteryx](https://www.alteryx.com/) let business users run machine-learning models without writing code. Analysts could move beyond spreadsheets without becoming data engineers.
 
-That changed. Licensing for tools like Alteryx became prohibitively expensive. Companies centralized around platforms like Databricks, designed for data engineering teams. The gap between spreadsheets and enterprise platforms widened. **"The market went back by ten years for a lot of users,"** Marco says. Business analysts who needed to explore data, test ideas, and explain results to management had fewer tools and fewer choices.
+That changed. Licensing became prohibitively expensive. Companies centralized around platforms like Databricks, designed for data engineering teams. The gap between spreadsheets and enterprise platforms widened. **"The market went back by ten years for a lot of users,"** Marco says. Business analysts who needed to explore data, test ideas, and explain results to management had fewer tools and fewer choices.
 
-At the same time, new technology was opening up. DuckDB emerged as a lightweight analytical engine. Cloud platforms specialized in infrastructure. And enterprise software increasingly required server deployment. Marco saw an opening. He set out to build a tool that would bridge the gap again.
+At the same time, new technologies were opening up. DuckDB emerged as a lightweight analytical engine, while Cloud platforms specialized in infrastructure. And enterprise software increasingly required server deployment. Marco saw an opening. He set out to build a tool that would bridge the gap again.
 
 ## Building With AI Assistance
 
-Marco is a business analyst and data science consultant. He is not a software engineer. Rather than learn to build an application from the ground up, he asked an AI system to act as a software architect. He provided a detailed requirements list: local analytics with a visual interface, machine-learning support, the ability to generate portable SQL, and all of it free, running offline.
+Marco is a business analyst and data science consultant. He is not a software engineer. Rather than learn to build an application from scratch from the ground up, he asked an AI system to act as his software architect. He provided a detailed requirements list: local analytics with a visual interface, machine-learning support, the ability to generate portable SQL, and all of it free, running offline.
 
 The AI came back with DuckDB for the analytical engine, and it turned out to be the right call.
 
@@ -71,7 +71,7 @@ The visual workflow builder joins several source tables and shows the exact Duck
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;"><a href="https://www.dataziran.com/" target="_blank" style="text-decoration: none;">Ziran ADI's visual workflow builder, showing the DuckDB SQL it generates</a></p>
 
-The visual interface offers more than 100 tools, including data connectors, preparation workflows, exploratory analysis, model building, and decision-support features. It draws inspiration from Alteryx's approachability: formulas are guided, visual nodes represent SQL operations, and Excel users can recognize the pattern. **"The workflows are, of course, based on DuckDB SQL,"** Marco says. **"They use the [DuckDB query optimizer](https://duckdb.org/2024/11/14/optimizers), significantly improving performance further, and they are fully guided."**
+The visual interface offers more than 100 tools, including data connectors, preparation workflows, exploratory analysis, model building, and decision-support features. It draws inspiration from the approachability of similar tools: formulas are guided, visual nodes represent SQL operations, and Excel users can recognize the pattern. **"The workflows are, of course, based on DuckDB SQL,"** Marco says. **"They use the [DuckDB query optimizer](https://duckdb.org/2024/11/14/optimizers), significantly improving performance further, and they are fully guided."**
 
 ## The Use Case: Statistical Triage in Decision Analysis
 
