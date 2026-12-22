@@ -38,10 +38,10 @@ docs:
     - `fit_events(filename)` - Activity events and markers
     - `fit_users(filename)` - User profile information
 
-extension_star_count: 7
-extension_star_count_pretty: 7
-extension_download_count: 829
-extension_download_count_pretty: 829
+extension_star_count: 8
+extension_star_count_pretty: 8
+extension_download_count: 745
+extension_download_count_pretty: 745
 image: '/images/community_extensions/social_preview/preview_community_extension_fit.png'
 layout: community_extension_doc
 ---

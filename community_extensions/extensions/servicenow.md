@@ -7,7 +7,7 @@ excerpt: |
 
 extension:
   name: servicenow
-  version: 2026.12.09
+  version: 2026.12.10
   description: ServiceNow as a SQL catalog -- every table your user may read, filters run on the instance; INSERT, UPDATE and DELETE sent at COMMIT, import sets and IRE, an incremental mirror into any DuckDB database, OAuth and JWT logins
   language: C++
   build: cmake
@@ -23,10 +23,10 @@ extension:
 
 repo:
   github: DataZooDE/duckdb-servicenow
-  ref: e4032dff153f95f835dd30b3d4ac7e64d8e3cb12
+  ref: 1f8653a954ef02344e6ebc03de73fd1872302330
   # ref builds against DuckDB 2.0 and variegata against v1.5.6; one commit serves both lines (duckdb-compat).
   # No andium key: DuckDB 1.4.x is not supported.
-  variegata: e4032dff153f95f835dd30b3d4ac7e64d8e3cb12
+  variegata: 1f8653a954ef02344e6ebc03de73fd1872302330
 
 docs:
   hello_world: |
@@ -66,12 +66,17 @@ docs:
     included. Logins: basic, OAuth client credentials, OAuth authorization code with a browser (`servicenow_login`),
     JWT bearer, each optionally with a client certificate.
 
+    Beyond tables: `servicenow_history` reads field changes from the audit, only for records and fields the user may
+    read (the audit table itself ignores those rights); `servicenow_attachment_content` returns attachment files as a
+    BLOB, only of records the user may read; `servicenow_html_text` turns knowledge articles and other HTML fields
+    into plain text without scripts or hidden text. A Claude Code plugin with skills for the extension is in the repo.
+
     Documentation: https://github.com/DataZooDE/duckdb-servicenow
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 218
-extension_download_count_pretty: 218
+extension_download_count: 764
+extension_download_count_pretty: 764
 image: '/images/community_extensions/social_preview/preview_community_extension_servicenow.png'
 layout: community_extension_doc
 ---
@@ -115,9 +120,12 @@ LOAD {{ page.extension.name }};
 |--------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------|
 | servicenow_aggregate           | table         | servicenow_aggregate(catalog, table, query := '...', group_by := [...], sum := [...], avg := [...], min := [...], max := [...], count := true): counts and sums computed by the instance in one request. It also counts records that row-level rules hide from you. query is an encoded query.                                                                                                                                                        | NULL    | [SELECT priority.display, count FROM servicenow_aggregate('sn', 'incident', query := 'active=true', group_by := ['priority'])]                 |
 | servicenow_attach_writable     | scalar        | servicenow_attach_writable(catalog): true if the instance was attached with READ_ONLY false.                                                                                                                                                                                                                                                                                                                                                          | NULL    | [SELECT servicenow_attach_writable('sn')]                                                                                                      |
+| servicenow_attachment_content  | table         | servicenow_attachment_content(catalog, sys_id or list of sys_ids): attachments with their bytes as a BLOB, read with the catalog's login; only attachments of records you may read.                                                                                                                                                                                                                                                                   | NULL    | [COPY (SELECT content FROM servicenow_attachment_content('sn', '<sys_id>')) TO 'file.csv' (FORMAT blob)]                                       |
 | servicenow_choices             | table         | servicenow_choices(catalog, table, field): the choice list of a field (sys_choice), as a form of the table shows it: the list of the table itself, or of the nearest table it extends that has one. Retired entries are marked inactive. All languages and dependent values come: filter language (and dependent_value) before joining.                                                                                                               | NULL    | [SELECT value, label FROM servicenow_choices('sn', 'incident', 'state') WHERE NOT inactive AND language = 'en']                                |
 | servicenow_conversion_failures | table         | servicenow_conversion_failures(): values that did not parse and were read as NULL, in all scans of this connection so far, newest last. Ask in the same connection as the load; the last 10000 are kept.                                                                                                                                                                                                                                              | NULL    | [SELECT column_name, count(*) FROM servicenow_conversion_failures() GROUP BY ALL]                                                              |
 | servicenow_describe            | table         | servicenow_describe(catalog, table): the columns of an attached table as ServiceNow defines them (internal type, reference target, DuckDB type, ...). Reference and choice fields are structs: compare priority.value = '1' or priority.display = '1 - Critical', not priority = 1.                                                                                                                                                                   | NULL    | [SELECT * FROM servicenow_describe('sn', 'incident')]                                                                                          |
+| servicenow_history             | table         | servicenow_history(catalog, table, fields, query, since, until): the field changes of a table's records from sys_audit, one row per changed field, only for records and fields you may read on the table.                                                                                                                                                                                                                                             | NULL    | [SELECT * FROM servicenow_history('sn', 'incident', fields := ['state'], since := now() - INTERVAL 7 DAY)]                                     |
+| servicenow_html_text           | scalar        | servicenow_html_text(html): the text of an HTML field as a reader sees it: block elements as lines, list items as '- ', entities decoded; scripts, styles, comments and hidden elements left out.                                                                                                                                                                                                                                                     | NULL    | [SELECT number, servicenow_html_text(text) FROM sn.kb_knowledge]                                                                               |
 | servicenow_last_commit         | table         | servicenow_last_commit(): one row per change that the last COMMIT with INSERT, UPDATE or DELETE on a ServiceNow catalog sent, on this connection: status applied, rejected, unknown or skipped (not sent); verification matched, different or unverifiable (what ServiceNow stored). Kept until the next such COMMIT. Calls of servicenow_request are not listed.                                                                                     | NULL    | [SELECT op, sys_id, status, verification, error_message FROM servicenow_last_commit() WHERE status <> 'applied' OR verification = 'different'] |
 | servicenow_login               | table         | servicenow_login(secret, open_browser := true, redirect_url := NULL): signs in for a secret of PROVIDER oauth_authorization_code in a browser and stores the refresh token in the secret.                                                                                                                                                                                                                                                             | NULL    | [CALL servicenow_login('sn_me')]                                                                                                               |
 | servicenow_mock_http           | scalar        | Test helper: HTTP call to a loopback ServiceNow mock (e.g. /__mock/reset). Loopback only, requires servicenow_allow_insecure_loopback.                                                                                                                                                                                                                                                                                                                | NULL    | [SELECT servicenow_mock_http('POST', 'http://127.0.0.1:8099/__mock/reset')]                                                                    |
@@ -154,6 +162,7 @@ This extension does not add any types.
 | servicenow_check_reference_values  | Refuse ref.value = '<text with a space>': a reference's value is a sys_id, so such a filter matches nothing (ref.display compares the name). false for a reference field keyed by another field.                                                                             | BOOLEAN    | GLOBAL | []      | true        |
 | servicenow_login_browser_command   | servicenow_login: a program that opens the authorization URL (its only argument) instead of the default browser; an absolute path, set with SET GLOBAL. Empty: the default browser.                                                                                          | VARCHAR    | GLOBAL | []      |             |
 | servicenow_login_timeout           | servicenow_login: seconds to wait for the browser's redirect.                                                                                                                                                                                                                | INTEGER    | GLOBAL | []      | 300         |
+| servicenow_max_attachment_bytes    | servicenow_attachment_content: the largest attachment read, in bytes; a larger one is an error before it is downloaded.                                                                                                                                                      | BIGINT     | GLOBAL | []      | 67108864    |
 | servicenow_max_delete_rows         | At most this many records deleted per transaction on a ServiceNow catalog.                                                                                                                                                                                                   | BIGINT     | GLOBAL | []      | 1000        |
 | servicenow_max_retries             | How often a read is repeated after 429, 502, 503, 504 or a dropped connection, and a write after 429 (it did not run); at COMMIT, how often a change that ServiceNow did not run is sent again. An authorization code is never sent twice, a refresh token only after a 429. | INTEGER    | GLOBAL | []      | 5           |
 | servicenow_max_streams             | Requests at a time when a large table is read (1 to 32). Fewer are used when the instance throttles or slows down. 1: one after the other, in sys_id order.                                                                                                                  | INTEGER    | GLOBAL | []      | 2           |

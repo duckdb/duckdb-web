@@ -81,9 +81,9 @@ There are dedicated extraction functions to get certain subfields:
 | [`month(date)`](#monthdate) | Month. |
 | [`quarter(date)`](#quarterdate) | Quarter. |
 | [`second(date)`](#seconddate) | Seconds. |
-| [`timezone_hour(date)`](#timezone_hourdate) | Time zone offset hour portion. |
-| [`timezone_minute(date)`](#timezone_minutedate) | Time zone offset minutes portion. |
-| [`timezone(date)`](#timezonedate) | Time zone offset in seconds. |
+| [`timezone_hour(date)`](#timezone_hourtimestamptz) | Time zone offset hour portion. |
+| [`timezone_minute(date)`](#timezone_minutetimestamptz) | Time zone offset minutes portion. |
+| [`timezone(date)`](#timezonetimestamptz) | Time zone offset in seconds. |
 | [`week(date)`](#weekdate) | ISO Week. |
 | [`weekday(date)`](#weekdaydate) | Numeric weekday synonym (Sunday = 0, Saturday = 6). |
 | [`weekofyear(date)`](#weekofyeardate) | ISO Week (synonym). |

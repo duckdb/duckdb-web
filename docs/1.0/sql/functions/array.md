@@ -5,7 +5,7 @@ title: Array Functions
 
 <!-- markdownlint-disable MD001 -->
 
-All [`LIST` functions]({% link docs/1.0/sql/functions/nested.md %}#list-functions) work with the [`ARRAY` data type]({% link docs/1.0/sql/data_types/array.md %}). Additionally, several `ARRAY`-native functions are also supported.
+All [`LIST` functions]({% link docs/1.0/sql/functions/list.md %}) work with the [`ARRAY` data type]({% link docs/1.0/sql/data_types/array.md %}). Additionally, several `ARRAY`-native functions are also supported.
 
 ## Array-Native Functions
 

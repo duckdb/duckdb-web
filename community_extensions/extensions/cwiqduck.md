@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: cwiqduck
   description: DuckDB filesystem extension for CWIQ FS
-  version: 0.1.0
+  version: 0.1.2
   language: C++
   build: cmake
   license: MIT
@@ -18,12 +18,12 @@ extension:
 
 repo:
   github: cwiq-os/cwiqduck
-  ref: b8bb1d3baa276c838a5673999f7f1b2975cb3a12 
+  ref: c1ba5ab5e5751e5296e928f34a242a7af9422a49 
 
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 808
-extension_download_count_pretty: 808
+extension_download_count: 824
+extension_download_count_pretty: 824
 image: '/images/community_extensions/social_preview/preview_community_extension_cwiqduck.png'
 layout: community_extension_doc
 ---
@@ -35,8 +35,8 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
 | macOS ARM64 | ❌ | ❌ | ❌ | ❌ |
 | Windows AMD64 | ❌ | ❌ | ❌ | ❌ |
@@ -81,6 +81,8 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-This extension does not add any settings.
+|      name      |                       description                       | input_type | scope  | aliases | typed_value |
+|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
+| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

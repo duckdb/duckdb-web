@@ -63,7 +63,7 @@ INSERT INTO array_table VALUES (10, [1, 2, 3]), (20, [4, 5, 6]);
 
 ## Retrieving Values from Arrays
 
-Retrieving one or more values from an array can be accomplished using brackets and slicing notation, or through [list functions]({% link docs/2.0/sql/functions/list.md %}#list-functions) like `list_extract` and `array_extract`. Using the example in [Defining an Array Field](#defining-an-array-field).
+Retrieving one or more values from an array can be accomplished using brackets and slicing notation, or through [list functions]({% link docs/2.0/sql/functions/list.md %}#list_extractlist-index) like `list_extract` and `array_extract`. Using the example in [Defining an Array Field](#defining-an-array-field).
 
 The following queries for extracting the first element of an array are equivalent:
 

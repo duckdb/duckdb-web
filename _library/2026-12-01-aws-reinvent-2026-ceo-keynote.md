@@ -11,8 +11,10 @@ venue: "AWS re:Invent 2026"
 ---
 
 <div class="video-container">
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Q4zmoZfJdEs?start=2466" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe id="yt-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/Q4zmoZfJdEs?start=2466&enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
+
+{% include youtube_seek.html %}
 
 |-------|-------|
 | **Event** | [AWS re:Invent 2026](https://reinvent.awsevents.com/) |

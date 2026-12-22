@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duck_schema
   description: Per-table schema evolution management with versioned roll-forward, rollback, and replay SQL
-  version: 0.1.0
+  version: 0.2.0
   language: C++
   build: cmake
   license: MIT
@@ -18,7 +18,8 @@ extension:
 
 repo:
   github: dentiny/duckdb_schema_management
-  ref: 19f7367b59c03945600803868ac9b4ff83bf22ce
+  ref: 4f4c148553fc345be760938fa3e8da5ac1153365
+  variegata: e7224f2302a1786ddae12848a30e78d6dd43d3eb
 
 docs:
   hello_world: |
@@ -56,8 +57,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 102
-extension_download_count_pretty: 102
+extension_download_count: 3734
+extension_download_count_pretty: 3.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_duck_schema.png'
 layout: community_extension_doc
 ---
@@ -69,11 +70,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ❌ | ❌ | ❌ | ✅ |
-| Linux ARM64 | ❌ | ❌ | ❌ | ✅ |
+| Linux AMD64 | ❌ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ❌ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
-| macOS ARM64 | ❌ | ❌ | ❌ | ✅ |
-| Windows AMD64 | ❌ | ❌ | ❌ | ✅ |
+| macOS ARM64 | ❌ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ❌ | ✅ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 
@@ -102,6 +103,7 @@ LOAD {{ page.extension.name }};
 | duck_schema_evolve      | table         | NULL        | NULL    |          |
 | duck_schema_evolve_file | table         | NULL        | NULL    |          |
 | duck_schema_rollback    | table         | NULL        | NULL    |          |
+| duck_schema_version     | table         | NULL        | NULL    |          |
 
 ### Overloaded Functions
 

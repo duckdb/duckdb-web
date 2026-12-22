@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: hive_metastore
   description: Attach Apache Hive Metastore as a native DuckDB catalog and read/write the data inside with ease!
-  version: 0.2.0
+  version: 0.3.0
   language: C++
   build: cmake
   license: MIT
@@ -22,7 +22,8 @@ extension:
 repo:
   github: ilum-cloud/duckdb-hive-metastore
   next: 358bab899039c5934507aee66c67df3d37671ce0
-  ref: 182aea05140728a50cddc79eecce3399617da1ce
+  ref: da8bde865ad3f09b9111b033bfd4382a19ce27cb
+  variegata: ea8f94eccbe906690203842ed49abc242ea2354d
   andium: 60f4912c75f86a89f98e28925bad7159415641cb
 
 docs:
@@ -129,10 +130,10 @@ docs:
     );
     ```
 
-extension_star_count: 5
-extension_star_count_pretty: 5
-extension_download_count: 930
-extension_download_count_pretty: 930
+extension_star_count: 6
+extension_star_count_pretty: 6
+extension_download_count: 925
+extension_download_count_pretty: 925
 image: '/images/community_extensions/social_preview/preview_community_extension_hive_metastore.png'
 layout: community_extension_doc
 ---
@@ -144,10 +145,10 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ❌ | ✅ |
 | Windows AMD64 | ❌ | ❌ | ❌ | ❌ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
@@ -172,7 +173,9 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-This extension does not add any functions.
+|  function_name  | function_type | description | comment | examples |
+|-----------------|---------------|-------------|---------|----------|
+| hms_clear_cache | table         | NULL        | NULL    |          |
 
 ### Overloaded Functions
 
@@ -190,6 +193,8 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-This extension does not add any settings.
+|      name      |                       description                       | input_type | scope  | aliases | typed_value |
+|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
+| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

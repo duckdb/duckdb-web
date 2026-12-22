@@ -370,10 +370,10 @@ docs:
     rather than for one exact DuckDB, which DuckDB 2.0 refuses. It does not load
     into DuckDB 1.5.5 or earlier, where 1.7.0 is the last build.
 
-extension_star_count: 7
-extension_star_count_pretty: 7
-extension_download_count: 848
-extension_download_count_pretty: 848
+extension_star_count: 8
+extension_star_count_pretty: 8
+extension_download_count: 789
+extension_download_count_pretty: 789
 image: '/images/community_extensions/social_preview/preview_community_extension_quackiso.png'
 layout: community_extension_doc
 ---

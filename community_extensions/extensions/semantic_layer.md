@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: semantic_layer
   description: Define metrics, dimensions and relationships once in SQL, then query them at the right grain
-  version: "0.2.1"
+  version: "0.3.0"
   language: C++
   build: cmake
   license: MIT
@@ -17,7 +17,7 @@ extension:
 
 repo:
   github: altertable-ai/duckdb-semantic_layer
-  ref: b33793b61506ee95df179a1cc782c0f950a22a9d
+  ref: a361b69211c4a58ff60429192b40010bfa6e4b15
   variegata: 1cea189f6d4f9e6af30c09ecb085883784cd04e0
 
 docs:
@@ -130,9 +130,9 @@ docs:
 
     Documentation: https://github.com/altertable-ai/duckdb-semantic_layer
 
-extension_star_count: 28
-extension_star_count_pretty: 28
-extension_download_count: 1034
+extension_star_count: 31
+extension_star_count_pretty: 31
+extension_download_count: 1033
 extension_download_count_pretty: 1.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_semantic_layer.png'
 layout: community_extension_doc

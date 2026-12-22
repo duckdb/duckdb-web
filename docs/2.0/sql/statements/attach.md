@@ -251,7 +251,7 @@ ATTACH TO NEW TEMPORARY EXTERNAL RESOURCE ⟨type⟩ [(⟨create_option⟩ [⟨v
 ATTACH TO EXTERNAL RESOURCE ⟨name⟩ AS ⟨alias⟩ [(⟨attach_option⟩ [⟨value⟩], ...)];
 ```
 
-> Note `ATTACH TO … EXTERNAL RESOURCE` is refused when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is `false`. See [Restrictions]({% link docs/2.0/resources/overview.md %}#restrictions).
+> Note `ATTACH TO … EXTERNAL RESOURCE` is refused when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is `false`. See [Restrictions]({% link docs/2.0/resources/overview.md %}#restrictions).
 
 The alias is required. `⟨type⟩` is the name of a registered external resource type; `⟨name⟩` is the name of a resource registration. Options before `AS` are passed to the create callback of the external resource type; options after it apply to the attached database. An option that the endpoint already sets, such as `READ_ONLY` or `TYPE`, cannot also be given. See [Lifecycle Callbacks]({% link docs/2.0/resources/resource_types.md %}#lifecycle-callbacks).
 

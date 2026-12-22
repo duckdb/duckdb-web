@@ -31,7 +31,7 @@ LOAD httpfs;
 ## Usage
 
 In most cases, you will not need to explicitly interact with the `aws` extension. It will automatically be invoked
-whenever you use DuckDB's [S3 Secret functionality]({% link docs/1.0/sql/statements/create_secret.md %}). See the [httpfs extension's S3 capabilities]({% link docs/1.0/extensions/httpfs/overview.md %}#s3) for instructions.
+whenever you use DuckDB's [S3 Secret functionality]({% link docs/1.0/sql/statements/create_secret.md %}). See the [httpfs extension's S3 capabilities]({% link docs/1.0/extensions/httpfs/overview.md %}#s3-api) for instructions.
 
 ## Legacy Features
 

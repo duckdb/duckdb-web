@@ -16,7 +16,7 @@
 					<div class="diagram-row">
 						<div class="diagram-container run-w-234">
 							<div class="diagram-header"><svg class="icon"><use href="#duckdb"></use></svg><span class="diagram-title">DuckDB</span></div>
-<pre class="diagram-code">FROM lake.orders;</pre>
+<div class="diagram-code">{% highlight sql %}FROM lake.orders;{% endhighlight %}</div>
 						</div>
 						<div class="diagram-edge is-plain run-grow" style="--edge-length: 40px">
 							<span class="diagram-line"><i class="diagram-dot" style="--flow-delay: 0s"></i><i class="diagram-dot is-reverse" style="--flow-delay: 2.0s"></i></span>
@@ -25,8 +25,8 @@
 					<div class="diagram-row">
 						<div class="diagram-container run-w-234">
 							<div class="diagram-header"><svg class="icon"><use href="#duckdb"></use></svg><span class="diagram-title">DuckDB</span></div>
-<pre class="diagram-code">INSERT INTO lake.orders
-VALUES (42, 'duck');</pre>
+<div class="diagram-code">{% highlight sql %}INSERT INTO lake.orders
+VALUES (42, 'duck');{% endhighlight %}</div>
 						</div>
 						<div class="diagram-edge is-plain run-grow" style="--edge-length: 40px">
 							<span class="diagram-line"><i class="diagram-dot" style="--flow-delay: 0.25s"></i><i class="diagram-dot is-reverse" style="--flow-delay: 2.25s"></i></span>

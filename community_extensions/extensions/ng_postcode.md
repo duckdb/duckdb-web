@@ -20,6 +20,7 @@ extension:
 repo:
   github: Adeniyikayodee/ng-postcode-duckdb
   ref: 87eab4249eea50bd112f52e433c3cc5fe233f9a7
+  variegata: 87eab4249eea50bd112f52e433c3cc5fe233f9a7
 
 docs:
   hello_world: |
@@ -49,8 +50,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 959
-extension_download_count_pretty: 959
+extension_download_count: 874
+extension_download_count_pretty: 874
 image: '/images/community_extensions/social_preview/preview_community_extension_ng_postcode.png'
 layout: community_extension_doc
 ---

@@ -39,7 +39,7 @@ SELECT *
 FROM 'test.json';
 ```
 
-To make the DuckDB distribution lightweight, only a few essential extensions are built-in, varying slightly per distribution. Which extension is built-in on which platform is documented in the [list of core extensions]({% link docs/1.4/core_extensions/overview.md %}#default-extensions).
+To make the DuckDB distribution lightweight, only a few essential extensions are built-in, varying slightly per distribution. Which extension is built-in on which platform is documented in the [list of core extensions]({% link docs/1.4/core_extensions/overview.md %}#list-of-core-extensions).
 
 ## Installing More Extensions
 

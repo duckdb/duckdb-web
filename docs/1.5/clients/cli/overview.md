@@ -129,7 +129,7 @@ The `--sql` option allows setting the database path using a SQL expression:
 
 #### Output Formats
 
-The `.mode` [dot command]({% link docs/1.5/clients/cli/dot_commands.md %}#mode) may be used to change the appearance of the tables returned in the terminal output.
+The `.mode` [dot command]({% link docs/1.5/clients/cli/dot_commands.md %}#list-of-dot-commands) may be used to change the appearance of the tables returned in the terminal output.
 These include the default `duckbox` mode, `csv` and `json` mode for ingestion by other tools, `markdown` and `latex` for documents, and `insert` mode for generating SQL statements.
 
 #### Writing Results to a File

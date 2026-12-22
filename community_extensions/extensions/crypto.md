@@ -24,10 +24,10 @@ repo:
   ref: cbcc152b6cbe53ae7876af24060c26df0488a2a6
   variegata: 2f9163474e3d0c22e2a69573fbb456d7e106dcf6
 
-extension_star_count: 31
-extension_star_count_pretty: 31
-extension_download_count: 35953
-extension_download_count_pretty: 36.0k
+extension_star_count: 32
+extension_star_count_pretty: 32
+extension_download_count: 45032
+extension_download_count_pretty: 45.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_crypto.png'
 layout: community_extension_doc
 ---

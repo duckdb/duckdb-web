@@ -20,7 +20,7 @@ redirect_from:
 title: Redshift Extension
 ---
 
-> Warning The `redshift` extension is not a DuckDB core extension. It is developed and maintained by AWS and distributed via the [AWS service repository, `aws.amazon.com`]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-service-repository).
+> Warning The `redshift` extension is not a DuckDB core extension. It is developed and maintained by AWS and distributed via the [AWS extension repository, `aws.amazon.com`]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}#aws-extension-repository).
 > This page describes version `v1.1.0` of the extension on DuckDB 2.0.1.
 
 <!-- Verification: everything on this page was checked against v1.1.0 offline only, with the DuckDB 2.0.1 CLI: function signatures, setting names, ATTACH option names and the validation of their values, and the extension's error messages. No connection to Redshift was made, because the bundled driver could not be installed in the test environment. Statements marked "unchecked" were not run; statements marked "inferred" are taken from the extension's messages. -->
@@ -35,15 +35,15 @@ For IAM permissions, data type mapping, and troubleshooting, see also the [Redsh
 
 ## Installing and Loading
 
-The `redshift` extension is installed from the `aws.amazon.com` repository.
-Register the repository [by its host]({% link docs/2.0/extensions/extension_repositories.md %}#adding-a-repository-by-its-host), then install and load the extension from it:
+The `redshift` extension is installed from the `aws.amazon.com` extension repository.
+Register the extension repository [by its host]({% link docs/2.0/extensions/extension_repositories.md %}#adding-an-extension-repository-by-its-host), then install and load the extension from it:
 
 ```sql
 CREATE EXTENSION REPOSITORY aws.amazon.com;
 INSTALL AND LOAD redshift FROM aws.amazon.com;
 ```
 
-In later sessions, the extension is loaded from the repository, as described in [Using a Repository]({% link docs/2.0/extensions/extension_repositories.md %}#using-a-repository):
+In later sessions, the extension is loaded from the extension repository, as described in [Using an Extension Repository]({% link docs/2.0/extensions/extension_repositories.md %}#using-an-extension-repository):
 
 ```sql
 LOAD redshift FROM aws.amazon.com;
@@ -146,7 +146,7 @@ As with other attached databases, the [`CONNECT` statement]({% link docs/2.0/sql
 While connected, DuckDB sends every SQL statement except `DISCONNECT` to Redshift.
 `CONNECT` does not accept a connection string, such as `CONNECT 'redshift:…'`, for the `redshift` type.
 
-When [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is `false`, `ATTACH` raises an error.
+When [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is `false`, `ATTACH` raises an error.
 Redshift handles attached before the setting was changed can still be used.
 
 ### Targets
@@ -208,7 +208,7 @@ The region of the target is taken from the first of these that is set:
 * The `REGION` connection option.
 * The region in the path.
 * When `SECRET` is given: the region of that secret.
-* When `SECRET` is not given: the [`s3_region` setting]({% link docs/2.0/configuration/overview.md %}#configuration-reference), then the environment variables `AWS_REGION` and `AWS_DEFAULT_REGION`.
+* When `SECRET` is not given: the [`s3_region` setting]({% link docs/2.0/configuration/overview.md %}#s3_region), then the environment variables `AWS_REGION` and `AWS_DEFAULT_REGION`.
 
 If `REGION` and the path name different regions, `ATTACH` raises an error.
 If no region is found, `ATTACH` raises an error.

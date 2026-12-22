@@ -10,7 +10,7 @@
  *  .diagram-node       box; .is-title for icon + title + caption, .is-tile for .diagram-badge over a label,
  *                      .is-highlight for the subject, .is-dashed
  *  .diagram-badge      highlighted square around a logo
- *  .diagram-code       SQL statements and engine output
+ *  .diagram-code       SQL statements and engine output; may wrap a Rouge {% highlight %} block
  *  .diagram-edge       connector with an optional .diagram-edge-label; holds a .diagram-line,
  *                      or draws the line itself with .is-vertical (label beside the line)
  *  .diagram-line       horizontal connector line
@@ -212,6 +212,19 @@
 	line-height: 1.4;
 	color: var(--text-secondary, #333333);
 	white-space: pre;
+}
+
+.diagram .diagram-code {
+	:is(figure, pre, code, .highlight) {
+		display: inline;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		line-height: inherit;
+		white-space: inherit;
+	}
 }
 
 .diagram-edge {

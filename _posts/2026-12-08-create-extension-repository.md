@@ -10,7 +10,7 @@ excerpt: "DuckDB 2.0 lets third parties publish custom extension repositories to
 tag: release
 ---
 
-DuckDB 2.0 added the ability to publish your [third-party extension repositories](https://github.com/duckdb/duckdb/pull/24777). DuckDB 2.0.1 [improved host-based registration and management](https://github.com/duckdb/duckdb/pull/28719). In addition to installing extensions from built-in repositories, users can now register custom extension repositories with the [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/extensions/extension_repositories.md %}) statement. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
+DuckDB 2.0 added the ability to publish your [third-party extension repositories](https://github.com/duckdb/duckdb/pull/24777). DuckDB 2.0.1 [improved host-based registration and management](https://github.com/duckdb/duckdb/pull/28719). In addition to installing extensions from built-in repositories, users can now register custom extension repositories with the [`CREATE EXTENSION REPOSITORY`]({% link docs/2.0/sql/statements/create_extension_repository.md %}) statement. The framework relies on cryptographic signatures to verify that extensions come from a trusted publisher.
 
 Prior to the custom extension repository feature, third parties either had to contribute their extensions to the DuckDB core repository, or the community extensions repository. With the custom extension repository feature, third parties now have full control over versioning, releases, and distribution of the extensions they offer to their users.
 
@@ -117,8 +117,13 @@ To sign your extensions, you need a key pair and the signing scripts from the [D
 openssl genrsa -out signing_key.pem 2048
 openssl rsa -in signing_key.pem -pubout -out signing_key.pub
 
+# Remove the last 256 bytes, which are reserved for the signature
+size=$(wc -c < my_ext.duckdb_extension)
+head -c $((size - 256)) my_ext.duckdb_extension > my_ext.unsigned
+
 # Compute the hash and sign your extension
-[./scripts/compute-extension-hash.sh](https://github.com/duckdb/duckdb/blob/main/scripts/compute-extension-hash.sh) my_ext.unsigned > my_ext.hash
+# (compute-extension-hash.sh is in the scripts folder of the duckdb/duckdb GitHub repository)
+./scripts/compute-extension-hash.sh my_ext.unsigned > my_ext.hash
 openssl pkeyutl -sign -in my_ext.hash -inkey signing_key.pem -pkeyopt digest:sha256 -out my_ext.sig
 
 # Combine the extension with its signature and compress
@@ -175,13 +180,13 @@ For a complete working example with all scripts visible, see [carlopi's example 
 
 ## Managing Repositories
 
-Once registered, extension repositories are stored persistently in `~/.duckdb/extension_repositories/`. You can list currently registered repositories using:
+Once registered, extension repositories are stored persistently in `~/.duckdb/extension_repositories/`. You can list currently registered repositories using the [`duckdb_extension_repositories()` metadata function]({% link docs/2.0/sql/meta/duckdb_table_functions.md %}#duckdb_extension_repositories):
 
 ```sql
 FROM duckdb_extension_repositories();
 ```
 
-To remove a repository, use `DROP EXTENSION REPOSITORY`:
+To remove a repository, use [`DROP EXTENSION REPOSITORY`]({% link docs/2.0/sql/statements/create_extension_repository.md %}#drop-extension-repository):
 
 ```sql
 DROP EXTENSION REPOSITORY extensions.example.org;
@@ -205,6 +210,7 @@ Support for authenticated private repositories (where DuckDB can present credent
 
 * [DuckDB Extension Documentation]({% link docs/2.0/extensions/overview.md %}) — Overview of DuckDB's extension system
 * [Extension Repositories Documentation]({% link docs/2.0/extensions/extension_repositories.md %}) — Detailed guide to registering and using custom repositories
+* [Publishing an Extension Repository]({% link docs/2.0/extensions/publishing_extension_repositories.md %}) — Detailed guide to publishing a custom repository
 * [Extension Template](https://github.com/duckdb/extension-template) — Repository template for building extensions
 * [Extension Repository Template](https://github.com/duckdb/extension-repository-template) — Repository template for hosting extensions
 * [Extension Versioning]({% link docs/2.0/extensions/versioning_of_extensions.md %}) — Managing multiple extension versions

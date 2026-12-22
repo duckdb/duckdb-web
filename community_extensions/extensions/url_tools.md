@@ -68,10 +68,10 @@ docs:
 
     Full documentation: https://github.com/Flamefork/duckdb-url-tools#readme
 
-extension_star_count: 2
-extension_star_count_pretty: 2
-extension_download_count: 639
-extension_download_count_pretty: 639
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 713
+extension_download_count_pretty: 713
 image: '/images/community_extensions/social_preview/preview_community_extension_url_tools.png'
 layout: community_extension_doc
 ---

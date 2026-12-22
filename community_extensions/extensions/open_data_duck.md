@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: nikmarch/open-data-duck
-  ref: 5e5d5fc46a2e215c3175a84d26f48e12a1a49a49
+  ref: 9b8505f230228062539c185581d12c322adb0d83
 
 docs:
   hello_world: |
@@ -49,10 +49,10 @@ docs:
     Project documentation and pre-community unsigned builds are available at
     https://github.com/nikmarch/open-data-duck.
 
-extension_star_count: 2
-extension_star_count_pretty: 2
-extension_download_count: 302
-extension_download_count_pretty: 302
+extension_star_count: 3
+extension_star_count_pretty: 3
+extension_download_count: 662
+extension_download_count_pretty: 662
 image: '/images/community_extensions/social_preview/preview_community_extension_open_data_duck.png'
 layout: community_extension_doc
 ---
@@ -123,10 +123,12 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|        name        |                           description                           | input_type | scope  | aliases | typed_value |
-|--------------------|-----------------------------------------------------------------|------------|--------|---------|-------------|
-| odd_census_api_key | Secret value for Open Data Duck source census.acs-api           | VARCHAR    | GLOBAL | []      | NULL        |
-| odd_fred_api_key   | Secret value for Open Data Duck source fred.series-observations | VARCHAR    | GLOBAL | []      | NULL        |
-| temp_directory     | Set the directory to which temporary files are written.         | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|           name           |                              description                               | input_type | scope  | aliases | typed_value |
+|--------------------------|------------------------------------------------------------------------|------------|--------|---------|-------------|
+| odd_auth_fixture_api_key | Secret value for Open Data Duck source aaa.open-data-duck-auth-fixture | VARCHAR    | GLOBAL | []      | NULL        |
+| odd_census_api_key       | Secret value for Open Data Duck source census.acs-api                  | VARCHAR    | GLOBAL | []      | NULL        |
+| odd_fred_api_key         | Secret value for Open Data Duck source fred.series-observations        | VARCHAR    | GLOBAL | []      | NULL        |
+| odd_usda_fdc_api_key     | Secret value for Open Data Duck source usda.fooddata-central           | VARCHAR    | GLOBAL | []      | NULL        |
+| temp_directory           | Set the directory to which temporary files are written.                | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

@@ -13,7 +13,7 @@ To store variable-length lists, use the [`LIST` type]({% link docs/1.0/sql/data_
 
 ## Creating Arrays
 
-Arrays can be created using the [`array_value(expr, ...)`]({% link docs/1.0/sql/functions/nested.md %}#list-functions) function.
+Arrays can be created using the [`array_value(expr, ...)`]({% link docs/1.0/sql/functions/array.md %}#array_valueindex) function.
 
 Construct with the `array_value` function:
 
@@ -56,7 +56,7 @@ INSERT INTO array_table VALUES (10, [1, 2, 3]), (20, [4, 5, 6]);
 
 ## Retrieving Values from Arrays
 
-Retrieving one or more values from an array can be accomplished using brackets and slicing notation, or through [list functions]({% link docs/1.0/sql/functions/list.md %}#list-functions) like `list_extract` and `array_extract`. Using the example in [Defining an Array Field](#defining-an-array-field).
+Retrieving one or more values from an array can be accomplished using brackets and slicing notation, or through [list functions]({% link docs/1.0/sql/functions/list.md %}) like `list_extract` and `array_extract`. Using the example in [Defining an Array Field](#defining-an-array-field).
 
 The following queries for extracting the second element of an array are equivalent:
 
@@ -84,7 +84,7 @@ SELECT id, arr[1:2] AS elements FROM array_table;
 
 ## Functions
 
-All [`LIST` functions]({% link docs/1.0/sql/functions/nested.md %}#list-functions) work with the `ARRAY` type. Additionally, several `ARRAY`-native functions are also supported.
+All [`LIST` functions]({% link docs/1.0/sql/functions/list.md %}) work with the `ARRAY` type. Additionally, several `ARRAY`-native functions are also supported.
 See the [`ARRAY` functions]({% link docs/1.0/sql/functions/array.md %}#array-native-functions).
 
 ## Examples
@@ -120,4 +120,4 @@ The ordering of `ARRAY` instances is defined using a lexicographical order. `NUL
 
 ## See Also
 
-For more functions, see [List Functions]({% link docs/1.0/sql/functions/nested.md %}#list-functions).
+For more functions, see [List Functions]({% link docs/1.0/sql/functions/list.md %}).

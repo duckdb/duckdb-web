@@ -179,7 +179,7 @@ The Expression class also contains many operations that can be applied to any Ex
 |--------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
 | `.alias(name: str)`            | Applies an alias to the expression                                                                                          |
 | `.cast(type: DuckDBPyType)`    | Applies a cast to the provided type on the expression                                                                       |
-| `.isin(*exprs: Expression)`    | Creates an [`IN` expression]({% link docs/1.2/sql/expressions/in.md %}#in) against the provided expressions as the list         |
+| `.isin(*exprs: Expression)`    | Creates an [`IN` expression]({% link docs/1.2/sql/expressions/in.md %}) against the provided expressions as the list         |
 | `.isnotin(*exprs: Expression)` | Creates a [`NOT IN` expression]({% link docs/1.2/sql/expressions/in.md %}#not-in) against the provided expressions as the list  |
 | `.isnotnull()`                 | Checks whether the expression is not `NULL`                                                                                 |
 | `.isnull()`                    | Checks whether the expression is `NULL`                                                                                     |

@@ -16,7 +16,7 @@ The `REGISTER EXTERNAL RESOURCE` statement [adopts]({% link docs/2.0/resources/o
 
 A resource registration created with `REGISTER EXTERNAL RESOURCE` is used and torn down like one created with [`CREATE EXTERNAL RESOURCE`]({% link docs/2.0/sql/statements/create_external_resource.md %}): [`DESTROY EXTERNAL RESOURCE`]({% link docs/2.0/sql/statements/destroy_external_resource.md %}) calls the destroy callback of its external resource type.
 
-> Note `REGISTER EXTERNAL RESOURCE` is refused when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is `false`. See [Restrictions]({% link docs/2.0/resources/overview.md %}#restrictions).
+> Note `REGISTER EXTERNAL RESOURCE` is refused when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is `false`. See [Restrictions]({% link docs/2.0/resources/overview.md %}#restrictions).
 
 ## Syntax
 

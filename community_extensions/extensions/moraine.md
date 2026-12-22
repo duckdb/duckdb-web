@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: moraine
   description: A DuckLake catalog in object storage, on SlateDB
-  version: 0.9.2
+  version: 0.11.0
   language: Rust & C++
   build: cmake
   license: MIT OR Apache-2.0
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: morainedb/moraine
-  ref: a64f1570d4f18255bdf52f9f955cf4f6e68fc355
+  ref: e6bf8c5607422b802fa605a32eefaea6f5a17283
 
 docs:
   hello_world: |
@@ -34,16 +34,16 @@ docs:
     storage on SlateDB, beside the Parquet data files, so a lake needs no
     catalog server: one process writes, any number read, and an idle lake
     costs only storage. It bundles the DuckLake it is built for, so LOAD
-    moraine serves both. ATTACH 'ducklake:moraine:<store>' nests Moraine as
-    DuckLake's metadata connection; every ducklake_* table is served from the
-    store, DuckLake's own SQL commits atomically, and CREATE INDEX adds
+    moraine serves both. DuckLake reads and commits catalog changes through
+    Moraine's typed interface inside the query process. The ducklake_*
+    metadata tables remain available for reads, and CREATE INDEX adds
     ordered indexes maintained in the same commit as the rows.
     Documentation: https://morainedb.com/
 
-extension_star_count: 129
-extension_star_count_pretty: 129
-extension_download_count: 579
-extension_download_count_pretty: 579
+extension_star_count: 134
+extension_star_count_pretty: 134
+extension_download_count: 641
+extension_download_count_pretty: 641
 image: '/images/community_extensions/social_preview/preview_community_extension_moraine.png'
 layout: community_extension_doc
 ---
@@ -55,10 +55,10 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ❌ | ❌ | ✅ | ❌ |
-| Linux ARM64 | ❌ | ❌ | ✅ | ❌ |
+| Linux AMD64 | ❌ | ❌ | ✅ | ✅ |
+| Linux ARM64 | ❌ | ❌ | ✅ | ✅ |
 | macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
-| macOS ARM64 | ❌ | ❌ | ✅ | ❌ |
+| macOS ARM64 | ❌ | ❌ | ✅ | ✅ |
 | Windows AMD64 | ❌ | ❌ | ❌ | ❌ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
@@ -83,55 +83,71 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|          function_name           | function_type | description | comment | examples |
-|----------------------------------|---------------|-------------|---------|----------|
-| ducklake_add_data_files          | table         | NULL        | NULL    |          |
-| ducklake_cleanup_old_files       | table         | NULL        | NULL    |          |
-| ducklake_commit                  | table         | NULL        | NULL    |          |
-| ducklake_current_snapshot        | table         | NULL        | NULL    |          |
-| ducklake_delete_orphaned_files   | table         | NULL        | NULL    |          |
-| ducklake_delete_positions        | table         | NULL        | NULL    |          |
-| ducklake_expire_snapshots        | table         | NULL        | NULL    |          |
-| ducklake_flush_inlined_data      | table         | NULL        | NULL    |          |
-| ducklake_last_committed_snapshot | table         | NULL        | NULL    |          |
-| ducklake_list_files              | table         | NULL        | NULL    |          |
-| ducklake_merge_adjacent_files    | table         | NULL        | NULL    |          |
-| ducklake_options                 | table         | NULL        | NULL    |          |
-| ducklake_rewrite_data_files      | table         | NULL        | NULL    |          |
-| ducklake_scan                    | table         | NULL        | NULL    |          |
-| ducklake_set_commit_message      | table         | NULL        | NULL    |          |
-| ducklake_set_option              | table         | NULL        | NULL    |          |
-| ducklake_settings                | table         | NULL        | NULL    |          |
-| ducklake_snapshots               | table         | NULL        | NULL    |          |
-| ducklake_table_changes           | table_macro   | NULL        | NULL    |          |
-| ducklake_table_deletions         | table         | NULL        | NULL    |          |
-| ducklake_table_info              | table         | NULL        | NULL    |          |
-| ducklake_table_insertions        | table         | NULL        | NULL    |          |
-| moraine_cache_status             | table         | NULL        | NULL    |          |
-| moraine_cache_tally              | table         | NULL        | NULL    |          |
-| moraine_checkpoints              | table         | NULL        | NULL    |          |
-| moraine_compact_store            | table         | NULL        | NULL    |          |
-| moraine_create_checkpoint        | table         | NULL        | NULL    |          |
-| moraine_delete_checkpoint        | table         | NULL        | NULL    |          |
-| moraine_fault_stall_next_read    | table         | NULL        | NULL    |          |
-| moraine_index_in                 | table         | NULL        | NULL    |          |
-| moraine_index_lookup             | table         | NULL        | NULL    |          |
-| moraine_index_nulls              | table         | NULL        | NULL    |          |
-| moraine_index_range              | table         | NULL        | NULL    |          |
-| moraine_index_verify             | table         | NULL        | NULL    |          |
-| moraine_indexes                  | table         | NULL        | NULL    |          |
-| moraine_maintenance              | table         | NULL        | NULL    |          |
-| moraine_maintenance_status       | table         | NULL        | NULL    |          |
-| moraine_memory_tally             | table         | NULL        | NULL    |          |
-| moraine_migrate                  | table         | NULL        | NULL    |          |
-| moraine_move_wal                 | table         | NULL        | NULL    |          |
-| moraine_object_store_tally       | table         | NULL        | NULL    |          |
-| moraine_raise_catalog_version    | table         | NULL        | NULL    |          |
-| moraine_raise_format             | table         | NULL        | NULL    |          |
-| moraine_rewrite_data_path        | table         | NULL        | NULL    |          |
-| moraine_sidecar_tally            | table         | NULL        | NULL    |          |
-| moraine_store_census             | table         | NULL        | NULL    |          |
-| murmur3_32                       | scalar        | NULL        | NULL    |          |
+|           function_name            | function_type | description | comment | examples |
+|------------------------------------|---------------|-------------|---------|----------|
+| ducklake_add_data_files            | table         | NULL        | NULL    |          |
+| ducklake_cleanup_old_files         | table         | NULL        | NULL    |          |
+| ducklake_commit                    | table         | NULL        | NULL    |          |
+| ducklake_create_tag                | table         | NULL        | NULL    |          |
+| ducklake_current_snapshot          | table         | NULL        | NULL    |          |
+| ducklake_delete_orphaned_files     | table         | NULL        | NULL    |          |
+| ducklake_drop_tag                  | table         | NULL        | NULL    |          |
+| ducklake_expire_snapshots          | table         | NULL        | NULL    |          |
+| ducklake_flush_inlined_data        | table         | NULL        | NULL    |          |
+| ducklake_last_committed_snapshot   | table         | NULL        | NULL    |          |
+| ducklake_list_files                | table         | NULL        | NULL    |          |
+| ducklake_merge_adjacent_files      | table         | NULL        | NULL    |          |
+| ducklake_metadata_table            | table         | NULL        | NULL    |          |
+| ducklake_options                   | table         | NULL        | NULL    |          |
+| ducklake_register_metadata_profile | table         | NULL        | NULL    |          |
+| ducklake_remove_data_files         | table         | NULL        | NULL    |          |
+| ducklake_replace_tag               | table         | NULL        | NULL    |          |
+| ducklake_rest_request              | table         | NULL        | NULL    |          |
+| ducklake_rest_rows                 | table         | NULL        | NULL    |          |
+| ducklake_rest_serve                | table         | NULL        | NULL    |          |
+| ducklake_rest_stop                 | table         | NULL        | NULL    |          |
+| ducklake_rewrite_data_files        | table         | NULL        | NULL    |          |
+| ducklake_scan                      | table         | NULL        | NULL    |          |
+| ducklake_set_commit_message        | table         | NULL        | NULL    |          |
+| ducklake_set_option                | table         | NULL        | NULL    |          |
+| ducklake_set_tag_expiry            | table         | NULL        | NULL    |          |
+| ducklake_settings                  | table         | NULL        | NULL    |          |
+| ducklake_snapshots                 | table         | NULL        | NULL    |          |
+| ducklake_table_changes             | table_macro   | NULL        | NULL    |          |
+| ducklake_table_deletions           | table         | NULL        | NULL    |          |
+| ducklake_table_info                | table         | NULL        | NULL    |          |
+| ducklake_table_insertions          | table         | NULL        | NULL    |          |
+| ducklake_tags                      | table         | NULL        | NULL    |          |
+| ducklake_unreadable_macro_default  | scalar        | NULL        | NULL    |          |
+| moraine_cache_status               | table         | NULL        | NULL    |          |
+| moraine_cache_tally                | table         | NULL        | NULL    |          |
+| moraine_checkpoints                | table         | NULL        | NULL    |          |
+| moraine_compact_store              | table         | NULL        | NULL    |          |
+| moraine_create_checkpoint          | table         | NULL        | NULL    |          |
+| moraine_delete_checkpoint          | table         | NULL        | NULL    |          |
+| moraine_delete_positions           | table         | NULL        | NULL    |          |
+| moraine_fault_drop_next_commit_ack | table         | NULL        | NULL    |          |
+| moraine_fault_stall_next_commit    | table         | NULL        | NULL    |          |
+| moraine_fault_stall_next_read      | table         | NULL        | NULL    |          |
+| moraine_index_in                   | table         | NULL        | NULL    |          |
+| moraine_index_lookup               | table         | NULL        | NULL    |          |
+| moraine_index_nulls                | table         | NULL        | NULL    |          |
+| moraine_index_range                | table         | NULL        | NULL    |          |
+| moraine_index_verify               | table         | NULL        | NULL    |          |
+| moraine_indexes                    | table         | NULL        | NULL    |          |
+| moraine_maintenance                | table         | NULL        | NULL    |          |
+| moraine_maintenance_progress       | table         | NULL        | NULL    |          |
+| moraine_maintenance_status         | table         | NULL        | NULL    |          |
+| moraine_memory_tally               | table         | NULL        | NULL    |          |
+| moraine_migrate                    | table         | NULL        | NULL    |          |
+| moraine_move_wal                   | table         | NULL        | NULL    |          |
+| moraine_object_store_tally         | table         | NULL        | NULL    |          |
+| moraine_raise_catalog_version      | table         | NULL        | NULL    |          |
+| moraine_raise_format               | table         | NULL        | NULL    |          |
+| moraine_rewrite_data_path          | table         | NULL        | NULL    |          |
+| moraine_sidecar_tally              | table         | NULL        | NULL    |          |
+| moraine_store_census               | table         | NULL        | NULL    |          |
+| murmur3_32                         | scalar        | NULL        | NULL    |          |
 
 ### Overloaded Functions
 
@@ -158,9 +174,10 @@ This extension does not add any types.
 | ducklake_retry_wait_ms                   | Time between retries                                                                                   | UBIGINT    | GLOBAL | []      | 100         |
 | ducklake_target_file_size                | Target file size for insertion and compaction                                                          | VARCHAR    | GLOBAL | []      | NULL        |
 | ducklake_write_deletion_vectors          | [EXPERIMENTAL] Write Iceberg V3 deletion vectors (puffin) instead of positional delete files (parquet) | BOOLEAN    | GLOBAL | []      | false       |
-| moraine_cache_auxiliary_percent          | Share of moraine_cache_memory for parsed Parquet metadata, capped at 50                                | UBIGINT    | GLOBAL | []      | 0           |
+| moraine_cache_auxiliary_percent          | Deprecated name for moraine_cache_parquet_percent, which wins when both are set                        | UBIGINT    | GLOBAL | []      | 0           |
 | moraine_cache_dir                        | Local directory for the block cache's disk tier                                                        | VARCHAR    | GLOBAL | []      |             |
 | moraine_cache_memory                     | Process-wide byte cap on the in-memory block cache                                                     | VARCHAR    | GLOBAL | []      |             |
+| moraine_cache_parquet_percent            | Share of moraine_cache_memory for parsed Parquet metadata, capped at 50                                | UBIGINT    | GLOBAL | []      | 0           |
 | moraine_cache_size                       | Byte cap on the block cache's disk tier, under moraine_cache_dir                                       | VARCHAR    | GLOBAL | []      |             |
 | moraine_commit_memory                    | One commit's batch                                                                                     | VARCHAR    | GLOBAL | []      |             |
 | moraine_host_headroom                    | Memory left unclaimed on the host; a quarter of moraine_host_memory                                    | VARCHAR    | GLOBAL | []      |             |

@@ -6,6 +6,16 @@ function GenerateLoad(options = {}) {
                 Expression("extension-name"),
                 Expression("'extension-path'")
             ]),
+            Optional(
+                Sequence([
+                    Keyword("FROM"),
+                    Choice(0, [
+                        Expression("repository"),
+                        Expression("'repository-url'")
+                    ]),
+                ]),
+                "skip"
+            )
         ])
     ])
 }

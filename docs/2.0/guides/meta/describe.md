@@ -24,7 +24,7 @@ DESCRIBE tbl;
 | i           | INTEGER     | NO   | PRI  | NULL    | NULL  |
 | j           | VARCHAR     | YES  | NULL | NULL    | NULL  |
 
-> Deprecated Describing a table with `SHOW tbl` is deprecated and emits a warning. Use `DESCRIBE tbl` instead. The [`show_behavior` setting]({% link docs/2.0/configuration/overview.md %}) controls whether `SHOW` resolves a bare identifier to a table or a setting.
+> Deprecated Describing a table with `SHOW tbl` is deprecated and emits a warning. Use `DESCRIBE tbl` instead. The [`show_behavior` setting]({% link docs/2.0/configuration/overview.md %}#show_behavior) controls whether `SHOW` resolves a bare identifier to a table or a setting.
 
 ## Describing a Query
 

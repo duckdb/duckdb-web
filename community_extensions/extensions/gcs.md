@@ -35,10 +35,10 @@ docs:
     │ gcss://rah-public-gcs-testing/quack.txt │ 🦆      │   4   │ 2025-09-23 16:20:03-04   │
     └─────────────────────────────────────────┴─────────┴───────┴──────────────────────────┘
 
-extension_star_count: 33
-extension_star_count_pretty: 33
-extension_download_count: 109634
-extension_download_count_pretty: 109.6k
+extension_star_count: 34
+extension_star_count_pretty: 34
+extension_download_count: 120237
+extension_download_count_pretty: 120.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_gcs.png'
 layout: community_extension_doc
 ---

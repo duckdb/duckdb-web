@@ -13,7 +13,7 @@ To store variable-length lists, use the [`LIST` type]({% link docs/1.4/sql/data_
 
 ## Creating Arrays
 
-Arrays can be created using the [`array_value(expr, ...)` function]({% link docs/1.4/sql/functions/array.md %}#array_valueindex).
+Arrays can be created using the [`array_value(expr, ...)` function]({% link docs/1.4/sql/functions/array.md %}#array_valuearg-).
 
 Construct with the `array_value` function:
 
@@ -56,7 +56,7 @@ INSERT INTO array_table VALUES (10, [1, 2, 3]), (20, [4, 5, 6]);
 
 ## Retrieving Values from Arrays
 
-Retrieving one or more values from an array can be accomplished using brackets and slicing notation, or through [list functions]({% link docs/1.4/sql/functions/list.md %}#list-functions) like `list_extract` and `array_extract`. Using the example in [Defining an Array Field](#defining-an-array-field).
+Retrieving one or more values from an array can be accomplished using brackets and slicing notation, or through [list functions]({% link docs/1.4/sql/functions/list.md %}) like `list_extract` and `array_extract`. Using the example in [Defining an Array Field](#defining-an-array-field).
 
 The following queries for extracting the first element of an array are equivalent:
 

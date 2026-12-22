@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: mooncake
   description: Read Iceberg tables written by moonlink in real time
-  version: 0.0.1
+  version: 0.0.2
   language: C++
   build: cmake
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: Mooncake-Labs/duckdb_mooncake
-  ref: bd9e5f3ade4ae41d5d13d9cfd4b37b09b39996ab
+  ref: 37baf2f7a6869f82bd7d0df70d3a299916971fd5
 
 docs:
   hello_world: |
@@ -28,10 +28,10 @@ docs:
   extended_description: |
     For more information regarding usage, see [README.md](https://github.com/Mooncake-Labs/duckdb_mooncake/blob/v0.0.1/README.md).
 
-extension_star_count: 10
-extension_star_count_pretty: 10
-extension_download_count: 717
-extension_download_count_pretty: 717
+extension_star_count: 11
+extension_star_count_pretty: 11
+extension_download_count: 675
+extension_download_count_pretty: 675
 image: '/images/community_extensions/social_preview/preview_community_extension_mooncake.png'
 layout: community_extension_doc
 ---
@@ -41,15 +41,15 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 <div class="extension_compatibility_table"></div>
 
-| Platform | 1.4.4 | 1.4.5 | 1.5.5 | 1.5.6 | 2.0.0 |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ❌ | ❌ | ❌ | ❌ |
-| macOS AMD64 | ✅ | ❌ | ❌ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Windows AMD64 | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Windows ARM64 | ❌ | ❌ | ❌ | ❌ | ❌ |
-| WebAssembly | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
+| :--- | :---: | :---: | :---: | :---: |
+| Linux AMD64 | ❌ | ❌ | ❌ | ✅ |
+| Linux ARM64 | ❌ | ❌ | ❌ | ✅ |
+| macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
+| macOS ARM64 | ❌ | ❌ | ❌ | ✅ |
+| Windows AMD64 | ❌ | ❌ | ❌ | ❌ |
+| Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
+| WebAssembly | ❌ | ❌ | ❌ | ❌ |
 
 ### Installing and Loading
 ```sql
@@ -89,6 +89,8 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-This extension does not add any settings.
+|      name      |                       description                       | input_type | scope  | aliases | typed_value |
+|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
+| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 
