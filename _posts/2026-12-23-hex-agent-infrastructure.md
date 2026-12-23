@@ -30,11 +30,11 @@ Its role has grown in three stages: connecting SQL and Python, supporting agent-
 
 Hex first integrated DuckDB in 2021 to solve a specific problem: letting SQL queries build on each other. At the time, Hex's primary interface was a data notebook. In query editors built around a single SQL statement, analysts often squeezed an entire analysis into hundreds or thousands of lines.
 
-"It was really hard to debug," Colgrove recalls.
+**"It was really hard to debug,"** Colgrove recalls.
 
 A notebook offered a way to break that work into smaller steps. But each query needed to operate on the result of the one before it. Once the first query had run against a warehouse, its results lived in memory inside Hex.
 
-"It's not actually obvious how you would run another query on it," she says.
+**"It's not actually obvious how you would run another query on it,"** she says.
 
 The team considered several approaches, including working directly in pandas. Then they found DuckDB, which could query a pandas DataFrame as if it were a database table.
 
@@ -50,7 +50,7 @@ For years afterward, it was one of the "aha" moments Hex showed new users. DuckD
 
 The execution model built for human analysts also suited AI agents. An analysis was already a graph of smaller transformations, each building on earlier results.
 
-"It turns out agents like to build things up piece by piece and build upon previous things, just like humans," Colgrove says.
+**"It turns out agents like to build things up piece by piece and build upon previous things, just like humans,"** Colgrove says.
 
 That opened the workflow to people who had never written SQL or Python. A colleague in sales or operations can now describe what they want to investigate or build, and an agent selects the queries, examines the results, and chains together the transformations. DuckDB executes the SQL operations on data inside Hex.
 
@@ -82,7 +82,7 @@ Hex typically works with a subset of a customer's warehouse data, which users th
 
 Using an embedded database also helps Hex keep its engineering focus. As the team built out its internal systems, Colgrove once asked an engineer whether they were accidentally building a database.
 
-"We're not a database company. We don't want to be a database company," she says. "That's just not our expertise."
+**"We're not a database company. We don't want to be a database company,"** she says. **"That's just not our expertise."**
 
 DuckDB provides the SQL execution foundation, letting Hex concentrate on the analytical experience built around it. **"It's hard to overstate how critical it is to the product just working at all."**
 
@@ -103,7 +103,7 @@ Hex's work with DuckDB has produced substantial runtime improvements. Internally
 
 Colgrove is also interested in using DuckDB to query lakehouse data.
 
-"If you squint, [Iceberg](https://iceberg.apache.org/) plus DuckDB looks a lot like a data warehouse," Colgrove says.
+**"If you squint, [Iceberg](https://iceberg.apache.org/) plus DuckDB looks a lot like a data warehouse,"** Colgrove says.
 
 Earlier experiments encountered rough edges, but customers have expressed interest in that combination. With both a DuckDB connector and DuckDB embedded in its own infrastructure, Hex could offer a lighter-weight, Iceberg-based option alongside customers' existing warehouses.
 
