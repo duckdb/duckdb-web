@@ -12,6 +12,7 @@ extension:
   language: Rust
   build: cargo
   license: MIT
+  opt_in_platforms: "osx_amd64"
   excluded_platforms: "wasm_mvp;wasm_eh;wasm_threads;windows_amd64_rtools;windows_amd64_mingw;linux_amd64_musl"
   requires_toolchains: "rust;python3"
   maintainers:
@@ -19,8 +20,8 @@ extension:
 
 repo:
   github: Adeniyikayodee/ng-postcode-duckdb
-  ref: 87eab4249eea50bd112f52e433c3cc5fe233f9a7
-  variegata: 87eab4249eea50bd112f52e433c3cc5fe233f9a7
+  ref: 53094123719055b860123414bde9c16946b0cbe8
+  variegata: 53094123719055b860123414bde9c16946b0cbe8
 
 docs:
   hello_world: |
@@ -50,8 +51,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 874
-extension_download_count_pretty: 874
+extension_download_count: 959
+extension_download_count_pretty: 959
 image: '/images/community_extensions/social_preview/preview_community_extension_ng_postcode.png'
 layout: community_extension_doc
 ---
@@ -65,7 +66,7 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 | :--- | :---: | :---: | :---: | :---: |
 | Linux AMD64 | ❌ | ✅ | ✅ | ✅ |
 | Linux ARM64 | ❌ | ✅ | ✅ | ✅ |
-| macOS AMD64 | ❌ | ✅ | ✅ | ❌ |
+| macOS AMD64 | ❌ | ✅ | ✅ | ✅ |
 | macOS ARM64 | ❌ | ✅ | ✅ | ✅ |
 | Windows AMD64 | ❌ | ✅ | ✅ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |

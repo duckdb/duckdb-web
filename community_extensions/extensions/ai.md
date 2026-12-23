@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: ai
   description: "Call LLMs from SQL to classify, summarize, extract typed fields, embed and search text, or query your tables, with local models or 35+ hosted APIs"
-  version: 0.11.0
+  version: 0.12.0
   language: C++
   build: cmake
   license: MIT
@@ -18,7 +18,7 @@ extension:
 
 repo:
   github: leonardovida/duckdb-ai
-  ref: 5ac6cb83a00ce2c3ba180adae5c4639a1df09ce5
+  ref: ffa48c4b07d0f8678d75dbb7048ad3e78834b305
 
 docs:
   hello_world: |
@@ -123,8 +123,8 @@ docs:
 
 extension_star_count: 20
 extension_star_count_pretty: 20
-extension_download_count: 882
-extension_download_count_pretty: 882
+extension_download_count: 1000
+extension_download_count_pretty: 1.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_ai.png'
 layout: community_extension_doc
 ---
@@ -187,6 +187,7 @@ LOAD {{ page.extension.name }};
 | ai_complete_json           | scalar        | Asks a model for JSON and returns it after checking it is a valid object or array.                                  | NULL    | [SELECT ai_complete_json('Return a JSON object with the keys name and kind for DuckDB');]                                                                                                                                                                                                                                              |
 | ai_complete_record         | table         | Table function: asks a model for one JSON object and returns its fields as typed columns from a JSON Schema.        | NULL    | [SELECT * FROM ai_complete_record('Describe DuckDB', '{"type": "object", "properties": {"name": {"type": "string"}, "year": {"type": "integer"{% raw %}}}{% endraw %}}');]                                                                                                                                                             |
 | ai_completion_request_json | scalar        | Shows the JSON request a completion would send, without calling the provider. Useful for debugging.                 | NULL    | [SELECT ai_completion_request_json('Say hello', provider := 'openai', model := 'gpt-5.6-luna');]                                                                                                                                                                                                                                       |
+| ai_config                  | table         | Table function: shows the provider, model and key source each kind of call uses, without calling it.                | NULL    | [SELECT family, ready, provider, model, problem FROM ai_config();, FROM ai_config(provider := 'openai');]                                                                                                                                                                                                                              |
 | ai_count_tokens            | scalar        | Estimates the number of tokens in the text, locally.                                                                | NULL    | [SELECT sum(ai_count_tokens(body)) FROM tickets;]                                                                                                                                                                                                                                                                                      |
 | ai_decide                  | scalar        | Answers typed questions with a decision model and returns a STRUCT of choices, scores and yes/no probabilities.     | NULL    | [SELECT ai_decide(body, {team: MAP {'billing': 'Payments', 'technical': 'Errors and outages'{% raw %}}}{% endraw %}, provider := 'ollama') FROM tickets;, SELECT ai_decide(body, {urgent: MAP {'true': 'Needs action now', 'false': 'Can wait'{% raw %}}}{% endraw %}, provider := 'cloudflare', model := 'clef-flash') FROM tickets;] |
 | ai_decision_plan           | scalar        | Plans decision batches and estimates their size and cost offline.                                                   | NULL    | [SELECT ai_decision_plan(body, {urgent: 'Is it urgent?'}, provider := 'openai') FROM tickets;]                                                                                                                                                                                                                                         |

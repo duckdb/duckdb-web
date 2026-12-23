@@ -33,8 +33,8 @@ redirect_from:
 
 extension_star_count: 72
 extension_star_count_pretty: 72
-extension_download_count: 825
-extension_download_count_pretty: 825
+extension_download_count: 938
+extension_download_count_pretty: 938
 image: '/images/community_extensions/social_preview/preview_community_extension_substrait.png'
 layout: community_extension_doc
 ---

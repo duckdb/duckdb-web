@@ -120,8 +120,8 @@ docs:
 
 extension_star_count: 79
 extension_star_count_pretty: 79
-extension_download_count: 22205
-extension_download_count_pretty: 22.2k
+extension_download_count: 26542
+extension_download_count_pretty: 26.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_webbed.png'
 layout: community_extension_doc
 ---

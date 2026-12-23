@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: maxmind
   description: Read MaxMind databases (GeoLite, GeoIP, and more)
-  version: 0.12.0
+  version: 0.14.0
   language: Zig
   build: cmake
   license: ISC
@@ -18,7 +18,8 @@ extension:
 
 repo:
   github: marselester/duckdb-maxmind
-  ref: 08a80d772143c083c160ebd846642ecac1ef035c
+  ref: 716b8418c61cad86aa67c6f65b285feb901ecabc
+  variegata: 716b8418c61cad86aa67c6f65b285feb901ecabc
 
 docs:
   hello_world: |
@@ -70,8 +71,8 @@ docs:
 
 extension_star_count: 9
 extension_star_count_pretty: 9
-extension_download_count: 882
-extension_download_count_pretty: 882
+extension_download_count: 1107
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_maxmind.png'
 layout: community_extension_doc
 ---
