@@ -11,7 +11,7 @@ how_to_topic: network-cloud-storage
 
 Schema changes in operational databases, such as added columns, widened types, and dropped fields, typically force manual pipeline updates. Apache Iceberg's metadata-only schema evolution removes that burden: a CDC tool propagates the change, and DuckDB reads the new schema on the next query with no manual step.
 
-This guide walks the complete path using [OLake Go](https://olake.io/docs/), an open-source tool for CDC and incremental replication to Apache Iceberg, with DuckDB querying the results through an [Iceberg REST Catalog]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}).
+This guide walks the complete path using [OLake Go](https://olake.io/docs/), an open-source EL (Extract-Load) platform that writes Apache Iceberg tables or Parquet files to object storage, with DuckDB querying the results through an [Iceberg REST Catalog]({% link docs/2.0/core_extensions/iceberg/catalogs.md %}).
 
 ## Prerequisites
 
@@ -36,7 +36,7 @@ VALUES (1, 19.99), (2, 5.00), (3, 42.50);
 
 ## Configure OLake Go
 
-OLake Go reads from three configuration files: `source.json` (source connection), `destination.json` (the Iceberg catalog), and `selected_streams.json` (which tables to replicate and how).
+OLake Go reads four configuration files: `source.json` (source connection), `destination.json` (the Iceberg catalog), `selected_streams.json` (which tables to replicate and how), and `available_streams.json` (every stream that `discover` finds).
 
 Create a config directory:
 
@@ -80,7 +80,7 @@ Create `~/olake-config/destination.json` with the Iceberg REST Catalog and S3 as
   "writer": {
     "catalog_type": "rest",
     "rest_catalog_url": "http://⟨rest_endpoint⟩:8181",
-    "iceberg_s3_path": "⟨s3_bucket_name⟩",
+    "iceberg_s3_path": "s3://⟨s3_bucket_name⟩",
     "aws_access_key": "⟨s3_access_key⟩",
     "aws_secret_key": "⟨s3_secret_key⟩",
     "aws_region": "⟨s3_region⟩",
@@ -124,7 +124,7 @@ Edit `selected_streams.json` to configure the `orders` table. The top-level key 
 
 ## Start the Sync
 
-Run `sync` to perform the initial full load and then continue in CDC mode. The sync process runs until it reaches the end of the WAL and then exits:
+Run `sync` to perform the initial full load and then continue in CDC mode:
 
 ```bash
 docker run --pull=always \
