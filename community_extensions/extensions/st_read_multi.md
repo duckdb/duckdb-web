@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: yutannihilation/duckdb-ext-st-read-multi
-  ref: b57e6f26d86e7a979e3de8c2970bee3a758b5d38
+  ref: a2b0143ce91e78b6a72048c9c2e49d7071961700
 
 docs:
   hello_world: |
@@ -31,8 +31,8 @@ docs:
 
 extension_star_count: 12
 extension_star_count_pretty: 12
-extension_download_count: 1442
-extension_download_count_pretty: 1.4k
+extension_download_count: 1535
+extension_download_count_pretty: 1.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_st_read_multi.png'
 layout: community_extension_doc
 ---

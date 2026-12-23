@@ -7,7 +7,7 @@ excerpt: |
 
 extension:
   name: anofox_scenario
-  version: 2026.11.24
+  version: 2026.12.21
   description: Git-like branching for analytical databases. Attach isolated what-if scenarios as catalogs, edit them with ordinary SQL on copy-on-write delta storage, branch, diff, and merge them back.
   language: C++
   build: cmake
@@ -19,8 +19,8 @@ extension:
 
 repo:
   github: DataZooDE/anofox-scenario
-  ref: 342d6fe5ced34b124f4639080502d09e70ad5079
-  variegata: 342d6fe5ced34b124f4639080502d09e70ad5079
+  ref: 611aac57d3ce98634c7a3260f0a116bfbb61d622
+  variegata: 611aac57d3ce98634c7a3260f0a116bfbb61d622
 
 docs:
   hello_world: |
@@ -63,9 +63,18 @@ docs:
     touched them are reported as conflicts (pre-images for live overlays, 3-way
     against the snapshot otherwise), and `scenario_merge_preview` shows the plan
     first. Base `ALTER TABLE ... ADD COLUMN` carries into open scenarios. Views
-    rebind inside scenarios, all base schemas are mirrored, and tables without a primary key work either via
-    `key_columns :=` declared identity or bag semantics with multiplicity
-    tracking.
+    rebind inside scenarios, all base schemas are mirrored, SQL macros branch
+    inside scenarios (`CREATE/DROP MACRO`, `scenario_diff_macros`, and
+    schema-scoped pinned snapshot versions), and tables without a primary key
+    work either via `key_columns :=` declared identity or bag semantics with
+    multiplicity tracking.
+
+    On DuckDB 2.0+, opt into the 4-tier SQL syntax extension via
+    `SET active_grammar_extensions = ['scenario']` for scenario DDL, diff/merge
+    verbs, `AT (SCENARIO => ...)`, `COMPARE SCENARIOS`, and inline `WHAT IF`
+    queries. Portable backing table functions (`scenario_table`,
+    `scenario_compare`, `scenario_eval`, `scenario_what_if`) work on both
+    DuckDB 1.5.6+ and 2.0+.
 
     Scenario worlds compose with table-name-driven extensions: for example
     `ts_forecast_by('s.demand', ...)` (anofox_forecast) forecasts a what-if
@@ -82,8 +91,8 @@ docs:
 
 extension_star_count: 9
 extension_star_count_pretty: 9
-extension_download_count: 980
-extension_download_count_pretty: 980
+extension_download_count: 1128
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_scenario.png'
 layout: community_extension_doc
 ---
@@ -123,21 +132,29 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|     function_name      | function_type |                                                                                                                                  description                                                                                                                                  | comment |                                     examples                                     |
-|------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|----------------------------------------------------------------------------------|
-| scenario_create        | table         | Register a scenario. 'materialized' mode copies every base table, the default 'delta' mode stores only what changed; from_scenario branches off an existing scenario; base uses another attached catalog; key_columns declares row identity for tables without a primary key. | NULL    | [CALL scenario_create('optimistic');]                                            |
-| scenario_create        | table         | Register a scenario. 'materialized' mode copies every base table, the default 'delta' mode stores only what changed; from_scenario branches off an existing scenario; base uses another attached catalog; key_columns declares row identity for tables without a primary key. | NULL    | [CALL scenario_create('price_increase', 'Analyzing 10% price increase impact');] |
-| scenario_diff          | table         | Diff a scenario against its origin, returning the key columns (every column for keyless tables) plus change_type ('added', 'removed' or 'modified'), column_name, old_value and new_value.                                                                                    | NULL    | [SELECT * FROM scenario_diff('price_increase', 'products');]                     |
-| scenario_diff          | table         | Diff any two sides against each other -- 'main' or any scenario name -- where old_value comes from side a and new_value from side b.                                                                                                                                          | NULL    | [SELECT * FROM scenario_diff('main', 'price_increase', 'products');]             |
-| scenario_diff_summary  | table         | Summarise a scenario's changes per table as rows_added, rows_modified and rows_removed.                                                                                                                                                                                       | NULL    | [SELECT * FROM scenario_diff_summary('price_increase');]                         |
-| scenario_drop          | table         | Remove a scenario and its delta or materialized tables. Refuses while the scenario is attached or while branches of it still exist.                                                                                                                                           | NULL    | [CALL scenario_drop('price_increase_eu');]                                       |
-| scenario_freeze        | table         | Reject writes to a scenario while leaving reads working; a frozen materialized scenario is a snapshot.                                                                                                                                                                        | NULL    | [CALL scenario_freeze('q2_approved');]                                           |
-| scenario_list          | table         | List every registered scenario as (scenario_id, name, mode, frozen, parent, created_at, description).                                                                                                                                                                         | NULL    | [SELECT * FROM scenario_list();]                                                 |
-| scenario_merge         | table         | Apply a scenario's changes back to its base tables.                                                                                                                                                                                                                           | NULL    | [SELECT * FROM scenario_merge('price_increase', on_conflict := 'abort');]        |
-| scenario_merge_preview | table         | Show the actions a merge would take as (table_name, key, action, conflict). Streaming, with no side effects.                                                                                                                                                                  | NULL    | [SELECT * FROM scenario_merge_preview('price_increase');]                        |
-| scenario_migrate       | table         | Migrate a legacy v0.1 scenario database into the v2 layout. One-way.                                                                                                                                                                                                          | NULL    | [SELECT * FROM scenario_migrate();]                                              |
-| scenario_refresh       | table         | Deprecated: tables added to the base after scenario_create are writable without it. Only declares key_columns for keyless tables the scenario does not track yet.                                                                                                             | NULL    | [SELECT * FROM scenario_refresh('price_increase');]                              |
-| scenario_unfreeze      | table         | Allow writes to a scenario again, reversing scenario_freeze.                                                                                                                                                                                                                  | NULL    | [CALL scenario_unfreeze('q2_approved');]                                         |
+|     function_name      | function_type |                                                                                                                                         description                                                                                                                                          | comment |                                                        examples                                                         |
+|------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------------------|
+| scenario_compare       | table         | Evaluate a SELECT query across multiple scenarios (or 'main') and combine the results with UNION ALL, tagged by a leading scenario VARCHAR column.                                                                                                                                           | NULL    | [SELECT * FROM scenario_compare(['main', 'price_increase'], 'SELECT count(*) AS n FROM products');]                     |
+| scenario_create        | table         | Register a scenario. 'materialized' mode copies every base table and base macro, the default 'delta' mode stores only what changed; from_scenario branches off an existing scenario; base uses another attached catalog; key_columns declares row identity for tables without a primary key. | NULL    | [CALL scenario_create('optimistic');]                                                                                   |
+| scenario_create        | table         | Register a scenario. 'materialized' mode copies every base table and base macro, the default 'delta' mode stores only what changed; from_scenario branches off an existing scenario; base uses another attached catalog; key_columns declares row identity for tables without a primary key. | NULL    | [CALL scenario_create('price_increase', 'Analyzing 10% price increase impact');]                                        |
+| scenario_create_attach | table         | Register a scenario and immediately attach it in the current session (autocommit-only). Accepts the same options as scenario_create plus alias to choose the attached catalog name.                                                                                                          | NULL    | [CALL scenario_create_attach('optimistic', alias := 'opt');]                                                            |
+| scenario_create_attach | table         | Register a scenario and immediately attach it in the current session (autocommit-only). Accepts the same options as scenario_create plus alias to choose the attached catalog name.                                                                                                          | NULL    | [CALL scenario_create_attach('price_increase', 'Analyzing 10% price increase', alias := 'pi');]                         |
+| scenario_diff          | table         | Diff a scenario against its origin, returning the key columns (every column for keyless tables) plus change_type ('added', 'removed' or 'modified'), column_name, old_value and new_value.                                                                                                   | NULL    | [SELECT * FROM scenario_diff('price_increase', 'products');]                                                            |
+| scenario_diff          | table         | Diff any two sides against each other -- 'main' or any scenario name -- where old_value comes from side a and new_value from side b.                                                                                                                                                         | NULL    | [SELECT * FROM scenario_diff('main', 'price_increase', 'products');]                                                    |
+| scenario_diff_macros   | table         | Diff a scenario's macros against its origin: schema_name, macro_name, macro_type ('macro' or 'table_macro'), change_type ('added', 'removed' or 'modified'), old_definition and new_definition.                                                                                              | NULL    | [SELECT * FROM scenario_diff_macros('mapping_v2');]                                                                     |
+| scenario_diff_macros   | table         | Diff the macros of any two sides -- 'main' or any scenario name -- where old_definition comes from side a and new_definition from side b.                                                                                                                                                    | NULL    | [SELECT * FROM scenario_diff_macros('main', 'mapping_v2');]                                                             |
+| scenario_diff_summary  | table         | Summarise a scenario's changes per table as rows_added, rows_modified and rows_removed.                                                                                                                                                                                                      | NULL    | [SELECT * FROM scenario_diff_summary('price_increase');]                                                                |
+| scenario_drop          | table         | Remove a scenario and its delta or materialized tables. Returns false instead of throwing when if_exists := true and the scenario does not exist; still refuses while attached or while branches still exist.                                                                                | NULL    | [CALL scenario_drop('price_increase_eu');, CALL scenario_drop('price_increase_eu', if_exists := true);]                 |
+| scenario_eval          | table         | Evaluate a SELECT query against a single named scenario without ATTACHing it, rewriting non-CTE table references to that scenario.                                                                                                                                                           | NULL    | [SELECT * FROM scenario_eval('price_increase', 'SELECT * FROM products');]                                              |
+| scenario_freeze        | table         | Reject writes to a scenario while leaving reads working; a frozen materialized scenario is a snapshot.                                                                                                                                                                                       | NULL    | [CALL scenario_freeze('q2_approved');]                                                                                  |
+| scenario_list          | table         | List every registered scenario as (scenario_id, name, mode, frozen, parent, created_at, description, merged_at).                                                                                                                                                                             | NULL    | [SELECT * FROM scenario_list();]                                                                                        |
+| scenario_merge         | table         | Apply a scenario's changes back to its base tables.                                                                                                                                                                                                                                          | NULL    | [SELECT * FROM scenario_merge('price_increase', on_conflict := 'abort');]                                               |
+| scenario_merge_preview | table         | Show the actions a merge would take as (table_name, key, action, conflict). Streaming, with no side effects.                                                                                                                                                                                 | NULL    | [SELECT * FROM scenario_merge_preview('price_increase');]                                                               |
+| scenario_migrate       | table         | Migrate a legacy v0.1 scenario database into the v2 layout. One-way.                                                                                                                                                                                                                         | NULL    | [SELECT * FROM scenario_migrate();]                                                                                     |
+| scenario_refresh       | table         | Deprecated: tables added to the base after scenario_create are writable without it. Only declares key_columns for keyless tables the scenario does not track yet.                                                                                                                            | NULL    | [SELECT * FROM scenario_refresh('price_increase');]                                                                     |
+| scenario_table         | table         | Read a table (or view) as of a named scenario without ATTACHing it (uses the attached scenario catalog when one is already attached, or 'main' as baseline if no scenario is named 'main').                                                                                                  | NULL    | [SELECT * FROM scenario_table('products', 'price_increase');]                                                           |
+| scenario_unfreeze      | table         | Allow writes to a scenario again, reversing scenario_freeze.                                                                                                                                                                                                                                 | NULL    | [CALL scenario_unfreeze('q2_approved');]                                                                                |
+| scenario_what_if       | table         | Evaluate a read-only SELECT query over ephemeral INSERT/UPDATE/DELETE changes expressed as pure algebraic CTEs without writing to __anofox_scenario; set compare := true to include a 'main' baseline.                                                                                       | NULL    | [SELECT * FROM scenario_what_if('UPDATE products SET price = price * 1.1', 'SELECT * FROM products', compare := true);] |
 
 ### Overloaded Functions
 

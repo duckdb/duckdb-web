@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: opendata
   description: Public data sources (APIs, GeoParquet files, ArcGIS services) as table functions, compiled from tested declarative recipes.
-  version: 0.2.2 # x-release-please-version
+  version: 0.3.0 # x-release-please-version
   language: C++
   build: cmake
   license: MIT
@@ -19,7 +19,7 @@ repo:
   github: am2222/duckdb-opendata
   # community-extensions builds `ref` against DuckDB v2.0. It is a placeholder:
   # release-please.yml stamps it with the release SHA on its way to community-extensions.
-  ref: fceea505f0f10a8ce48911eb481d39cf3cebddb6
+  ref: 44d5c690225f8093ce2677217d8838c67cc4240b
 
 docs:
   hello_world: |
@@ -71,8 +71,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 695
-extension_download_count_pretty: 695
+extension_download_count: 843
+extension_download_count_pretty: 843
 image: '/images/community_extensions/social_preview/preview_community_extension_opendata.png'
 layout: community_extension_doc
 ---
@@ -116,18 +116,12 @@ LOAD {{ page.extension.name }};
 |-----------------------------------------------------------|---------------|-------------|-----------------|----------|
 | _opendata_arcgis_pages                                    | table         | NULL        | NULL            |          |
 | _opendata_bbox                                            | macro         | NULL        | opendata recipe |          |
-| _opendata_body                                            | macro         | NULL        | opendata recipe |          |
-| _opendata_fetch                                           | macro         | NULL        | opendata recipe |          |
-| _opendata_fetch_with                                      | macro         | NULL        | opendata recipe |          |
-| _opendata_ok                                              | macro         | NULL        | opendata recipe |          |
-| _opendata_reason                                          | macro         | NULL        | opendata recipe |          |
+| _opendata_pages                                           | table         | NULL        | NULL            |          |
 | _opendata_search_catalog                                  | table_macro   | NULL        | opendata recipe |          |
 | _opendata_search_functions                                | table_macro   | NULL        | opendata recipe |          |
 | _opendata_search_info                                     | table_macro   | NULL        | opendata recipe |          |
 | _opendata_search_stem                                     | macro         | NULL        | opendata recipe |          |
 | _opendata_search_terms                                    | table_macro   | NULL        | opendata recipe |          |
-| _opendata_status                                          | macro         | NULL        | opendata recipe |          |
-| _opendata_text                                            | macro         | NULL        | opendata recipe |          |
 | _opendata_url                                             | macro         | NULL        | opendata recipe |          |
 | bts_airports                                              | table_macro   | NULL        | opendata recipe |          |
 | bts_alt_fuel_corridors                                    | table_macro   | NULL        | opendata recipe |          |
@@ -141,6 +135,17 @@ LOAD {{ page.extension.name }};
 | bts_tunnels                                               | table_macro   | NULL        | opendata recipe |          |
 | census_block_groups                                       | table_macro   | NULL        | opendata recipe |          |
 | census_tracts                                             | table_macro   | NULL        | opendata recipe |          |
+| climatetrace_sources                                      | table_macro   | NULL        | opendata recipe |          |
+| climatewatch_historical_emissions                         | table_macro   | NULL        | opendata recipe |          |
+| climatewatch_ndc_content                                  | table_macro   | NULL        | opendata recipe |          |
+| eia_petroleum_terminals                                   | table_macro   | NULL        | opendata recipe |          |
+| elexon_generation_by_fuel                                 | table_macro   | NULL        | opendata recipe |          |
+| elexon_interconnector_flows                               | table_macro   | NULL        | opendata recipe |          |
+| ember_electricity_yearly                                  | table_macro   | NULL        | opendata recipe |          |
+| entsog_interconnections                                   | table_macro   | NULL        | opendata recipe |          |
+| entsog_operational_data                                   | table_macro   | NULL        | opendata recipe |          |
+| epoch_data_center_timelines                               | table_macro   | NULL        | opendata recipe |          |
+| epoch_data_centers                                        | table_macro   | NULL        | opendata recipe |          |
 | fema_flood_zones                                          | table_macro   | NULL        | opendata recipe |          |
 | hifld_antenna_structures                                  | table_macro   | NULL        | opendata recipe |          |
 | hifld_cellular_towers                                     | table_macro   | NULL        | opendata recipe |          |
@@ -150,9 +155,16 @@ LOAD {{ page.extension.name }};
 | hifld_transmission_lines                                  | table_macro   | NULL        | opendata recipe |          |
 | hud_lihtc                                                 | table_macro   | NULL        | opendata recipe |          |
 | hud_public_housing                                        | table_macro   | NULL        | opendata recipe |          |
+| jodi_oil_primary                                          | table_macro   | NULL        | opendata recipe |          |
+| jodi_oil_secondary                                        | table_macro   | NULL        | opendata recipe |          |
+| neso_generation_mix                                       | table_macro   | NULL        | opendata recipe |          |
 | nifc_fire_incidents                                       | table_macro   | NULL        | opendata recipe |          |
 | nifc_fire_perimeters                                      | table_macro   | NULL        | opendata recipe |          |
+| nve_reservoir_ranges                                      | table_macro   | NULL        | opendata recipe |          |
+| nve_reservoirs                                            | table_macro   | NULL        | opendata recipe |          |
 | nws_warnings                                              | table_macro   | NULL        | opendata recipe |          |
+| ofac_sdn                                                  | table_macro   | NULL        | opendata recipe |          |
+| ons_reservoirs                                            | table_macro   | NULL        | opendata recipe |          |
 | opendata_arcgis                                           | table         | NULL        | NULL            |          |
 | opendata_bbox                                             | scalar        | NULL        | NULL            |          |
 | opendata_catalog                                          | table_macro   | NULL        | opendata recipe |          |
@@ -164,8 +176,13 @@ LOAD {{ page.extension.name }};
 | opendata_runtime                                          | scalar        | NULL        | NULL            |          |
 | opendata_search                                           | table         | NULL        | NULL            |          |
 | opendata_update                                           | table         | NULL        | NULL            |          |
+| pegelonline_measurements                                  | table_macro   | NULL        | opendata recipe |          |
+| pegelonline_stations                                      | table_macro   | NULL        | opendata recipe |          |
 | road511_events                                            | table_macro   | NULL        | opendata recipe |          |
 | road511_features                                          | table_macro   | NULL        | opendata recipe |          |
+| swpc_alerts                                               | table_macro   | NULL        | opendata recipe |          |
+| swpc_kp_forecast                                          | table_macro   | NULL        | opendata recipe |          |
+| swpc_kp_index                                             | table_macro   | NULL        | opendata recipe |          |
 | usace_dams                                                | table_macro   | NULL        | opendata recipe |          |
 | usace_levees_alignment_lines                              | table_macro   | NULL        | opendata recipe |          |
 | usace_levees_berms                                        | table_macro   | NULL        | opendata recipe |          |

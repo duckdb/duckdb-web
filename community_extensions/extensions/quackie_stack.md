@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: quackie_stack
   description: Read agent session logs (Claude Code, pi, Antigravity) with SQL, as events, duck_blocks, sessions or verbatim records
-  version: 0.1.0
+  version: 0.2.0
   language: C++
   build: cmake
   license: MIT
@@ -17,7 +17,7 @@ extension:
 
 repo:
   github: teaguesterling/duckdb_quackie_stack
-  ref: f8a2607f6d95a4ce78f79b195ba4ec857d5688e6
+  ref: 60b8bd548d43b0f78f81e0c16289dc85f1cbb022
 
 docs:
   hello_world: |
@@ -43,19 +43,21 @@ docs:
   extended_description: |
     quackie_stack reads agent session logs with SQL. It reads Claude Code, pi (pi-coding-agent) and agy (Antigravity CLI) logs, which hold one JSON object per line in `.jsonl` files, and one query can read files of all three runtimes. It also reads opencode, which keeps its sessions in one sqlite database. Each function is a table macro that takes a path or a glob.
 
-    Each log file has four views:
+    Each log file has these views:
 
     - **events** (`read_session_events`): one row per message part, in order, with turns and tool calls.
     - **blocks** (`read_session`): the conversation as `duck_blocks`, for the markdown and duck_block_utils extensions.
     - **sessions** (`read_session_list`): one row per session or sub-agent.
     - **records** (`read_session_records`): every line of every file, verbatim, so you can rebuild each file byte for byte.
+    - **cards** (`read_session_card`): one row per top-level session: its title, first request, time, tokens, tools, files, errors and ending. Secret-shaped words in the title and first request are redacted. Claude Code, pi and agy only.
+    - **pending** (`read_session_pending`): tool calls that have no result yet.
 
     The functions use the core `json` extension. `read_session` also needs the community extensions `markdown` and `duck_block_utils`, which you install and load yourself. All functions take `subagents := true` (the default), which also reads sub-agent logs.
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 702
-extension_download_count_pretty: 702
+extension_download_count: 782
+extension_download_count_pretty: 782
 image: '/images/community_extensions/social_preview/preview_community_extension_quackie_stack.png'
 layout: community_extension_doc
 ---
@@ -99,6 +101,8 @@ LOAD {{ page.extension.name }};
 |--------------------------------|---------------|-------------|---------|----------|
 | quackie_stack_agy_pair         | macro         | NULL        | NULL    |          |
 | quackie_stack_agy_pair_steps   | scalar        | NULL        | NULL    |          |
+| quackie_stack_card_events      | table_macro   | NULL        | NULL    |          |
+| quackie_stack_card_src         | macro         | NULL        | NULL    |          |
 | quackie_stack_cc_disposition   | macro         | NULL        | NULL    |          |
 | quackie_stack_ev_agy           | table_macro   | NULL        | NULL    |          |
 | quackie_stack_ev_claude_code   | table_macro   | NULL        | NULL    |          |
@@ -107,15 +111,18 @@ LOAD {{ page.extension.name }};
 | quackie_stack_lines            | table_macro   | NULL        | NULL    |          |
 | quackie_stack_opencode_lines   | table_macro   | NULL        | NULL    |          |
 | quackie_stack_opencode_records | table_macro   | NULL        | NULL    |          |
+| quackie_stack_redact           | macro         | NULL        | NULL    |          |
 | read_opencode_events           | table_macro   | NULL        | NULL    |          |
 | read_opencode_ledger           | table_macro   | NULL        | NULL    |          |
 | read_opencode_list             | table_macro   | NULL        | NULL    |          |
 | read_opencode_session          | table_macro   | NULL        | NULL    |          |
 | read_session                   | table_macro   | NULL        | NULL    |          |
+| read_session_card              | table_macro   | NULL        | NULL    |          |
 | read_session_events            | table_macro   | NULL        | NULL    |          |
 | read_session_ledger            | table_macro   | NULL        | NULL    |          |
 | read_session_lines             | table_macro   | NULL        | NULL    |          |
 | read_session_list              | table_macro   | NULL        | NULL    |          |
+| read_session_pending           | table_macro   | NULL        | NULL    |          |
 | read_session_records           | table_macro   | NULL        | NULL    |          |
 
 ### Overloaded Functions
