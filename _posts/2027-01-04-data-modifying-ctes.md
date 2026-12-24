@@ -16,7 +16,7 @@ In conventional SQL, this requires multiple statements: `INSERT`ing the log row,
 
 Data-modifying CTEs let you express these steps in a single statement. The load still consists of several actions, but the statement ties them together: either all of them succeed or none do.
 
-Data-modifying CTEs are new in DuckDB 2.0, but not new to SQL. [PostgreSQL](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-MODIFYING) has supported them since version 9.1 and was the inspiration for DuckDB's implementation.
+Data-modifying CTEs are new in DuckDB 2.0. The feature was inspired by [PostgreSQL](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-MODIFYING), which has supported it since version 9.1.
 
 ## Data-Modifying CTEs
 
