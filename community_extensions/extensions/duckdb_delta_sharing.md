@@ -83,8 +83,8 @@ docs:
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 12067
-extension_download_count_pretty: 12.1k
+extension_download_count: 13000
+extension_download_count_pretty: 13.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_duckdb_delta_sharing.png'
 layout: community_extension_doc
 ---

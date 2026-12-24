@@ -68,8 +68,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 78
-extension_download_count_pretty: 78
+extension_download_count: 195
+extension_download_count_pretty: 195
 image: '/images/community_extensions/social_preview/preview_community_extension_quack_metrics.png'
 layout: community_extension_doc
 ---
@@ -161,11 +161,11 @@ This extension does not add any types.
 | quack_debug_emit_delay_ms        | DEBUG SETTING: max random delay in ms before the fetch collector publishes a batch, stressing out-of-order emission                                                         | UBIGINT    | GLOBAL | []      | 0                                    |
 | quack_debug_fetch_delay_ms       | DEBUG SETTING: max random delay in ms before a FETCH response is published, stressing out-of-order batch arrival                                                            | UBIGINT    | GLOBAL | []      | 0                                    |
 | quack_debug_send_delay_ms        | DEBUG SETTING: max random delay in ms before a SEND_DATA request goes out, stressing out-of-order batch arrival on the server                                               | UBIGINT    | GLOBAL | []      | 0                                    |
-| quack_default_client_id          | client_id used when ATTACH / quack_query omit one; precomputed at load from $QUACK_CLIENT_ID (empty opts out) or a random per-instance id. Set to '' to opt out.            | VARCHAR    | GLOBAL | []      | c2c811ed-d9d1-47a1-ab1e-d23749525ce4 |
+| quack_default_client_id          | client_id used when ATTACH / quack_query omit one; precomputed at load from $QUACK_CLIENT_ID (empty opts out) or a random per-instance id. Set to '' to opt out.            | VARCHAR    | GLOBAL | []      | e3c5f34f-23e4-4b09-a56e-2856464b1bef |
 | quack_default_heartbeat_timeout  | Heartbeat lease timeout in seconds requested by clients when ATTACH / quack_query omit heartbeat_timeout                                                                    | UBIGINT    | GLOBAL | []      | 60                                   |
 | quack_enable_reconnects          | Enable reconnect support (clients acknowledge results, the server caches the last result until acknowledged)                                                                | BOOLEAN    | GLOBAL | []      | false                                |
 | quack_fetch_read_ahead           | FETCH requests kept in flight ahead of the scan (0 = number of async threads)                                                                                               | UBIGINT    | GLOBAL | []      | 0                                    |
-| quack_loaded_at_us               | Epoch microseconds at extension load                                                                                                                                        | BIGINT     | GLOBAL | []      | 1798007453757094                     |
+| quack_loaded_at_us               | Epoch microseconds at extension load                                                                                                                                        | BIGINT     | GLOBAL | []      | 1798137279540623                     |
 | quack_prepare_inline_rows        | Rows returned inline in the PREPARE response before the remainder is left to FETCH; drains whole batches, so it may overshoot to a batch boundary                           | UBIGINT    | GLOBAL | []      | 24576                                |
 | quack_rebalance_buffer_bytes     | Pending (unstamped) bytes the batch rebalancer buffers before gating non-minimum producers (0 = automatic, memory-manager governed)                                         | UBIGINT    | GLOBAL | []      | 0                                    |
 | quack_result_ttl                 | Seconds an idle cached result is kept before it is dropped (0 = never)                                                                                                      | UBIGINT    | GLOBAL | []      | 3600                                 |

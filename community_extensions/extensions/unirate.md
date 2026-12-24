@@ -47,8 +47,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 202
-extension_download_count_pretty: 202
+extension_download_count: 308
+extension_download_count_pretty: 308
 image: '/images/community_extensions/social_preview/preview_community_extension_unirate.png'
 layout: community_extension_doc
 ---

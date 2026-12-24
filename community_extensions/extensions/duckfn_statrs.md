@@ -63,10 +63,10 @@ docs:
     Development notes and the full function table live in the repository:
     <https://github.com/shijianjs/duckfn-statrs>.
 
-extension_star_count: 1
-extension_star_count_pretty: 1
-extension_download_count: 887
-extension_download_count_pretty: 887
+extension_star_count: 2
+extension_star_count_pretty: 2
+extension_download_count: 899
+extension_download_count_pretty: 899
 image: '/images/community_extensions/social_preview/preview_community_extension_duckfn_statrs.png'
 layout: community_extension_doc
 ---

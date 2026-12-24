@@ -53,8 +53,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 188
-extension_download_count_pretty: 188
+extension_download_count: 297
+extension_download_count_pretty: 297
 image: '/images/community_extensions/social_preview/preview_community_extension_duckdb_query_flow.png'
 layout: community_extension_doc
 ---

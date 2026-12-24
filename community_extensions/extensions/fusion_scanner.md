@@ -87,8 +87,8 @@ docs:
 
 extension_star_count: 8
 extension_star_count_pretty: 8
-extension_download_count: 978
-extension_download_count_pretty: 978
+extension_download_count: 968
+extension_download_count_pretty: 968
 image: '/images/community_extensions/social_preview/preview_community_extension_fusion_scanner.png'
 layout: community_extension_doc
 ---

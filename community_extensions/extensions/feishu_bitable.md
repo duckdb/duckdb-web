@@ -40,8 +40,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 176
-extension_download_count_pretty: 176
+extension_download_count: 292
+extension_download_count_pretty: 292
 image: '/images/community_extensions/social_preview/preview_community_extension_feishu_bitable.png'
 layout: community_extension_doc
 ---

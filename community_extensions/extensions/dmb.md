@@ -38,10 +38,10 @@ docs:
     Functions: `dcs_apply`, `dcs_select`, `dcs_explain`, `dcs_check`, `dcs_rules`,
     `dcs_parse_markdown`, `dcs_parse_html`, `dcs_version`. See https://duckdb-dmb.readthedocs.io.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 1256
-extension_download_count_pretty: 1.3k
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 1374
+extension_download_count_pretty: 1.4k
 image: '/images/community_extensions/social_preview/preview_community_extension_dmb.png'
 layout: community_extension_doc
 ---

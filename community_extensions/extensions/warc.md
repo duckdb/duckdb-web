@@ -90,8 +90,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 836
-extension_download_count_pretty: 836
+extension_download_count: 841
+extension_download_count_pretty: 841
 image: '/images/community_extensions/social_preview/preview_community_extension_warc.png'
 layout: community_extension_doc
 ---

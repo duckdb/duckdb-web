@@ -212,10 +212,10 @@ docs:
 
     **GitHub:** https://github.com/teaguesterling/sitting_duck
 
-extension_star_count: 38
-extension_star_count_pretty: 38
-extension_download_count: 2565
-extension_download_count_pretty: 2.6k
+extension_star_count: 39
+extension_star_count_pretty: 39
+extension_download_count: 3226
+extension_download_count_pretty: 3.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_sitting_duck.png'
 layout: community_extension_doc
 ---

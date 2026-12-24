@@ -73,10 +73,10 @@ docs:
 
     For more information, visit the [extension repository](https://github.com/polardb/duckdb-paimon).
 
-extension_star_count: 50
-extension_star_count_pretty: 50
-extension_download_count: 2164
-extension_download_count_pretty: 2.2k
+extension_star_count: 51
+extension_star_count_pretty: 51
+extension_download_count: 2109
+extension_download_count_pretty: 2.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_paimon.png'
 layout: community_extension_doc
 ---

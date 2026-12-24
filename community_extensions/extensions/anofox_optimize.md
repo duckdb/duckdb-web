@@ -138,8 +138,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 969
-extension_download_count_pretty: 969
+extension_download_count: 971
+extension_download_count_pretty: 971
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_optimize.png'
 layout: community_extension_doc
 ---

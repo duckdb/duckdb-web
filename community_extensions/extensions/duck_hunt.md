@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duck_hunt
   description: Parse and analyze test results, build outputs, and CI/CD pipeline logs from 110+ formats with severity filtering, format auto-detection, and context extraction
-  version: 1.14.0
+  version: 1.15.0
   language: C++
   build: cmake
   license: Apache-2.0
@@ -23,7 +23,7 @@ extension:
 repo:
   github: teaguesterling/duck_hunt
   andium: 68ca1c4676f706980a6503c19b789f5224596b4d
-  ref: 72149b4fdabdfbf4bb231c81123832c428cc93a3
+  ref: 5a2694ce4b77078c99217003a8d415898275ca8b
   # variegata pins the v1.5.6 track. scripts/build.py sends a v1.5.6 build here when
   # present and to `ref` otherwise, and unlike ref_next it has no skip branch -- so
   # once `ref` is 2.0-only a v1.5.6 build would fail rather than be skipped. Equal to
@@ -47,7 +47,7 @@ repo:
   # when cyanoptera privatised ParserOptions. A ref_next claim has a shelf life:
   # the next-line branch moves under a pinned ref, so "verified green" ages into
   # "was green once". Re-check against a current cyanoptera leg before trusting it.
-  ref_next: 72149b4fdabdfbf4bb231c81123832c428cc93a3
+  ref_next: 5a2694ce4b77078c99217003a8d415898275ca8b
 
 docs:
   readme: https://duck-hunt.readthedocs.io/
@@ -204,8 +204,8 @@ docs:
 
 extension_star_count: 9
 extension_star_count_pretty: 9
-extension_download_count: 1917
-extension_download_count_pretty: 1.9k
+extension_download_count: 2316
+extension_download_count_pretty: 2.3k
 image: '/images/community_extensions/social_preview/preview_community_extension_duck_hunt.png'
 layout: community_extension_doc
 ---

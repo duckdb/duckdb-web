@@ -121,8 +121,8 @@ docs:
 
 extension_star_count: 105
 extension_star_count_pretty: 105
-extension_download_count: 5663
-extension_download_count_pretty: 5.7k
+extension_download_count: 5236
+extension_download_count_pretty: 5.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_otlp.png'
 layout: community_extension_doc
 ---

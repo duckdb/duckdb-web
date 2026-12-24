@@ -106,10 +106,10 @@ docs:
     - **Empty elements.** The default `empty_as_null = false` preserves an empty element between adjacent separators (`**`) as `''`. Set it to `true` to return SQL `NULL` at the same element position.
     - **Encoding & diagnostics**: Non-UTF-8 element text falls back to Windows-1252 per element and is flagged. Errors report stable codes and positions without exposing X12 data values.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 131
-extension_download_count_pretty: 131
+extension_star_count: 2
+extension_star_count_pretty: 2
+extension_download_count: 227
+extension_download_count_pretty: 227
 image: '/images/community_extensions/social_preview/preview_community_extension_x12_scanner.png'
 layout: community_extension_doc
 ---
