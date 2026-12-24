@@ -8,15 +8,15 @@ tag: using-duckdb
 ---
 
 
-> **Draft status (remove before publishing):** all SQL was run with DuckDB 2.0.1 against saved copies of the USGS feed (one real copy of 23 December 2026, one edited to contain a new and a revised event, one without earthquakes, and one that is not a feed at all), saved under a `.geojson` name like the live feed. The ⚠ result tables still have to come from runs against the live feed.
+## Traceable Loads
 
-## Every Load Leaves a Trace
-
-Staging is more than copying data: a recurring, traceable load requires recording the load event itself and its outcome too. Typically, load events are assigned an ID and stored in a separate load log table to enable traceability.
+A recurring load should be traceable: which load added each row, what it read, and what it changed. Typically, each load gets an ID and a row in a separate load log table.
 
 In conventional SQL, this requires multiple statements: `INSERT`ing the log row, fetching its ID, enriching the data with the load ID, and finally, updating the log row with the outcome.
 
-Data-modifying CTEs are a new feature in DuckDB 2.0 that lets you express these steps in a single statement. The load still consists of several actions, but the statement ties them together explicitly: they run as one, and either all succeed or none do.
+Data-modifying CTEs let you express these steps in a single statement. The load still consists of several actions, but the statement ties them together: either all of them succeed or none do.
+
+Data-modifying CTEs are new in DuckDB 2.0, but not new to SQL. [PostgreSQL](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-MODIFYING) has supported them since version 9.1 and was the inspiration for DuckDB's implementation.
 
 ## Data-Modifying CTEs
 
@@ -125,7 +125,7 @@ The other parts of the macro:
 
 * `geojson := false` ensures that feeds whose URL ends in `.geojson` are read as plain JSON rather than [GeoJSON](https://duckdb.org/docs/2.0/data/json/loading_json#geojson).
 * `filename = true` ensures the URL is reported in the `filename` output column.
-* `unnest()` [unwinds](https://duckdb.org/docs/2.0/sql/query_syntax/unnest) the `features` list into individual rows. `LEFT JOIN ... ON true` ensures that a feed without events still produces a row (see [Every Load Gets a Row](#every-load-gets-a-row)).
+* `unnest()` [unwinds](https://duckdb.org/docs/2.0/sql/query_syntax/unnest) the `features` list into individual rows. `LEFT JOIN ... ON true` ensures that a feed without events still produces a row (see [Loads That Find Nothing](#loads-that-find-nothing)).
 
   > DuckDB detects [lateral joins](https://duckdb.org/docs/2.0/sql/query_syntax/from#lateral-joins), so `LATERAL` is optional. We write it for clarity.
 * [`epoch_ms`](https://duckdb.org/docs/2.0/sql/functions/timestamp) converts the milliseconds to a [`TIMESTAMP_MS`](https://duckdb.org/docs/2.0/sql/data_types/timestamp), in UTC.
@@ -147,9 +147,11 @@ LIMIT 3;
 | 2026-12-23 07:10:52.179 |       4.9 | south of the Fiji Islands   |
 | 2026-12-23 00:45:13.918 |       4.7 | 7 km SE of El Cacao, Panama |
 
+These rows are a snapshot from 23 December 2026. The live feed returns different ones.
+
 ## The Load Log and the Staging Table
 
-The load log has one row per load: an ID from a [sequence](https://duckdb.org/docs/2.0/sql/statements/create_sequence), the start time, the feed it read, and event counts:
+The load log has one row per successful load: an ID from a [sequence](https://duckdb.org/docs/2.0/sql/statements/create_sequence), the start time, the feed it read, and event counts:
 
 ```sql
 CREATE SEQUENCE load_id_seq;
@@ -189,6 +191,12 @@ CREATE TABLE earthquakes (
 The foreign key ties every staged earthquake to a load.
 
 ## One Statement per Load
+
+The load does three things:
+
+1. Read the feed and classify each event as new, revised or already known.
+2. Write the load log row.
+3. Insert the new and revised events.
 
 ```sql
 WITH
@@ -245,6 +253,8 @@ To read it, start at the final `INSERT` and follow the CTEs it depends on:
 
 Nothing refers to `log_written`. A regular CTE that nothing refers to is dead code and is never run, but DuckDB always runs a data-modifying CTE for its side effects ([#21634](https://github.com/duckdb/duckdb/pull/21634)). That's also why it needs no `RETURNING` clause.
 
+The URL appears once, in the `usgs_feed` call. A client application can pass it in as a `$url` parameter of a [prepared statement](https://duckdb.org/docs/2.0/sql/query_syntax/prepared_statements).
+
 ### Parent Before Child
 
 DuckDB runs data-modifying CTEs in the order they are defined, before the final `INSERT`, and later parts of the statement see their effects. The load log row therefore exists before the earthquakes are inserted, and the foreign key holds within a single statement: first the load is registered, then its data is loaded.
@@ -256,19 +266,11 @@ Constraint Error:
 Violates foreign key constraint because key "load_id: 1" does not exist in the referenced table
 ```
 
-### Why Classify in `feed`?
+Classifying the events in `feed` is what allows this order: the load log row needs the counts, and `feed` has them before anything is inserted. The counts and the loaded rows also come from the same `change` column, so they always agree. And `earthquakes` is scanned only once.
 
-If the final `INSERT` classified the events and returned them with `RETURNING change`, the load log would have to come after it, and the foreign key would fail. Classifying in `feed` has more advantages:
+### Loads That Find Nothing
 
-* `earthquakes` is scanned once, aggregated per event, and hash-joined with the feed. Separate `EXISTS` subqueries for "known" and "known in this version" would look up each event twice.
-* One aggregation over the materialized `feed` computes every value of the load log row, without reading the feed from the network again.
-* The loaded rows and the logged counts come from the same `change` column, so they always agree.
-
-`EXPLAIN` confirms one scan of `earthquakes`, one read of the feed, and one aggregation.
-
-### Every Load Gets a Row
-
-A load that finds nothing new is still a load. `feed` always has at least one row, so every load gets a log row, including loads of a feed that is already staged or empty. Comparing consecutive loads tells *why* a load found nothing:
+A load that finds nothing new is still a load. `feed` always has at least one row, so such a load gets a log row too, also when the feed is already staged or empty. Comparing consecutive loads tells *why* a load found nothing:
 
 ```sql
 SELECT
@@ -278,7 +280,7 @@ SELECT
     revised_event_count,
     CASE
         WHEN new_event_count + revised_event_count > 0 THEN 'staged changes'
-        WHEN feed_generated_at = lag(feed_generated_at) OVER (ORDER BY load_id)
+        WHEN feed_generated_at = lag(feed_generated_at) OVER (PARTITION BY feed_url ORDER BY load_id)
             THEN 'feed not regenerated'
         WHEN event_count = 0 THEN 'feed empty'
         ELSE 'no changes'
@@ -307,7 +309,9 @@ ORDER BY id, updated_at;
 
 ### All or Nothing
 
-Because it's just one statement, all actions necessarily run in the same transaction: if any part fails, nothing is loaded and nothing is logged. Only the sequence value stays taken.
+Because it's just one statement, all actions necessarily run in the same transaction: if any part fails, nothing is loaded and nothing is logged. A failed load leaves no log row, only a gap in the load IDs. To record failures, have the client log them in a separate transaction.
+
+### Rejecting Bad Input
 
 The `NOT NULL` constraint on `feed_generated_at` builds on this. `read_json` returns `NULL` for declared members that the document lacks, so a JSON response that isn't a feed, such as an error message, reads as a row of `NULL` values. Without the constraint, that load would be logged as an empty feed. With it, the load fails:
 
@@ -318,11 +322,15 @@ NOT NULL constraint failed: load_log.feed_generated_at
 
 This happens in practice: without `geojson := false`, the live feed reads as GeoJSON, and every column is `NULL`.
 
-The URL appears once, in the `usgs_feed` call. A client application can pass it in as a `$url` parameter of a [prepared statement](https://duckdb.org/docs/2.0/sql/query_syntax/prepared_statements).
-
 ## Writing Files, Too
 
-To also write each load's new versions to Parquet, add a `COPY ... TO` CTE before `log_written`, and let `log_written` record the files it wrote:
+To also write each load's new versions to Parquet, first add a column for the file list to the load log:
+
+```sql
+ALTER TABLE load_log ADD COLUMN files VARCHAR[];
+```
+
+Then replace `log_written` in the load with these two CTEs. `files_written` writes the files, and `log_written` records them:
 
 ```sql
 files_written AS MATERIALIZED (
@@ -341,14 +349,19 @@ files_written AS MATERIALIZED (
 log_written AS MATERIALIZED (
     INSERT INTO load_log BY NAME
     SELECT
-        ...,
+        load_id,
+        any_value(feed_url) AS feed_url,
+        any_value(feed_generated_at) AS feed_generated_at,
+        count(id) AS event_count,
+        count(*) FILTER (WHERE change = 'new') AS new_event_count,
+        count(*) FILTER (WHERE change = 'revised') AS revised_event_count,
         any_value(files_written.Files) AS files
     FROM feed, files_written
     GROUP BY load_id
 )
 ```
 
-The load log gets an extra `files VARCHAR[]` column. `earthquakes` remains the record of known versions.
+`earthquakes` remains the record of known versions.
 
 * [Partitioning](https://duckdb.org/docs/2.0/data/partitioning/partitioned_writes) by `load_id` gives each load its own `load_id=…` directory.
 * `APPEND` lets later loads write into the existing directory, under unique file names. Without it, the second load fails with `Directory "earthquakes_staging" is not empty!`.
@@ -364,11 +377,12 @@ The load log gets an extra `files VARCHAR[]` column. `earthquakes` remains the r
 * **Not recursive, not in views.** In a view, the modification would run on every query of the view.
 * **No subqueries as table function arguments.** A computed URL has to be prepared beforehand, in a [variable](https://duckdb.org/docs/2.0/sql/statements/set_variable) or a prepared statement parameter (`Binder Error: Table function cannot contain subqueries`).
 * **One database per transaction.** DuckDB [writes to a single attached database per transaction](https://duckdb.org/docs/2.0/sql/statements/attach#transactional-semantics), so the load log and the staged tables share a database. Files written with `COPY ... TO` don't count.
-* **One write per table.** Several CTEs can modify the same table, each seeing the effects of the earlier ones ([#21997](https://github.com/duckdb/duckdb/pull/21997)). In PostgreSQL, all parts of a statement see the table as it was before the statement. One write per table keeps a statement portable.
 * **Files and sequences are not transactional.** A failed load rolls back the tables, but its files and its sequence value remain. A per-load directory without a matching load log row is such a leftover.
+
+A note on portability: DuckDB lets several CTEs modify the same table, each seeing the effects of the earlier ones ([#21997](https://github.com/duckdb/duckdb/pull/21997)). In PostgreSQL, all parts of a statement see the table as it was before the statement. The load in this post writes each table once, so this difference doesn't affect it.
 
 ## Conclusion
 
-Data-modifying CTEs turn a multi-step staging routine into one statement: it reads the feed once, classifies, loads and logs, and either all of it happens or none of it does.
+Data-modifying CTEs turn a multi-step staging routine into one statement: it reads the feed once, classifies, loads and logs. Tables are all or nothing; files, sequence values and failure records need separate handling.
 
 For details, see [Data-Modifying CTEs](https://duckdb.org/docs/2.0/sql/query_syntax/with#data-modifying-ctes). Earthquake data: [U.S. Geological Survey](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php).
