@@ -93,9 +93,9 @@ docs:
     [roadmap](https://github.com/sebastiaan-dev/duckdb-units-rs/blob/main/docs/ROADMAP.md)
     for release gates.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 1483
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 1505
 extension_download_count_pretty: 1.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_units.png'
 layout: community_extension_doc

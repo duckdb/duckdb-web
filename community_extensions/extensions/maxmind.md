@@ -13,6 +13,7 @@ extension:
   build: cmake
   license: ISC
   excluded_platforms: "wasm_mvp;wasm_eh;wasm_threads"
+  opt_in_platforms: "osx_amd64"
   maintainers:
     - marselester
 
@@ -71,7 +72,7 @@ docs:
 
 extension_star_count: 9
 extension_star_count_pretty: 9
-extension_download_count: 1107
+extension_download_count: 1147
 extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_maxmind.png'
 layout: community_extension_doc

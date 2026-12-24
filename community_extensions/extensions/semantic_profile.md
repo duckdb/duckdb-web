@@ -120,10 +120,10 @@ docs:
     - The macro layer installs automatically only on an in-memory database, where
       nothing persists. Profile a database file by attaching it `READ_ONLY`.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 957
-extension_download_count_pretty: 957
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 941
+extension_download_count_pretty: 941
 image: '/images/community_extensions/social_preview/preview_community_extension_semantic_profile.png'
 layout: community_extension_doc
 ---

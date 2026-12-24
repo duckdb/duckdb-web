@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: quack_mesh
   description: Multi-hop peer-to-peer DuckDB meshes over Quack in plain SQL — federated joins with semi-join pushdown, Tailscale/Kubernetes flat-DNS, quack_tunnel integration, local mDNS/DNS-SD discovery, live anofox-visualization topology console, Ed25519 envelopes, and quack-oauth delegation.
-  version: 2026.12.21
+  version: 2026.12.22
   language: C++
   build: cmake
   license: BSL 1.1
@@ -21,7 +21,7 @@ extension:
 
 repo:
   github: DataZooDE/quack-mesh
-  ref: f0c319d4de0c9a981e015929e8bc0edd1a37e4b8
+  ref: 2589b9b6b0f08f273e35d7ad925b354f218a6456
 
 docs:
   hello_world: |
@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 154
-extension_download_count_pretty: 154
+extension_download_count: 260
+extension_download_count_pretty: 260
 image: '/images/community_extensions/social_preview/preview_community_extension_quack_mesh.png'
 layout: community_extension_doc
 ---
@@ -118,6 +118,7 @@ LOAD {{ page.extension.name }};
 
 |         function_name          | function_type | description | comment | examples |
 |--------------------------------|---------------|-------------|---------|----------|
+| mesh_active_tx_count           | scalar        | NULL        | NULL    |          |
 | mesh_approve                   | table         | NULL        | NULL    |          |
 | mesh_bloom_contains            | scalar        | NULL        | NULL    |          |
 | mesh_discover                  | table         | NULL        | NULL    |          |
@@ -169,18 +170,23 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|         name         |                                                description                                                 | input_type | scope  | aliases | typed_value |
-|----------------------|------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
-| mesh_allow_writes    | Allow remote writes in mesh_key mode (default false)                                                       | BOOLEAN    | GLOBAL | []      | false       |
-| mesh_auth_mode       | Mesh authentication mode ('mesh_key' or 'quack_oauth')                                                     | VARCHAR    | GLOBAL | []      | mesh_key    |
-| mesh_in_list_max     | Maximum distinct keys for runtime IN-list semi-join before switching to Bloom filter                       | UBIGINT    | GLOBAL | []      | 50000       |
-| mesh_inline_limit    | Maximum bytes for inline VALUES shipping in federated joins (default 4 MiB)                                | UBIGINT    | GLOBAL | []      | 4194304     |
-| mesh_max_inflight    | Maximum concurrent remote mesh fragment executions                                                         | UBIGINT    | GLOBAL | []      | 256         |
-| mesh_parallel_union  | Execute multi-shard UNION ALL scans in parallel via MeshParallelUnionScan (default true)                   | BOOLEAN    | GLOBAL | []      | true        |
-| mesh_partial_results | Opt-in degraded mode: skip unreachable shards in MeshParallelUnionScan instead of aborting (default false) | BOOLEAN    | GLOBAL | []      | false       |
-| mesh_principal_token | Caller bearer JWT forwarded in quack_oauth mode                                                            | VARCHAR    | GLOBAL | []      |             |
-| mesh_query_timeout   | Default remote query deadline in milliseconds (default 60000, clamped [50, 86400000])                      | UBIGINT    | GLOBAL | []      | 60000       |
-| mesh_stats_ttl_ms    | TTL in milliseconds for cached remote zone-map statistics (default 1500; negative disables TTL refresh)    | BIGINT     | GLOBAL | []      | 1500        |
-| temp_directory       | Set the directory to which temporary files are written.                                                    | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|                name                 |                                                   description                                                   | input_type | scope  | aliases | typed_value |
+|-------------------------------------|-----------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| mesh_allow_writes                   | Allow remote writes in mesh_key mode (default false)                                                            | BOOLEAN    | GLOBAL | []      | false       |
+| mesh_auth_mode                      | Mesh authentication mode ('mesh_key' or 'quack_oauth')                                                          | VARCHAR    | GLOBAL | []      | mesh_key    |
+| mesh_in_list_max                    | Maximum distinct keys for runtime IN-list semi-join before switching to Bloom filter                            | UBIGINT    | GLOBAL | []      | 50000       |
+| mesh_inline_limit                   | Maximum bytes for inline VALUES shipping in federated joins (default 4 MiB)                                     | UBIGINT    | GLOBAL | []      | 4194304     |
+| mesh_max_active_txs                 | Maximum concurrent owner-side active explicit transactions (default 32)                                         | UBIGINT    | GLOBAL | []      | 32          |
+| mesh_max_inflight                   | Maximum concurrent remote mesh fragment executions                                                              | UBIGINT    | GLOBAL | []      | 256         |
+| mesh_parallel_union                 | Execute multi-shard UNION ALL scans in parallel via MeshParallelUnionScan (default true)                        | BOOLEAN    | GLOBAL | []      | true        |
+| mesh_parallel_union_max_concurrency | Maximum concurrent shard worker threads in MeshParallelUnionScan (default 8)                                    | UBIGINT    | GLOBAL | []      | 8           |
+| mesh_partial_results                | Opt-in degraded mode: skip unreachable shards in MeshParallelUnionScan instead of aborting (default false)      | BOOLEAN    | GLOBAL | []      | false       |
+| mesh_pool_size_per_peer             | Maximum pooled outbound transport connections per peer (default 4)                                              | UBIGINT    | GLOBAL | []      | 4           |
+| mesh_principal_token                | Caller bearer JWT forwarded in quack_oauth mode                                                                 | VARCHAR    | GLOBAL | []      |             |
+| mesh_query_timeout                  | Default remote query deadline in milliseconds (default 60000, clamped [50, 86400000])                           | UBIGINT    | GLOBAL | []      | 60000       |
+| mesh_stats_ttl_ms                   | TTL in milliseconds for cached remote zone-map statistics (default 1500; negative disables TTL refresh)         | BIGINT     | GLOBAL | []      | 1500        |
+| mesh_tune_quack_streaming           | Auto-tune Quack transport streaming parameters such as quack_fetch_read_ahead (default true)                    | BOOLEAN    | GLOBAL | []      | true        |
+| mesh_tx_timeout_ms                  | Idle lease timeout in milliseconds for owner-side explicit transactions (default 60000, clamped [1000, 600000]) | BIGINT     | GLOBAL | []      | 60000       |
+| temp_directory                      | Set the directory to which temporary files are written.                                                         | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

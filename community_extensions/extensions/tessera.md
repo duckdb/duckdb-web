@@ -50,8 +50,8 @@ docs:
 
 extension_star_count: 8
 extension_star_count_pretty: 8
-extension_download_count: 744
-extension_download_count_pretty: 744
+extension_download_count: 773
+extension_download_count_pretty: 773
 image: '/images/community_extensions/social_preview/preview_community_extension_tessera.png'
 layout: community_extension_doc
 ---

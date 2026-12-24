@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: quackie_stack
   description: Read agent session logs (Claude Code, pi, Antigravity) with SQL, as events, duck_blocks, sessions or verbatim records
-  version: 0.2.0
+  version: 0.3.0
   language: C++
   build: cmake
   license: MIT
@@ -17,7 +17,7 @@ extension:
 
 repo:
   github: teaguesterling/duckdb_quackie_stack
-  ref: 60b8bd548d43b0f78f81e0c16289dc85f1cbb022
+  ref: 33f67c20268c3e451cbdb8bdbc939506cbda37b2
 
 docs:
   hello_world: |
@@ -56,8 +56,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 782
-extension_download_count_pretty: 782
+extension_download_count: 801
+extension_download_count_pretty: 801
 image: '/images/community_extensions/social_preview/preview_community_extension_quackie_stack.png'
 layout: community_extension_doc
 ---
@@ -106,6 +106,7 @@ LOAD {{ page.extension.name }};
 | quackie_stack_cc_disposition   | macro         | NULL        | NULL    |          |
 | quackie_stack_ev_agy           | table_macro   | NULL        | NULL    |          |
 | quackie_stack_ev_claude_code   | table_macro   | NULL        | NULL    |          |
+| quackie_stack_ev_codex         | table_macro   | NULL        | NULL    |          |
 | quackie_stack_ev_opencode      | table_macro   | NULL        | NULL    |          |
 | quackie_stack_ev_pi            | table_macro   | NULL        | NULL    |          |
 | quackie_stack_lines            | table_macro   | NULL        | NULL    |          |

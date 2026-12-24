@@ -153,8 +153,8 @@ docs:
 
 extension_star_count: 4
 extension_star_count_pretty: 4
-extension_download_count: 991
-extension_download_count_pretty: 991
+extension_download_count: 987
+extension_download_count_pretty: 987
 image: '/images/community_extensions/social_preview/preview_community_extension_ducktinycc.png'
 layout: community_extension_doc
 ---

@@ -51,8 +51,8 @@ docs:
 
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 771
-extension_download_count_pretty: 771
+extension_download_count: 798
+extension_download_count_pretty: 798
 image: '/images/community_extensions/social_preview/preview_community_extension_open_data_duck.png'
 layout: community_extension_doc
 ---

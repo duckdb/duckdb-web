@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duckdb_mcp
   description: Model Context Protocol (MCP) extension for DuckDB that enables seamless integration between SQL databases and MCP servers. Provides both client capabilities for accessing remote MCP resources via SQL and server capabilities for exposing database content as MCP resources.
-  version: 2.4.0
+  version: 2.5.0
   language: C++
   build: cmake
   license: Apache-2.0
@@ -17,12 +17,13 @@ extension:
     - teaguesterling
 repo:
   github: teaguesterling/duckdb_mcp
-  ref: 6b2b1dc899e1b5834ed6ee2f574e309f445e23b1
+  ref: bb6270ba49aaa78a6e264ea6a105c4387bb5ab6f
   variegata: 6b2b1dc899e1b5834ed6ee2f574e309f445e23b1
-  # ref == ref_next == variegata (deliberate): v2.4.0 builds against DuckDB v2.0.0 and
-  # v1.5.6 from one tree. ref_next == ref makes test_against_latest build+test the
-  # shipped release on v2.0-cyanoptera, rather than skipping it.
-  ref_next: 6b2b1dc899e1b5834ed6ee2f574e309f445e23b1
+  # ref == ref_next (deliberate): v2.5.0 builds against DuckDB v2.0.x. ref_next == ref
+  # makes test_against_latest build+test the shipped release on v2.0-cyanoptera, rather
+  # than skipping it. variegata stays at the v2.4.0 commit: the v2.5.0 CI did not build
+  # a v1.5.6 leg.
+  ref_next: bb6270ba49aaa78a6e264ea6a105c4387bb5ab6f
 
 docs:
   hello_world: |
@@ -98,9 +99,9 @@ docs:
     
     The extension implements the complete JSON-RPC 2.0 MCP protocol with support for multiple transport mechanisms. It enables powerful use cases including database federation, remote data access, tool orchestration, and exposing database insights to external MCP-compatible systems. Perfect for integration with AI agents, data pipelines, and distributed analytical workflows.
 
-extension_star_count: 74
-extension_star_count_pretty: 74
-extension_download_count: 1125
+extension_star_count: 75
+extension_star_count_pretty: 75
+extension_download_count: 1114
 extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_duckdb_mcp.png'
 layout: community_extension_doc

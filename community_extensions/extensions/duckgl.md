@@ -65,8 +65,8 @@ docs:
 
 extension_star_count: 13
 extension_star_count_pretty: 13
-extension_download_count: 983
-extension_download_count_pretty: 983
+extension_download_count: 982
+extension_download_count_pretty: 982
 image: '/images/community_extensions/social_preview/preview_community_extension_duckgl.png'
 layout: community_extension_doc
 ---

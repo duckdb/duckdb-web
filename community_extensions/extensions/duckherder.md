@@ -33,8 +33,8 @@ docs:
 
 extension_star_count: 175
 extension_star_count_pretty: 175
-extension_download_count: 969
-extension_download_count_pretty: 969
+extension_download_count: 953
+extension_download_count_pretty: 953
 image: '/images/community_extensions/social_preview/preview_community_extension_duckherder.png'
 layout: community_extension_doc
 ---

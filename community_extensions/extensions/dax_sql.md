@@ -50,10 +50,10 @@ docs:
     kept for the session, and REFRESH SEMANTIC VIEW reads newer data. Not built for wasm: OneLake
     is read through the azure extension, which has no wasm build.
 
-extension_star_count: 7
-extension_star_count_pretty: 7
-extension_download_count: 831
-extension_download_count_pretty: 831
+extension_star_count: 8
+extension_star_count_pretty: 8
+extension_download_count: 849
+extension_download_count_pretty: 849
 image: '/images/community_extensions/social_preview/preview_community_extension_dax_sql.png'
 layout: community_extension_doc
 ---
