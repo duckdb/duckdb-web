@@ -19,7 +19,7 @@ DuckDB lets you quickly generate synthetic datasets by combining a few building 
   [`hash`]({% link docs/2.0/sql/functions/utility.md %}#hashvalue),
   [`md5`]({% link docs/2.0/sql/functions/utility.md %}#md5string),
   [`sha256`]({% link docs/2.0/sql/functions/utility.md %}#sha256string)
-* the [Faker Python package](https://faker.readthedocs.io/) via the [Python function API]({% link docs/2.0/clients/python/function.md %})
+* the [Faker Python package](https://faker.readthedocs.io/) via a [Python user-defined function]({% link docs/2.0/clients/python/function.md %})
 * using [cross products (Cartesian products)]({% link docs/2.0/sql/query_syntax/from.md %}#cross-product-joins-cartesian-product)
 
 ### `range` and `generate_series`
@@ -145,7 +145,7 @@ SELECT nextval('id_seq') AS id FROM range(3);
 
 ## Generating Text with Faker
 
-For realistic-looking names, addresses, and other text, you can call the [Faker Python package](https://faker.readthedocs.io/) through the [Python function API]({% link docs/2.0/clients/python/function.md %}):
+For realistic-looking names, addresses, and other text, you can call the [Faker Python package](https://faker.readthedocs.io/) through a [Python user-defined function]({% link docs/2.0/clients/python/function.md %}):
 
 ```python
 import duckdb

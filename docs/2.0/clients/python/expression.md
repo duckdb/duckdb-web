@@ -7,12 +7,12 @@ redirect_from:
 - /docs/current/clients/python/expression
 - /docs/lts/clients/python/expression
 - /docs/preview/clients/python/expression
-title: Expression API
+title: Expressions
 ---
 
 The `Expression` class represents an instance of an [expression]({% link docs/2.0/sql/expressions/overview.md %}).
 
-## Why Would I Use the Expression API?
+## Why Would I Use Expressions?
 
 Use expressions to build filters and computed columns in Python. They are useful when column names or conditions depend on your code.
 

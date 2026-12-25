@@ -105,7 +105,7 @@ appender.flush()
 ```
 
 * The statement is one `INSERT` (including `INSERT OR REPLACE` and `ON CONFLICT`), `UPDATE`, `DELETE`, or [`MERGE INTO`]({% link docs/2.0/sql/statements/merge_into.md %}).
-* A type is anything the [Types API]({% link docs/2.0/clients/python/types.md %}) accepts, such as `"INTEGER"`, `duckdb.sqltypes.INTEGER`, or `int`.
+* A type is given in any of the forms on the [Types]({% link docs/2.0/clients/python/types.md %}) page, such as `"INTEGER"`, `duckdb.sqltypes.INTEGER`, or `int`.
 * A declared column that the statement does not read is allowed.
 * DataFrames and other Python objects named in `source` or in the statement are looked up once, where the appender is created, and reused at every flush. If you later create a DuckDB table with the same name, later flushes use that table instead.
 

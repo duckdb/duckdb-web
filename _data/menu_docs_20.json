@@ -805,6 +805,10 @@
               "path": "/docs/2.0/clients/python/overview"
             },
             {
+              "page": "Connections",
+              "path": "/docs/2.0/clients/python/connection"
+            },
+            {
               "page": "Data Ingestion",
               "path": "/docs/2.0/clients/python/data_ingestion"
             },
@@ -822,19 +826,24 @@
             },
             {
               "page": "Relational API",
-              "path": "/docs/2.0/clients/python/relational_api"
+              "subsubfolderitems": [
+                {
+                  "page": "Overview",
+                  "path": "/docs/2.0/clients/python/relational_api"
+                },
+                {
+                  "page": "Expressions",
+                  "path": "/docs/2.0/clients/python/expression"
+                }
+              ]
             },
             {
-              "page": "Function API",
+              "page": "User-Defined Functions",
               "path": "/docs/2.0/clients/python/function"
             },
             {
-              "page": "Types API",
+              "page": "Types",
               "path": "/docs/2.0/clients/python/types"
-            },
-            {
-              "page": "Expression API",
-              "path": "/docs/2.0/clients/python/expression"
             },
             {
               "page": "Spark API",
