@@ -48,6 +48,20 @@ r1 = duckdb.sql("SELECT 42 AS i")
 duckdb.sql("SELECT i * 2 AS k FROM r1").show()
 ```
 
+## Parts of the Python Client
+
+<!-- ref: duckdb/duckdb-web#7527 -->
+A [connection]({% link docs/2.0/clients/python/connection.md %}) runs SQL in two ways. Both are also functions of the `duckdb` module, which use the [default connection]({% link docs/2.0/clients/python/connection.md %}#default-connection):
+
+* `execute()` runs a statement as the [DB API]({% link docs/2.0/clients/python/dbapi.md %}) specifies: it returns the connection, and you fetch the result from the connection.
+* `sql()` returns a [relation]({% link docs/2.0/clients/python/relational_api.md %}). Methods of a relation, such as `filter`, `select`, and `aggregate`, build a query one step at a time. They take SQL text or [expressions]({% link docs/2.0/clients/python/expression.md %}): Python objects that build the same SQL.
+
+The other parts of the client are:
+
+* [User-defined functions]({% link docs/2.0/clients/python/function.md %}): `create_function()` registers a Python function as a scalar SQL function on a connection, so SQL that runs on that connection can call it.
+* [Types]({% link docs/2.0/clients/python/types.md %}): a `DuckDBPyType` describes a SQL type. Relations report their column types as `DuckDBPyType` objects, and the parameter and return types of user-defined functions, casts, and the `dtype` argument of `read_csv` accept them.
+* [Spark API]({% link docs/2.0/clients/python/spark_api.md %}): an experimental API that implements the PySpark API on top of the Relational API. It receives bug fixes only.
+
 ## Data Input
 
 DuckDB can ingest data from a wide variety of formats – both on-disk and in-memory. See the [data ingestion page]({% link docs/2.0/clients/python/data_ingestion.md %}) for more information.
@@ -159,118 +173,9 @@ duckdb.sql("SELECT 42").write_csv("out.csv")          # Write to a CSV file
 duckdb.execute("COPY (SELECT 42) TO 'out.parquet'")   # Copy to a Parquet file
 ```
 
-## Connection Options
+## Connections
 
-Applications can open a new DuckDB connection via the `duckdb.connect()` method.
-
-### Using an In-Memory Database
-
-When using DuckDB through `duckdb.sql()`, it operates on an **in-memory** database, i.e., no tables are persisted on disk.
-Invoking the `duckdb.connect()` method without arguments returns a connection, which also uses an in-memory database:
-
-```python
-import duckdb
-
-con = duckdb.connect()
-con.sql("SELECT 42 AS x").show()
-```
-
-### Persistent Storage
-
-The `duckdb.connect(dbname)` creates a connection to a **persistent** database.
-Any data written to that connection will be persisted, and can be reloaded by reconnecting to the same file, both from Python and from other DuckDB clients.
-
-```python
-import duckdb
-
-# create a connection to a file called 'file.db'
-con = duckdb.connect("file.db")
-# create a table and load data into it
-con.execute("CREATE TABLE test (i INTEGER)")
-con.execute("INSERT INTO test VALUES (42)")
-# query the table
-con.table("test").show()
-# explicitly close the connection
-con.close()
-# Note: connections also closed implicitly when they go out of scope
-```
-
-When you reconnect with a context manager, the connection is closed at the end of the `with` block:
-
-```python
-import duckdb
-
-with duckdb.connect("file.db") as con:
-    con.execute("INSERT INTO test VALUES (43)")
-    con.table("test").show()
-    # the context manager closes the connection automatically
-```
-
-### Configuration
-
-The `duckdb.connect()` method takes three arguments: `database`, `read_only`, and `config`. Settings go into the `config` dictionary, where [configuration options]({% link docs/2.0/configuration/overview.md %}#configuration-reference) can be specified. For example:
-
-```python
-import duckdb
-
-con = duckdb.connect(config={"threads": 1})
-```
-
-Besides its worker threads, each database starts a pool of [asynchronous I/O threads]({% link docs/2.0/data/io.md %}#thread-pools): by default four times the number of CPU cores, at most 256. To start fewer, set `async_threads`:
-
-```python
-con = duckdb.connect(config={"threads": 4, "async_threads": 4})
-```
-
-To specify the [storage version]({% link docs/2.0/internals/storage.md %}), pass the `storage_compatibility_version` option. DuckDB 1.5 cannot open a database file that DuckDB 2.0 wrote in its default format. To keep a file readable by DuckDB 1.5, write it with `v1.5.0`:
-
-```python
-con = duckdb.connect("compatible.db", config={"storage_compatibility_version": "v1.5.0"})
-```
-
-### Connection Object and Module
-
-Nearly every method of a connection object is also a function of the `duckdb` module, which runs it on a global in-memory database. A few differ: `duckdb.df(frame)` builds a relation from a DataFrame, as `con.from_df(frame)` does, while `con.df()` fetches the result of `execute()`; `duckdb.arrow(obj)` builds a relation from an Arrow object; and `description` and `rowcount` are functions of the module but properties of a connection.
-
-> If you are developing a package designed for others to use, and use DuckDB in the package, it is recommended that you create connection objects instead of using the methods on the `duckdb` module. That is because the `duckdb` module uses a shared global database, which can cause hard to debug issues if used from within multiple different packages.
-
-### Using Connections in Parallel Python Programs
-
-A connection runs one call at a time. A call from another thread while the connection is busy does not wait: it raises a `ResourceInUseException` saying `connection is busy with another call; it refuses instead of waiting, so use a separate connection from cursor()`.
-
-`duckdb.sql()`, the other functions of the `duckdb` module, and `duckdb.connect(":default:")` all use one shared default connection, so the same holds for them. To run queries in parallel, give each thread its own cursor:
-
-```python
-import threading
-
-import duckdb
-
-con = duckdb.connect()
-con.execute("CREATE TABLE numbers AS SELECT range AS n FROM range(1000)")
-
-
-def count_even(cursor, results):
-    results.append(cursor.sql("SELECT count(*) FROM numbers WHERE n % 2 = 0").fetchall())
-
-
-results = []
-threads = [threading.Thread(target=count_even, args=(con.cursor(), results)) for _ in range(4)]
-for thread in threads:
-    thread.start()
-for thread in threads:
-    thread.join()
-print(results)
-```
-
-```text
-[[(500,)], [(500,)], [(500,)], [(500,)]]
-```
-
-#### About `cursor()`
-
-The [`DuckDBPyConnection.cursor()` method]({% link docs/2.0/clients/python/reference/index.md %}#duckdb.DuckDBPyConnection.cursor) opens a new connection to the same database. A cursor has its own transaction and its own session settings, such as `search_path`, so cursors can run queries in parallel. A global setting, such as `threads` or `memory_limit`, applies to the whole database, also when a cursor sets it. Closing a connection closes its cursors.
-
-Code that runs inside a query, such as a [Python function]({% link docs/2.0/clients/python/function.md %}) called from SQL, cannot use the connection that runs the query: the call raises an error saying `code running inside a query cannot use that query's connection; use a separate connection from cursor()`. Let the function use a cursor instead.
+Applications can open a new DuckDB connection via the `duckdb.connect()` method, to an in-memory database or to a database file. See [Connections]({% link docs/2.0/clients/python/connection.md %}) for the arguments, the default connection, configuration, and using connections from several threads.
 
 ## Loading and Installing Extensions
 

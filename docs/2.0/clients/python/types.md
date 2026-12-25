@@ -7,7 +7,7 @@ redirect_from:
 - /docs/current/clients/python/types
 - /docs/lts/clients/python/types
 - /docs/preview/clients/python/types
-title: Types API
+title: Types
 ---
 
 The `DuckDBPyType` class, `duckdb.sqltypes.DuckDBPyType`, represents one of the [data types]({% link docs/2.0/sql/data_types/overview.md %}). Use `DuckDBPyType` to describe SQL types when declaring function parameters, return types, or casts. Python types such as `int` are accepted too: `int` describes `BIGINT`. Converting a data value such as `5` follows different rules; see [Python Object Conversion]({% link docs/2.0/clients/python/conversion.md %}#object-conversion-python-object-to-duckdb).
