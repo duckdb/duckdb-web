@@ -521,6 +521,11 @@ img{
 			justify-content: center;
 }
 
+:where(.singleentry) img{
+	max-width: 100%;
+	height: auto;
+}
+
 div.graphics-box,
 div.graphic-box{
 	border-radius: var(--page-radius-box);
@@ -1017,8 +1022,6 @@ h5 a {
 				}
 			}
 			p > img{
-				max-width: 100%;
-				height: auto;
 				padding: 0;
 				vertical-align: middle;
 				text-align: center;
