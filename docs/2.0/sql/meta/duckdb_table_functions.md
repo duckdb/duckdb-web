@@ -427,6 +427,18 @@ The `duckdb_log_contexts()` function provides information on the contexts of Duc
 | `query_id` | The identifier of the query. | `UBIGINT` |
 | `thread_id` | The identifier of the thread. | `UBIGINT` |
 
+## `duckdb_log_types`
+
+The `duckdb_log_types()` function lists the log types registered in the current instance, including types registered by loaded extensions.
+This function is available in development builds containing [duckdb/duckdb#29639](https://github.com/duckdb/duckdb/pull/29639).
+
+| Column | Description | Type |
+|:-------|:------------|:-----|
+| `name` | Name accepted by `enable_logging`. The default log type has an empty name. | `VARCHAR` |
+| `level` | Log level of the registered type. | `VARCHAR` |
+| `is_structured` | Whether the type produces structured log messages. | `BOOLEAN` |
+| `extension_name` | Name under which the registering extension was loaded, or `NULL` for built-in types. | `VARCHAR` |
+
 ## `duckdb_logs`
 
 The `duckdb_logs()` function returns a table of DuckDB [log entries]({% link docs/2.0/operations_manual/logging/overview.md %}).
