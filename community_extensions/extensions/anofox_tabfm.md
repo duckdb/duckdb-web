@@ -155,10 +155,10 @@ docs:
     [project repository](https://github.com/DataZooDE/anofox-tabfm) for the full
     SQL API and examples.
 
-extension_star_count: 11
-extension_star_count_pretty: 11
-extension_download_count: 966
-extension_download_count_pretty: 966
+extension_star_count: 12
+extension_star_count_pretty: 12
+extension_download_count: 907
+extension_download_count_pretty: 907
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_tabfm.png'
 layout: community_extension_doc
 ---

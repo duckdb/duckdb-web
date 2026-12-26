@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 260
-extension_download_count_pretty: 260
+extension_download_count: 477
+extension_download_count_pretty: 477
 image: '/images/community_extensions/social_preview/preview_community_extension_quack_mesh.png'
 layout: community_extension_doc
 ---

@@ -47,8 +47,8 @@ docs:
 
 extension_star_count: 9
 extension_star_count_pretty: 9
-extension_download_count: 970
-extension_download_count_pretty: 970
+extension_download_count: 931
+extension_download_count_pretty: 931
 image: '/images/community_extensions/social_preview/preview_community_extension_prometheus.png'
 layout: community_extension_doc
 ---
