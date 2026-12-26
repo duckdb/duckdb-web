@@ -37,6 +37,25 @@ header .headerline {
 		align-items: center;
 		display: flex;
 		justify-content: space-between;
+
+		.duckdbhome a:focus-visible,
+		.ducklakehome a:focus-visible,
+		.duckdblabshome a:focus-visible,
+		.options > :is(a, button):focus-visible,
+		.mm-burger:focus-visible {
+			outline: 2px solid var(--grey-05, #0d0d0d);
+			outline-offset: -2px;
+
+			html.darkmode & {
+				outline-color: var(--grey-95, #f2f2f2);
+			}
+		}
+
+		/* The yellow action keeps its light surface in both themes. */
+		.options > a.yellow:focus-visible,
+		html.darkmode & .options > a.yellow:focus-visible {
+			outline-color: var(--grey-05, #0d0d0d);
+		}
 		/* Logo */
 		.duckdbhome,
 		.ducklakehome,
