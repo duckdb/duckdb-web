@@ -25,6 +25,37 @@ To start a transaction, run:
 BEGIN TRANSACTION;
 ```
 
+### Sharing a Transaction
+
+> This feature is available in DuckDB 2.1 development builds.
+
+Two connections to the same DuckDB instance can share a transaction. On the first connection, start a transaction and call `share_transaction()` to obtain its identifier:
+
+```sql
+CREATE TABLE measurements (value INTEGER);
+BEGIN TRANSACTION;
+INSERT INTO measurements VALUES (42);
+SELECT share_transaction();
+```
+
+On the second connection, use the returned identifier to join the transaction. The connection must be outside a transaction when it joins. It can then read and modify the first connection’s uncommitted changes:
+
+```sql
+JOIN TRANSACTION '⟨transaction_identifier⟩';
+SELECT value FROM measurements; -- 42
+INSERT INTO measurements VALUES (43);
+COMMIT;
+```
+
+The first connection can see both rows. Commit there to persist the changes:
+
+```sql
+SELECT value FROM measurements ORDER BY value; -- 42, 43
+COMMIT;
+```
+
+The last participant to leave ends the transaction. All participants must commit for the changes to persist. If any participant rolls back or disconnects, the shared transaction rolls back and a final `COMMIT` reports an error.
+
 ### Committing a Transaction
 
 You can commit a transaction to make it visible to other transactions and to write it to persistent storage (if using DuckDB in persistent mode).
