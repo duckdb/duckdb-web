@@ -536,6 +536,19 @@ They all ignore `NULL` values (in the case of a single input column `x`), or pai
 | [`var_pop(x)`](#var_popx) | The population variance, which does not include bias correction. |
 | [`var_samp(x)`](#var_sampx) | The sample variance, which includes Bessel's bias correction. |
 
+If a variance or standard deviation calculation overflows, DuckDB can return infinity instead of raising an error.
+For example, both input values below are finite, but their squared deviations exceed the range of a `DOUBLE`:
+
+```sql
+SELECT var_pop(x), stddev_pop(x)
+FROM (VALUES (1e200), (-1e200)) AS t(x);
+```
+
+Both aggregates return `inf`.
+Unlike `NULL` values, infinite values are not skipped: replacing the two inputs with `1.0` and `'Infinity'::DOUBLE` makes both aggregates return `NaN`.
+
+The sample variants (`var_samp` and `stddev_samp`), `sem`, `corr`, and `regr_slope` can also return non-finite results.
+
 #### `corr(y, x)`
 
 <div class="nostroke_table"></div>
