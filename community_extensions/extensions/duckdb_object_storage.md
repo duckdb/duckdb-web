@@ -76,10 +76,10 @@ docs:
     caches, cache statistics, OpenDAL I/O statistics, read-only attachments,
     and multiple read-only processes alongside a single writer.
 
-extension_star_count: 109
-extension_star_count_pretty: 109
-extension_download_count: 7679
-extension_download_count_pretty: 7.7k
+extension_star_count: 110
+extension_star_count_pretty: 110
+extension_download_count: 12655
+extension_download_count_pretty: 12.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_duckdb_object_storage.png'
 layout: community_extension_doc
 ---

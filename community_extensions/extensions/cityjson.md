@@ -99,8 +99,8 @@ docs:
 
 extension_star_count: 13
 extension_star_count_pretty: 13
-extension_download_count: 1003
-extension_download_count_pretty: 1.0k
+extension_download_count: 996
+extension_download_count_pretty: 996
 image: '/images/community_extensions/social_preview/preview_community_extension_cityjson.png'
 layout: community_extension_doc
 ---

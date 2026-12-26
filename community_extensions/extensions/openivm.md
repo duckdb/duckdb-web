@@ -146,8 +146,8 @@ docs:
 
 extension_star_count: 154
 extension_star_count_pretty: 154
-extension_download_count: 895
-extension_download_count_pretty: 895
+extension_download_count: 925
+extension_download_count_pretty: 925
 image: '/images/community_extensions/social_preview/preview_community_extension_openivm.png'
 layout: community_extension_doc
 ---

@@ -108,8 +108,8 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 227
-extension_download_count_pretty: 227
+extension_download_count: 459
+extension_download_count_pretty: 459
 image: '/images/community_extensions/social_preview/preview_community_extension_x12_scanner.png'
 layout: community_extension_doc
 ---

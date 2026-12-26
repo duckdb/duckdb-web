@@ -64,8 +64,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 34
-extension_download_count_pretty: 34
+extension_download_count: 264
+extension_download_count_pretty: 264
 image: '/images/community_extensions/social_preview/preview_community_extension_splunk_hec.png'
 layout: community_extension_doc
 ---

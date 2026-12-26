@@ -73,10 +73,10 @@ docs:
     It enables users to read, write, and manage their BigQuery datasets/tables directly from DuckDB using standard SQL queries.
     For detailed setup and usage instructions, visit the [extension repository](https://github.com/hafenkran/duckdb-bigquery).
 
-extension_star_count: 174
-extension_star_count_pretty: 174
-extension_download_count: 107213
-extension_download_count_pretty: 107.2k
+extension_star_count: 175
+extension_star_count_pretty: 175
+extension_download_count: 96180
+extension_download_count_pretty: 96.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_bigquery.png'
 layout: community_extension_doc
 ---

@@ -71,8 +71,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 862
-extension_download_count_pretty: 862
+extension_download_count: 825
+extension_download_count_pretty: 825
 image: '/images/community_extensions/social_preview/preview_community_extension_opendata.png'
 layout: community_extension_doc
 ---
