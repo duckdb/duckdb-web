@@ -28,10 +28,10 @@ docs:
     Quackformers, a DuckDB extension embeddings. Intended to be used alongside VSS vector search for RAG-type functionalities.
     Quackformers is based on DuckDB's [Rust Extension Template](https://github.com/duckdb/extension-template-rs/)
 
-extension_star_count: 16
-extension_star_count_pretty: 16
-extension_download_count: 1620
-extension_download_count_pretty: 1.6k
+extension_star_count: 17
+extension_star_count_pretty: 17
+extension_download_count: 1694
+extension_download_count_pretty: 1.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_quackformers.png'
 layout: community_extension_doc
 ---

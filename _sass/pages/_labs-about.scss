@@ -1,11 +1,15 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
+html.darkmode body.about section.dark{
+	background: var(--grey-10, #1a1a1a);
+}
+
 body.about{
 
 	section.dark{
-		background: #1a1a1a;
-		color: #fff;
+		background: var(--grey-95, #f2f2f2);
+		color: var(--main-text-primary-color, #0D0D0D);
 	}
 
 	section.about-hero{

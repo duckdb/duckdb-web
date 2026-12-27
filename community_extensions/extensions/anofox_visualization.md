@@ -47,10 +47,10 @@ docs:
     read-only dashboard serving, and a CLI — is available from a source build of
     the project at https://github.com/DataZooDE/anofox-visualization.
 
-extension_star_count: 18
-extension_star_count_pretty: 18
-extension_download_count: 1085
-extension_download_count_pretty: 1.1k
+extension_star_count: 20
+extension_star_count_pretty: 20
+extension_download_count: 951
+extension_download_count_pretty: 951
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_visualization.png'
 layout: community_extension_doc
 ---

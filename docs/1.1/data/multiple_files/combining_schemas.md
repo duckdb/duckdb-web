@@ -54,7 +54,7 @@ Reading the two files at the same time will produce the following result set:
 | 1988-01-02 | AA            | New York, NY   | Los Angeles, CA |
 | 1988-01-03 | AA            | New York, NY   | Los Angeles, CA |
 
-This is equivalent to the SQL construct [`UNION ALL`]({% link docs/1.1/sql/query_syntax/setops.md %}#union-all).
+This is equivalent to the SQL construct [`UNION ALL`]({% link docs/1.1/sql/query_syntax/setops.md %}#union-all-bag-semantics).
 
 ## Union by Name
 

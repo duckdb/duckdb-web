@@ -270,7 +270,7 @@ con.load_extension("h3")
 
 ### Unsigned Extensions
 
-To load [unsigned extensions]({% link docs/1.5/extensions/overview.md %}#unsigned-extensions), use:
+To load [unsigned extensions]({% link docs/1.5/extensions/extension_distribution.md %}#unsigned-extensions), use:
 
 ```python
 con = duckdb.connect(config={"allow_unsigned_extensions": "true"})

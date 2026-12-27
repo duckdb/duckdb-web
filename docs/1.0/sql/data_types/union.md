@@ -9,7 +9,7 @@ A `UNION` *type* (not to be confused with the SQL [`UNION` operator]({% link doc
 
 Under the hood, `UNION` types are implemented on top of `STRUCT` types, and simply keep the “tag” as the first entry.
 
-`UNION` values can be created with the [`union_value(tag := expr)`]({% link docs/1.0/sql/functions/nested.md %}#union-functions) function or by [casting from a member type](#casting-to-unions).
+`UNION` values can be created with the [`union_value(tag := expr)`]({% link docs/1.0/sql/functions/union.md %}#union_valuetag--any) function or by [casting from a member type](#casting-to-unions).
 
 ## Example
 
@@ -106,8 +106,8 @@ So how do we disambiguate if we want to create a `UNION` with multiple members o
 
 ## Comparison and Sorting
 
-Since `UNION` types are implemented on top of `STRUCT` types internally, they can be used with all the comparison operators as well as in both `WHERE` and `HAVING` clauses with [the same semantics as `STRUCT`s]({% link docs/1.0/sql/data_types/struct.md %}#comparison-operators). The “tag” is always stored as the first struct entry, which ensures that the `UNION` types are compared and ordered by “tag” first.
+Since `UNION` types are implemented on top of `STRUCT` types internally, they can be used with all the comparison operators as well as in both `WHERE` and `HAVING` clauses with [the same semantics as `STRUCT`s]({% link docs/1.0/sql/data_types/struct.md %}#comparison-and-ordering). The “tag” is always stored as the first struct entry, which ensures that the `UNION` types are compared and ordered by “tag” first.
 
 ## Functions
 
-See [Nested Functions]({% link docs/1.0/sql/functions/nested.md %}#union-functions).
+See [Nested Functions]({% link docs/1.0/sql/functions/union.md %}).

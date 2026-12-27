@@ -10,7 +10,7 @@ The `UNPIVOT` statement allows multiple columns to be stacked into fewer columns
 In the basic case, multiple columns are stacked into two columns: a `NAME` column (which contains the name of the source column) and a `VALUE` column (which contains the value from the source column).
 
 DuckDB implements both the SQL Standard `UNPIVOT` syntax and a simplified `UNPIVOT` syntax.
-Both can utilize a [`COLUMNS` expression]({% link docs/1.0/sql/expressions/star.md %}#columns) to automatically detect the columns to unpivot.
+Both can utilize a [`COLUMNS` expression]({% link docs/1.0/sql/expressions/star.md %}#columns-expression) to automatically detect the columns to unpivot.
 `PIVOT_LONGER` may also be used in place of the `UNPIVOT` keyword.
 
 > The [`PIVOT` statement]({% link docs/1.0/sql/statements/pivot.md %}) is the inverse of the `UNPIVOT` statement.
@@ -316,7 +316,7 @@ FROM monthly_sales UNPIVOT (
 
 ### SQL Standard `UNPIVOT` Dynamically Using the `COLUMNS` Expression
 
-The [`COLUMNS` expression]({% link docs/1.0/sql/expressions/star.md %}#columns) can be used to determine the `IN` list of columns dynamically.
+The [`COLUMNS` expression]({% link docs/1.0/sql/expressions/star.md %}#columns-expression) can be used to determine the `IN` list of columns dynamically.
 This will continue to work even if additional `month` columns are added to the dataset.
 It produces the same result as the query above.
 

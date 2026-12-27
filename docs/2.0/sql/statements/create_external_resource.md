@@ -19,7 +19,7 @@ The `CREATE EXTERNAL RESOURCE` statement [provisions]({% link docs/2.0/resources
 * [`SHOW EXTERNAL RESOURCES`]({% link docs/2.0/sql/statements/show.md %}#show-external-resources-statement) lists the resource registrations.
 * [`DESTROY EXTERNAL RESOURCE`]({% link docs/2.0/sql/statements/destroy_external_resource.md %}) tears down an underlying resource and removes its resource registration.
 
-> Note `CREATE EXTERNAL RESOURCE` is refused when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is `false`. See [Restrictions]({% link docs/2.0/resources/overview.md %}#restrictions).
+> Note `CREATE EXTERNAL RESOURCE` is refused when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is `false`. See [Restrictions]({% link docs/2.0/resources/overview.md %}#restrictions).
 
 ## Syntax
 
@@ -139,7 +139,7 @@ CREATE EXTERNAL RESOURCE 'cat@local' AS r;
 … catalog resource "cat@local" is missing 'uri' in its status result
 ```
 
-When [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is `false`, `CREATE EXTERNAL RESOURCE` is refused:
+When [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is `false`, `CREATE EXTERNAL RESOURCE` is refused:
 
 ```sql
 CREATE MACRO mock_create(p) AS TABLE SELECT MAP {'id': 'r1'} AS handle;

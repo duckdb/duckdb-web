@@ -54,7 +54,7 @@ That said, there are some limitations at the moment:
 * If multiple blocking operators appear in the same query, DuckDB may still throw an out-of-memory exception due to the complex interplay of these operators.
 * Some [aggregate functions]({% link docs/1.1/sql/functions/aggregates.md %}), such as `list()` and `string_agg()`, do not support offloading to disk.
 * [Aggregate functions that use sorting]({% link docs/1.1/sql/functions/aggregates.md %}#order-by-clause-in-aggregate-functions) are holistic, i.e., they need all inputs before the aggregation can start. As DuckDB cannot yet offload some complex intermediate aggregate states to disk, these functions can cause an out-of-memory exception when run on large data sets.
-* The `PIVOT` operation [internally uses the `list()` function]({% link docs/1.1/sql/statements/pivot.md %}#internals), therefore it is subject to the same limitation.
+* The `PIVOT` operation [internally uses the `list()` function]({% link docs/1.1/internals/pivot.md %}), therefore it is subject to the same limitation.
 
 ## Profiling
 

@@ -36,10 +36,10 @@ docs:
     via cfitsio) for reading astronomical catalogs and images directly
     from SQL.
 
-extension_star_count: 4
-extension_star_count_pretty: 4
-extension_download_count: 947
-extension_download_count_pretty: 947
+extension_star_count: 3
+extension_star_count_pretty: 3
+extension_download_count: 887
+extension_download_count_pretty: 887
 image: '/images/community_extensions/social_preview/preview_community_extension_astro.png'
 layout: community_extension_doc
 ---

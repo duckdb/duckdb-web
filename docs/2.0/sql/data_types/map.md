@@ -7,14 +7,14 @@ redirect_from:
 - /docs/lts/sql/data_types/map
 - /docs/preview/sql/data_types/map
 tested: true
-title: Map Type
+title: Map Data Type
 ---
 
-`MAP`s are similar to `STRUCT`s in that they are an ordered list of key-value pairs. However, `MAP`s do not need to have the same keys present for each row, and thus are suitable for use cases where the schema is unknown beforehand or varies per row.
+`MAP` is a [composite data type]({% link docs/2.0/sql/data_types/overview.md %}#nested--composite-types). A value of a `MAP` data type holds _entries_. Each entry pairs a _key_ with a value. `MAP` entries are addressed by key, like `STRUCT` entries. Unlike a `STRUCT` data type, a `MAP` data type does not declare the keys. Therefore, different values of a `MAP` column can have different keys. This makes `MAP`s suitable for use cases where the schema is unknown beforehand or varies per row.
 
-`MAP`s must have a single type for all keys, and a single type for all values. Keys and values can be any type, and the type of the keys does not need to match the type of the values (e.g., a `MAP` of `VARCHAR` to `INT` is valid). `MAP`s may not have duplicate keys. `MAP`s return `NULL` if a key is not found rather than throwing an error as structs do.
+A `MAP` data type declares a single data type for all keys and a single data type for all values. Keys and values can be of any data type. The data type of the keys does not need to match the data type of the values. For example, `MAP(VARCHAR, INTEGER)` is a valid data type. A map cannot have duplicate keys. `MAP` keys are resolved at run time. Therefore, addressing a key that the map does not contain returns `NULL`. `STRUCT` keys, by contrast, are resolved at bind time. Addressing an invalid `STRUCT` key is an error.
 
-In contrast, `STRUCT`s must have string keys, but each value may have a different type. See the [data types overview]({% link docs/2.0/sql/data_types/overview.md %}) for a comparison between nested data types.
+In contrast, `STRUCT` keys are always `VARCHAR`s. However, the entries of a `STRUCT` data type can each have a different data type. See the [comparison of composite data types]({% link docs/2.0/sql/data_types/overview.md %}#children).
 
 To construct a `MAP`, use the bracket syntax preceded by the `MAP` keyword.
 
@@ -44,7 +44,7 @@ A map can also use `INTEGER` keys and `NUMERIC` values. This returns `{1=42.001,
 SELECT MAP {1: 42.001, 5: -32.1};
 ```
 
-Keys and/or values can also be nested types. This returns `{[a, b]=[1.1, 2.2], [c, d]=[3.3, 4.4]}`:
+Keys and/or values can also be of composite data types. This returns `{[a, b]=[1.1, 2.2], [c, d]=[3.3, 4.4]}`:
 
 ```sql
 SELECT MAP {['a', 'b']: [1.1, 2.2], ['c', 'd']: [3.3, 4.4]};
@@ -68,7 +68,7 @@ SELECT MAP {'key1': 5, 'key2': 43}['key1'];
 5
 ```
 
-If the key has the wrong type, an error is thrown. If it has the correct type but is merely not contained in the map, a `NULL` value is returned:
+If the key has the wrong data type, an error is thrown. If it has the correct data type but is merely not contained in the map, a `NULL` value is returned:
 
 ```sql
 SELECT MAP {'key1': 5, 'key2': 43}['key3'];
@@ -102,13 +102,13 @@ Nested types can be compared using all the [comparison operators]({% link docs/2
 These comparisons can be used in [logical expressions]({% link docs/2.0/sql/expressions/logical_operators.md %})
 for both `WHERE` and `HAVING` clauses, as well as for creating [Boolean values]({% link docs/2.0/sql/data_types/boolean.md %}).
 
-The ordering is defined positionally in the same way that words can be ordered in a dictionary.
+The ordering is defined positionally, entry by entry, in the same way that words can be ordered in a dictionary.
 `NULL` values compare greater than all other values and are considered equal to each other.
 
-At the top level, `NULL` nested values obey standard SQL `NULL` comparison rules:
-comparing a `NULL` nested value to a non-`NULL` nested value produces a `NULL` result.
-Comparing nested value _members_, however, uses the internal nested value rules for `NULL`s,
-and a `NULL` nested value member will compare above a non-`NULL` nested value member.
+At the top level, `NULL` maps obey standard SQL `NULL` comparison rules:
+comparing a `NULL` map to a non-`NULL` map produces a `NULL` result.
+Comparing the entries of maps, however, uses the internal rules of composite data types for `NULL`s,
+and a `NULL` value in an entry compares above a non-`NULL` value.
 
 ## Functions
 

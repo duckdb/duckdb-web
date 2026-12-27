@@ -18,7 +18,7 @@ To install `ducklake`, run:
 INSTALL ducklake;
 ```
 
-The `ducklake` extension will be transparently [autoloaded]({% link docs/1.4/core_extensions/overview.md %}#autoloading-extensions) on first use in an `ATTACH` clause.
+The `ducklake` extension will be transparently [autoloaded]({% link docs/1.4/extensions/overview.md %}#autoloading-extensions) on first use in an `ATTACH` clause.
 If you would like to load it manually, run:
 
 ```sql

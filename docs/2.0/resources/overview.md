@@ -20,7 +20,7 @@ Managing a resource outside DuckDB means taking it through its lifecycle: it is 
 
 ## External Resources in DuckDB
 
-Extensions provide access to such APIs. The [`aws` extension]({% link docs/2.0/core_extensions/aws.md %}), for example, provides the functions `s3_create_bucket` and `s3_delete_bucket`, which create and delete buckets in Amazon S3. The external resources feature adds a layer on top of such functions. It defines one lifecycle for every kind of resource, gives the functions that implement it a fixed contract, and lets DuckDB's SQL statements create a resource, attach it as a database, and dispose of it through that contract. These functions can come from an extension, or be written in SQL as table macros.
+Extensions provide access to such APIs. The [`aws` extension]({% link docs/2.0/core_extensions/aws/overview.md %}), for example, provides the functions `s3_create_bucket` and `s3_delete_bucket`, which create and delete buckets in Amazon S3. The external resources feature adds a layer on top of such functions. It defines one lifecycle for every kind of resource, gives the functions that implement it a fixed contract, and lets DuckDB's SQL statements create a resource, attach it as a database, and dispose of it through that contract. These functions can come from an extension, or be written in SQL as table macros.
 
 ## Terms
 
@@ -67,6 +67,6 @@ The SQL statements take no timeout or poll interval: they use the defaults of `c
 
 ## Restrictions
 
-When [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is `false`, the statements that call lifecycle callbacks are refused before any lifecycle callback is called: `CREATE EXTERNAL RESOURCE`, `REGISTER EXTERNAL RESOURCE`, `DESTROY EXTERNAL RESOURCE`, and the `EXTERNAL RESOURCE` forms of `ATTACH TO` and `CONNECT TO`. They fail with a permission error, so that no underlying resource is provisioned, adopted or torn down.
+When [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is `false`, the statements that call lifecycle callbacks are refused before any lifecycle callback is called: `CREATE EXTERNAL RESOURCE`, `REGISTER EXTERNAL RESOURCE`, `DESTROY EXTERNAL RESOURCE`, and the `EXTERNAL RESOURCE` forms of `ATTACH TO` and `CONNECT TO`. They fail with a permission error, so that no underlying resource is provisioned, adopted or torn down.
 
-`SHOW EXTERNAL RESOURCES` and `SHOW ALL EXTERNAL RESOURCES` are not refused. The external resource functions are not refused either: `create_external_resource` provisions an underlying resource, and `register_external_resource_type` and `register_external_resource` register, when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is `false`.
+`SHOW EXTERNAL RESOURCES` and `SHOW ALL EXTERNAL RESOURCES` are not refused. The external resource functions are not refused either: `create_external_resource` provisions an underlying resource, and `register_external_resource_type` and `register_external_resource` register, when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is `false`.

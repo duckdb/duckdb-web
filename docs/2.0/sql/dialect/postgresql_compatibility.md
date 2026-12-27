@@ -142,7 +142,7 @@ SELECT table_name FROM duckdb_tables();
 | MyTaBLe       |
 | PreservedCase |
 
-PostgreSQL's behavior of lowercasing identifiers is accessible using the [`preserve_identifier_case` option]({% link docs/2.0/configuration/overview.md %}#local-configuration-options):
+PostgreSQL's behavior of lowercasing identifiers is accessible using the [`preserve_identifier_case` option]({% link docs/2.0/configuration/overview.md %}#preserve_identifier_case):
 
 ```sql
 SET preserve_identifier_case = 'lowercase';

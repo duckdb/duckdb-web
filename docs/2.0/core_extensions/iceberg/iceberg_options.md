@@ -113,17 +113,7 @@ When such an `ICEBERG` SECRET exists it can be inferred by subsequent ATTACH sta
 
 ## Settings
 
-| Setting                          | Type      | Default | Description                                                                                      |
-| -------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------ |
-| `unsafe_enable_version_guessing` | `BOOLEAN` | `false` | Allows the extension to guess the latest metadata version when no version or hint file is given. |
-| `iceberg_default_format_version` | `UBIGINT` | `2` | The Iceberg format version used when creating a new table without an explicit `format-version` property. Valid values are `2` and `3`. |
-| `iceberg_unsafe_skip_puffin_verification` | `BOOLEAN` | `false` | When reading V3 Deletion Vectors, skip the Puffin file verification (for compatibility with files written by older versions). |
-| `iceberg_use_metadata_log` | `BOOLEAN` | `true` | Use a table's optional `metadata-log` to preserve atomicity guarantees, at the cost of an additional metadata `GET` request in rare cases. |
-| `iceberg_equality_delete_fast_filter` | `BOOLEAN` | `true` | Apply equality deletes on byte-comparable types through a shared columnar hash filter instead of a bound expression per delete row. Unsupported types fall back to the expression-based path. |
-| `iceberg_metadata_log_clock_skew_ms` | `BIGINT` | `0` | Clock-skew allowance in milliseconds when `iceberg_use_metadata_log` is enabled. Table metadata written up to this long after the transaction start is considered visible. Set to `0` for strict timestamp comparisons. |
-| `iceberg_use_server_side_scan_planning` | `BOOLEAN` | `false` | Use the REST Catalog's server-side scan planning endpoint (if the catalog provides it) instead of planning the scan in DuckDB. |
-| `iceberg_logging_post_body_truncate_limit` | `UBIGINT` | `10000` | Maximum number of characters of a REST Catalog `POST` request body to include in Iceberg log messages. Longer bodies are truncated with a trailing `... (truncated)` marker. Set to `0` to omit the body. |
-
+The settings of the `iceberg` extension are described on the [Iceberg Settings]({% link docs/2.0/core_extensions/iceberg/settings.md %}) page.
 
 ## Scan Options
 
@@ -197,7 +187,7 @@ FROM iceberg_scan(
 );
 ```
 
-The “latest” version is assumed to be the filename that is lexicographically largest when sorting the filenames. Collations are not considered. This behavior is not enabled by default as it may potentially violate ACID constraints. It can be enabled by setting `unsafe_enable_version_guessing` to `true`. When this is set, `iceberg` functions will attempt to guess the latest version by default before failing.
+The “latest” version is assumed to be the filename that is lexicographically largest when sorting the filenames. Collations are not considered. This behavior is not enabled by default as it may potentially violate ACID constraints. It can be enabled by setting [`unsafe_enable_version_guessing`]({% link docs/2.0/core_extensions/iceberg/settings.md %}#unsafe_enable_version_guessing) to `true`. When this is set, `iceberg` functions will attempt to guess the latest version by default before failing.
 
 ```sql
 SET unsafe_enable_version_guessing = true;

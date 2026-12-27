@@ -70,8 +70,8 @@ The following operations **do not** guarantee that the row order is preserved:
 By default, the following components preserve insertion order:
 
 * [CSV reader]({% link docs/1.1/data/csv/overview.md %}#order-preservation) (`read_csv` function)
-* [JSON reader]({% link docs/1.1/data/json/overview.md %}#order-preservation) (`read_json` function)
-* [Parquet reader]({% link docs/1.1/data/parquet/overview.md %}#order-preservation) (`read_parquet` function)
+* [JSON reader]({% link docs/1.1/data/json/overview.md %}) (`read_json` function)
+* [Parquet reader]({% link docs/1.1/data/parquet/overview.md %}) (`read_parquet` function)
 
 Preservation of insertion order is controlled by the `preserve_insertion_order` [configuration option]({% link docs/1.1/configuration/overview.md %}).
 This setting is `true` by default, indicating that the order should be preserved.

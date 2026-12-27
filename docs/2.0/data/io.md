@@ -60,7 +60,7 @@ To configure it, use the `SET` clause, e.g.:
 SET read_ahead_depth = 5;
 ```
 
-In the default mode, the read-ahead budget is negotiated with the same memory manager that distributes memory between operators such as joins, sorts, and window functions. Under high memory pressure, the read-ahead queue shrinks to a single job and the scan behaves similarly to a synchronous scan. Once memory frees up, the queue fills up again. To limit the total memory used by DuckDB, use the [`memory_limit` setting]({% link docs/2.0/configuration/overview.md %}).
+In the default mode, the read-ahead budget is negotiated with the same memory manager that distributes memory between operators such as joins, sorts, and window functions. Under high memory pressure, the read-ahead queue shrinks to a single job and the scan behaves similarly to a synchronous scan. Once memory frees up, the queue fills up again. To limit the total memory used by DuckDB, use the [`memory_limit` setting]({% link docs/2.0/configuration/overview.md %}#memory_limit).
 
 ### Tuning
 
@@ -73,6 +73,8 @@ SET http_retries = 8;
 SET http_retry_wait_ms = 50;
 SET http_retry_backoff = 2;
 ```
+
+> Retries of throttled requests (HTTP `429` and `503`) have settings of their own. See [Throttled Request Retries]({% link docs/2.0/core_extensions/httpfs/https.md %}#throttled-request-retries).
 
 As the row group is the unit of parallelism for Parquet scans, asynchronous I/O works best if Parquet files have at least as many row groups as the number of threads. Files with only a few very large row groups cannot keep enough requests in flight to saturate the network.
 

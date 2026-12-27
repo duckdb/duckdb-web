@@ -10,17 +10,17 @@ tested: true
 title: Struct Data Type
 ---
 
-Conceptually, a `STRUCT` column contains an ordered list of columns called “entries”. The entries are referenced by name using strings. This document refers to those entry names as keys. Each row in the `STRUCT` column must have the same keys. The names of the struct entries are part of the *schema*. Each row in a `STRUCT` column must have the same layout. The names of the struct entries are case-insensitive.
+`STRUCT` is a [composite data type]({% link docs/2.0/sql/data_types/overview.md %}#nested--composite-types). A value of a `STRUCT` data type holds _entries_, also called _fields_. `STRUCT` entries are addressed by a _key_, also called a _field name_. `STRUCT` keys are case-insensitive `VARCHAR`s. A `STRUCT` data type declares the key and the data type of each of its entries, in order. Therefore, all values of a `STRUCT` column have the same keys, and the keys are part of the *schema*.
 
-`STRUCT`s are typically used to nest multiple columns into a single column, and the nested column can be of any type, including other `STRUCT`s and `LIST`s.
+`STRUCT`s are typically used to nest multiple columns into a single column, and the entries can be of any data type, including other `STRUCT`s and `LIST`s.
 
-`STRUCT`s are similar to PostgreSQL's `ROW` type. The key difference is that DuckDB `STRUCT`s require the same keys in each row of a `STRUCT` column. This allows DuckDB to provide significantly improved performance by fully utilizing its vectorized execution engine, and also enforces type consistency for improved correctness. Structs with unnamed entries are represented by the [`TUPLE` type](#tuples), which can be created using the `row` function or the `(expr, ...)` notation. See an example below and the [`STRUCT` functions documentation]({% link docs/2.0/sql/functions/struct.md %}) for details.
+`STRUCT`s are similar to PostgreSQL's `ROW` data type. The key difference is that DuckDB `STRUCT`s require the same keys in each row of a `STRUCT` column. This allows DuckDB to provide significantly improved performance by fully utilizing its vectorized execution engine, and also enforces data type consistency for improved correctness. The entries of a [tuple](#tuples) are addressed by index rather than by key. Tuples can be created using the `row` function or the `(expr, ...)` notation. See an example below and the [`STRUCT` functions documentation]({% link docs/2.0/sql/functions/struct.md %}) for details.
 
-See the [data types overview]({% link docs/2.0/sql/data_types/overview.md %}) for a comparison between nested data types.
+See the [comparison of composite data types]({% link docs/2.0/sql/data_types/overview.md %}#children).
 
 ## Creating Structs
 
-Structs can be created using the [`struct_pack(name := expr, ...)`]({% link docs/2.0/sql/functions/struct.md %}) function, the equivalent array notation `{'name': expr, ...}`, or using a row variable. To create a struct with unnamed entries, use a [tuple](#tuples).
+Structs can be created using the [`struct_pack(name := expr, ...)`]({% link docs/2.0/sql/functions/struct.md %}) function, the equivalent array notation `{'name': expr, ...}`, or using a row variable. To create a struct whose entries are addressed by index, use a [tuple](#tuples).
 
 Create a struct using the `struct_pack` function. Note the lack of single quotes around the keys and the use of the `:=` operator:
 
@@ -52,7 +52,7 @@ Create a struct of strings with a `NULL` value:
 SELECT {'yes': 'duck', 'maybe': 'goose', 'huh': NULL, 'no': 'heron'} AS s;
 ```
 
-Create a struct with a different type for each key:
+Create a struct with a different data type for each entry:
 
 ```sql
 SELECT {'key1': 'string', 'key2': 1, 'key3': 12.345} AS s;
@@ -68,42 +68,49 @@ SELECT {
     } AS s;
 ```
 
-> New As of DuckDB 2.0, `STRUCT` types may be empty. The bare type name `STRUCT` denotes an empty struct, so both `NULL::STRUCT` and `CREATE TABLE t (s STRUCT)` are valid, and `struct_pack()` with no arguments returns `{}` (whereas `row()` with no arguments returns the empty tuple `()`). Note that `STRUCT()` with empty parentheses remains a syntax error, and `unnest` and `struct_extract` raise an error on an empty struct. Persisting an empty struct into a pre-2.0 database format is not supported.
+> New As of DuckDB 2.0, a `STRUCT` data type may be empty. The bare name `STRUCT` denotes an empty struct, so both `NULL::STRUCT` and `CREATE TABLE t (s STRUCT)` are valid, and `struct_pack()` with no arguments returns `{}` (whereas `row()` with no arguments returns the empty tuple `()`). Note that `STRUCT()` with empty parentheses remains a syntax error, and `unnest` and `struct_extract` raise an error on an empty struct. Persisting an empty struct into a pre-2.0 database format is not supported.
 
 ```sql
 SELECT struct_pack() AS s;
 ```
 
-## Adding or Updating Fields of Structs
+## Adding or Updating Entries of Structs
 
-To add new fields or update existing ones, you can use `struct_update`:
+The `struct_update` function adds new entries and updates existing ones:
 
 ```sql
 SELECT struct_update({'a': 1, 'b': 2}, b := 3, c := 4) AS s;
 ```
 
-Alternatively, `struct_insert` also allows adding new fields but not updating existing ones.
+The `struct_insert` function adds new entries but does not update existing ones.
 
 ## Retrieving from Structs
 
 Retrieving a value from a struct can be accomplished using dot notation, bracket notation, or through [struct functions]({% link docs/2.0/sql/functions/struct.md %}) like `struct_extract`.
 
-Use dot notation to retrieve the value at a key's location. In the following query, the subquery generates a struct column `a`, which we then query with `a.x`.
+Dot notation retrieves the value of the entry addressed by a key. In the following query, the subquery generates a struct column `a`, and `a.x` retrieves the value of its entry `x`.
 
 ```sql
 SELECT a.x FROM (SELECT {'x': 1, 'y': 2, 'z': 3} AS a);
 ```
 
-If a key contains a space, simply wrap it in double quotes (`"`).
+A key that contains a space is wrapped in double quotes (`"`):
 
 ```sql
 SELECT a."x space" FROM (SELECT {'x space': 1, 'y': 2, 'z': 3} AS a);
 ```
 
-Bracket notation may also be used. Note that this uses single quotes (`'`) since the goal is to specify a certain string key and only constant expressions may be used inside the brackets (no expressions):
+Bracket notation may also be used. `STRUCT` keys are resolved at bind time. Therefore, the key in brackets must be a constant expression, typically a string literal:
 
 ```sql
 SELECT a['x space'] FROM (SELECT {'x space': 1, 'y': 2, 'z': 3} AS a);
+```
+
+The value of a [SQL-level variable]({% link docs/2.0/sql/statements/set_variable.md %}), read with `getvariable`, is also a constant expression:
+
+```sql
+SET VARIABLE key = 'x space';
+SELECT a[getvariable('key')] FROM (SELECT {'x space': 1, 'y': 2, 'z': 3} AS a);
 ```
 
 The `struct_extract` function is also equivalent. This returns 1:
@@ -114,7 +121,7 @@ SELECT struct_extract({'x space': 1, 'y': 2, 'z': 3}, 'x space');
 
 ### `unnest` / `STRUCT.*`
 
-Rather than retrieving a single key from a struct, the `unnest` special function can be used to retrieve all keys from a struct as separate columns.
+Rather than retrieving a single entry from a struct, the `unnest` special function retrieves all entries of a struct as separate columns.
 This is particularly useful when a prior operation creates a struct of unknown shape, or if a query must handle any potential struct keys:
 
 ```sql
@@ -165,7 +172,7 @@ FROM tbl;
 ```
 
 1. `part1` is a table, `part2` is a column
-2. `part1` is a column, `part2` is a property of that column
+2. `part1` is a column, `part2` is a key of that column
 
 ### Two (or More) Dots
 
@@ -175,16 +182,16 @@ FROM tbl;
 ```
 
 1. `part1` is a schema, `part2` is a table, `part3` is a column
-2. `part1` is a table, `part2` is a column, `part3` is a property of that column
-3. `part1` is a column, `part2` is a property of that column, `part3` is a property of that column
+2. `part1` is a table, `part2` is a column, `part3` is a key of that column
+3. `part1` is a column, `part2` is a key of that column, `part3` is a key of the `part2` entry
 
-Any extra parts (e.g., `.part4.part5`, etc.) are always treated as properties
+Any extra parts (e.g., `.part4.part5`, etc.) are always treated as keys.
 
 ## Tuples
 
-> New The `TUPLE` type was introduced in DuckDB 2.0. In earlier versions, unnamed structs were `STRUCT` values with empty keys.
+> New The `TUPLE` data type was introduced in DuckDB 2.0. In earlier versions, unnamed structs were `STRUCT` values with empty keys.
 
-A `TUPLE` is a struct whose entries have no names. Its entries are referenced by their (1-based) position. Tuples are created using the `row` function or, if there are at least two expressions, using parentheses:
+A `TUPLE` data type resembles a `STRUCT` data type. However, `TUPLE` entries are addressed by a 1-based _index_ rather than by a key. Tuples are created using the `row` function or, if there are at least two expressions, using parentheses:
 
 ```sql
 SELECT row(x, x + 1, y) AS t FROM (SELECT 1 AS x, 'a' AS y) AS s;
@@ -205,9 +212,9 @@ If using multiple expressions, the `row` function is optional. The following que
 SELECT (x, x + 1, y) AS t FROM (SELECT 1 AS x, 'a' AS y);
 ```
 
-A single-element tuple can be created with `row(x)` or with a trailing comma, `(x,)`.
+A single-entry tuple can be created with `row(x)` or with a trailing comma, `(x,)`.
 
-The type of a tuple is written as `TUPLE(⟨type_1⟩, ..., ⟨type_n⟩)`:
+The data type of a tuple is written as `TUPLE(⟨type_1⟩, ..., ⟨type_n⟩)`:
 
 ```sql
 SELECT typeof((1, 'a')) AS type;
@@ -219,7 +226,7 @@ TUPLE(INTEGER, VARCHAR)
 
 ### Accessing Tuple Entries
 
-Tuple entries are accessed by position using the bracket notation or the `struct_extract` and `struct_extract_at` functions. Dot notation is not supported, as the entries have no names:
+`TUPLE` entries are accessed by index using the bracket notation or the `struct_extract` and `struct_extract_at` functions. Dot notation is not supported, as `TUPLE` entries are not addressed by key:
 
 ```sql
 SELECT t[1] AS first, struct_extract_at(t, 2) AS second
@@ -253,11 +260,11 @@ SELECT column_name, column_type FROM (DESCRIBE t2);
 └─────────────┴────────────────┘
 ```
 
-When written to file formats without a tuple type, such as Parquet, tuples are stored as structs with the generated keys `element1`, `element2`, etc.
+When written to file formats without a tuple data type, such as Parquet, tuples are stored as structs with the generated keys `element1`, `element2`, etc.
 
 ### Casting between Tuples and Structs
 
-Tuples can be cast to structs with the same number of entries, and vice versa. The entries are matched by position:
+Tuples can be cast to structs with the same number of entries, and vice versa. The entries are matched by index:
 
 ```sql
 SELECT
@@ -304,7 +311,7 @@ Casting between a tuple and a struct with a different number of entries fails.
 
 ## Casting between Structs
 
-When casting between structs, the names of at least one field have to match. Therefore, the following query will fail:
+When casting between structs, at least one key must match. Therefore, the following query will fail:
 
 ```sql
 SELECT a::STRUCT(y INTEGER) AS b
@@ -338,7 +345,7 @@ Specifically:
 * If every entry of `s1` is not distinct from the corresponding entry of `s2` (treating two `NULL`s as equal), then `s1` and `s2` compare equal.
 * else, for the first index `i` where `s1.value[i]` is distinct from `s2.value[i]`, if `s1.value[i] < s2.value[i] OR s2.value[i] IS NULL`, then `s1` is less than `s2`, and vice versa.
 
-Structs of different types are implicitly cast to a struct type with the union of the involved keys, following the rules for [combination casting]({% link docs/2.0/sql/data_types/typecasting.md %}#structs).
+Structs of different data types are implicitly cast to a `STRUCT` data type with the union of the involved keys, following the rules for [combination casting]({% link docs/2.0/sql/data_types/typecasting.md %}#structs).
 
 The following queries return `true`:
 
@@ -390,7 +397,7 @@ SELECT  {'k1': 1, 'k2': 0} > {'k2': 0, 'k3': 0};
 
 ## Updating the Schema
 
-Starting with DuckDB 1.3.0, it's possible to update the sub-schema of structs
+Starting with DuckDB 1.3.0, the sub-schema of structs can be updated
 using the [`ALTER TABLE` clause]({% link docs/2.0/sql/statements/alter_table.md %}).
 
 To follow the examples, initialize the `test` table as follows:
@@ -400,9 +407,9 @@ CREATE TABLE test (s STRUCT(i INTEGER, j INTEGER));
 INSERT INTO test VALUES (ROW(1, 1)), (ROW(2, 2));
 ```
 
-### Adding a Field
+### Adding an Entry
 
-Add field `k INTEGER` to struct `s` in table `test`:
+Add entry `k INTEGER` to struct `s` in table `test`:
 
 ```sql
 ALTER TABLE test ADD COLUMN s.k INTEGER;
@@ -419,9 +426,9 @@ FROM test;
 └─────────────────────────────────────────┘
 ```
 
-### Dropping a Field
+### Dropping an Entry
 
-Drop field `i` from struct `s` in table `test`:
+Drop entry `i` from struct `s` in table `test`:
 
 ```sql
 ALTER TABLE test DROP COLUMN s.i;
@@ -438,9 +445,9 @@ FROM test;
 └──────────────────────────────┘
 ```
 
-### Renaming a Field
+### Renaming an Entry
 
-Renaming field `j` of struct `s` to `v1` in table `test`:
+Rename the key `j` of struct `s` to `v1` in table `test`:
 
 ```sql
 ALTER TABLE test RENAME s.j TO v1;

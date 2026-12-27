@@ -51,17 +51,18 @@ Visit `http://localhost:4000/docs/` (use HTTP, not HTTPS).
 Jekyll with Kramdown/GFM markdown. Navigation menus are driven by JSON data files, not auto-discovered from files.
 
 ### Documentation Versioning
-- `docs/1.3/`, `docs/1.2/`, etc.
+- Each release series has its own directory `docs/<major.minor>/`, e.g., `docs/0.10/`, `docs/1.5/`, `docs/2.0/`. New pages and fixes go into the directory of the latest stable release (status `current` in `_data/versions.csv`).
+- Do not use `docs/current/` or `docs/lts/` in paths: they contain no pages. The `/docs/current/` and `/docs/lts/` URLs are redirects to a numbered release.
 
 The `_config_exclude_archive.yml` config is used by `serve-latest.sh` to skip older versions for faster local builds.
 
 ### Adding a New Doc Page
-1. Create a Markdown file using `snake_case` naming in `docs/`
-2. Add an entry to `_data/menu_docs_lts.json` for sidebar navigation
-3. For a new guide, also add a link in `docs/current/guides/overview.md`
+1. Create a Markdown file using `snake_case` naming in `docs/<major.minor>/`
+2. Add an entry to `_data/menu_docs_<major><minor>.json` (version without the dot, e.g. `menu_docs_20.json` for `docs/2.0/`) for sidebar navigation
+3. For a new guide, also add a link in `docs/<major.minor>/guides/overview.md`
 
 ### Generated Pages
-Many pages under `docs/current/sql/functions/` are auto-generated. Check `scripts/generate_all_docs.sh` before editing — do not edit generated content directly. Source data lives in the [`duckdb/duckdb`](https://github.com/duckdb/duckdb) repository.
+Many pages under `docs/<major.minor>/sql/functions/` are auto-generated. Check `scripts/generate_all_docs.sh` before editing — do not edit generated content directly. Source data lives in the [`duckdb/duckdb`](https://github.com/duckdb/duckdb) repository.
 
 ### Front Matter
 Every doc page uses Jekyll front matter:
@@ -75,7 +76,7 @@ title: Page Title
 ### Internal Links
 Always use Jekyll link tags (not relative paths):
 ```markdown
-{% link docs/current/sql/statements/select.md %}
+{% link docs/2.0/sql/statements/select.md %}
 ```
 Link tags cause build failures if the target doesn't exist, catching broken links at build time.
 

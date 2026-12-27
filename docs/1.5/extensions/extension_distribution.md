@@ -57,7 +57,7 @@ LOAD './some/local/ext.duckdb_extension';
 ```
 
 For client APIs, the `allow_unsigned_extensions` database configuration options needs to be set, see the respective [Client API docs]({% link docs/1.5/clients/overview.md %}).
-For example, for the Python client, see the [Loading and Installing Extensions section in the Python API documentation]({% link docs/1.5/clients/python/overview.md %}#loading-and-installing-extensions).
+For example, for the Python client, see the [Loading and Installing Extensions section in the Python API documentation]({% link docs/1.5/clients/python/overview.md %}).
 
 ## Binary Compatibility
 

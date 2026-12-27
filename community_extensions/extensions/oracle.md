@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: oracle
   description: Connect DuckDB directly to Oracle databases for reading and writing tables, with catalog integration, pushdown, spatial geometry, and vector support
-  version: 0.3.2
+  version: 0.3.4
   language: C++
   build: cmake
   license: MIT
@@ -18,8 +18,8 @@ extension:
 
 repo:
   github: cofin/duckdb-oracle
-  ref: d872f52f0a46c38c5f17b29b6e06f4a01eef0426
-  variegata: 30e2c0e4588f7dbff54804666d773e2012ee2c90
+  ref: 840f7d38a6a8d648022eb6bc8a21e188b9ec6b5a
+  variegata: f26cf6e8b17ea2f6772b02e1fdc6f9086fbef470
 
 docs:
   hello_world: |
@@ -65,10 +65,10 @@ docs:
     - **Rich type mapping**: Maps Oracle numeric, temporal, `CLOB`/`BLOB`, `RAW`, `JSON`, 23ai `VECTOR` embeddings (`LIST(FLOAT)`), and `SDO_GEOMETRY` spatial geometries (`GEOMETRY`).
     - **Batched reads & writes**: Uses array fetching for scans and array binding for `INSERT INTO` writes.
 
-extension_star_count: 15
-extension_star_count_pretty: 15
-extension_download_count: 1033
-extension_download_count_pretty: 1.0k
+extension_star_count: 18
+extension_star_count_pretty: 18
+extension_download_count: 1277
+extension_download_count_pretty: 1.3k
 image: '/images/community_extensions/social_preview/preview_community_extension_oracle.png'
 layout: community_extension_doc
 ---

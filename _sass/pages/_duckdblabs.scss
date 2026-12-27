@@ -13,6 +13,9 @@ header .duckdblabs_logo{
 }
 
 header .headerline .headercontent .landingmenu nav a:hover,
+header .headerline .headercontent .landingmenu nav a.active,
+header .headerline .headercontent .landingmenu nav:not(.mobile) a.active,
+header .headerline .headercontent .header-actions a.active,
 footer .sitefooter .footercontent > div a:hover {
 	color: var(--orange-50);
 }
@@ -27,6 +30,8 @@ header .headerline .headercontent .header-actions {
 	display: flex;
 	align-items: center;
 	gap: 35px;
+	margin-left: auto;
+	margin-right: 25px;
 	z-index: 25;
 	@include menu-item();
 
@@ -129,7 +134,12 @@ body.landing{
 			text-align: center;
 		}
 		.newstileswrap{
-			margin-top: 50px;
+			margin-top: 0;
+			margin-bottom: 0;
+
+			.postpreview:last-child{
+				margin-bottom: 0;
+			}
 		}
 		.postpreview .postimg{
 			background: #1a1a1a;
@@ -137,16 +147,6 @@ body.landing{
 	}
 	
 	
-}
-
-body.landing section.about-cards{
-	padding-top: 0;
-}
-
-/** CARD GRID (duckdblabs override) **/
-.card-grid .card{
-	background: var(--main-infobox-labs-background-color, rgba(242, 242, 242, 0.6));
-	border: 1px solid var(--border-color);
 }
 
 /** LOGO GRID **/
@@ -231,13 +231,31 @@ section.why-partner{
 
 /** JOBS SECTION **/
 section#jobs{
+	.jobs-layout{
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 50px 32px;
+		align-items: start;
+
+		.section-text{
+			grid-column: 1;
+
+			h2{
+				margin: 0 0 16px;
+			}
+			p{
+				margin: 0;
+			}
+		}
+
+		.jobs_collection{
+			grid-column: 2 / span 2;
+		}
+	}
 	.jobs_collection{
-		margin: 0 auto;
-		margin-top: 50px;
 		border-radius: var(--page-radius-box);
 		border: 1px solid var(--border-color);
 		background: var(--main-codebox-main-background-color, rgba(250, 250, 250, 0.8));
-		box-shadow: 0px 0px 21px 0px rgba(255, 105, 0, 0.12);
 		backdrop-filter: blur(13px);
 		h2{
 			margin: 0;
@@ -432,7 +450,7 @@ main.job_template{
 				color: var(--main-text-primary-color, #0D0D0D);
 			}
 			input[type="radio"]:focus-visible + label{
-				border-color: var(--main-highlight-orange-text, #FF6900);
+				border-color: var(--highlight-orange-text, #FF6900);
 			}
 		}
 	}
@@ -510,6 +528,16 @@ body.contact{
 footer .sitefooter .footercontent .footerlogo{
 	width: 178px;
 	height: 38px;
+}
+
+body.landing footer .sitefooter .footercontent{
+	padding-top: 64px;
+}
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 480px) {
+	body.landing footer .sitefooter .footercontent{
+		padding-top: 36px;
+	}
 }
 
 
@@ -666,6 +694,12 @@ html.darkmode {
 	--main-link-hover-color: var(--labs-nav-icon);
 }
 
+/* Theme toggle: DuckLabs orange in dark mode */
+html.darkmode header .headerline .headercontent .options button.mode {
+	--duckdb-nav-icon: var(--orange-50, #FF6900);
+	--duckdb-nav-icon-hover: var(--orange-60, #FF8733);
+}
+
 
 /** NEWSROOM, PRESS RELEASES & NEWS COVERAGE **/
 body.newsroom{
@@ -789,6 +823,7 @@ body.press-release{
 	}
 
 	.press-card-image{
+		border: 1px solid var(--border-color);
 		border-radius: var(--page-radius-m);
 		overflow: hidden;
 		aspect-ratio: 1.91 / 1;
@@ -1024,6 +1059,14 @@ body.press-release{
 	.press-grid{
 		grid-template-columns: repeat(2, 1fr);
 	}
+	section#jobs .jobs-layout{
+		grid-template-columns: 1fr;
+
+		.section-text,
+		.jobs_collection{
+			grid-column: auto;
+		}
+	}
 	.resource-grid{
 		grid-template-columns: 1fr;
 	}
@@ -1054,11 +1097,16 @@ body.press-release{
 	}
 }
 
-body.scales #main_content_wrap{
+body.scales #main_content_wrap,
+.newswrap .postwrap .postcontent section.faq{
 	.frequentlyaskedquestions{
 		margin-top: 24px;
 	}
-	.qa-wrap > h3{
+	.qa-wrap > :is(h3, h4){
+		@include headline-4;
 		margin-block: 0;
+	}
+	.answer > p:first-child{
+		margin-top: 0;
 	}
 }

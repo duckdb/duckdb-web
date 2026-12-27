@@ -47,7 +47,7 @@ For a list of dot commands available in the CLI shell, see the [Dot Commands pag
 | `-separator SEP`  | Set output column separator to `SEP`. Default: `|`                                                            |
 | `-table`          | Set [output mode]({% link docs/1.3/clients/cli/output_formats.md %}) to `table`                            |
 | `-ui`             | Loads and starts the [DuckDB UI]({% link docs/1.3/core_extensions/ui.md %}). If the UI is not yet installed, it installs the `ui` extension |
-| `-unsigned`       | Allow loading of [unsigned extensions]({% link docs/1.3/core_extensions/overview.md %}#unsigned-extensions). This option is intended to be used for developing extensions. Consult the [Securing DuckDB page]({% link docs/1.3/operations_manual/securing_duckdb/securing_extensions.md %}) for guidelines on how set up DuckDB in a secure manner |
+| `-unsigned`       | Allow loading of [unsigned extensions]({% link docs/1.3/extensions/extension_distribution.md %}#unsigned-extensions). This option is intended to be used for developing extensions. Consult the [Securing DuckDB page]({% link docs/1.3/operations_manual/securing_duckdb/securing_extensions.md %}) for guidelines on how set up DuckDB in a secure manner |
 | `-version`        | Show DuckDB version                                                                                           |
 
 <!-- markdownlint-enable MD056 -->

@@ -107,7 +107,7 @@ This section describes functions and operators for examining and manipulating [`
 | [`string_split(string, separator)`](#string_splitstring-separator) | Splits the `string` along the `separator`. |
 | [`string_split_regex(string, regex[, options])`](#string_split_regexstring-regex-options) | Splits the `string` along the `regex`. A set of optional [regex `options`]({% link docs/2.0/sql/functions/regular_expressions.md %}#options-for-regular-expression-functions) can be set. |
 | [`string_to_array(string, separator)`](#string_splitstring-separator) | Alias for `string_split`. |
-| [`strip_accents(string)`](#strip_accentsstring) | Strips accents from `string`. |
+| [`strip_accents(string)`](#strip_accentsstring) | Strips accents from `string`. Removes combining characters from combining character sequences (like `a` + U+0308) and canonically decomposable characters (like `ä`, i.e. U+00E4) while keeping their base character. Atomic base characters (like `ø`) remain as is. |
 | [`strlen(string)`](#strlenstring) | Number of bytes in `string`. |
 | [`strpos(string, search_string)`](#instrstring-search_string) | Alias for `instr`. |
 | [`substr(string, start[, length])`](#substringstring-start-length) | Alias for `substring`. |
@@ -726,7 +726,7 @@ This section describes functions and operators for examining and manipulating [`
 
 <div class="nostroke_table"></div>
 
-| **Description** | Strips accents from `string`. Only combining diacritical marks are removed. Characters that are distinct letters in their own right rather than accented variants, such as `ø`, `ł`, and `ß`, are left unchanged (e.g., `strip_accents('großmøller')` returns `großmøller`). |
+| **Description** | Strips accents from `string`. Removes combining characters from combining character sequences (like `a` + U+0308) and canonically decomposable characters (like `ä`, i.e. U+00E4) while keeping their base character. Atomic base characters (like `ø`) remain as is. |
 | **Example** | `strip_accents('mühleisen')` |
 | **Result** | `muhleisen` |
 

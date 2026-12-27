@@ -29,7 +29,7 @@ If you are new to Quack and don't know where to start, check out the following r
 * For the reference manual and setup guide, check out the [Quack documentation]({% link docs/2.0/quack/overview.md %}).
 
 Starting from DuckDB 1.5.3, we ship Quack as a [core extension]({% link docs/2.0/core_extensions/quack.md %}). This means that you can now start using Quack right away from any client running DuckDB:
-it will be transparently autoinstalled and [autoloaded]({% link docs/2.0/extensions/overview.md %}#autoloading-extension) on first use.
+it will be transparently autoinstalled and [autoloaded]({% link docs/2.0/extensions/overview.md %}#autoloading-extensions) on first use.
 
 <!-- markdownlint-disable MD001 -->
 
@@ -135,7 +135,7 @@ SELECT * FROM pond ORDER BY id;
 
 ### AWS Extension Features
 
-The [AWS extension]({% link docs/2.0/core_extensions/aws.md %}) now supports the [`web_identity` chain type for IAM Roles for Service Accounts (IRSA) support](https://github.com/duckdb/duckdb-aws/pull/136).
+The [AWS extension]({% link docs/2.0/core_extensions/aws/credential_chain.md %}#web-identity-irsa) now supports the [`web_identity` chain type for IAM Roles for Service Accounts (IRSA) support](https://github.com/duckdb/duckdb-aws/pull/136).
 This was made possible through a contribution by community member [Marcel Steinbach (@mst)](https://github.com/mst).
 
 The AWS extension now also supports [IAM authentication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html) for managed PostgreSQL databases running on RDS/Aurora. For more details, see the [AWS RDS IAM Authentication section]({% link docs/2.0/core_extensions/postgres/secrets.md %}#aws-rds-iam-authentication) in the documentation.

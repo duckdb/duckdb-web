@@ -276,7 +276,7 @@ The `iceberg_scan_plan(table)` function is an advanced function that returns the
 | `snapshot_from_timestamp` | `TIMESTAMP_MS` | Plan the scan for the snapshot that was current at the given timestamp. |
 | `allow_moved_paths`, `metadata_compression_codec`, `version`, `version_name_format` | | The [scan options]({% link docs/2.0/core_extensions/iceberg/iceberg_options.md %}#scan-options), for tables given by their location. |
 
-If the [`iceberg_use_server_side_scan_planning` setting]({% link docs/2.0/core_extensions/iceberg/iceberg_options.md %}#settings) is enabled and the catalog supports it, the planning is performed by the REST Catalog.
+If the [`iceberg_use_server_side_scan_planning` setting]({% link docs/2.0/core_extensions/iceberg/settings.md %}#iceberg_use_server_side_scan_planning) is enabled and the catalog supports it, the planning is performed by the REST Catalog.
 
 ## `iceberg_view_metadata`
 

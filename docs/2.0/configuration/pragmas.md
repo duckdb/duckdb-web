@@ -112,6 +112,16 @@ PRAGMA storage_info('table_name');
 CALL pragma_storage_info('table_name');
 ```
 
+If two schemas contain tables with the same name, qualify the table name inside the argument:
+
+```sql
+SELECT column_name, segment_type, count
+FROM pragma_storage_info('sales.orders');
+```
+
+Each row describes a storage segment. A column can have separate data and validity segments covering the same rows.
+To count rows in the table, use `SELECT count(*) FROM sales.orders`.
+
 This call returns the following information for the given table:
 
 | Name           | Type      | Description                                           |

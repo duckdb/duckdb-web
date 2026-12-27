@@ -1,0 +1,49 @@
+name: Anchor Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * *"  # run every day at 5AM
+
+jobs:
+  anchor-check:
+    name: Anchor Check
+    runs-on: ubuntu-26.04
+    if: github.repository == 'duckdb/duckdb-web'
+    steps:
+      - uses: actions/checkout@v7
+
+      # Report only: broken links do not fail the job; a setup error does.
+      - name: Check internal links and anchors in docs/2.0
+        run: |
+          set +e
+          scripts/check-links.sh docs/2.0 > anchor-report.tsv 2> anchor-summary.txt
+          status=$?
+          set -e
+          cat anchor-summary.txt
+          if [ "$status" -eq 2 ]; then exit 1; fi
+
+      - name: Write the job summary
+        if: always()
+        run: |
+          {
+            echo "## Internal links and anchors in docs/2.0"
+            echo
+            cat anchor-summary.txt
+            echo
+            if [ "$(wc -l < anchor-report.tsv)" -gt 1 ]; then
+              echo "| page | line | kind | target | anchor | status |"
+              echo "|---|---|---|---|---|---|"
+              tail -n +2 anchor-report.tsv | sed 's/|/\\|/g; s/\t/ | /g; s/^/| /; s/$/ |/'
+            else
+              echo "No broken links."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: anchor-report
+          path: |
+            anchor-report.tsv
+            anchor-summary.txt

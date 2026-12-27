@@ -273,10 +273,10 @@ docs:
 
     See the [GitHub repository](https://github.com/tobilg/duckdb-whisper) for full documentation.
 
-extension_star_count: 12
-extension_star_count_pretty: 12
-extension_download_count: 896
-extension_download_count_pretty: 896
+extension_star_count: 13
+extension_star_count_pretty: 13
+extension_download_count: 934
+extension_download_count_pretty: 934
 image: '/images/community_extensions/social_preview/preview_community_extension_whisper.png'
 layout: community_extension_doc
 ---

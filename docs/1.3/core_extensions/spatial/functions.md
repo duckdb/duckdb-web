@@ -151,7 +151,7 @@ title: Spatial Functions
 | [`ST_MemUnion_Agg`](#st_memunion_agg) | Computes the union of a set of input geometries. |
 | [`ST_Union_Agg`](#st_union_agg) | Computes the union of a set of input geometries |
 
-**[Macro Functions](#Macro-functions)**
+**[Macro Functions](#macro-functions)**
 
 | Function | Summary |
 | --- | --- |

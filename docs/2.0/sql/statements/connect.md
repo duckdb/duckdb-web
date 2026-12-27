@@ -54,7 +54,7 @@ CONNECT TO NEW TEMPORARY EXTERNAL RESOURCE ⟨type⟩ [(⟨create_option⟩ [⟨
 CONNECT TO EXTERNAL RESOURCE ⟨name⟩ [(⟨connect_option⟩ [⟨value⟩], ...)];
 ```
 
-> Note `CONNECT TO … EXTERNAL RESOURCE` is refused when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is `false`. See [Restrictions]({% link docs/2.0/resources/overview.md %}#restrictions).
+> Note `CONNECT TO … EXTERNAL RESOURCE` is refused when [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is `false`. See [Restrictions]({% link docs/2.0/resources/overview.md %}#restrictions).
 
 ## Supported Databases
 

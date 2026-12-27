@@ -10,11 +10,20 @@ body.documentation.guides-index {
             display: none;
         }
 
-        #search-input {
+        .search-field {
             max-width: 300px;
             min-width: 0;
             order: 0;
-            border-radius: var(--page-radius-m);
+
+            .icon {
+                left: 12px;
+            }
+        }
+
+        #search-input {
+            height: 36px;
+            padding-left: 33px;
+            border-radius: var(--page-radius-s, 6px);
         }
 
         .version {
@@ -37,7 +46,8 @@ body.documentation.guides-index {
 
         .versiontrigger {
             width: 100%;
-            height: 44px;
+            height: 36px;
+            border-radius: var(--page-radius-s, 6px);
             justify-content: space-between;
 
             .selectedversion {

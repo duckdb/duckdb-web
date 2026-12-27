@@ -188,7 +188,7 @@ Cast the `NULL` to the intended type, e.g., `NULL::VARCHAR AS x`, or restore the
 
 ### Identifier Case Setting
 
-The [`preserve_identifier_case` setting]({% link docs/2.0/configuration/overview.md %}) changed from a `BOOLEAN` to a `VARCHAR` with the values `'preserve_case'` (default), `'lowercase'`, and `'uppercase'`.
+The [`preserve_identifier_case` setting]({% link docs/2.0/configuration/overview.md %}#preserve_identifier_case) changed from a `BOOLEAN` to a `VARCHAR` with the values `'preserve_case'` (default), `'lowercase'`, and `'uppercase'`.
 The old values `true` and `false` are still accepted and map to `'preserve_case'` and `'lowercase'`, respectively.
 
 ### S3 URL Parameters
@@ -205,6 +205,8 @@ Use [secrets]({% link docs/2.0/configuration/secrets_manager.md %}) instead or, 
 ### Log Storage in the CLI
 
 Since v1.5.0, the CLI uses the `shell_log_storage` log storage by default, which prints warnings to the console but cannot be queried.
+In DuckDB 2.0.1, it was renamed to `shell_log_sink`. The old name is still accepted, with a deprecation warning.
+The `logging_storage` setting is deprecated in favor of `logging_sink`.
 To query logs via `duckdb_logs` in the CLI, enable logging with `CALL enable_logging(storage = 'memory')`. Clients other than the CLI still default to the `memory` log storage.
 
 ### Client APIs

@@ -8,7 +8,7 @@ The `postgres` extension allows DuckDB to directly read and write data from a ru
 
 ## Installing and Loading
 
-The `postgres` extension will be transparently [autoloaded]({% link docs/1.3/core_extensions/overview.md %}#autoloading-extensions) on first use from the official extension repository.
+The `postgres` extension will be transparently [autoloaded]({% link docs/1.3/extensions/overview.md %}#autoloading-extensions) on first use from the official extension repository.
 If you would like to install and load it manually, run:
 
 ```sql

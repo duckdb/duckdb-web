@@ -34,7 +34,7 @@ The `EXPLAIN [ANALYZE]` statement allows exporting to several formats:
 
 * `text` – default ASCII-art style output
 * `graphviz` – produces a DOT output, which can be rendered with [Graphviz](https://graphviz.org/)
-* `html` – produces an HTML output, which can be rendered with [treeflex](https://dumptyd.github.io/treeflex/)
+* `html` – produces an HTML output, which can be rendered with [treeflex](https://web.archive.org/web/20250818105618/https://dumptyd.github.io/treeflex/)
 * `json` – produces a JSON output
 * `mermaid` – produces a [Mermaid](https://mermaid.js.org/) flowchart
 * `web` – opens the query graph in a web browser (command line client only)
@@ -145,4 +145,4 @@ Join operators in the query plan show the join type used:
 * Left outer joins and right outer joins are denoted as `LEFT` and `RIGHT`, respectively.
 * Full outer joins are denoted as `FULL`.
 
-> Tip To visualize query plans, consider using the [DuckDB execution plan visualizer](https://db.cs.uni-tuebingen.de/explain/) developed by the [Database Systems Research Group at the University of Tübingen](https://github.com/DBatUTuebingen).
+> Tip To visualize query plans, consider using the [DuckDB execution plan visualizer](https://github.com/DBatUTuebingen/duckdb-explain-visualizer) developed by the [Database Systems Research Group at the University of Tübingen](https://github.com/DBatUTuebingen).

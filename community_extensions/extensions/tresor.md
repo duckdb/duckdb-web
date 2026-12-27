@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: tresor
   description: "Your company login, your role's secrets: S3, Postgres, APIs and more from a secrets service, with nothing on the laptop."
-  version: "0.2.0"
+  version: "0.3.2"
   language: "C++"
   build: "cmake"
   license: "MIT"
@@ -19,8 +19,8 @@ extension:
 
 repo:
   github: "hugr-lab/tresor"
-  # v0.2.0 - the commit the tag v0.2.0 points at (a SHA rather than the tag name: a tag can be moved)
-  ref: 4e33888a79841bb7ac4c4c14872b2b7aa8cbe905
+  # v0.3.2 - the commit the tag v0.3.2 points at (a SHA rather than the tag name: a tag can be moved)
+  ref: 41e3b12182a6d0aa8dc63768850ebaf6a2838d15
 
 docs:
   hello_world: |
@@ -43,10 +43,10 @@ docs:
     In DuckDB UI or a notebook, `FROM tresor_login(...)` returns the link and code as a row.
 
     **Secrets by role, managed in one place.** Administrators create secrets - from SQL
-    (`CREATE PERSISTENT SECRET ... IN corp`) or a web console - and grant their use to roles and groups.
-    Revoke a grant and the next query no longer sees the secret. The key material can stay in the vault you
-    already run (HashiCorp Vault / OpenBao, Azure Key Vault, AWS and GCP secret managers), referenced, never
-    copied.
+    (`CREATE PERSISTENT SECRET ... IN corp`) or a web console - and grant their use to roles and groups; an
+    administrator can be limited to some secret types. Revoke a grant and the next query no longer sees the
+    secret. The key material can stay in the vault you already run (HashiCorp Vault / OpenBao, Azure Key
+    Vault, AWS and GCP secret managers), referenced, never copied.
 
     **Short-lived by design.** Any parameter can be generated per caller on each read - a token minted for
     you by token exchange, a claim of your own token - and cached only until shortly before it expires.
@@ -67,16 +67,17 @@ docs:
     login, and the app's refresh token never leaves it.
 
     **Audited and open.** Every login, lookup, write and grant is an audit event in DuckDB's log, exportable
-    over OpenTelemetry. Nothing secret is written to disk or logged. The service behind it speaks an open
-    protocol, duckdb-secrets/1 - a short spec any service can implement; tresor-server is the production one
-    (one container on Azure, Kubernetes, AWS or GCP).
+    over OpenTelemetry. On a duckdb-acl server, each call to the service carries the statement's trace and
+    correlation id, so the service's audit can be matched to the statement. Nothing secret is written to disk
+    or logged. The service behind it speaks an open protocol, duckdb-secrets/1 - a short spec any service can
+    implement; tresor-server is the production one (one container on Azure, Kubernetes, AWS or GCP).
 
     Issues and feature requests: https://github.com/hugr-lab/tresor
 
-extension_star_count: 8
-extension_star_count_pretty: 8
-extension_download_count: 788
-extension_download_count_pretty: 788
+extension_star_count: 13
+extension_star_count_pretty: 13
+extension_download_count: 902
+extension_download_count_pretty: 902
 image: '/images/community_extensions/social_preview/preview_community_extension_tresor.png'
 layout: community_extension_doc
 ---

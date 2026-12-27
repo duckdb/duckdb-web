@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: decide
   description: Filter, classify, and score text with OpenAI Decisions, TypeSafe Jev, or Cloudflare Clef
-  version: 0.2.2
+  version: 0.3.1
   language: C++
   build: cmake
   license: MIT
@@ -17,8 +17,8 @@ extension:
     - gzheng92
 repo:
   github: gzheng92/duckdb-decide
-  # Validated DuckDB 2.0.0 source revision: the v0.2.2 release commit.
-  ref: 03e8fe1da3153f9eb3cac2eb692fc876d2bdf08e
+  # Validated DuckDB 2.0.0 source revision: the v0.3.1 release commit.
+  ref: d24b6b2258c9471be853555002b195634f5c8709
 docs:
   hello_world: |
     -- OpenAI example; use your own API key.
@@ -31,8 +31,9 @@ docs:
     from SQL. It supports OpenAI Decisions (the default, `gpt-6-luna`),
     TypeSafe Jev, and Cloudflare Clef (Workers AI) with the same functions:
     boolean predicates, probabilities, categorical choices, rubric scores, and
-    explicit multi-question JSON answers. `SELECT * FROM decision_providers()`
-    lists the providers, models, and credential names.
+    several questions at once, returned as a STRUCT with one field per
+    question. `SELECT * FROM decision_providers()` lists the providers, models,
+    and credential names.
     Typed functions batch 20 rows per request by default; set
     `decisions_batch_size = 1` for independent row evaluation. Identical rows
     in a chunk are sent once, and requests run 4 at a time by default
@@ -47,6 +48,18 @@ docs:
     FROM (SELECT decision_choice_detail('I was charged twice.', 'Which team?',
                                         ['support', 'billing', 'shipping']) AS d);
     ```
+
+    `decision_answers_detail` does the same for several questions at once.
+    `decision_dry_run(query)` reports what a query would send without sending
+    anything, and estimates the cost when given a token price. With
+    `SET decisions_on_error = 'null'`, a failed row becomes NULL instead of
+    failing the query, and `decision_errors()` lists why each row failed. The
+    `decision_eval_binary`, `decision_eval_choice`, and `decision_eval_score`
+    aggregates compare answers with your own labels (agreement, kappa,
+    precision and recall, and a best threshold).
+
+    Upgrading from 0.2: `decision_answers` now returns a STRUCT instead of JSON
+    text, so read `decision_answers(x, q).route` rather than `->>` paths.
 
     Non-NULL inputs and instructions are sent to the selected provider and can
     incur API charges.
@@ -84,10 +97,10 @@ docs:
     See the [README](https://github.com/gzheng92/duckdb-decide#readme)
     for function signatures, limits, refusal handling, and batching semantics.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 788
-extension_download_count_pretty: 788
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 816
+extension_download_count_pretty: 816
 image: '/images/community_extensions/social_preview/preview_community_extension_decide.png'
 layout: community_extension_doc
 ---
@@ -127,16 +140,22 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|     function_name      | function_type | description | comment | examples |
-|------------------------|---------------|-------------|---------|----------|
-| decision               | scalar        | NULL        | NULL    |          |
-| decision_answers       | scalar        | NULL        | NULL    |          |
-| decision_choice        | scalar        | NULL        | NULL    |          |
-| decision_choice_detail | scalar        | NULL        | NULL    |          |
-| decision_prob          | scalar        | NULL        | NULL    |          |
-| decision_providers     | table         | NULL        | NULL    |          |
-| decision_score         | scalar        | NULL        | NULL    |          |
-| decision_score_detail  | scalar        | NULL        | NULL    |          |
+|      function_name      | function_type |                                                                   description                                                                   | comment |                                                                             examples                                                                              |
+|-------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| decision                | scalar        | Asks a decision model whether input meets the condition in question; true when the probability is at least threshold (default 0.5).             | NULL    | [decision('The parcel arrived crushed.', 'Does this report physical damage?'), decision('The parcel arrived crushed.', 'Does this report physical damage?', 0.8)] |
+| decision_answers        | scalar        | Asks several questions about input in one request; returns a STRUCT with one field per question in the constant JSON list questions_json.       | NULL    | [decision_answers('I was charged twice.', '[{"type":"predicate","name":"angry","instructions":"Is the customer angry?"}]').angry]                                 |
+| decision_answers_detail | scalar        | Like decision_answers, but each field is a STRUCT with the answer, confidence, probabilities, and whether it was refused.                       | NULL    | [decision_answers_detail('I was charged twice.', '[{"type":"predicate","name":"angry","instructions":"Is the customer angry?"}]')]                                |
+| decision_choice         | scalar        | Picks one of labels for input with a decision model; labels is a list, or a MAP from label to description.                                      | NULL    | [decision_choice('I was charged twice.', 'Which team should handle this?', ['support', 'billing', 'shipping'])]                                                   |
+| decision_choice_detail  | scalar        | Like decision_choice, but returns a STRUCT with the choice, confidence, a probability for each label, and the model.                            | NULL    | [decision_choice_detail('I was charged twice.', 'Which team should handle this?', ['support', 'billing', 'shipping'])]                                            |
+| decision_dry_run        | table         | Reports what the decide functions in query would send (rows, requests, bytes, and optionally cost and time) without sending anything.           | NULL    | [FROM decision_dry_run('SELECT decision(body, ''Is this spam?'') FROM emails', price_per_million_tokens := 1.25)]                                                 |
+| decision_errors         | table         | The rows that failed in the last statement run with decisions_on_error = 'null', and why each failed.                                           | NULL    | [SELECT kind, count(*) FROM decision_errors() GROUP BY kind]                                                                                                      |
+| decision_eval_binary    | aggregate     | Compares probabilities or decisions with true/false labels: agreement, kappa, precision, recall, calibration, and the best threshold.           | NULL    | [SELECT decision_eval_binary(is_spam, decision_prob(body, 'Is this spam?')) FROM labelled_emails]                                                                 |
+| decision_eval_choice    | aggregate     | Compares choices with labels: agreement, kappa, results for each label, a confusion matrix, and routing by confidence.                          | NULL    | [SELECT decision_eval_choice(team, decision_choice(body, 'Which team?', ['support', 'billing']), ['support', 'billing']) FROM labelled_tickets]                   |
+| decision_eval_score     | aggregate     | Compares scores with labelled levels: exact agreement, agreement within one level, mean absolute error, weighted kappa, and a confusion matrix. | NULL    | [SELECT decision_eval_score(severity, decision_score(body, 'How severe?', ['low', 'medium', 'high']), ['low', 'medium', 'high']) FROM labelled_tickets]           |
+| decision_prob           | scalar        | Probability, from a decision model, that input meets the condition in question.                                                                 | NULL    | [decision_prob('The parcel arrived crushed.', 'Does this report physical damage?')]                                                                               |
+| decision_providers      | table         | Lists the decision providers, their models, and the credentials each one needs.                                                                 | NULL    | [SELECT * FROM decision_providers()]                                                                                                                              |
+| decision_score          | scalar        | Rates input on ordered_labels with a decision model; returns a weighted level index starting at 0.                                              | NULL    | [decision_score('Arrived a day late but intact.', 'How severe is this complaint?', ['low', 'medium', 'high'])]                                                    |
+| decision_score_detail   | scalar        | Like decision_score, but returns a STRUCT with the score, confidence, a probability for each level, and the model.                              | NULL    | [decision_score_detail('Arrived a day late but intact.', 'How severe is this complaint?', ['low', 'medium', 'high'])]                                             |
 
 ### Overloaded Functions
 
@@ -154,13 +173,14 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|         name          |                                 description                                  | input_type | scope  | aliases | typed_value |
-|-----------------------|------------------------------------------------------------------------------|------------|--------|---------|-------------|
-| decisions_batch_size  | Rows per request for typed functions (1 to 128)                              | UBIGINT    | GLOBAL | []      | 20          |
-| decisions_concurrency | Requests in flight at once per chunk (1 to 32); 1 sends them one at a time   | UBIGINT    | GLOBAL | []      | 4           |
-| decisions_endpoint    | Empty for the provider's URL; a loopback http://127.0.0.1 URL for mock tests | VARCHAR    | GLOBAL | []      |             |
-| decisions_model       | Model id; empty for the provider's default_model                             | VARCHAR    | GLOBAL | []      |             |
-| decisions_provider    | Decision provider: cloudflare, jev, openai; see decision_providers()         | VARCHAR    | GLOBAL | []      | openai      |
-| temp_directory        | Set the directory to which temporary files are written.                      | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|         name          |                                                       description                                                        | input_type | scope  | aliases | typed_value |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| decisions_batch_size  | Rows per request for typed functions (1 to 128)                                                                          | UBIGINT    | GLOBAL | []      | 20          |
+| decisions_concurrency | Requests in flight at once per chunk (1 to 32); 1 sends them one at a time                                               | UBIGINT    | GLOBAL | []      | 4           |
+| decisions_endpoint    | Empty for the provider's URL; a loopback http://127.0.0.1 URL for mock tests                                             | VARCHAR    | GLOBAL | []      |             |
+| decisions_model       | Model id; empty for the provider's default_model                                                                         | VARCHAR    | GLOBAL | []      |             |
+| decisions_on_error    | 'fail' stops the query at the first failed row; 'null' returns NULL for failed rows and records why in decision_errors() | VARCHAR    | GLOBAL | []      | fail        |
+| decisions_provider    | Decision provider: cloudflare, jev, openai; see decision_providers()                                                     | VARCHAR    | GLOBAL | []      | openai      |
+| temp_directory        | Set the directory to which temporary files are written.                                                                  | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

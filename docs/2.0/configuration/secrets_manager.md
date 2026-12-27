@@ -32,7 +32,7 @@ Currently, the following secret types are available:
 | `quack`       | Quack                | [`quack`]({% link docs/2.0/core_extensions/quack.md %})                       |
 | `r2`          | Cloudflare R2        | [`httpfs`]({% link docs/2.0/core_extensions/httpfs/s3api.md %})               |
 | `s3`          | AWS S3               | [`httpfs`]({% link docs/2.0/core_extensions/httpfs/s3api.md %})               |
-| `aws`         | AWS                  | [`aws`]({% link docs/2.0/core_extensions/aws.md %})                  |
+| `aws`         | AWS                  | [`aws`]({% link docs/2.0/core_extensions/aws/overview.md %})                  |
 
 For each type, there are one or more “secret providers” that specify how the secret is created. Secrets can also have an optional scope, which is a file path prefix that the secret applies to. When fetching a secret for a path, the secret scopes are compared to the path, returning the matching secret for the path. In the case of multiple matching secrets, the longest prefix is chosen.
 
@@ -43,7 +43,7 @@ Secrets can be **temporary** or **persistent**. Temporary secrets are used by de
 
 ### Secret Providers
 
-To create a secret, a **Secret Provider** needs to be used. A Secret Provider is a mechanism through which a secret is generated. To illustrate this, for the `S3`, `GCS`, `R2`, and `AZURE` secret types, DuckDB currently supports two providers: `CONFIG` and `credential_chain`. The `CONFIG` provider requires the user to pass all configuration information into the `CREATE SECRET`, whereas the `credential_chain` provider will automatically try to fetch credentials. When no Secret Provider is specified, the `CONFIG` provider is used. For more details on how to create secrets using different providers check out the respective pages on [httpfs]({% link docs/2.0/core_extensions/httpfs/overview.md %}#configuration-and-authentication-using-secrets) and [azure]({% link docs/2.0/core_extensions/azure.md %}#authentication-with-secret).
+To create a secret, a **Secret Provider** needs to be used. A Secret Provider is a mechanism through which a secret is generated. To illustrate this, for the `S3`, `GCS`, `R2`, and `AZURE` secret types, DuckDB currently supports two providers: `CONFIG` and `credential_chain`. The `CONFIG` provider requires the user to pass all configuration information into the `CREATE SECRET`, whereas the `credential_chain` provider will automatically try to fetch credentials. When no Secret Provider is specified, the `CONFIG` provider is used. For more details on how to create secrets using different providers check out the respective pages on [httpfs]({% link docs/2.0/core_extensions/httpfs/s3api.md %}#configuration-and-authentication) and [azure]({% link docs/2.0/core_extensions/azure.md %}#authentication-with-secret).
 
 ### Temporary Secrets
 

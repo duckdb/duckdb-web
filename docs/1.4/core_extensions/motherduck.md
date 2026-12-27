@@ -7,7 +7,7 @@ The `motherduck` (`md`) extension allows connecting to [MotherDuck](https://moth
 
 ## Installing and Loading
 
-The `motherduck` extension will be transparently [autoinstalled and autoloaded]({% link docs/1.4/core_extensions/overview.md %}#autoloading-extensions) on first use from the official extension repository.
+The `motherduck` extension will be transparently [autoinstalled and autoloaded]({% link docs/1.4/extensions/overview.md %}#autoloading-extensions) on first use from the official extension repository.
 If you would like to install and load it manually, run:
 
 ```sql

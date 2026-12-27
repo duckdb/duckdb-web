@@ -16,7 +16,7 @@ The functions on this page work on [`STRUCT` values]({% link docs/2.0/sql/data_t
 | Name | Description |
 |:--|:-------|
 | [`struct.entry`](#structentry) | Dot notation that serves as an alias for `struct_extract` from named `STRUCT`s. |
-| [`struct[entry]`](#structentry) | Bracket notation that serves as an alias for `struct_extract` from named `STRUCT`s. |
+| [`struct[entry]`](#structentry-1) | Bracket notation that serves as an alias for `struct_extract` from named `STRUCT`s. |
 | [`struct[idx]`](#structidx) | Bracket notation that serves as an alias for `struct_extract` from `TUPLE`s, using an index (1-based). |
 | [`remap_struct(input, target_type, mapping, defaults)`](#remap_structinput-target_type-mapping-defaults) | Remap a `STRUCT`, `LIST`, or `MAP` value into the shape given by the type of `target_type`, renaming and reordering fields, descending into nested types, and filling missing fields from `defaults`. |
 | [`row(any, ...)`](#rowany-) | Create a `TUPLE` containing the argument values. |

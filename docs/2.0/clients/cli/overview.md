@@ -354,7 +354,7 @@ SET default_null_order = getenv('DEFAULT_NULL_ORDER');
 
 ### Restrictions for Reading Environment Variables
 
-The `getenv` function can only be run when the [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#configuration-reference) option is set to `true` (the default setting).
+The `getenv` function can only be run when the [`enable_external_access`]({% link docs/2.0/configuration/overview.md %}#enable_external_access) option is set to `true` (the default setting).
 It is only available in the CLI client and is not supported in other DuckDB clients.
 
 ## Prepared Statements

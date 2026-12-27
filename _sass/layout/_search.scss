@@ -44,34 +44,32 @@ body.search {
 			input {
 				padding: 10px;
 				width: 100%;
-				font-family: "SuisseIntl-Book", Helvetica, Arial, sans-serif;
-				padding-left: 45px;
-				background: url("data:image/svg+xml,%3Csvg width='15' height='15' viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.0731 10.1924L13.9998 14.1192' stroke='%237E7E7E' stroke-width='1.5'/%3E%3Ccircle cx='5.92301' cy='6.80338' r='5.17301' stroke='%237E7E7E' stroke-width='1.5'/%3E%3C/svg%3E%0A") no-repeat scroll 15px 15px;
-				background-position: 13px center;
-				background-size: 15px;
-				background-color: transparent;
+				font-family: $fontSans;
+				font-weight: 400;
+				padding-left: 36px;
+				background: transparent;
 				border-radius: var(--page-radius-box-inner);
 				border: 1px solid var(--border-color);
 				color: var(--main-text-primary-color, #0D0D0D);
 
 				&::-webkit-input-placeholder {
-					color: var(--main-text-secondary-color, #333333);
+					color: var(--menu-topmenu-searchbar-shortcut-text-color, #999999);
 				}
 
 				&::-moz-placeholder {
-					color: var(--main-text-secondary-color, #333333);
+					color: var(--menu-topmenu-searchbar-shortcut-text-color, #999999);
 				}
 
 				&:-ms-input-placeholder {
-					color: var(--main-text-secondary-color, #333333);
+					color: var(--menu-topmenu-searchbar-shortcut-text-color, #999999);
 				}
 
 				&::-ms-input-placeholder {
-					color: var(--main-text-secondary-color, #333333);
+					color: var(--menu-topmenu-searchbar-shortcut-text-color, #999999);
 				}
 
 				&::placeholder {
-					color: var(--main-text-secondary-color, #333333);
+					color: var(--menu-topmenu-searchbar-shortcut-text-color, #999999);
 				}
 
 				&:active,
@@ -81,14 +79,29 @@ body.search {
 				}
 			}
 
+			.autocomplete > .icon {
+				position: absolute;
+				top: 50%;
+				left: 15px;
+				width: 13px;
+				height: 13px;
+				transform: translateY(-50%);
+				color: var(--menu-topmenu-searchbar-shortcut-text-color, #999999);
+				fill: none;
+				stroke: currentColor;
+				stroke-width: 2;
+				pointer-events: none;
+			}
+
 			.empty_input {
 				background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' fill='none' viewBox='0 0 13 13'%3E%3Cpath fill='%23666' d='M13 11.757 7.727 6.5 13 1.243 11.731 0 6.486 5.257 1.24 0 0 1.243 5.245 6.5 0 11.757 1.24 13l5.246-5.257L11.73 13 13 11.757Z'/%3E%3C/svg%3E");
 				background-size: contain;
-				width: 14px;
-				height: 14px;
+				width: 10px;
+				height: 10px;
 				position: absolute;
-				right: 13px;
-				top: 13px;
+				right: 15px;
+				top: 50%;
+				transform: translateY(-50%);
 				cursor: pointer;
 				display: none;
 				&.visible {

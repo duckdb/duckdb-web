@@ -125,7 +125,9 @@
 	nav.mobile .hamburger {
 		display: flex !important;
 	}
-	#duckdb_logo {
+	#duckdb_logo,
+	#duckcon_logo,
+	.duckcon-edition {
 		--duckdb-wordmark-width: 114.4px;
 	}
 	#ducklake_logo {
@@ -482,26 +484,12 @@
 	header .duckdblabs_logo,
 	#duckdblabs_logo,
 	#duckcon_logo,
-	#duckcon7_logo,
-	#duckcon8_logo,
 	#foundation_logo{
 		height: $site-header-height;
 	}
 
 	#duckdblabs_logo{
 		width: 122px;
-	}
-
-	#duckcon_logo{
-		width: 114px;
-	}
-
-	#duckcon7_logo{
-		width: 142px;
-	}
-
-	#duckcon8_logo{
-		width: 134px;
 	}
 
 	#foundation_logo{

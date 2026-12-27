@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: webbed
   description: Comprehensive processing extension for web markup languages (XML and HTML) with SAX streaming for large files, intelligent schema inference, XPath-based data extraction, and HTML table parsing.
-  version: 2.16.1
+  version: 2.19.0
   language: C++
   build: cmake
   license: MIT
@@ -24,7 +24,7 @@ extension:
     - teaguesterling
 repo:
   github: teaguesterling/duckdb_webbed
-  ref: 076cbb3c8f3c22e4d137867f64c7b8950bceb1b3
+  ref: 3db0102f81a9c29ca8f2c3ce4c8f8b520117a57c
   # variegata: the v1.5.6 track. scripts/build.py:46-48 routes duckdb_version
   # v1.5.6 here. Held at v2.14.0, the last release tested on v1.5.6. webbed no
   # longer supports v1.5.6, and v2.15.0 fails 3 of its 171 test cases there.
@@ -37,7 +37,7 @@ repo:
   # restores prerelease validation if that job is re-enabled. A STALE ref_next is
   # worse than an absent one: it validates the PREVIOUS release while reporting
   # green, so it must never lag ref.
-  ref_next: 076cbb3c8f3c22e4d137867f64c7b8950bceb1b3
+  ref_next: 3db0102f81a9c29ca8f2c3ce4c8f8b520117a57c
 docs:
   docs_url: https://duckdb-webbed.readthedocs.io
   hello_world: |
@@ -116,12 +116,12 @@ docs:
 
     See https://duckdb-webbed.readthedocs.io for comprehensive documentation and examples.
 
-    Built on libxml2 for robust, standards-compliant parsing with comprehensive error handling and memory-safe RAII implementation. 171 test files with 6810 assertions, including DOM/SAX equivalence, adversarial/security, and multi-file parallelism testing. The extension supports mixed file systems, configurable schema inference, and efficient processing of large document collections.
+    Built on libxml2 for robust, standards-compliant parsing with comprehensive error handling and memory-safe RAII implementation. 201 test files, including DOM/SAX equivalence, adversarial/security, and multi-file parallelism testing. The extension supports mixed file systems, configurable schema inference, and efficient processing of large document collections.
 
-extension_star_count: 78
-extension_star_count_pretty: 78
-extension_download_count: 24132
-extension_download_count_pretty: 24.1k
+extension_star_count: 79
+extension_star_count_pretty: 79
+extension_download_count: 27672
+extension_download_count_pretty: 27.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_webbed.png'
 layout: community_extension_doc
 ---

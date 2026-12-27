@@ -2,7 +2,7 @@
     var codeBlocks = document.querySelectorAll('pre.highlight, figure.highlight');
 
     codeBlocks.forEach(function (codeBlock) {
-        if (codeBlock.closest('.language-console') || codeBlock.querySelector(':scope > button.copy')) {
+        if (codeBlock.closest('.language-console, .diagram') || codeBlock.querySelector(':scope > button.copy')) {
             return;
         }
         var copyButton = document.createElement('button');

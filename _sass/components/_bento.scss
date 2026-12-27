@@ -81,16 +81,6 @@
 			height: 100%;
 			width: auto;
 		}
-
-		&::after {
-			content: '';
-			position: absolute;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			height: 40%;
-			background: linear-gradient(to bottom, var(--main-codebox-main-background-color-gradient, #fafafa00), var(--main-codebox-main-background-color, #fafafacc));
-		}
 	}
 }
 

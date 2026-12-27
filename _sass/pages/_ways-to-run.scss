@@ -1,0 +1,179 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+$diagram-fade: 48px;
+
+@property --diagram-fade {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@keyframes diagram-scroll-fade {
+	0%, 92% {
+		--diagram-fade: #{$diagram-fade};
+	}
+
+	100% {
+		--diagram-fade: 0px;
+	}
+}
+
+body.overview {
+
+	.quack-hero {
+		padding: 88px 0;
+
+		.hero-subtitle {
+			margin: 24px auto 32px;
+			max-width: 563px;
+			font-size: var(--type-body-normal, 15px);
+			line-height: 1.3;
+			letter-spacing: 0.0025em;
+		}
+	}
+
+	.run-section {
+		padding: 48px 0 88px;
+
+		> .wrap {
+			display: grid;
+			grid-template-columns: minmax(0, 367fr) minmax(0, 750fr);
+			align-items: start;
+			column-gap: 33px;
+			max-width: 1150px;
+			margin: 0 auto;
+		}
+
+		> .wrap > .diagram {
+			align-items: safe flex-end;
+			padding-top: 40px;
+			scrollbar-width: none;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+
+			@supports (animation-timeline: scroll()) {
+				$fade-mask: linear-gradient(to right, #000 calc(100% - var(--diagram-fade)), transparent);
+				-webkit-mask: $fade-mask;
+				        mask: $fade-mask;
+				animation: diagram-scroll-fade linear both;
+				animation-timeline: scroll(self inline);
+			}
+		}
+	}
+
+	.run-section-text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+		text-align: left;
+
+		h2 {
+			@include display-2;
+			margin: 0;
+			color: var(--text-primary, #0D0D0D);
+		}
+
+		p {
+			margin: 0;
+			font-size: var(--type-body-normal, 15px);
+			line-height: 1.3;
+			letter-spacing: 0.0025em;
+			color: var(--text-primary, #0D0D0D);
+		}
+	}
+
+	.run-section-number {
+		@include pre-title;
+		font-weight: 400;
+		color: var(--text-tertiary, #666666);
+	}
+
+	.run-section-links {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+
+		a {
+			@include label-1;
+			display: inline-flex;
+			padding-top: 8px;
+			align-items: center;
+			gap: 7px;
+			color: var(--text-secondary, #333333);
+			text-decoration: none;
+			transition: color .2s;
+
+			&:hover {
+				color: var(--main-link-hover, #665d00);
+			}
+		}
+
+		.icon {
+			width: 14px;
+			height: 14px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2.5;
+		}
+	}
+
+	.diagram {
+		.run-gap-8 { gap: 8px; }
+		.run-gap-12 { gap: 12px; }
+		.run-gap-16 { gap: 16px; }
+		.run-w-234 { flex-shrink: 0; width: 234px; }
+		.run-w-550 { flex-shrink: 0; width: 550px; }
+		.run-full { align-self: stretch; }
+		.run-center { align-self: center; }
+		.run-grow { flex: 1 1 0; min-width: 0; }
+		.diagram-edge.run-grow { min-width: var(--edge-length); }
+		.run-grow > .diagram-line { width: 100%; }
+		.run-start { align-items: flex-start; }
+		.run-stretch { align-items: stretch; }
+
+		.run-columns {
+			align-self: stretch;
+			gap: 24px;
+			align-items: stretch;
+
+			> .diagram-stack {
+				flex: 1 1 0;
+				min-width: 0;
+				align-items: stretch;
+			}
+
+			> .diagram-stack > .diagram-container {
+				flex: 1 1 auto;
+			}
+		}
+
+		.run-fill > :is(.is-title, .is-highlight, .is-tile) {
+			flex: 1 1 0;
+		}
+	}
+
+	@media only screen and (max-width: 900px) {
+		.quack-hero {
+			padding: 36px 0 55px;
+		}
+
+		.run-section {
+			padding: 24px 0 56px;
+
+			> .wrap {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			> .wrap > .diagram {
+				align-items: safe center;
+				margin-inline: -15px;
+				padding-inline: 15px;
+			}
+		}
+	}
+}

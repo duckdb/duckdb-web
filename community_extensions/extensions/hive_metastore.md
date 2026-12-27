@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: hive_metastore
   description: Attach Apache Hive Metastore as a native DuckDB catalog and read/write the data inside with ease!
-  version: 0.2.0
+  version: 0.4.0
   language: C++
   build: cmake
   license: MIT
@@ -21,8 +21,8 @@ extension:
 
 repo:
   github: ilum-cloud/duckdb-hive-metastore
-  next: 358bab899039c5934507aee66c67df3d37671ce0
-  ref: 182aea05140728a50cddc79eecce3399617da1ce
+  ref: 4276601dc2d3b6eeca8ae6fde6ff8bfa8d7fa040
+  variegata: ea8f94eccbe906690203842ed49abc242ea2354d
   andium: 60f4912c75f86a89f98e28925bad7159415641cb
 
 docs:
@@ -56,9 +56,11 @@ docs:
     | Iceberg      | yes¹     | no                    | no   | no                   |
     | Avro         | yes      | no (read-only)        | no   | metastore entry only |
     | ORC          | partial² | no                    | no   | partial²             |
+    | Hudi         | yes³     | no                    | no   | no                   |
 
     ¹ Iceberg tables created by Spark may require `unsafe_enable_version_guessing = true`.
     ² ORC support depends on DuckDB's underlying ORC scanner.
+    ³ Through the `hudi` community extension, 0.5.0 or later, on DuckDB 2.0.
 
     UPDATE, DELETE, and `COPY TO` against HMS tables are not supported - this matches Hive's append-only semantics.
 
@@ -107,7 +109,7 @@ docs:
     Format and location are passed via standard SQL `WITH (...)` tags.
     If neither `LOCATION` nor `WAREHOUSE_LOCATION` is available, `CREATE TABLE` fails with a clear error.
 
-    ## Reading Delta, Iceberg, and Avro
+    ## Reading Delta, Iceberg, Avro, and Hudi
 
     The extension delegates data reads to DuckDB's format scanners.
     Install and load the relevant extension before querying:
@@ -116,6 +118,7 @@ docs:
     INSTALL delta;    LOAD delta;
     INSTALL iceberg;  LOAD iceberg;
     INSTALL avro;     LOAD avro;
+    INSTALL hudi FROM community; LOAD hudi;
     ```
 
     Object-storage credentials use the standard DuckDB `CREATE SECRET` flow:
@@ -129,10 +132,10 @@ docs:
     );
     ```
 
-extension_star_count: 5
-extension_star_count_pretty: 5
-extension_download_count: 1219
-extension_download_count_pretty: 1.2k
+extension_star_count: 6
+extension_star_count_pretty: 6
+extension_download_count: 1109
+extension_download_count_pretty: 1.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_hive_metastore.png'
 layout: community_extension_doc
 ---
@@ -144,10 +147,10 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ❌ | ✅ |
 | Windows AMD64 | ❌ | ❌ | ❌ | ❌ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
@@ -172,7 +175,9 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-This extension does not add any functions.
+|  function_name  | function_type | description | comment | examples |
+|-----------------|---------------|-------------|---------|----------|
+| hms_clear_cache | table         | NULL        | NULL    |          |
 
 ### Overloaded Functions
 
@@ -190,6 +195,8 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-This extension does not add any settings.
+|      name      |                       description                       | input_type | scope  | aliases | typed_value |
+|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
+| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

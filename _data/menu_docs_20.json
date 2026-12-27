@@ -267,6 +267,10 @@
               "path": "/docs/2.0/sql/statements/create_index"
             },
             {
+              "page": "CREATE EXTENSION REPOSITORY",
+              "path": "/docs/2.0/sql/statements/create_extension_repository"
+            },
+            {
               "page": "CREATE EXTERNAL RESOURCE",
               "path": "/docs/2.0/sql/statements/create_external_resource"
             },
@@ -1371,7 +1375,32 @@
             },
             {
               "page": "AWS",
-              "path": "/docs/2.0/core_extensions/aws"
+              "subsubfolderitems": [
+                {
+                  "page": "Overview",
+                  "path": "/docs/2.0/core_extensions/aws/overview"
+                },
+                {
+                  "page": "AWS Secret Type",
+                  "path": "/docs/2.0/core_extensions/aws/secret_type"
+                },
+                {
+                  "page": "AWS Secret Type: credential_chain Provider",
+                  "path": "/docs/2.0/core_extensions/aws/credential_chain"
+                },
+                {
+                  "page": "Interacting with AWS SDK from SQL",
+                  "path": "/docs/2.0/core_extensions/aws/interact_with_aws_sdk"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/aws/settings"
+                },
+                {
+                  "page": "Legacy Functions",
+                  "path": "/docs/2.0/core_extensions/aws/legacy"
+                }
+              ]
             },
             {
               "page": "Azure",
@@ -1450,6 +1479,10 @@
                   "path": "/docs/2.0/core_extensions/iceberg/iceberg_options"
                 },
                 {
+                  "page": "Iceberg Settings",
+                  "path": "/docs/2.0/core_extensions/iceberg/settings"
+                },
+                {
                   "page": "Iceberg REST Catalogs",
                   "path": "/docs/2.0/core_extensions/iceberg/catalogs"
                 },
@@ -1518,6 +1551,10 @@
                 {
                   "page": "Functions",
                   "path": "/docs/2.0/core_extensions/postgres/functions"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/postgres/settings"
                 }
               ]
             },
@@ -1543,6 +1580,10 @@
                 {
                   "page": "GDAL Integration",
                   "path": "/docs/2.0/core_extensions/spatial/gdal"
+                },
+                {
+                  "page": "Settings",
+                  "path": "/docs/2.0/core_extensions/spatial/settings"
                 }
               ]
             },
@@ -1583,6 +1624,44 @@
         {
           "page": "Community Extensions",
           "path": "/docs/2.0/extensions/community_extensions"
+        },
+        {
+          "page": "Third-Party Extensions",
+          "subfolderitems": [
+            {
+              "page": "AWS Service Extensions",
+              "subsubfolderitems": [
+                {
+                  "page": "Overview",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/overview"
+                },
+                {
+                  "page": "Athena Extension",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/athena/overview"
+                },
+                {
+                  "page": "Athena Functions",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/athena/functions"
+                },
+                {
+                  "page": "Athena Settings",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/athena/settings"
+                },
+                {
+                  "page": "Redshift Extension",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/redshift/overview"
+                },
+                {
+                  "page": "Redshift Functions",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/redshift/functions"
+                },
+                {
+                  "page": "Redshift Settings",
+                  "path": "/docs/2.0/extensions/thirdparty_extensions/aws/redshift/settings"
+                }
+              ]
+            }
+          ]
         },
         {
           "page": "Building Extensions",

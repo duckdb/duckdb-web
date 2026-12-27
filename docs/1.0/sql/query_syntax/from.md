@@ -391,7 +391,7 @@ for (i = 0; i < n; i++) {
 ```
 
 It is difficult to express this in standard SQL because
-relational tables are not ordered, but imported tables such as [data frames]({% link docs/1.0/api/python/data_ingestion.md %}#pandas-dataframes-–-object-columns)
+relational tables are not ordered, but imported tables such as [data frames]({% link docs/1.0/api/python/data_ingestion.md %}#pandas-dataframes--object-columns)
 or disk files (like [CSVs]({% link docs/1.0/data/csv/overview.md %}) or [Parquet files]({% link docs/1.0/data/parquet/overview.md %})) do have a natural ordering.
 
 Connecting them using this ordering is called a _positional join:_

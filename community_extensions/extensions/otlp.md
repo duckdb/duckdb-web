@@ -119,10 +119,10 @@ docs:
     - [OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otlp/)
     - [OpenTelemetry ClickHouse Exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/clickhouseexporter)
 
-extension_star_count: 104
-extension_star_count_pretty: 104
-extension_download_count: 10776
-extension_download_count_pretty: 10.8k
+extension_star_count: 105
+extension_star_count_pretty: 105
+extension_download_count: 5236
+extension_download_count_pretty: 5.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_otlp.png'
 layout: community_extension_doc
 ---

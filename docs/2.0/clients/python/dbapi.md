@@ -26,9 +26,12 @@ The special value `:memory:` can be used to create an **in-memory database**. No
 #### Named In-Memory Connections
 
 The special value `:memory:` can also be postfixed with a name, for example: `:memory:conn3`.
-When a name is provided, subsequent `duckdb.connect` calls will create a new connection to the same database, sharing the catalogs (views, tables, macros etc.).
+<!-- ref: duckdb/duckdb#16717 duckdb/duckdb-web#7929 -->
+`duckdb.connect` uses the value of its `database` argument as a key to look up a database in a database instance cache. If the cache holds an open database for this key, `duckdb.connect` returns a new connection to that database. If the cache does not contain the key or the database is already closed, then it creates a new database and stores it in the cache.
 
 Using `:memory:` without a name will always create a new and separate database instance.
+
+> Note A database stays open as long as it is directly or indirectly referenced, for example by a connection or a query result. The database and its data are discarded only when the last reference is closed or deleted. An indirect reference is not always obvious: in Jupyter, for example, a database opened in a function that raised an exception stays open.
 
 ### Default Connection
 

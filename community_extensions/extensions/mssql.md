@@ -73,10 +73,10 @@ docs:
 
     Issues and feature requests: https://github.com/hugr-lab/mssql-extension
 
-extension_star_count: 138
-extension_star_count_pretty: 138
-extension_download_count: 48699
-extension_download_count_pretty: 48.7k
+extension_star_count: 140
+extension_star_count_pretty: 140
+extension_download_count: 48113
+extension_download_count_pretty: 48.1k
 image: '/images/community_extensions/social_preview/preview_community_extension_mssql.png'
 layout: community_extension_doc
 ---

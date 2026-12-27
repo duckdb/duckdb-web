@@ -5,7 +5,7 @@ title: Create Synthetic Data
 
 DuckDB allows you to quickly generate synthetic data sets. To do so, you may use:
 
-* [range functions]({% link docs/1.0/sql/functions/nested.md %}#range-functions)
+* [range functions]({% link docs/1.0/sql/functions/list.md %}#range-functions)
 * hash functions, e.g.,
   [`hash`]({% link docs/1.0/sql/functions/utility.md %}#hashvalue),
   [`md5`]({% link docs/1.0/sql/functions/utility.md %}#md5string),

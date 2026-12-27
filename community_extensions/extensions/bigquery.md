@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: bigquery
   description: Integrates DuckDB with Google BigQuery, allowing direct querying and management of BigQuery datasets
-  version: 0.14.0
+  version: 0.15.0
   language: C++
   build: cmake
   license: MIT
@@ -22,7 +22,7 @@ extension:
 repo:
   github: hafenkran/duckdb-bigquery
   andium: ec5cf7b0342e7a46f7505c1176d8e46d963d7815
-  ref: 440b30ba22396d0110662ee3a657de9cfeb8e6f3
+  ref: ce9dba1697fbfa2724d4127a5892f6c5833dd52e
 
 docs:
   hello_world: |
@@ -73,10 +73,10 @@ docs:
     It enables users to read, write, and manage their BigQuery datasets/tables directly from DuckDB using standard SQL queries.
     For detailed setup and usage instructions, visit the [extension repository](https://github.com/hafenkran/duckdb-bigquery).
 
-extension_star_count: 173
-extension_star_count_pretty: 173
-extension_download_count: 133822
-extension_download_count_pretty: 133.8k
+extension_star_count: 174
+extension_star_count_pretty: 174
+extension_download_count: 107213
+extension_download_count_pretty: 107.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_bigquery.png'
 layout: community_extension_doc
 ---
@@ -124,6 +124,7 @@ LOAD {{ page.extension.name }};
 | bigquery_execute             | table         | Execute an arbitrary GoogleSQL query in BigQuery.                                        | NULL    | [CALL bigquery_execute('bq', 'CREATE SCHEMA deluxe_dataset OPTIONS(location="us", default_table_expiration_days=3.75);')] |
 | bigquery_jobs                | table         | List jobs in a BigQuery project.                                                         | NULL    | [SELECT * FROM bigquery_jobs('bq');]                                                                                      |
 | bigquery_clear_cache         | table         | Clear the internal caches to refetch the most current project information from BigQuery. | NULL    | [CALL bigquery_clear_cache();]                                                                                            |
+| bigquery_scan                | table         | Scan a single table directly from BigQuery.                                              | NULL    | [SELECT * FROM bigquery_scan('my_gcp_project.quacking_dataset.duck_tbl');]                                                |
 | bigquery_load                | table         | NULL                                                                                     | NULL    | NULL                                                                                                                      |
 | bigquery_extract             | table         | NULL                                                                                     | NULL    | NULL                                                                                                                      |
 | bigquery_normalize_geography | scalar        | NULL                                                                                     | NULL    | NULL                                                                                                                      |

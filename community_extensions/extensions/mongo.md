@@ -58,10 +58,10 @@ docs:
 
     For detailed setup and usage instructions, visit the [extension repository](https://github.com/stephaniewang526/duckdb-mongo).
 
-extension_star_count: 62
-extension_star_count_pretty: 62
-extension_download_count: 6677
-extension_download_count_pretty: 6.7k
+extension_star_count: 63
+extension_star_count_pretty: 63
+extension_download_count: 7515
+extension_download_count_pretty: 7.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_mongo.png'
 layout: community_extension_doc
 ---

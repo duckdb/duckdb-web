@@ -68,6 +68,11 @@ a.github:hover .starcount{
 	color: var(--lake-topmenu-text-color-hover, #357197);
 }
 
+html.darkmode body header .starcount::before,
+html.darkmode body header a.github:hover .starcount::before{
+	background-image: none;
+}
+
 header .headerline .headercontent .landingmenu nav.megamenu {
 	.mm-trigger:hover,
 	.mm-trigger[aria-expanded="true"] {
@@ -371,7 +376,7 @@ body.landing{
 		@include display-2();
 	}
 	
-	h2 + div{
+	section h2 + div{
 		margin-top: 50px;
 	}
 	.faq{
@@ -780,6 +785,18 @@ section.architecture {
 			}
 		}
 	}
+}
+
+body.installation{
+	--interactive-installation-box-background: var(--blue-transparent-85);
+	--interactive-installation-box-border: var(--blue-transparent-50);
+	--interactive-installation-icon-background-selected: var(--blue-transparent-80);
+}
+
+html.darkmode body.installation{
+	--interactive-installation-box-background: var(--blue-transparent-10);
+	--interactive-installation-box-border: var(--blue-20);
+	--interactive-installation-icon-background-selected: var(--blue-transparent-20);
 }
 
 /** DOCS / SPECIFICATION **/

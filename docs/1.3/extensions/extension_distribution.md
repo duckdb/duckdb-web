@@ -98,5 +98,5 @@ INSTALL icu FROM '⟨custom_repository⟩';
 
 The execution of this statement will first look `icu.duckdb_extension.gz`, then `icu.duckdb_extension` in the repository's directory structure.
 
-If the custom repository is served over HTTPS or S3, the [`httpfs` extension]({% link docs/1.3/core_extensions/httpfs/overview.md %}) is required. DuckDB will attempt to [autoload]({% link docs/1.3/core_extensions/overview.md %}#autoloading-extensions)
+If the custom repository is served over HTTPS or S3, the [`httpfs` extension]({% link docs/1.3/core_extensions/httpfs/overview.md %}) is required. DuckDB will attempt to [autoload]({% link docs/1.3/extensions/overview.md %}#autoloading-extensions)
 the `httpfs` extension when an installation over HTTPS or S3 is attempted.

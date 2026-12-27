@@ -54,10 +54,10 @@ docs:
 
     →  [GitHub](https://github.com/alitrack/duckdb-yara)
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 745
-extension_download_count_pretty: 745
+extension_star_count: 3
+extension_star_count_pretty: 3
+extension_download_count: 825
+extension_download_count_pretty: 825
 image: '/images/community_extensions/social_preview/preview_community_extension_yara.png'
 layout: community_extension_doc
 ---

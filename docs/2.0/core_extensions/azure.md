@@ -124,9 +124,9 @@ COPY my_table
 TO 'az://⟨my_storage_account⟩.blob.core.windows.net/⟨my_container⟩/⟨path⟩/output.parquet';
 ```
 
-Since v1.5.4, the extension buffers written data locally and uploads it in blocks of `azure_write_block_size` bytes (default: 8 MiB).
+Since v1.5.4, the extension buffers written data locally and uploads it in blocks of [`azure_write_block_size`](#azure_write_block_size) bytes (default: 8 MiB).
 By default, the uploaded blocks are committed when the file is closed, so other readers see the new content only after the write completes.
-To commit earlier, set `azure_write_staged_blocks_per_commit` to the number of blocks after which an intermediate commit happens.
+To commit earlier, set [`azure_write_staged_blocks_per_commit`](#azure_write_staged_blocks_per_commit) to the number of blocks after which an intermediate commit happens.
 
 > Warning An intermediate commit makes an incomplete file visible to readers. A Parquet file cannot be read until its footer is written at the end, so keep the default `0` for Parquet files and for Delta, Iceberg, or DuckLake tables.
 
@@ -134,48 +134,10 @@ To commit earlier, set `azure_write_staged_blocks_per_commit` to the number of b
 
 Azure limits a blob to 50,000 blocks.
 With the default block size of 8 MiB, the largest file you can write is about 390 GiB.
-To write larger files, increase `azure_write_block_size` (maximum: 4000 MiB, about 3.9 GiB). For example, to write files up to about 3 TiB:
+To write larger files, increase [`azure_write_block_size`](#azure_write_block_size) (maximum: 4000 MiB, about 3.9 GiB). For example, to write files up to about 3 TiB:
 
 ```sql
 SET azure_write_block_size = 64 * 1024 * 1024;
-```
-
-## Configuration
-
-Use the following [configuration options]({% link docs/2.0/configuration/overview.md %}) to control how the extension reads and writes remote files:
-
-| Name | Description | Type | Default |
-|:---|:---|:---|:---|
-| `azure_http_stats` | Include HTTP info from Azure Storage in the [`EXPLAIN ANALYZE` statement]({% link docs/2.0/dev/profiling.md %}). | `BOOLEAN` | `false` |
-| `azure_http_logging` | Write Azure HTTP requests to the DuckDB `HTTP` log when it is enabled. See [Logging](#logging). | `BOOLEAN` | `true` |
-| `azure_http_logging_redact_query_params` | Semicolon-separated list of URL query parameter names (case-sensitive) whose values are redacted in the HTTP log. | `VARCHAR` | `sig` |
-| `azure_http_logging_redact_headers` | Semicolon-separated list of header names (case-insensitive) whose values are redacted in the HTTP log, for both requests and responses. | `VARCHAR` | `Authorization` |
-| `azure_read_transfer_concurrency` | Maximum number of threads the Azure client can use for a single parallel read. Values above 1 let the client fill one buffer with parallel requests, when the chunk size is smaller than the buffer. | `INTEGER` | `5` |
-| `azure_read_transfer_chunk_size` | Maximum size in bytes that the Azure client will read in a single request. Should be a divisor of `azure_read_buffer_size`. | `BIGINT` | `8*1024*1024` |
-| `azure_read_buffer_size` | Size of the read buffer. Should be a multiple of `azure_read_transfer_chunk_size`. | `UBIGINT` | `8*1024*1024` |
-| `azure_write_block_size` | Size in bytes of each block for Blob and ADLS writes. Setting it to `0` restores the default. The maximum is 4000 MiB (about 3.9 GiB). See [Writing Large Files](#writing-large-files). | `UBIGINT` | `8*1024*1024` |
-| `azure_write_staged_blocks_per_commit` | Number of uploaded blocks after which an intermediate commit happens. With `0`, all blocks are committed when the file is closed. Non-zero values make partial writes visible sooner, at the cost of extra requests. This option does not change the 50,000-block limit. | `UBIGINT` | `0` |
-| `azure_transport_option_type` | Underlying [adapter](https://github.com/Azure/azure-sdk-for-cpp/blob/main/doc/HttpTransportAdapter.md) to use in the Azure SDK. Valid values are: `default` or `curl`. | `VARCHAR` | `default` |
-| `azure_context_caching` | Enable/disable the caching of the underlying Azure SDK HTTP connection in the DuckDB connection context when performing queries. If you suspect that this is causing some side effect, you can try to disable it by setting it to false (not recommended). | `BOOLEAN` | `true` |
-
-Since v1.5.4, `azure_read_transfer_chunk_size` and `azure_read_buffer_size` default to 8 MiB (previously 1 MiB).
-
-> Tip On Linux, since v2.0.1, the `default` value of `azure_transport_option_type` also makes the extension look for the system's CA bundle in the usual paths (e.g., `/etc/ssl/certs/ca-certificates.crt`), which the bundled *curl* may not find on its own. Before v2.0.1, only the `curl` value did this: on some distributions, `default` failed with certificate errors such as `Problem with the SSL CA cert (path? access rights?)`, and setting `curl` fixed them.
->
-> Setting `azure_transport_option_type` to `curl` also has the following effects:
->
-> * On Windows, it replaces the default adapter (*WinHTTP*), so you can use all *curl* features, e.g., SOCKS proxies.
-> * On all operating systems, it honors these environment variables (on Linux, since v2.0.1, so does `default`):
->     * `CURL_CA_INFO`: path to a PEM encoded file with the certificate authorities for libcurl. It is known to work only on Linux and may fail on other platforms.
->     * `CURL_CA_PATH`: path to a directory of PEM encoded files with the certificate authorities for libcurl.
-
-Example:
-
-```sql
-SET azure_http_stats = false;
-SET azure_read_transfer_concurrency = 5;
-SET azure_read_transfer_chunk_size = 8_388_608;
-SET azure_read_buffer_size = 8_388_608;
 ```
 
 ## Authentication
@@ -326,21 +288,12 @@ CREATE SECRET secret5 (
 
 > Deprecated Use [secrets](#authentication-with-secret) instead.
 
+The extension authenticates with the settings in [Access without a Secret](#access-without-a-secret) when no secret matches the path.
+The settings are set with `SET`:
+
 ```sql
-SET ⟨variable_name⟩ = ⟨value⟩;
+SET ⟨setting_name⟩ = ⟨value⟩;
 ```
-
-Where `variable_name` can be one of the following:
-
-| Name | Description | Type | Default |
-|:---|:---|:---|:---|
-| `azure_storage_connection_string` | Azure connection string, used for authenticating and configuring Azure requests. | `VARCHAR` | - |
-| `azure_account_name` | Azure account name, when set, the extension will attempt to automatically detect credentials (not used if you pass the connection string). | `VARCHAR` | - |
-| `azure_endpoint` | Override the Azure endpoint for when the Azure credential providers are used. | `VARCHAR` | `blob.core.windows.net` |
-| `azure_credential_chain`| Ordered list of Azure credential providers, in string format separated by `;`. For example: `'cli;managed_identity;env'`. See the list of possible values in the [`credential_chain` provider section](#credential_chain-provider). Not used if you pass the connection string. | `VARCHAR` | - |
-| `azure_http_proxy` | Proxy for login and for requests to Azure. | `VARCHAR` | `HTTP_PROXY` environment variable (if set). |
-| `azure_proxy_user_name` | HTTP proxy username if needed. | `VARCHAR` | - |
-| `azure_proxy_password` | HTTP proxy password if needed. | `VARCHAR` | - |
 
 ## Additional Information
 
@@ -356,7 +309,7 @@ SELECT request.type, request.url, response.status FROM duckdb_logs_parsed('HTTP'
 
 Logged requests show the DuckDB `User-Agent` header.
 The values of the `sig` query parameter and the `Authorization` header are replaced by `REDACTED`.
-To change what is redacted, set `azure_http_logging_redact_query_params` and `azure_http_logging_redact_headers`.
+To change what is redacted, set [`azure_http_logging_redact_query_params`](#azure_http_logging_redact_query_params) and [`azure_http_logging_redact_headers`](#azure_http_logging_redact_headers).
 A new value replaces the default list, so include `sig` or `Authorization` if you still want them redacted:
 
 ```sql
@@ -487,3 +440,356 @@ This will perform the following steps:
     * `root/l_receiptmonth=1997-12/l_shipmode=SHIP/data_0.csv`
 
 Because the Blob endpoint does not support the notion of directories, the filter can only be performed after the listing, whereas the ADLS endpoint will list files recursively. Especially with higher partition/directory counts, the performance difference can be very significant.
+
+## Settings
+
+The `azure` extension adds the following [settings]({% link docs/2.0/configuration/overview.md %}).
+All settings of the `azure` extension are used each time a SQL statement accesses Azure storage.
+A change of a setting affects the next SQL statement.
+
+<!-- Start of section generated by scripts/generate_config_docs.py; edit the extension's setting descriptions instead -->
+
+| Name | Description | Type | Default value |
+|----|--------|--|---|
+| [`azure_account_name`](#azure_account_name) | Azure account name, when set, the extension will attempt to automatically detect credentials | `VARCHAR` |  |
+| [`azure_context_caching`](#azure_context_caching) | Enable/disable the caching of some context when performing queries. | `BOOLEAN` | `true` |
+| [`azure_credential_chain`](#azure_credential_chain) | Ordered list of Azure credential providers, in string format separated by ';'. | `VARCHAR` |  |
+| [`azure_endpoint`](#azure_endpoint) | Override the azure endpoint for when the Azure credential providers are used. | `VARCHAR` | `blob.core.windows.net` |
+| [`azure_http_logging`](#azure_http_logging) | Enable Azure HTTP request logging into the DuckDB HTTP log. | `BOOLEAN` | `true` |
+| [`azure_http_logging_redact_headers`](#azure_http_logging_redact_headers) | Semicolon-separated list of header names to redact in HTTP logs (both request and response). | `VARCHAR` | `Authorization` |
+| [`azure_http_logging_redact_query_params`](#azure_http_logging_redact_query_params) | Semicolon-separated list of URL query parameter names to redact in HTTP logs. | `VARCHAR` | `sig` |
+| [`azure_http_proxy`](#azure_http_proxy) | Proxy to use when login & performing request to azure. | `VARCHAR` |  |
+| [`azure_http_stats`](#azure_http_stats) | Include http info from the Azure Storage in the explain analyze statement. | `BOOLEAN` | `false` |
+| [`azure_proxy_password`](#azure_proxy_password) | Http proxy password if needed. | `VARCHAR` |  |
+| [`azure_proxy_user_name`](#azure_proxy_user_name) | Http proxy user name if needed. | `VARCHAR` |  |
+| [`azure_read_buffer_size`](#azure_read_buffer_size) | Size of the read buffer. | `UBIGINT` | `8388608` |
+| [`azure_read_transfer_chunk_size`](#azure_read_transfer_chunk_size) | Maximum size in bytes that the Azure client will read in a single request. | `BIGINT` | `8388608` |
+| [`azure_read_transfer_concurrency`](#azure_read_transfer_concurrency) | Maximum number of threads the Azure client can use for a single parallel read. | `INTEGER` | `5` |
+| [`azure_storage_connection_string`](#azure_storage_connection_string) | Azure connection string, used for authenticating and configuring azure requests | `VARCHAR` |  |
+| [`azure_transport_option_type`](#azure_transport_option_type) | Underlying adapter to use with the Azure SDK. | `VARCHAR` | `default` |
+| [`azure_write_block_size`](#azure_write_block_size) | Size in bytes of each block for Blob/DFS writes. | `UBIGINT` | `8388608` |
+| [`azure_write_staged_blocks_per_commit`](#azure_write_staged_blocks_per_commit) | Number of blocks staged before an intermediate CommitBlockList. | `UBIGINT` | `0` |
+
+<!-- End of section generated by scripts/generate_config_docs.py -->
+
+### Reading Files
+
+#### `azure_read_buffer_size`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Size of the read buffer. It is recommended that this is evenly divisible by azure_read_transfer_chunk_size.
+
+* Type: `UBIGINT`
+* Default: `8388608` (8 MiB)
+<!-- End of setting description -->
+
+The extension reads a file in Azure storage through a read buffer.
+`azure_read_buffer_size` is the number of bytes of this read buffer.
+`azure_read_buffer_size` should be a multiple of [`azure_read_transfer_chunk_size`](#azure_read_transfer_chunk_size).
+
+Since DuckDB 1.5.4, the default of `azure_read_buffer_size` is 8 MiB.
+Before, the default was 1 MiB.
+
+#### `azure_read_transfer_chunk_size`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Maximum size in bytes that the Azure client will read in a single request. It is recommended that this is a factor of azure_read_buffer_size.
+
+* Type: `BIGINT`
+* Default: `8388608` (8 MiB)
+<!-- End of setting description -->
+
+`azure_read_transfer_chunk_size` is the maximum number of bytes that the Azure client reads in a single request.
+`azure_read_transfer_chunk_size` should divide [`azure_read_buffer_size`](#azure_read_buffer_size) evenly.
+When `azure_read_transfer_chunk_size` is smaller than `azure_read_buffer_size`, the Azure client fills the read buffer with several requests.
+[`azure_read_transfer_concurrency`](#azure_read_transfer_concurrency) sets how many of these requests can run in parallel.
+
+Since DuckDB 1.5.4, the default of `azure_read_transfer_chunk_size` is 8 MiB.
+Before, the default was 1 MiB.
+
+#### `azure_read_transfer_concurrency`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Maximum number of threads the Azure client can use for a single parallel read. If azure_read_transfer_chunk_size is less than azure_read_buffer_size then setting this > 1 will allow the Azure client to do concurrent requests to fill the buffer.
+
+* Type: `INTEGER`
+* Default: `5`
+<!-- End of setting description -->
+
+`azure_read_transfer_concurrency` is the maximum number of threads that the Azure client uses for a single read.
+The Azure client uses more than one thread only when [`azure_read_transfer_chunk_size`](#azure_read_transfer_chunk_size) is smaller than [`azure_read_buffer_size`](#azure_read_buffer_size).
+Each thread then sends requests of its own.
+
+### Writing Files
+
+#### `azure_write_block_size`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Size in bytes of each block for Blob/DFS writes. 0 restores the default (8 MiB). Max 4000 MiB (Azure per-request limit). Azure hard-limits a blob to 50,000 blocks; increase this to write files larger than 50,000 × azure_write_block_size bytes.
+
+* Type: `UBIGINT`
+* Default: `8388608` (8 MiB)
+<!-- End of setting description -->
+
+The extension collects the data written to a file in a local buffer.
+When the buffer holds `azure_write_block_size` bytes, the extension uploads the buffer as one block.
+Azure limits a blob to 50,000 blocks.
+The largest file that the extension can write is therefore 50,000 times `azure_write_block_size`.
+The default of 8 MiB allows files of about 390 GiB.
+See [Writing Large Files](#writing-large-files).
+
+When `azure_write_block_size` is `0`, the extension uses the default of 8 MiB.
+The maximum of `azure_write_block_size` is 4000 MiB.
+`SET` also accepts a larger value.
+A SQL statement that accesses Azure storage then raises an `Invalid Input Error`.
+
+#### `azure_write_staged_blocks_per_commit`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Number of blocks staged before an intermediate CommitBlockList. 0 (default) disables intermediate commits; the full block list is committed on close. Non-zero values make partial writes visible sooner at the cost of extra commit RPCs. Does not affect the 50,000-block blob limit; increase azure_write_block_size for that.
+
+* Type: `UBIGINT`
+* Default: `0`
+<!-- End of setting description -->
+
+The extension commits the uploaded blocks of a file when the file is closed.
+Readers see the new content of the file only after this commit.
+
+When `azure_write_staged_blocks_per_commit` is larger than `0`, the extension also commits after every `azure_write_staged_blocks_per_commit` uploaded blocks.
+Readers then see an incomplete file earlier.
+Each intermediate commit costs an extra request.
+`azure_write_staged_blocks_per_commit` should stay `0` for files that cannot be read before they are complete.
+See [Writing to Azure Blob Storage](#writing-to-azure-blob-storage).
+
+`azure_write_staged_blocks_per_commit` does not change the limit of 50,000 blocks per blob.
+
+### Connections
+
+#### `azure_context_caching`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Enable/disable the caching of some context when performing queries. This cache is by default enable, and will for a given connection keep a local context when performing a query. If you suspect that the caching is causing some side effect you can try to disable it by setting this option to false.
+
+* Type: `BOOLEAN`
+* Default: `true`
+<!-- End of setting description -->
+
+The extension can use one Azure client for all files of a storage account within one SQL statement.
+These files must be accessed with the same secret.
+Files that are accessed without a secret also share one Azure client.
+When `azure_context_caching` is `true`, the extension keeps the Azure client for the rest of the SQL statement.
+When `azure_context_caching` is `false`, the extension creates a new Azure client for each file.
+
+Setting `azure_context_caching` to `false` can be used to rule out the caching as the cause of a problem.
+
+#### `azure_transport_option_type`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Underlying adapter to use with the Azure SDK. Read more about the adapter at <https://github.com/Azure/azure-sdk-for-cpp/blob/main/doc/HttpTransportAdapter.md>. Valid values are: default, curl. On Linux both use curl and look up the system CA bundle.
+
+* Type: `VARCHAR`
+* Default: `default`
+<!-- End of setting description -->
+
+`azure_transport_option_type` selects the [transport adapter](https://github.com/Azure/azure-sdk-for-cpp/blob/main/doc/HttpTransportAdapter.md) of the Azure SDK.
+The transport adapter sends the HTTP requests to Azure.
+The values are:
+
+* `'default'`: the default adapter of the Azure SDK. The default adapter is *WinHTTP* on Windows. The extension uses *curl* on Linux.
+* `'curl'`: *curl* on every operating system.
+
+`SET` accepts any value for `azure_transport_option_type`.
+A SQL statement that accesses Azure storage raises an `Invalid Input Error` when the value is neither `'default'` nor `'curl'`.
+`azure_transport_option_type` is also used when a secret is used.
+
+The extension passes the following environment variables to *curl*:
+
+* `CURL_CA_INFO`: the path to a PEM encoded file with the certificate authorities.
+* `CURL_CA_PATH`: the path to a directory of PEM encoded files with the certificate authorities.
+
+`CURL_CA_INFO` is known to work only on Linux.
+
+The extension looks for the system's CA bundle on Linux when `CURL_CA_INFO` is not set.
+The extension looks in the usual paths, such as `/etc/ssl/certs/ca-certificates.crt`.
+The bundled *curl* may not find the CA bundle on its own.
+Since DuckDB 2.0.1, the extension also looks for the CA bundle when `azure_transport_option_type` is `'default'`.
+Before DuckDB 2.0.1, the extension looked for the CA bundle only when `azure_transport_option_type` was `'curl'`.
+`'default'` then failed with certificate errors on some distributions.
+An example is `Problem with the SSL CA cert (path? access rights?)`.
+
+`'curl'` replaces *WinHTTP* on Windows.
+*curl* supports features that *WinHTTP* does not support, such as SOCKS proxies.
+
+### Profiling and Logging
+
+#### `azure_http_stats`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Include http info from the Azure Storage in the explain analyze statement.
+
+* Type: `BOOLEAN`
+* Default: `false`
+<!-- End of setting description -->
+
+When `azure_http_stats` is `true`, the output of [`EXPLAIN ANALYZE`]({% link docs/2.0/dev/profiling.md %}) includes the Azure HTTP statistics of the SQL statement.
+The Azure HTTP statistics show the number of bytes received and sent.
+The Azure HTTP statistics also show the number of `HEAD`, `GET`, `PUT` and `POST` requests.
+Retries of a request are not counted.
+
+#### `azure_http_logging`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Enable Azure HTTP request logging into the DuckDB HTTP log. When true (default), logging follows DuckDB's HTTP log settings (see enable_logging('HTTP')). Set to false to disable Azure HTTP logging.
+
+* Type: `BOOLEAN`
+* Default: `true`
+<!-- End of setting description -->
+
+When `azure_http_logging` is `true`, the extension writes its HTTP requests to the DuckDB [`HTTP` log]({% link docs/2.0/operations_manual/logging/overview.md %}).
+The requests are only recorded when logging of the `HTTP` log type is enabled.
+When `azure_http_logging` is `false`, the extension does not write its HTTP requests to the log.
+See [Logging](#logging).
+
+#### `azure_http_logging_redact_headers`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Semicolon-separated list of header names to redact in HTTP logs (both request and response). Defaults to 'Authorization'.
+
+* Type: `VARCHAR`
+* Default: `Authorization`
+<!-- End of setting description -->
+
+`azure_http_logging_redact_headers` is a semicolon-separated list of header names, such as `'Authorization;x-ms-date'`.
+The extension replaces the values of these headers by `REDACTED` in the `HTTP` log.
+The redaction applies to the headers of requests and of responses.
+Header names are compared case-insensitively.
+
+A new value replaces the default list.
+To keep the `Authorization` header redacted, the new value must include `Authorization`.
+When `azure_http_logging_redact_headers` is an empty string, the extension redacts no headers.
+
+#### `azure_http_logging_redact_query_params`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Semicolon-separated list of URL query parameter names to redact in HTTP logs. Defaults to 'sig'.
+
+* Type: `VARCHAR`
+* Default: `sig`
+<!-- End of setting description -->
+
+`azure_http_logging_redact_query_params` is a semicolon-separated list of URL query parameter names.
+The extension replaces the values of these query parameters by `REDACTED` in the `HTTP` log.
+Query parameter names are compared case-sensitively.
+
+A new value replaces the default list.
+To keep the `sig` query parameter redacted, the new value must include `sig`.
+When `azure_http_logging_redact_query_params` is an empty string, the extension redacts no query parameters.
+
+### Access without a Secret
+
+> Deprecated Use [secrets](#authentication-with-secret) instead.
+
+The settings in this section are used only when no secret matches the path of a file.
+The extension uses all settings in this section for a Blob Storage path (`az://` or `azure://`).
+The extension uses only the following settings for an ADLS path (`abfss://` or `abfs://`):
+
+* [`azure_http_proxy`](#azure_http_proxy)
+* [`azure_proxy_user_name`](#azure_proxy_user_name)
+* [`azure_proxy_password`](#azure_proxy_password)
+
+An ADLS path without a secret must be fully qualified.
+
+#### `azure_account_name`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Azure account name, when set, the extension will attempt to automatically detect credentials
+
+* Type: `VARCHAR`
+* Default: empty
+<!-- End of setting description -->
+
+`azure_account_name` is the name of the storage account for a Blob Storage path that does not name a storage account.
+The extension connects to `https://⟨azure_account_name⟩.⟨azure_endpoint⟩`.
+The endpoint is the value of [`azure_endpoint`](#azure_endpoint).
+A SQL statement that accesses such a path raises an `Invalid Input Error` when neither `azure_account_name` nor [`azure_storage_connection_string`](#azure_storage_connection_string) is set.
+
+#### `azure_credential_chain`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Ordered list of Azure credential providers, in string format separated by ';'. E.g. 'cli;workload_identity;managed_identity;env'
+
+* Type: `VARCHAR`
+* Default: empty
+<!-- End of setting description -->
+
+`azure_credential_chain` is a semicolon-separated list of credential providers, such as `'cli;managed_identity;env'`.
+The extension tries the credential providers in this order.
+The possible credential providers are those of the `CHAIN` option of the [`credential_chain` provider](#credential_chain-provider).
+When `azure_credential_chain` is empty, the extension connects anonymously.
+`azure_credential_chain` is not used when [`azure_storage_connection_string`](#azure_storage_connection_string) is used.
+
+#### `azure_endpoint`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Override the azure endpoint for when the Azure credential providers are used.
+
+* Type: `VARCHAR`
+* Default: `blob.core.windows.net`
+<!-- End of setting description -->
+
+`azure_endpoint` is the endpoint for a Blob Storage path that does not name a storage account.
+The extension connects to `https://⟨azure_account_name⟩.⟨azure_endpoint⟩`.
+The storage account name is the value of [`azure_account_name`](#azure_account_name).
+When `azure_endpoint` is empty, the extension uses `blob.core.windows.net`.
+
+#### `azure_http_proxy`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Proxy to use when login & performing request to azure. By default it will use the HTTP_PROXY environment variable if set.
+
+* Type: `VARCHAR`
+* Default: empty
+<!-- End of setting description -->
+
+`azure_http_proxy` is the proxy for the requests to Azure.
+The requests to log in also use `azure_http_proxy`.
+The default of `azure_http_proxy` is the value of the `HTTP_PROXY` environment variable when the extension is loaded.
+A secret sets the proxy with its `HTTP_PROXY` option instead.
+See [Configuring a Proxy](#configuring-a-proxy).
+
+#### `azure_proxy_password`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Http proxy password if needed.
+
+* Type: `VARCHAR`
+* Default: empty
+<!-- End of setting description -->
+
+`azure_proxy_password` is the password for [`azure_http_proxy`](#azure_http_proxy).
+
+#### `azure_proxy_user_name`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Http proxy user name if needed.
+
+* Type: `VARCHAR`
+* Default: empty
+<!-- End of setting description -->
+
+`azure_proxy_user_name` is the user name for [`azure_http_proxy`](#azure_http_proxy).
+
+#### `azure_storage_connection_string`
+
+<!-- Start of setting description generated by scripts/generate_config_docs.py; edit the extension's setting description instead -->
+Azure connection string, used for authenticating and configuring azure requests
+
+* Type: `VARCHAR`
+* Default: empty
+<!-- End of setting description -->
+
+`azure_storage_connection_string` is the connection string of a storage account.
+The extension uses `azure_storage_connection_string` for a Blob Storage path when the path names no storage account.
+The extension also uses `azure_storage_connection_string` when the `AccountName` of the connection string matches the storage account in the path.
+A SQL statement that accesses Azure storage raises an `Invalid Input Error` when the connection string has no `AccountName`.
+When the extension uses `azure_storage_connection_string`, [`azure_account_name`](#azure_account_name), [`azure_endpoint`](#azure_endpoint) and [`azure_credential_chain`](#azure_credential_chain) are not used.

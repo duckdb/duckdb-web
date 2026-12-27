@@ -30,6 +30,7 @@ The table below lists the operators that can be used with `GEOMETRY` values.
 | [`ST_Intersects_Extent`](#st_intersects_extent-function) | Returns true if the geometries bounding boxes intersect |
 | [`ST_CRS`](#st_crs-function) | Returns the Coordinate Reference System (CRS) identifier of the geometry |
 | [`ST_SetCRS`](#st_setcrs-function) | Sets the Coordinate Reference System (CRS) identifier of the geometry |
+| [`vertex_extract`](#vertex_extract-function) | Extracts the specified coordinate (`x`, `y`, `z` or `m`) from a point geometry |
 
 ### `ST_GeomFromWKB` Function
 
@@ -81,3 +82,44 @@ The table below lists the operators that can be used with `GEOMETRY` values.
 | **Description** | Sets the Coordinate Reference System (CRS) identifier of the geometry |
 | **Example** | `typeof(ST_SetCRS('POINT(1 2)'::GEOMETRY, 'OGC:CRS84'))` |
 | **Result** | `GEOMETRY('OGC:CRS84')` |
+
+<!-- ref: duckdb/duckdb#23252 duckdb/duckdb-web#6920 -->
+
+### `vertex_extract` Function
+
+<div class="nostroke_table"></div>
+
+| **Description** | Extracts the specified coordinate (`x`, `y`, `z` or `m`) from a point geometry |
+| **Example** | `vertex_extract('POINT Z(1 2 3)'::GEOMETRY, 'z')` |
+| **Result** | `3.0` |
+
+`vertex_extract` returns the coordinate as a `DOUBLE`.
+The coordinate name is a constant `VARCHAR`: `'x'`, `'y'`, `'z'` or `'m'`, case-insensitive.
+Any other name, a `NULL` name and a name that is not a constant raise a `Binder Error`.
+
+Only a non-empty point has coordinates.
+For any other geometry type, an empty point, a `NULL` geometry, and a point without the requested coordinate, `vertex_extract` returns `NULL`:
+
+```sql
+SELECT vertex_extract('POINT(1 2)'::GEOMETRY, 'x') AS x,
+       vertex_extract('POINT(1 2)'::GEOMETRY, 'y') AS y,
+       vertex_extract('POINT(1 2)'::GEOMETRY, 'z') AS z;
+```
+
+| x | y | z |
+|--:|--:|--:|
+| 1.0 | 2.0 | NULL |
+
+The `.x`, `.y`, `.z` and `.m` syntax on a `GEOMETRY` value is shorthand for `vertex_extract` with that coordinate name:
+
+```sql
+SELECT ('POINT(1 2)'::GEOMETRY).x AS x,
+       ('POINT(1 2)'::GEOMETRY).y AS y,
+       ('POINT(1 2)'::GEOMETRY).z AS z;
+```
+
+| x | y | z |
+|--:|--:|--:|
+| 1.0 | 2.0 | NULL |
+
+> New The `vertex_extract` function was introduced in DuckDB 2.0.0.

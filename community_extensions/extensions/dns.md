@@ -301,10 +301,10 @@ docs:
 
     > This extension is experimental and potentially unstable. See README for full examples.
 
-extension_star_count: 18
-extension_star_count_pretty: 18
-extension_download_count: 1392
-extension_download_count_pretty: 1.4k
+extension_star_count: 20
+extension_star_count_pretty: 20
+extension_download_count: 1009
+extension_download_count_pretty: 1.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_dns.png'
 layout: community_extension_doc
 ---

@@ -83,7 +83,7 @@ than the provided PostgreSQL dialect.
 
 The documentation on how to install and use the connector is in its repository,
 but essentially you will need the
-[`duckdb_jdbc.taco`](https://github.com/motherduckdb/duckdb-tableau-connector/raw/main/packaged-connector/duckdb_jdbc-v1.0.0-signed.taco) file.
+[`duckdb_jdbc.taco`](https://github.com/motherduckdb/duckdb-tableau-connector/releases/latest) file.
 (Despite what the Tableau documentation says, the real security risk is in the JDBC driver code,
 not the small amount of JavaScript in the Taco file.)
 

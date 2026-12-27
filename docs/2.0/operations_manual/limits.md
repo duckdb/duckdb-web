@@ -18,11 +18,11 @@ To check the value of a setting on your system, use the `current_setting` functi
 |---|---|---|---|
 | Array size | 100000 | - | |
 | BLOB size | 4 GB | - | |
-| Expression depth | 1000 | [`max_expression_depth`]({% link docs/2.0/configuration/overview.md %}) | |
+| Expression depth | 1000 | [`max_expression_depth`]({% link docs/2.0/configuration/overview.md %}#max_expression_depth) | |
 | Memory allocation for a vector | 128 GB | - | |
 | Memory use | 80% of RAM | [`memory_limit`]({% link docs/2.0/configuration/pragmas.md %}#memory-limit) | Note: This limit only applies to the buffer manager. |
 | String size | 4 GB | - | |
-| Temporary directory size | 90% of available disk space | [`max_temp_directory_size`]({% link docs/2.0/configuration/overview.md %}) | |
+| Temporary directory size | 90% of available disk space | [`max_temp_directory_size`]({% link docs/2.0/configuration/overview.md %}#max_temp_directory_size) | |
 
 ## Size of Database Files
 

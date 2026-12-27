@@ -1,0 +1,11 @@
+{% comment %}
+	Event thumbnail built from a placeholder background and the thumb_text front matter.
+	include.item   the event
+	include.class  extra classes
+{% endcomment %}
+{% assign event_thumb_variant = include.item.title | size | modulo: 3 | plus: 1 %}
+{% if include.item.category == "core" %}{% assign event_thumb_tone = "duckdb" %}{% else %}{% assign event_thumb_tone = "neutral" %}{% endif %}
+<div class="event-thumb{% if include.class %} {{ include.class }}{% endif %}">
+	<img src="/images/placeholders/placeholder-{{ event_thumb_tone }}-{{ event_thumb_variant }}.svg" alt="" loading="lazy">
+	<span class="event-thumb-text">{{ include.item.thumb_text | default: include.item.title }}</span>
+</div>

@@ -35,7 +35,7 @@ This has the following effects:
     * `.system`
 * Auto-complete no longer scans the file system for files to suggest as auto-complete targets.
 * The [`getenv` function]({% link docs/2.0/clients/cli/overview.md %}#reading-environment-variables) is disabled.
-* The [`enable_external_access` option]({% link docs/2.0/configuration/overview.md %}#configuration-reference) is set to `false`. This implies that:
+* The [`enable_external_access` option]({% link docs/2.0/configuration/overview.md %}#enable_external_access) is set to `false`. This implies that:
     * `ATTACH` cannot attach to a database in a file.
     * `COPY` cannot read to or write from files.
     * Functions such as `read_csv`, `read_parquet`, `read_json`, etc. cannot read from an external source.

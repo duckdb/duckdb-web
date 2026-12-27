@@ -239,4 +239,4 @@ con.load_extension("h3")
 
 ### Unsigned Extensions
 
-To load [unsigned extensions]({% link docs/1.3/core_extensions/overview.md %}#unsigned-extensions), use the `config = {"allow_unsigned_extensions": "true"}` argument with the `duckdb.connect()` method.
+To load [unsigned extensions]({% link docs/1.3/extensions/extension_distribution.md %}#unsigned-extensions), use the `config = {"allow_unsigned_extensions": "true"}` argument with the `duckdb.connect()` method.

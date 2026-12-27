@@ -25,7 +25,7 @@ For a more detailed description, see the [page on the `INSERT` statement]({% lin
 
 ## File Loading: Relative Paths
 
-Use the configuration option [`file_search_path`]({% link docs/2.0/configuration/overview.md %}#local-configuration-options) to configure to which “root directories” relative paths are expanded on.
+Use the configuration option [`file_search_path`]({% link docs/2.0/configuration/overview.md %}#file_search_path) to configure to which “root directories” relative paths are expanded on.
 If `file_search_path` is not set, the working directory is used as the basis for relative paths.
 
 ## File Formats

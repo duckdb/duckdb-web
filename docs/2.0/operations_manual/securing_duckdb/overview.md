@@ -135,7 +135,7 @@ SET disabled_filesystems = 'LocalFileSystem';
 
 The `disabled_filesystems` option can only be set with `SET` on a running database; it is not accepted as a startup configuration option. Like the other security-related settings, it cannot be undone: a disabled file system stays disabled until the database is restarted, and trying to re-enable it fails with `has been disabled previously, it cannot be re-enabled`. Disabling `LocalFileSystem` also refuses `INSTALL` and `LOAD` for all extensions, since extensions are loaded from local files, so load the extensions you need (e.g., `httpfs`) before disabling it.
 
-Second, you can also completely disable external access by setting the [`enable_external_access` option]({% link docs/2.0/configuration/overview.md %}#configuration-reference) option to `false`.
+Second, you can also completely disable external access by setting the [`enable_external_access` option]({% link docs/2.0/configuration/overview.md %}#enable_external_access) option to `false`.
 
 ```sql
 SET enable_external_access = false;
