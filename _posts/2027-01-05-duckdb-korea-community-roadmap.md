@@ -15,7 +15,7 @@ In March 2026, we hosted the inaugural **DuckDB Korea Conference**, bringing tog
 
 <div style="text-align: center;">
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
-  <img src="{% link images/blog/duckdb-korea/conference-2026-poster.jpg %}" alt="Poster of the first DuckDB Korea Conference with the event details, seven speakers, and the agenda" style="display: block; max-width: 100%;">
+  <img src="{% link images/blog/duckdb-korea/conference-2026-poster.jpg %}" alt="Poster of the first DuckDB Korea Conference with the event details, seven speakers, and the agenda" width="450" style="display: block; max-width: 100%;">
 </div>
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;">Poster of the first DuckDB Korea Conference</p>
