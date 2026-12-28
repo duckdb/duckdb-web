@@ -13,6 +13,11 @@ Over the past year, DuckDB has gained remarkable momentum among data engineers, 
 
 In March 2026, we hosted the inaugural **DuckDB Korea Conference**, bringing together around 50 practitioners to share real-world use cases and connect in person. Throughout 2026, our community continued to grow through [duckdbkorea.org](https://duckdbkorea.org), our [Naver Cafe](https://cafe.naver.com/duckdb), and cross-community talks – including our session on `duckdb-salesforce` at _The Data Exchange_ in December 2026.
 
+<img src="{% link images/blog/duckdb-korea/conference-2026-group-photo.jpg %}"
+     alt="Attendees of the first DuckDB Korea Conference posing for a group photo, some holding copies of DuckDB in Action"
+     width="800"
+     />
+
 Building on this energy, we are excited to announce our **2027 Annual Community Roadmap** for the DuckDB Korea User Group Community.
 
 ## Our 2027 Vision: A 3-Tier Community Pipeline
@@ -32,9 +37,19 @@ Starting Saturday, January 30, 2027, we will host weekly 45–60 minute online s
 
 Four times a year (**March 27, June 26, September 18, and December 11**), we will gather in person in Seoul for hands-on workshops, deep-dive technical sessions, and networking. Our Q1 meetup in March will also celebrate the **1st anniversary** of the DuckDB Korea Conference.
 
+<img src="{% link images/blog/duckdb-korea/conference-2026-use-cases-talk.jpg %}"
+     alt="A speaker presenting a talk on DuckDB use cases and obstacles to an audience at the first DuckDB Korea Conference"
+     width="800"
+     />
+
 ### Semi-Annual Hybrid Technical Conferences
 
 To bring the broader Korean data ecosystem together – and connect with the global DuckDB community – we will host two hybrid technical conferences, on **May 29** and **November 20**. Both events will combine in-person tracks in Seoul with live online streaming, featuring global keynotes, enterprise production architectures, and emerging topics such as DuckDB extensions and AI/GPU-accelerated analytics.
+
+<img src="{% link images/blog/duckdb-korea/conference-2026-introduction-talk.jpg %}"
+     alt="A speaker introducing DuckDB at the first DuckDB Korea Conference, with a camera on a tripod next to the audience"
+     width="600"
+     />
 
 ## 2027 Key Dates at a Glance
 
@@ -52,6 +67,11 @@ Whether you are just running your first `SELECT` query on a Parquet file or buil
 * **Community website:** [duckdbkorea.org](https://duckdbkorea.org)
 * **Korean forum:** [DuckDB Naver Cafe](https://cafe.naver.com/duckdb)
 * **GitHub:** [duckdbkorea](https://github.com/duckdbkorea)
+
+<img src="{% link images/blog/duckdb-korea/conference-2026-jusun-lee.jpg %}"
+     alt="JuSun Lee smiling next to the lectern at the first DuckDB Korea Conference"
+     width="600"
+     />
 
 We are also looking for **co-organizers, venue partners, and sponsors** for our 2027 offline meetups and conferences. If you would like to speak, collaborate, or support the community, please reach out via [duckdb.korea@gmail.com](mailto:duckdb.korea@gmail.com).
 
