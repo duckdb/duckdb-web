@@ -13,15 +13,13 @@ Over the past year, DuckDB has gained remarkable momentum among data engineers, 
 
 In March 2026, we hosted the inaugural **DuckDB Korea Conference**, bringing together around 50 practitioners to share real-world use cases and connect in person.
 
-<div style="text-align: center;">
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
   <img src="{% link images/blog/duckdb-korea/conference-2026-poster.jpg %}" alt="Poster of the first DuckDB Korea Conference with the event details, seven speakers, and the agenda" width="450" style="display: block; max-width: 100%;">
 </div>
-
-Throughout 2026, our community continued to grow through [duckdbkorea.org](http://duckdbkorea.org), our [Naver Cafe](https://cafe.naver.com/duckdb), and cross-community talks – including our session on `duckdb-salesforce` at _The Data Exchange_ in December 2026.
-
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;">Poster of the first DuckDB Korea Conference</p>
+
+Throughout 2026, our community continued to grow through [duckdbkorea.org](http://duckdbkorea.org), our [Naver Cafe](https://cafe.naver.com/duckdb), and cross-community talks – including our session on `duckdb-salesforce` at _The Data Exchange_ in December 2026.
 
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
   <img src="{% link images/blog/duckdb-korea/conference-2026-group-photo.jpg %}" alt="Attendees of the first DuckDB Korea Conference posing for a group photo, some holding copies of DuckDB in Action" style="display: block; max-width: 100%;">
@@ -76,6 +74,8 @@ Both events will combine in-person tracks in Seoul with live online streaming, f
 
 ## Get Involved
 
+Whether you are just running your first `SELECT` query on a Parquet file or building production pipelines and custom C++ extensions, we would love to have you in the DuckDB Korea community. 
+
 <div style="text-align: center;">
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
   <img src="{% link images/blog/duckdb-korea/duckdb-korea-user-group-logo.jpg %}" alt="Logo of the DuckDB Korea User Group Community, a duckling in a blue and white container next to the name of the community" style="display: block; max-width: 100%;">
@@ -83,7 +83,7 @@ Both events will combine in-person tracks in Seoul with live online streaming, f
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;">The DuckDB Korea User Group Community</p>
 
-Whether you are just running your first `SELECT` query on a Parquet file or building production pipelines and custom C++ extensions, we would love to have you in the DuckDB Korea community. You can find us in the following places:
+You can find us in the following places:
 
 * **Community website:** [duckdbkorea.org](http://duckdbkorea.org)
 * **Korean forum:** [DuckDB Naver Cafe](https://cafe.naver.com/duckdb)
