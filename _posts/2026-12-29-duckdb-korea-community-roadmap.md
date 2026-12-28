@@ -13,6 +13,7 @@ Over the past year, DuckDB has gained remarkable momentum among data engineers, 
 
 In March 2026, we hosted the inaugural **DuckDB Korea Conference**, bringing together around 50 practitioners to share real-world use cases and connect in person.
 
+<div style="text-align: center;">
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
   <img src="{% link images/blog/duckdb-korea/conference-2026-poster.jpg %}" alt="Poster of the first DuckDB Korea Conference with the event details, seven speakers, and the agenda" width="450" style="display: block; max-width: 100%;">
 </div>
@@ -40,6 +41,11 @@ Starting Saturday, January 30, 2027, we will host weekly 45–60 minute online s
 * **Week 2 – Community Use Cases:** Real-world production stories from local practitioners, partner communities, and guest speakers.
 * **Week 3 – Live Coding and Hands-On Labs:** Practical 30-minute demos covering SQL tuning, out-of-core execution, DuckLake, Python/dbt integration, and extensions.
 * **Week 4 – Open Office Hours and Q&A:** Live troubleshooting for community-submitted questions and open discussion.
+
+<div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
+  <img src="{% link images/blog/duckdb-korea/conference-2026-ducklake-talk.jpg %}" alt="A speaker presenting a talk on DuckLake at the first DuckDB Korea Conference" style="display: block; max-width: 100%;">
+</div>
+<p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;">A talk on DuckLake at the first DuckDB Korea Conference</p>
 
 ### Quarterly In-Person Meetups and Workshops in Seoul
 
@@ -95,5 +101,11 @@ You can find us in the following places:
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;">JuSun Lee at the first DuckDB Korea Conference</p>
 
 We are also looking for **co-organizers, venue partners, and sponsors** for our 2027 offline meetups and conferences. If you would like to speak, collaborate, or support the community, please reach out via [duckdb.korea@gmail.com](mailto:duckdb.korea@gmail.com).
+
+<div style="border: 1px solid #000; padding: 8px; display: flex; gap: 8px; margin-top: 20px;">
+  <img src="{% link images/blog/duckdb-korea/conference-2026-stickers.jpg %}" alt="Packs of DuckDB stickers with cards of the DuckDB Korea User Group Community" style="display: block; width: calc(50% - 4px);">
+  <img src="{% link images/blog/duckdb-korea/conference-2026-cap.jpg %}" alt="A black cap with the DuckDB logo embroidered in yellow, on top of folded black clothing" style="display: block; width: calc(50% - 4px);">
+</div>
+<p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;">DuckDB stickers and a cap at the first DuckDB Korea Conference</p>
 
 See you on Saturday, January 30, 2027!
