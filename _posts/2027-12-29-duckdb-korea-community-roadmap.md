@@ -11,12 +11,15 @@ tag: using-duckdb
 
 Over the past year, DuckDB has gained remarkable momentum among data engineers, database administrators, and analytics practitioners in South Korea. From local-first analytics and lightweight ETL pipelines to enterprise data modernization, more teams are discovering how much they can accomplish with an in-process analytical database.
 
-In March 2026, we hosted the inaugural **DuckDB Korea Conference**, bringing together around 50 practitioners to share real-world use cases and connect in person. Throughout 2026, our community continued to grow through [duckdbkorea.org](https://duckdbkorea.org), our [Naver Cafe](https://cafe.naver.com/duckdb), and cross-community talks – including our session on `duckdb-salesforce` at _The Data Exchange_ in December 2026.
+In March 2026, we hosted the inaugural **DuckDB Korea Conference**, bringing together around 50 practitioners to share real-world use cases and connect in person.
 
 <div style="text-align: center;">
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
   <img src="{% link images/blog/duckdb-korea/conference-2026-poster.jpg %}" alt="Poster of the first DuckDB Korea Conference with the event details, seven speakers, and the agenda" width="450" style="display: block; max-width: 100%;">
 </div>
+
+Throughout 2026, our community continued to grow through [duckdbkorea.org](http://duckdbkorea.org), our [Naver Cafe](https://cafe.naver.com/duckdb), and cross-community talks – including our session on `duckdb-salesforce` at _The Data Exchange_ in December 2026.
+
 </div>
 <p style="margin: 8px 0 0 0; font-size: 0.9em; text-align: center;">Poster of the first DuckDB Korea Conference</p>
 
@@ -42,7 +45,9 @@ Starting Saturday, January 30, 2027, we will host weekly 45–60 minute online s
 
 ### Quarterly In-Person Meetups and Workshops in Seoul
 
-Four times a year (**March 27, June 26, September 18, and December 11**), we will gather in person in Seoul for hands-on workshops, deep-dive technical sessions, and networking. Our Q1 meetup in March will also celebrate the **1st anniversary** of the DuckDB Korea Conference.
+Four times a year (**March 27, June 26, September 18, and December 11**), we will gather in person in Seoul for hands-on workshops, deep-dive technical sessions, and networking. 
+
+Our Q1 meetup in March will also celebrate the **1st anniversary** of the DuckDB Korea Conference.
 
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
   <img src="{% link images/blog/duckdb-korea/conference-2026-use-cases-talk.jpg %}" alt="A speaker presenting a talk on DuckDB use cases and obstacles to an audience at the first DuckDB Korea Conference" style="display: block; max-width: 100%;">
@@ -51,7 +56,9 @@ Four times a year (**March 27, June 26, September 18, and December 11**), we wil
 
 ### Semi-Annual Hybrid Technical Conferences
 
-To bring the broader Korean data ecosystem together – and connect with the global DuckDB community – we will host two hybrid technical conferences, on **May 29** and **November 20**. Both events will combine in-person tracks in Seoul with live online streaming, featuring global keynotes, enterprise production architectures, and emerging topics such as DuckDB extensions and AI/GPU-accelerated analytics.
+To bring the broader Korean data ecosystem together – and connect with the global DuckDB community – we will host two hybrid technical conferences, on **May 29** and **November 20**. 
+
+Both events will combine in-person tracks in Seoul with live online streaming, featuring global keynotes, enterprise production architectures, and emerging topics such as DuckDB extensions and AI/GPU-accelerated analytics.
 
 <div style="border: 1px solid #000; padding: 8px; display: inline-block; margin-top: 20px;">
   <img src="{% link images/blog/duckdb-korea/conference-2026-introduction-talk.jpg %}" alt="A speaker introducing DuckDB at the first DuckDB Korea Conference, with a camera on a tripod next to the audience" style="display: block; max-width: 100%;">
@@ -78,7 +85,7 @@ To bring the broader Korean data ecosystem together – and connect with the glo
 
 Whether you are just running your first `SELECT` query on a Parquet file or building production pipelines and custom C++ extensions, we would love to have you in the DuckDB Korea community. You can find us in the following places:
 
-* **Community website:** [duckdbkorea.org](https://duckdbkorea.org)
+* **Community website:** [duckdbkorea.org](http://duckdbkorea.org)
 * **Korean forum:** [DuckDB Naver Cafe](https://cafe.naver.com/duckdb)
 * **GitHub:** [duckdbkorea](https://github.com/duckdbkorea)
 
