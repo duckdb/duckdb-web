@@ -1896,57 +1896,55 @@ function GenerateOrderBy(options) {
 	]))
 }
 
-function GenerateStarOptions(options) {
-	return [
-		Optional(
-			Choice(0, [
-				Sequence([
-					Keyword("EXCLUDE"),
-					Keyword("("),
-					OneOrMore(Expression("exclude-name"), ","),
-					Keyword(")"),
-				]),
-				Sequence([
-					Keyword("REPLACE"),
-					Keyword("("),
-					OneOrMore(Sequence([
-						Expression(),
-						Keyword("AS"),
-						Expression("column-name")
-					]), ","),
-					Keyword(")"),
-				]),
-				Sequence([
-					Keyword("RENAME"),
-					Keyword("("),
-					OneOrMore(Sequence([
-						Expression("column-name"),
-						Keyword("AS"),
-						Expression("column-name")
-					]), ","),
-					Keyword(")"),
-				]),
-				Sequence([
-					Optional(Keyword("NOT"), "skip"),
-					Choice(0, [
-						Keyword("LIKE"),
-						Keyword("SIMILAR TO"),
-						Keyword("GLOB"),
-						Keyword("ILIKE"),
-					]),
-					Expression("pattern"),
-				]),
-			]),
-			"skip"
-		)
+function GenerateStarOptions(allowPatternMatching) {
+	const modifiers = [
+		Sequence([
+			Keyword("EXCLUDE"),
+			Keyword("("),
+			OneOrMore(Expression("exclude-name"), ","),
+			Keyword(")"),
+		]),
+		Sequence([
+			Keyword("REPLACE"),
+			Keyword("("),
+			OneOrMore(Sequence([
+				Expression(),
+				Keyword("AS"),
+				Expression("column-name")
+			]), ","),
+			Keyword(")"),
+		]),
+		Sequence([
+			Keyword("RENAME"),
+			Keyword("("),
+			OneOrMore(Sequence([
+				Expression("column-name"),
+				Keyword("AS"),
+				Expression("column-name")
+			]), ","),
+			Keyword(")"),
+		]),
 	]
+	if (allowPatternMatching) {
+		modifiers.push(Sequence([
+			Optional(Keyword("NOT"), "skip"),
+			Choice(0, [
+				Keyword("LIKE"),
+				Keyword("SIMILAR TO"),
+				Keyword("GLOB"),
+				Keyword("ILIKE"),
+			]),
+			Expression("pattern"),
+		]))
+	}
+	return [Optional(Choice(0, modifiers), "skip")]
 }
 
-function GenerateStarExpression(options, index) {
+function GenerateStarExpression(options, index, allowPatternMatching = true) {
 	return [
 		Optional(Sequence([Expression("table-name"), Keyword(".")]), "skip"),
 		Keyword("*"),
-		Expandable("star-options", options, "star-options" + index, GenerateStarOptions)
+		Expandable("star-options", options, "star-options" + index, () => GenerateStarOptions(allowPatternMatching))
 	]
 }
 
@@ -1961,7 +1959,7 @@ function GenerateStarClause(options) {
 				]),
 				Keyword("("),
 				Choice(0, [
-					Sequence(GenerateStarExpression(options, "-2")),
+					Sequence(GenerateStarExpression(options, "-2", false)),
 					Expression("regex"),
 					Sequence([
 						Keyword("lambda"),
