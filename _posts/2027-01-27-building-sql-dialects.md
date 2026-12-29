@@ -12,7 +12,7 @@ tag: deep-dive
 
 For April Fools' Day last year, Daniël created [EendDB]({% post_url 2026-04-01-duckdb-now-speaks-dutch %}), an extension that lets you write DuckDB queries in Dutch.
 
-Then DuckDB 2.0 came out, which has a [new feature for adding your own SQL dialect](https://github.com/duckdb/duckdb/pull/25508). The two of us work at DuckLabs, and we wanted to see what we could do with it. It got a bit out of hand, and there are now four more extensions.
+Then DuckDB 2.0 came out, which has a [new feature for adding your own SQL dialect](https://github.com/duckdb/duckdb/pull/25508). We wanted to see what we could do with it. It got a bit out of hand, and there are now four more extensions.
 
 Geertjan vibe coded three of them with Claude, using EendDB as the starting point:
 
@@ -56,6 +56,8 @@ SET current_dialect = 'genzql';
 
 slay name, weight outta ducks lowkey weight mogs 1.3 tier list weight fell off;
 ```
+
+> The colors in these examples are not quite right, because the syntax highlighter of this website only knows the English keywords. The [section on syntax highlighting](#syntax-highlighting) shows what the queries look like in a shell that knows the dialect.
 
 All three return the same result:
 
