@@ -125,6 +125,31 @@ This is a (non-exhaustive) list of the available log types in DuckDB.
 | `PhysicalOperator` | Logs events emitted by physical operators during query execution | Yes |
 | `Metrics`          | Logs profiling metrics collected during query execution  | Yes        |
 
+> The following examples target DuckDB 2.1 and require a build that includes [duckdb/duckdb#29639](https://github.com/duckdb/duckdb/pull/29639).
+
+Use [`duckdb_log_types()`]({% link docs/2.0/sql/meta/duckdb_table_functions.md %}#duckdb_log_types) to inspect the log types registered in the current instance without enabling logging.
+For example, you can inspect the built-in `QueryLog` type without loading an extension:
+
+```sql
+SELECT name, level, is_structured, extension_name
+FROM duckdb_log_types()
+WHERE name = 'QueryLog';
+```
+
+| name | level | is_structured | extension_name |
+|:-----|:------|:--------------|:---------------|
+| QueryLog | INFO | false | NULL |
+
+Built-in types have a `NULL` value for `extension_name`.
+To list the log types registered by extensions:
+
+```sql
+SELECT name, level, extension_name
+FROM duckdb_log_types()
+WHERE extension_name IS NOT NULL
+ORDER BY extension_name, name;
+```
+
 The structured log types expose the following schemas, which you can inspect at any time with
 `DESCRIBE FROM duckdb_logs_parsed(⟨log_type⟩)`{:.language-sql .highlight}:
 
