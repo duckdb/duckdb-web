@@ -14,7 +14,9 @@ For April Fools' Day last year, Daniël created [EendDB]({% post_url 2026-04-01-
 
 Then DuckDB 2.0 came out, which has a [new feature for adding your own SQL dialect](https://github.com/duckdb/duckdb/pull/25508). We wanted to see what we could do with it. It got a bit out of hand, and there are now four more extensions.
 
-Geertjan pointed his AI at EendDB, which was written for DuckDB 1.5. The AI updated the code to the latest release of DuckDB (2.0.1 at the time), switched to the new feature, and created three new dialects:
+Geertjan pointed his AI at EendDB, which was written for DuckDB 1.5. He asked it to write dialects for Arabic, Czech, and Shakespeare's English, inspired by EendDB but using the latest APIs. The AI found the new dialect feature in DuckDB 2.0 and used that.
+
+These are the results:
 
 * [BattaDB](https://github.com/geertjanw/BattaDB) for Arabic (*batta* is Arabic for duck)
 * [KachnaDB](https://github.com/geertjanw/KachnaDB) for Czech (*kachna* is Czech for duck)
