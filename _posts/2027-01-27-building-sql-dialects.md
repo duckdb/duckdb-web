@@ -317,6 +317,30 @@ If you can't live without regular SQL, use the `genzql_unc` dialect, which accep
 
 genzql also has its own tokenizer, for the parts that the grammar never gets to see: emojis, comments that start with `fr fr`, and words like `situationship` (`LEFT JOIN`), which it splits into `situation` and `ship`.
 
+## Syntax Highlighting
+
+Of course, a query language also needs syntax highlighting. This is what Czech looks like in the KachnaDB shell:
+
+![The KachnaDB shell with a CREATE TABLE statement, an INSERT statement, and a query in Czech. The Czech keywords are blue, the numbers are purple, and the strings are green.]({% link images/blog/building-sql-dialects/kachnadb-syntax-highlighting.png %})
+
+You don't get this by just loading the extension. The [DuckDB shell]({% link docs/2.0/clients/cli/syntax_highlighting.md %}) highlights queries using DuckDB's own list of keywords, which are all in English. In a regular shell, the Czech keywords don't get a color.
+
+BattaDB, ToBeDB, and KachnaDB solve this with a [small patch](https://github.com/geertjanw/KachnaDB/blob/main/patches/shell.patch) for the shell, which is applied when you build the extension. With the patch, the shell uses the tokenizer of the active dialect:
+
+```cpp
+grammar->GetTokenizer().TokenizeInput(behavior);
+```
+
+That tokenizer already knows that `VYBER` is a keyword. It also keeps the position of each word in the original query, so the shell knows which part to color. If you switch to another dialect, the colors change with it.
+
+There are a few details:
+
+* `DATUM` isn't blue in the screenshot, because `DATE` isn't a keyword in DuckDB. It's the name of a type.
+* In ToBeDB, a phrase such as `DOTH EXCEED` stands for an operator. The patch colors it like a keyword anyway, because it consists of words.
+* BattaDB's patch does a bit more, because Arabic is written from right to left. It adds invisible marks to the output, so that the terminal shows queries and result tables in the right order.
+
+As the patch isn't part of DuckDB, you only get the colors in the shells that come with these extensions.
+
 ## Which One Should You Use?
 
 If you want to build a dialect yourself, here's what we'd recommend:
