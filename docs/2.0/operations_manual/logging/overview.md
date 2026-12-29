@@ -115,6 +115,28 @@ DESCRIBE FROM duckdb_logs_parsed('HTTP');
 
 ### List of Available Log Types
 
+> New The `duckdb_log_types()` table function is available starting with DuckDB 2.1.
+
+Use `duckdb_log_types()` to list the log types registered in the current DuckDB instance.
+Unlike the `duckdb_logs` view, it describes the available types rather than recorded log entries.
+Logging does not need to be enabled.
+
+For example, inspect the built-in query log type:
+
+```sql
+SELECT name, level, is_structured, extension_name
+FROM duckdb_log_types()
+WHERE name = 'QueryLog';
+```
+
+| name | level | is_structured | extension_name |
+|------|-------|---------------|----------------|
+| QueryLog | INFO | false | NULL |
+
+The `level` column gives the log type's associated level, and `is_structured` indicates whether its messages have a schema.
+For log types registered by extensions, `extension_name` contains the name the extension was loaded under.
+For built-in types such as `QueryLog`, it is `NULL`.
+
 This is a (non-exhaustive) list of the available log types in DuckDB.
 
 | Log Type           | Description                                              | Structured |
