@@ -257,6 +257,19 @@ FORSOOTH PRITHEE SHOW DATE '1599-09-21' PLUS A FORTNIGHT HIGHT later;
 
 And yes, `TO BE` is `EXISTS`, and `NOT TO BE` is `NOT EXISTS`.
 
+Here is a longer example in the ToBeDB shell, based on *Julius Caesar*:
+
+![The ToBeDB shell with a table of three conspirators and the number of daggers each of them has. The first query shows what Caesar says to each of them, the second one adds up the daggers to 23 wounds, and the last one shows that there are still three conspirators after a rollback.]({% link images/blog/building-sql-dialects/tobedb-julius-caesar.png %})
+
+This is what happens:
+
+* `LET THERE BE A TABLE NAMED` creates the table, and `ADMIT UNTO` inserts the conspirators. Cassius brings `A DOZEN` daggers, which is stored as the number 12. `AYE` and `NAY` are `TRUE` and `FALSE`.
+* `CONSIDER PERCHANCE ... FINIS` is a `CASE` expression. It looks up what Caesar says to each of them. Only Brutus is a friend, so only he gets “Et tu?”.
+* `THE SUM OF` adds up the daggers, and `TO BE` checks whether there was a friend among them. The total is 23, the number of times Caesar is said to have been stabbed.
+* `THE CURTAIN RISES` begins a transaction, and `BANISH` deletes Brutus. `IT WAS BUT A DREAM` rolls it back, so there are still three conspirators at the end.
+
+The words in gray, such as `HARK` and `IF IT PLEASE THEE`, are the ones that are turned into comments. The statements end with `EXEUNT` instead of a semicolon.
+
 ## KachnaDB: Looking at the Words Around It
 
 Czech turned out to be harder than Arabic, because some of its most common words are very short. `A` is `AND`, `S` is `WITH`, `V` is `IN`, and `Z` is `FROM`. These are also the names that people like to use for table aliases:
