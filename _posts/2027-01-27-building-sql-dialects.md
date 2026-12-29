@@ -14,7 +14,7 @@ For April Fools' Day last year, Daniël created [EendDB]({% post_url 2026-04-01-
 
 Then DuckDB 2.0 came out, which has a [new feature for adding your own SQL dialect](https://github.com/duckdb/duckdb/pull/25508). We wanted to see what we could do with it. It got a bit out of hand, and there are now four more extensions.
 
-Geertjan vibe coded three of them with Claude, using EendDB as the starting point:
+Geertjan pointed his AI at EendDB, which was written for DuckDB 1.5. The AI updated the code to the latest release of DuckDB (2.0.1 at the time), switched to the new feature, and created three new dialects:
 
 * [BattaDB](https://github.com/geertjanw/BattaDB) for Arabic (*batta* is Arabic for duck)
 * [KachnaDB](https://github.com/geertjanw/KachnaDB) for Czech (*kachna* is Czech for duck)
@@ -384,7 +384,7 @@ Daniël's [post on the new parser]({% post_url 2026-08-20-duckdb-20-peg-parser %
 
 ## Vibe Coding Your Own Dialect
 
-You don't have to write all of this by hand. Geertjan pointed Claude at EendDB and asked for the same thing in Arabic, which became BattaDB. ToBeDB and KachnaDB were made in the same way, with BattaDB as an extra example.
+You don't have to write all of this by hand. Geertjan vibe coded his three extensions with Claude. BattaDB came first, with EendDB as the example. For ToBeDB and KachnaDB, Claude could look at BattaDB as well, which already worked with DuckDB 2.0.
 
 You can do this too. Point your AI at one or more of these repositories and ask for a variation:
 
