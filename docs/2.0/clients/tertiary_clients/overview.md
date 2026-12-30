@@ -31,6 +31,7 @@ Tertiary clients come without any support guarantees.
 | [PHP (Quack)]({% link docs/2.0/clients/tertiary_clients/php_quack.md %}) | [Thomas Bley](https://github.com/thomas-0816)   |
 | [Pyodide](https://github.com/duckdb/duckdb-pyodide)                | The DuckDB team                                       |
 | [Raku](https://raku.land/zef:bduggan/Duckie)                       | [bduggan](https://github.com/bduggan)                 |
+| [React Native](https://github.com/Shreyas-Agarwal/zugvogel)        | [Shreyas Agarwal](https://github.com/Shreyas-Agarwal) |
 | [Ruby](https://suketa.github.io/ruby-duckdb/)                      | [suketa](https://github.com/suketa)                   |
 | [Scala](https://www.duck4s.com/docs/index.html)                    | [Salar Rahmanian](https://www.softinio.com)           |
 | [Swift]({% link docs/2.0/clients/tertiary_clients/swift.md %}) | The DuckDB team                                       |
