@@ -19,6 +19,8 @@ extension:
     - Mjboothaus
   # Wasm deferred (large exports + bind memory). osx_amd64 dropped for DuckDB 2.0 community.
   excluded_platforms: "wasm_mvp;wasm_eh;wasm_threads;osx_amd64"
+  # Opt-in: Surface / Windows on ARM (not built by default in extension-ci-tools).
+  opt_in_platforms: "windows_arm64"
 
 repo:
   github: Mjboothaus/duckdb-healthkit-export
@@ -84,17 +86,17 @@ docs:
     available via the dedicated correlation table functions (and usually also appear top-level).
 
     ### Platform
-    Community builds target **DuckDB 2.0.0** on **macOS arm64**, **Linux**, and **Windows**.
-    **Wasm** and **osx_amd64** are excluded.
+    Community builds target **DuckDB 2.0** on **macOS arm64**, **Linux** (amd64/arm64),
+    and **Windows** (amd64 + arm64). **Wasm** and **osx_amd64** are excluded.
 
     ### Source
     https://github.com/Mjboothaus/duckdb-healthkit-export — tag **v0.4.0**. Optional Python
     helpers in-repo are **not** part of this extension binary.
 
-extension_star_count: 1
-extension_star_count_pretty: 1
-extension_download_count: 894
-extension_download_count_pretty: 894
+extension_star_count: 2
+extension_star_count_pretty: 2
+extension_download_count: 848
+extension_download_count_pretty: 848
 image: '/images/community_extensions/social_preview/preview_community_extension_healthkit_export.png'
 layout: community_extension_doc
 ---

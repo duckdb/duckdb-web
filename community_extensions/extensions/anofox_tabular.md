@@ -56,10 +56,10 @@ docs:
     `/plugin marketplace add DataZooDE/anofox-tabular`, then
     `/plugin install anofox-tabular@anofox-tabular`.
 
-extension_star_count: 23
-extension_star_count_pretty: 23
-extension_download_count: 1054
-extension_download_count_pretty: 1.1k
+extension_star_count: 24
+extension_star_count_pretty: 24
+extension_download_count: 991
+extension_download_count_pretty: 991
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_tabular.png'
 layout: community_extension_doc
 ---

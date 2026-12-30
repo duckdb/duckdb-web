@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: hudi
   description: "Apache Hudi reader and writer for DuckDB — COW and MOR tables, snapshot/incremental reads, and SQL writes (INSERT / UPDATE / DELETE / MERGE)"
-  version: 0.5.0
+  version: 0.6.0
   language: C++
   build: cmake
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: alitrack/duckdb-hudi
-  ref: 9216e7511614a665654ae6e31d7801814b07978b
+  ref: abbfc40a42102134d56ae7bfd88dcdc837b4d0c7
   variegata: c15d5e6c4960ba429d804653da60834cff2fbfb8
 
 docs:
@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 4
 extension_star_count_pretty: 4
-extension_download_count: 888
-extension_download_count_pretty: 888
+extension_download_count: 813
+extension_download_count_pretty: 813
 image: '/images/community_extensions/social_preview/preview_community_extension_hudi.png'
 layout: community_extension_doc
 ---

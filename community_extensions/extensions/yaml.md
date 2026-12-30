@@ -96,8 +96,8 @@ docs:
 
 extension_star_count: 24
 extension_star_count_pretty: 24
-extension_download_count: 31395
-extension_download_count_pretty: 31.4k
+extension_download_count: 28729
+extension_download_count_pretty: 28.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_yaml.png'
 layout: community_extension_doc
 ---

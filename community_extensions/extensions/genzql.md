@@ -45,10 +45,10 @@ docs:
     `yassify(sql)` translates standard SQL to genzql, `translate_for_unc(sql)` translates it back, and
     `FROM urban_dictionary()` lists all of the slang.
 
-extension_star_count: 0
-extension_star_count_pretty: 0
-extension_download_count: 62
-extension_download_count_pretty: 62
+extension_star_count: 1
+extension_star_count_pretty: 1
+extension_download_count: 713
+extension_download_count_pretty: 713
 image: '/images/community_extensions/social_preview/preview_community_extension_genzql.png'
 layout: community_extension_doc
 ---

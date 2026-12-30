@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: feishu_bitable
   description: Query and append to Feishu/Lark Bitable (multi-dimensional tables) directly from DuckDB SQL
-  version: 0.1.0
+  version: 0.1.1
   language: C++
   build: cmake
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: tshelianthus/duckdb-feishu-bitable
-  ref: 82dc8a8081fd19e457b3c6d9462a6f8a45f251b2
+  ref: 71811bba224a274aac34123ecc4fb259d39e6681
 
 docs:
   hello_world: |
@@ -40,8 +40,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 292
-extension_download_count_pretty: 292
+extension_download_count: 807
+extension_download_count_pretty: 807
 image: '/images/community_extensions/social_preview/preview_community_extension_feishu_bitable.png'
 layout: community_extension_doc
 ---

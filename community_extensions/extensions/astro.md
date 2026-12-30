@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: astro
   description: Astronomical calculations + FITS file I/O - coordinate transforms, photometry, cosmology, dust extinction, sidereal time
-  version: 1.4.1
+  version: 2.0.0
   language: C++
   build: cmake
   license: MIT
@@ -17,7 +17,7 @@ extension:
 
 repo:
   github: synapticore-io/astro-duck
-  ref: a9f49d72ff4fd4c56a4ae0927172c15b204b910b
+  ref: 185182084d84d871b2388bb914b3f52068b68938
 
 docs:
   hello_world: |
@@ -38,8 +38,8 @@ docs:
 
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 887
-extension_download_count_pretty: 887
+extension_download_count: 815
+extension_download_count_pretty: 815
 image: '/images/community_extensions/social_preview/preview_community_extension_astro.png'
 layout: community_extension_doc
 ---
@@ -51,13 +51,13 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ❌ | ❌ |
-| Windows AMD64 | ✅ | ✅ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
-| WebAssembly | ✅ | ✅ | ❌ | ❌ |
+| WebAssembly | ✅ | ✅ | ❌ | ✅ |
 
 ### Installing and Loading
 ```sql
@@ -79,70 +79,74 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|         function_name         | function_type | description | comment | examples |
-|-------------------------------|---------------|-------------|---------|----------|
-| astro_absolute_mag            | scalar        | NULL        | NULL    |          |
-| astro_altaz_from_radec        | scalar        | NULL        | NULL    |          |
-| astro_angular_separation      | scalar        | NULL        | NULL    |          |
-| astro_body_asteroid           | scalar        | NULL        | NULL    |          |
-| astro_body_black_hole         | scalar        | NULL        | NULL    |          |
-| astro_body_brown_dwarf        | scalar        | NULL        | NULL    |          |
-| astro_body_planet_gas_giant   | scalar        | NULL        | NULL    |          |
-| astro_body_planet_ice_giant   | scalar        | NULL        | NULL    |          |
-| astro_body_planet_rocky       | scalar        | NULL        | NULL    |          |
-| astro_body_star_main_sequence | scalar        | NULL        | NULL    |          |
-| astro_body_star_neutron       | scalar        | NULL        | NULL    |          |
-| astro_body_star_white_dwarf   | scalar        | NULL        | NULL    |          |
-| astro_color_excess            | scalar        | NULL        | NULL    |          |
-| astro_comoving_distance       | scalar        | NULL        | NULL    |          |
-| astro_const_AU                | scalar        | NULL        | NULL    |          |
-| astro_const_G                 | scalar        | NULL        | NULL    |          |
-| astro_const_L_sun             | scalar        | NULL        | NULL    |          |
-| astro_const_M_earth           | scalar        | NULL        | NULL    |          |
-| astro_const_M_sun             | scalar        | NULL        | NULL    |          |
-| astro_const_R_earth           | scalar        | NULL        | NULL    |          |
-| astro_const_R_sun             | scalar        | NULL        | NULL    |          |
-| astro_const_c                 | scalar        | NULL        | NULL    |          |
-| astro_const_ly                | scalar        | NULL        | NULL    |          |
-| astro_const_pc                | scalar        | NULL        | NULL    |          |
-| astro_const_sigma_sb          | scalar        | NULL        | NULL    |          |
-| astro_distance_modulus        | scalar        | NULL        | NULL    |          |
-| astro_dyn_gravity_accel       | scalar        | NULL        | NULL    |          |
-| astro_extinction_alambda      | scalar        | NULL        | NULL    |          |
-| astro_extinction_av           | scalar        | NULL        | NULL    |          |
-| astro_extinction_band         | scalar        | NULL        | NULL    |          |
-| astro_flux_deredden           | scalar        | NULL        | NULL    |          |
-| astro_flux_to_mag             | scalar        | NULL        | NULL    |          |
-| astro_frame_transform_pos     | scalar        | NULL        | NULL    |          |
-| astro_frame_transform_vel     | scalar        | NULL        | NULL    |          |
-| astro_gmst                    | scalar        | NULL        | NULL    |          |
-| astro_hour_angle              | scalar        | NULL        | NULL    |          |
-| astro_jd_from_timestamp       | scalar        | NULL        | NULL    |          |
-| astro_lmst                    | scalar        | NULL        | NULL    |          |
-| astro_luminosity_distance     | scalar        | NULL        | NULL    |          |
-| astro_mag_deredden            | scalar        | NULL        | NULL    |          |
-| astro_mag_to_flux             | scalar        | NULL        | NULL    |          |
-| astro_orbit_make              | scalar        | NULL        | NULL    |          |
-| astro_orbit_mean_motion       | scalar        | NULL        | NULL    |          |
-| astro_orbit_period            | scalar        | NULL        | NULL    |          |
-| astro_orbit_position          | scalar        | NULL        | NULL    |          |
-| astro_orbit_velocity          | scalar        | NULL        | NULL    |          |
-| astro_radec_to_xyz            | scalar        | NULL        | NULL    |          |
-| astro_sector_bounds           | scalar        | NULL        | NULL    |          |
-| astro_sector_center           | scalar        | NULL        | NULL    |          |
-| astro_sector_id               | scalar        | NULL        | NULL    |          |
-| astro_sector_parent           | scalar        | NULL        | NULL    |          |
-| astro_unit_AU                 | scalar        | NULL        | NULL    |          |
-| astro_unit_M_earth            | scalar        | NULL        | NULL    |          |
-| astro_unit_M_sun              | scalar        | NULL        | NULL    |          |
-| astro_unit_length_to_m        | scalar        | NULL        | NULL    |          |
-| astro_unit_ly                 | scalar        | NULL        | NULL    |          |
-| astro_unit_mass_to_kg         | scalar        | NULL        | NULL    |          |
-| astro_unit_pc                 | scalar        | NULL        | NULL    |          |
-| astro_unit_time_to_s          | scalar        | NULL        | NULL    |          |
-| fits_hdus                     | table         | NULL        | NULL    |          |
-| fits_header                   | table         | NULL        | NULL    |          |
-| read_fits                     | table         | NULL        | NULL    |          |
+|         function_name         | function_type |                                                                                                                             description                                                                                                                             | comment |                                           examples                                            |
+|-------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|-----------------------------------------------------------------------------------------------|
+| astro_absolute_mag            | scalar        | Absolute magnitude from apparent magnitude and distance in parsecs: M = m - 5*log10(d) + 5. NaN for d <= 0.                                                                                                                                                         | NULL    | [SELECT astro_absolute_mag(10.0, 100.0);]                                                     |
+| astro_altaz_from_radec        | scalar        | Altitude/azimuth STRUCT from RA/Dec, LMST and observer latitude (all degrees, LMST in hours). Azimuth measured from North through East (0=N, 90=E, 180=S, 270=W).                                                                                                   | NULL    | [SELECT astro_altaz_from_radec(45.0, 30.0, 10.0, 48.0);]                                      |
+| astro_angular_separation      | scalar        | Great-circle angular separation in degrees between two equatorial points, using the Haversine formula. NULL inputs propagate.                                                                                                                                       | NULL    | [SELECT astro_angular_separation(45.0, 30.0, 46.0, 31.0);]                                    |
+| astro_body_asteroid           | scalar        | Asteroid from radius (km) and bulk density (kg/m^3). Mass computed from sphere volume.                                                                                                                                                                              | NULL    | [SELECT astro_body_asteroid(500.0, 2000.0);]                                                  |
+| astro_body_black_hole         | scalar        | Non-rotating black hole from mass (in solar masses). Radius = Schwarzschild radius 2GM/c^2; luminosity/T set to zero.                                                                                                                                               | NULL    | [SELECT astro_body_black_hole(10.0);]                                                         |
+| astro_body_brown_dwarf        | scalar        | Brown dwarf from mass (in Jupiter masses, ~13-80). Radius near 0.1 R_sun (degeneracy); T scales with mass.                                                                                                                                                          | NULL    | [SELECT astro_body_brown_dwarf(50.0);]                                                        |
+| astro_body_planet_gas_giant   | scalar        | Gas giant from mass (in Jupiter masses). Roughly Jupiter-radius due to degeneracy pressure.                                                                                                                                                                         | NULL    | [SELECT astro_body_planet_gas_giant(1.0);]                                                    |
+| astro_body_planet_ice_giant   | scalar        | Ice giant from mass (in Neptune masses). Higher density than gas giants; R~M^0.55 scaling.                                                                                                                                                                          | NULL    | [SELECT astro_body_planet_ice_giant(1.0);]                                                    |
+| astro_body_planet_rocky       | scalar        | Rocky (terrestrial) planet from mass (in Earth masses). Chen & Kipping 2017 mass-radius relation.                                                                                                                                                                   | NULL    | [SELECT astro_body_planet_rocky(1.0);]                                                        |
+| astro_body_star_main_sequence | scalar        | Main-sequence star from mass (in solar masses). Uses L~M^3.5, R~M^0.8 scaling; T derived via Stefan-Boltzmann.                                                                                                                                                      | NULL    | [SELECT astro_body_star_main_sequence(1.0);]                                                  |
+| astro_body_star_neutron       | scalar        | Neutron star from mass (in solar masses). Fixed radius ~11 km; simplified hot-young T ~ 1e6 K.                                                                                                                                                                      | NULL    | [SELECT astro_body_star_neutron(1.4);]                                                        |
+| astro_body_star_white_dwarf   | scalar        | White dwarf from mass (in solar masses). Chandrasekhar mass-radius relation; cooling-curve T approximation.                                                                                                                                                         | NULL    | [SELECT astro_body_star_white_dwarf(0.6);]                                                    |
+| astro_color_excess            | scalar        | Color excess E(mag1 - mag2) = (mag1 - mag2)_observed - intrinsic_color.                                                                                                                                                                                             | NULL    | [SELECT astro_color_excess(15.0, 14.0, 0.6);]                                                 |
+| astro_comoving_distance       | scalar        | Comoving distance in Mpc (Hubble-law approximation: D_C = c*z/(H0*(1+z))). Valid for z << 1. H0 in km/s/Mpc.                                                                                                                                                        | NULL    | [SELECT astro_comoving_distance(0.1, 70.0);]                                                  |
+| astro_const_AU                | scalar        | Astronomical unit, in m (1.495978707e11).                                                                                                                                                                                                                           | NULL    | [SELECT astro_const_AU();]                                                                    |
+| astro_const_G                 | scalar        | Newtonian gravitational constant, in m^3/(kg*s^2) (6.67430e-11).                                                                                                                                                                                                    | NULL    | [SELECT astro_const_G();]                                                                     |
+| astro_const_L_sun             | scalar        | Solar luminosity L_sun, in W (3.828e26).                                                                                                                                                                                                                            | NULL    | [SELECT astro_const_L_sun();]                                                                 |
+| astro_const_M_earth           | scalar        | Earth mass M_earth, in kg (5.9722e24).                                                                                                                                                                                                                              | NULL    | [SELECT astro_const_M_earth();]                                                               |
+| astro_const_M_sun             | scalar        | Solar mass M_sun, in kg (1.98892e30).                                                                                                                                                                                                                               | NULL    | [SELECT astro_const_M_sun();]                                                                 |
+| astro_const_R_earth           | scalar        | Earth equatorial radius R_earth, in m (6.371e6).                                                                                                                                                                                                                    | NULL    | [SELECT astro_const_R_earth();]                                                               |
+| astro_const_R_sun             | scalar        | Solar radius R_sun, in m (6.96340e8).                                                                                                                                                                                                                               | NULL    | [SELECT astro_const_R_sun();]                                                                 |
+| astro_const_c                 | scalar        | Speed of light in vacuum, in m/s (CONST_C = 299792458).                                                                                                                                                                                                             | NULL    | [SELECT astro_const_c();]                                                                     |
+| astro_const_ly                | scalar        | Light-year (Julian), in m (9.4607304725808e15).                                                                                                                                                                                                                     | NULL    | [SELECT astro_const_ly();]                                                                    |
+| astro_const_pc                | scalar        | Parsec, in m (3.0856775814913673e16).                                                                                                                                                                                                                               | NULL    | [SELECT astro_const_pc();]                                                                    |
+| astro_const_sigma_sb          | scalar        | Stefan-Boltzmann constant, in W/(m^2*K^4) (5.670374419e-8).                                                                                                                                                                                                         | NULL    | [SELECT astro_const_sigma_sb();]                                                              |
+| astro_distance_modulus        | scalar        | Distance modulus mu = 5*log10(d/pc) - 5 for a distance given in parsecs. NaN for d <= 0.                                                                                                                                                                            | NULL    | [SELECT astro_distance_modulus(1000.0);]                                                      |
+| astro_dyn_gravity_accel       | scalar        | Newtonian gravitational acceleration vector (m/s^2) on body 1 at pos1 due to body 2 at pos2 (a = G*m2*(pos2-pos1)/\|pos2-pos1\|^3). m1 is accepted for API symmetry but does not affect the result. Returns the result in the frame of pos1.                        | NULL    | [SELECT astro_dyn_gravity_accel(5.97e24, p1, 1.989e30, p2) FROM bodies;]                      |
+| astro_extinction_alambda      | scalar        | Extinction A(lambda) in magnitudes at the given wavelength (Angstrom) given A_V and a custom R_V, using CCM89 + O'Donnell 1994. NaN for wavelength <= 0.                                                                                                            | NULL    | [SELECT astro_extinction_alambda(5494.5, 1.0, 3.1);]                                          |
+| astro_extinction_alambda      | scalar        | Extinction A(lambda) in magnitudes at the given wavelength (Angstrom) given A_V, using CCM89 + O'Donnell 1994 with default R_V=3.1. NaN for wavelength <= 0.                                                                                                        | NULL    | [SELECT astro_extinction_alambda(5494.5, 1.0);]                                               |
+| astro_extinction_av           | scalar        | V-band extinction A_V from reddening E(B-V) and a custom total-to-selective extinction ratio R_V: A_V = R_V * E(B-V).                                                                                                                                               | NULL    | [SELECT astro_extinction_av(0.5, 3.1);]                                                       |
+| astro_extinction_av           | scalar        | V-band extinction A_V from reddening E(B-V) using default R_V=3.1 (Milky Way diffuse ISM): A_V = R_V * E(B-V).                                                                                                                                                      | NULL    | [SELECT astro_extinction_av(0.5);]                                                            |
+| astro_extinction_band         | scalar        | Extinction in a photometric band (U, B, V, R, I, J, H, K/Ks) given A_V and a custom R_V.                                                                                                                                                                            | NULL    | [SELECT astro_extinction_band('V', 1.0, 3.1);]                                                |
+| astro_extinction_band         | scalar        | Extinction in a photometric band (U, B, V, R, I, J, H, K/Ks) given A_V, using default R_V=3.1. Effective wavelengths from CCM89.                                                                                                                                    | NULL    | [SELECT astro_extinction_band('V', 1.0);]                                                     |
+| astro_flux_deredden           | scalar        | De-redden an observed flux given the extinction A_lambda in magnitudes: flux_corr = flux * 10^(A/2.5).                                                                                                                                                              | NULL    | [SELECT astro_flux_deredden(1000.0, 0.3);]                                                    |
+| astro_flux_to_mag             | scalar        | Convert flux to magnitude given a photometric zeropoint: mag = -2.5*log10(flux) + zeropoint. NaN for flux <= 0.                                                                                                                                                     | NULL    | [SELECT astro_flux_to_mag(1000.0, 25.0);]                                                     |
+| astro_frame_transform_pos     | scalar        | Transform a position STRUCT between reference frames. Supported (case-insensitive): icrs <-> galactic; 'barycentric' is treated as a synonym for 'icrs'.                                                                                                            | NULL    | [SELECT astro_frame_transform_pos(p, 'icrs', 'galactic') FROM stars;]                         |
+| astro_frame_transform_vel     | scalar        | Transform a velocity STRUCT between reference frames. Same frame support as astro_frame_transform_pos.                                                                                                                                                              | NULL    | [SELECT astro_frame_transform_vel(v, 'icrs', 'galactic') FROM stars;]                         |
+| astro_gmst                    | scalar        | Greenwich Mean Sidereal Time in hours [0, 24) from a Julian Date (UT1). Meeus (1998) eq. 12.4; accurate to a few seconds near J2000.                                                                                                                                | NULL    | [SELECT astro_gmst(2451545.0);]                                                               |
+| astro_hour_angle              | scalar        | Hour angle in hours in (-12, 12]: negative means east of the meridian (rising), positive means west (setting), 0 means transit.                                                                                                                                     | NULL    | [SELECT astro_hour_angle(45.0, 10.0);]                                                        |
+| astro_jd_from_timestamp       | scalar        | Julian Date (UT) from a TIMESTAMP (interpreted as UTC). Unix epoch 1970-01-01 maps to JD 2440587.5.                                                                                                                                                                 | NULL    | [SELECT astro_jd_from_timestamp(TIMESTAMP '2000-01-01 12:00:00');]                            |
+| astro_jd_from_timestamp       | scalar        | Julian Date (UT) from a TIMESTAMP WITH TIME ZONE. Internally converted to UTC.                                                                                                                                                                                      | NULL    | [SELECT astro_jd_from_timestamp(TIMESTAMPTZ '2000-01-01 12:00:00+00');]                       |
+| astro_lmst                    | scalar        | Local Mean Sidereal Time in hours [0, 24). Eastern longitudes are positive (LMST = GMST + lon/15h).                                                                                                                                                                 | NULL    | [SELECT astro_lmst(2451545.0, 13.4);]                                                         |
+| astro_luminosity_distance     | scalar        | Luminosity distance in Mpc (Hubble-law approximation: D_L = c*z/H0). Valid for z << 1. H0 in km/s/Mpc.                                                                                                                                                              | NULL    | [SELECT astro_luminosity_distance(0.1, 70.0);]                                                |
+| astro_mag_deredden            | scalar        | De-redden an observed magnitude by subtracting the extinction A_lambda: mag_corr = mag - extinction.                                                                                                                                                                | NULL    | [SELECT astro_mag_deredden(15.5, 0.3);]                                                       |
+| astro_mag_to_flux             | scalar        | Convert magnitude to flux given a photometric zeropoint: flux = 10^((zeropoint - mag) / 2.5).                                                                                                                                                                       | NULL    | [SELECT astro_mag_to_flux(15.5, 25.0);]                                                       |
+| astro_orbit_make              | scalar        | Construct a Keplerian orbit STRUCT from semi-major axis (m), eccentricity, inclination (rad), longitude of ascending node Omega (rad), argument of periapsis w (rad), mean anomaly at epoch (rad), epoch (Julian Date), central mass (kg) and reference frame name. | NULL    | [SELECT astro_orbit_make(1.496e11, 0.0167, 0.0, 0.0, 0.0, 0.0, 2451545.0, 1.989e30, 'icrs');] |
+| astro_orbit_mean_motion       | scalar        | Mean motion n in rad/s for a Keplerian orbit (n = sqrt(GM/a^3)). NaN if inputs <= 0.                                                                                                                                                                                | NULL    | [SELECT astro_orbit_mean_motion(1.496e11, 1.989e30);]                                         |
+| astro_orbit_period            | scalar        | Orbital period in seconds for a body with semi-major axis a_m around central mass M (Kepler's third law: T = 2*pi*sqrt(a^3/GM)). NaN if inputs <= 0.                                                                                                                | NULL    | [SELECT astro_orbit_period(1.496e11, 1.989e30);]                                              |
+| astro_orbit_position          | scalar        | Cartesian position (m) at Julian Date t_jd for an orbit STRUCT produced by astro_orbit_make. Solves Kepler's equation via Newton-Raphson.                                                                                                                           | NULL    | [SELECT astro_orbit_position(orbit, 2451545.0) FROM bodies;]                                  |
+| astro_orbit_velocity          | scalar        | Cartesian velocity (m/s) at Julian Date t_jd for an orbit STRUCT produced by astro_orbit_make.                                                                                                                                                                      | NULL    | [SELECT astro_orbit_velocity(orbit, 2451545.0) FROM bodies;]                                  |
+| astro_radec_to_xyz            | scalar        | Convert spherical equatorial coordinates (RA, Dec in degrees) plus a distance to a Cartesian position STRUCT. The distance is passed through unchanged; the resulting frame is 'icrs'.                                                                              | NULL    | [SELECT astro_radec_to_xyz(45.0, 30.0, 10.0);]                                                |
+| astro_sector_bounds           | scalar        | Axis-aligned bounding box (min/max x,y,z in m) for a sector cell.                                                                                                                                                                                                   | NULL    | [SELECT astro_sector_bounds(sector_id) FROM sectors;]                                         |
+| astro_sector_center           | scalar        | Cartesian position (m) of the geometric center of a sector. Frame set to 'barycentric'.                                                                                                                                                                             | NULL    | [SELECT astro_sector_center(sector_id) FROM sectors;]                                         |
+| astro_sector_id               | scalar        | Sector index for a Cartesian point at the given level. Cell size = 1e12 m / 2^level; level must be between 0 and 62.                                                                                                                                                | NULL    | [SELECT astro_sector_id(x, y, z, 5) FROM positions;]                                          |
+| astro_sector_parent           | scalar        | Parent sector (one level coarser). Returns the sector itself if level is already 0.                                                                                                                                                                                 | NULL    | [SELECT astro_sector_parent(sector_id) FROM sectors;]                                         |
+| astro_unit_AU                 | scalar        | Convert a length in astronomical units to meters.                                                                                                                                                                                                                   | NULL    | [SELECT astro_unit_AU(1.0);]                                                                  |
+| astro_unit_M_earth            | scalar        | Convert a mass in Earth masses to kilograms.                                                                                                                                                                                                                        | NULL    | [SELECT astro_unit_M_earth(1.0);]                                                             |
+| astro_unit_M_sun              | scalar        | Convert a mass in solar masses to kilograms.                                                                                                                                                                                                                        | NULL    | [SELECT astro_unit_M_sun(1.0);]                                                               |
+| astro_unit_length_to_m        | scalar        | Convert a length value from the named unit to meters. Accepted units (case-insensitive): m, km, AU, ly, pc.                                                                                                                                                         | NULL    | [SELECT astro_unit_length_to_m(1.0, 'AU');]                                                   |
+| astro_unit_ly                 | scalar        | Convert a length in light-years to meters.                                                                                                                                                                                                                          | NULL    | [SELECT astro_unit_ly(1.0);]                                                                  |
+| astro_unit_mass_to_kg         | scalar        | Convert a mass value from the named unit to kilograms. Accepted units (case-insensitive): kg, M_sun, M_earth, M_jupiter.                                                                                                                                            | NULL    | [SELECT astro_unit_mass_to_kg(1.0, 'M_sun');]                                                 |
+| astro_unit_pc                 | scalar        | Convert a length in parsecs to meters.                                                                                                                                                                                                                              | NULL    | [SELECT astro_unit_pc(1.0);]                                                                  |
+| astro_unit_time_to_s          | scalar        | Convert a time value from the named unit to seconds. Accepted units (case-insensitive): s, min, h, d, yr (Julian year), Myr, Gyr.                                                                                                                                   | NULL    | [SELECT astro_unit_time_to_s(1.0, 'yr');]                                                     |
+| fits_hdus                     | table         | List the HDUs (Header Data Units) of a FITS file. Returns one row per HDU with index, type, name and dimensions.                                                                                                                                                    | NULL    | [SELECT * FROM fits_hdus('image.fits');]                                                      |
+| fits_header                   | table         | Read FITS header keywords from a file. Named parameter hdu (INTEGER) selects which HDU to read (default: primary).                                                                                                                                                  | NULL    | [SELECT * FROM fits_header('image.fits', hdu=1);]                                             |
+| read_fits                     | table         | Read pixel data from a FITS image or table HDU. Named parameters: hdu (INTEGER, required to read data), header (BOOLEAN, include header columns), flatten (BOOLEAN, flatten multi-dim arrays into one row per pixel).                                               | NULL    | [SELECT * FROM read_fits('image.fits', hdu=1, flatten=true);]                                 |
 
 ### Overloaded Functions
 
@@ -160,6 +164,8 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-This extension does not add any settings.
+|      name      |                       description                       | input_type | scope  | aliases | typed_value |
+|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
+| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

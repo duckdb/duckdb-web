@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: quack_mesh
   description: Multi-hop peer-to-peer DuckDB meshes over Quack in plain SQL — federated joins with semi-join pushdown, Tailscale/Kubernetes flat-DNS, quack_tunnel integration, local mDNS/DNS-SD discovery, live anofox-visualization topology console, Ed25519 envelopes, and quack-oauth delegation.
-  version: 2026.12.22
+  version: 2026.12.25
   language: C++
   build: cmake
   license: BSL 1.1
@@ -21,7 +21,7 @@ extension:
 
 repo:
   github: DataZooDE/quack-mesh
-  ref: 2589b9b6b0f08f273e35d7ad925b354f218a6456
+  ref: 3c59f36ca5ed961c043e08c4c110bab1df377687
 
 docs:
   hello_world: |
@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 260
-extension_download_count_pretty: 260
+extension_download_count: 761
+extension_download_count_pretty: 761
 image: '/images/community_extensions/social_preview/preview_community_extension_quack_mesh.png'
 layout: community_extension_doc
 ---

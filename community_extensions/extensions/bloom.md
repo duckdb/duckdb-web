@@ -39,8 +39,8 @@ docs:
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 845
-extension_download_count_pretty: 845
+extension_download_count: 815
+extension_download_count_pretty: 815
 image: '/images/community_extensions/social_preview/preview_community_extension_bloom.png'
 layout: community_extension_doc
 ---

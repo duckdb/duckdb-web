@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: quackie_stack
   description: Read agent session logs (Claude Code, pi, Antigravity) with SQL, as events, duck_blocks, sessions or verbatim records
-  version: 0.3.0
+  version: 0.3.1
   language: C++
   build: cmake
   license: MIT
@@ -17,7 +17,7 @@ extension:
 
 repo:
   github: teaguesterling/duckdb_quackie_stack
-  ref: 33f67c20268c3e451cbdb8bdbc939506cbda37b2
+  ref: f225c8776daa56d75b2b206c4ef390510089872f
 
 docs:
   hello_world: |
@@ -56,8 +56,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 801
-extension_download_count_pretty: 801
+extension_download_count: 811
+extension_download_count_pretty: 811
 image: '/images/community_extensions/social_preview/preview_community_extension_quackie_stack.png'
 layout: community_extension_doc
 ---

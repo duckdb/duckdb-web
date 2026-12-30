@@ -16,7 +16,7 @@ extension:
     - mgbilby
 
 repo:
-  github: mgbilby/yorc-duckdb
+  github: mgbilby/duckdb-yorc
   ref: a1ab481c753918758465c4e3a355820425f262de
   variegata: a1ab481c753918758465c4e3a355820425f262de
 
@@ -132,12 +132,12 @@ docs:
     paths, `filename` and `file_index` columns, `union_by_name`,
     `hive_partitioning`, parallel across files).
 
-    Column reference: https://github.com/mgbilby/yorc-duckdb/blob/main/docs/REFERENCE.md
+    Column reference: https://github.com/mgbilby/duckdb-yorc/blob/main/docs/REFERENCE.md
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 856
-extension_download_count_pretty: 856
+extension_download_count: 819
+extension_download_count_pretty: 819
 image: '/images/community_extensions/social_preview/preview_community_extension_yorc.png'
 layout: community_extension_doc
 ---

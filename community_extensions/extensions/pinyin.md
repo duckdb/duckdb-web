@@ -19,14 +19,16 @@ extension:
   language: Rust
   build: cargo
   license: MIT
-  excluded_platforms: "wasm_mvp;wasm_eh;wasm_threads;windows_amd64_mingw;windows_amd64_rtools;linux_amd64_musl"
+  excluded_platforms: "windows_amd64_mingw;windows_amd64_rtools;linux_amd64_musl"
+  opt_in_platforms: "osx_amd64;windows_arm64"
   requires_toolchains: "rust;python3"
   maintainers:
     - montmorill
 
 repo:
   github: hantingroup/duckdb-pinyin
-  ref: 99bfab29a48261aa8b0ea8287b9caeebd646c67f
+  ref: c9dbd3af9bf72e5014945f635d913ff473296425
+  variegata: 2b59b4e8d50f7c459519042e168b29405db0b4f3
 
 docs:
   hello_world: |
@@ -48,8 +50,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 34
-extension_download_count_pretty: 34
+extension_download_count: 742
+extension_download_count_pretty: 742
 image: '/images/community_extensions/social_preview/preview_community_extension_pinyin.png'
 layout: community_extension_doc
 ---
@@ -61,13 +63,13 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ❌ | ❌ | ❌ | ✅ |
-| Linux ARM64 | ❌ | ❌ | ❌ | ✅ |
-| macOS AMD64 | ❌ | ❌ | ❌ | ❌ |
-| macOS ARM64 | ❌ | ❌ | ❌ | ✅ |
-| Windows AMD64 | ❌ | ❌ | ❌ | ✅ |
-| Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
-| WebAssembly | ❌ | ❌ | ❌ | ❌ |
+| Linux AMD64 | ❌ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ❌ | ✅ | ❌ | ✅ |
+| macOS AMD64 | ❌ | ✅ | ❌ | ✅ |
+| macOS ARM64 | ❌ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ❌ | ✅ | ❌ | ✅ |
+| Windows ARM64 | ❌ | ✅ | ❌ | ✅ |
+| WebAssembly | ❌ | ✅ | ❌ | ✅ |
 
 ### Installing and Loading
 ```sql

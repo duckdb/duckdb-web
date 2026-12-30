@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: ivf
   description: "OSA Levenshtein + Meilisearch-style typo tolerance for FTS (ivf_levenshtein, transposition = 1), with an exact-recall IVF-Flat vector baseline"
-  version: 0.2.0
+  version: 0.3.0
   language: Rust
   build: cargo
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: alitrack/duckdb-ivf
-  ref: f4e9bb2228c0ae9ca6cf806587b655e5ef994cd8
+  ref: 91ff2bb64fbb6e0a9f63b00bb97709107dbb23a8
 
 docs:
   hello_world: |
@@ -78,8 +78,8 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 809
-extension_download_count_pretty: 809
+extension_download_count: 785
+extension_download_count_pretty: 785
 image: '/images/community_extensions/social_preview/preview_community_extension_ivf.png'
 layout: community_extension_doc
 ---

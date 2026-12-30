@@ -59,10 +59,10 @@ docs:
     monthly revenue exceeds $20 million**. Read the licence before using the models, and contact Mistral AI for a
     commercial licence if it applies to you.
 
-extension_star_count: 11
-extension_star_count_pretty: 11
-extension_download_count: 877
-extension_download_count_pretty: 877
+extension_star_count: 12
+extension_star_count_pretty: 12
+extension_download_count: 807
+extension_download_count_pretty: 807
 image: '/images/community_extensions/social_preview/preview_community_extension_timestral.png'
 layout: community_extension_doc
 ---

@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: mssql_ducklake
   description: "DuckLake with its catalog in Microsoft SQL Server or Azure SQL - embedded DuckLake, native TDS through the mssql extension."
-  version: "0.2.0"
+  version: "0.2.1"
   language: "C++"
   build: "cmake"
   licence: "MIT"
@@ -26,8 +26,8 @@ extension:
 
 repo:
   github: "hugr-lab/mssql-ducklake"
-  # DuckDB 2.0: v0.2.0 (the commit tag v0.2.0 points at). A SHA rather than a tag name.
-  ref: "d4d7a40beafda896ada610faf0bd64bf5db642e8"
+  # DuckDB 2.0: v0.2.1 (the commit tag v0.2.1 points at). A SHA rather than a tag name.
+  ref: "d8f996b6c7d7446f6ab23d3341c7b4966b3a0c48"
   # DuckDB 1.5.6: v0.1.2, the commit ref used to point at.
   variegata: "93a676d05098a6fc1289070adfbfcd96ee8c6dfc"
 
@@ -51,8 +51,8 @@ docs:
 
 extension_star_count: 14
 extension_star_count_pretty: 14
-extension_download_count: 984
-extension_download_count_pretty: 984
+extension_download_count: 942
+extension_download_count_pretty: 942
 image: '/images/community_extensions/social_preview/preview_community_extension_mssql_ducklake.png'
 layout: community_extension_doc
 ---

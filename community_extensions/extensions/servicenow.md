@@ -7,7 +7,7 @@ excerpt: |
 
 extension:
   name: servicenow
-  version: 2026.12.10
+  version: 2026.12.25
   description: ServiceNow as a SQL catalog -- every table your user may read, filters run on the instance; INSERT, UPDATE and DELETE sent at COMMIT, import sets and IRE, an incremental mirror into any DuckDB database, OAuth and JWT logins
   language: C++
   build: cmake
@@ -23,10 +23,10 @@ extension:
 
 repo:
   github: DataZooDE/duckdb-servicenow
-  ref: 1f8653a954ef02344e6ebc03de73fd1872302330
+  ref: 17240ec3486528f4785e0f75ce9650985485edb8
   # ref builds against DuckDB 2.0 and variegata against v1.5.6; one commit serves both lines (duckdb-compat).
   # No andium key: DuckDB 1.4.x is not supported.
-  variegata: 1f8653a954ef02344e6ebc03de73fd1872302330
+  variegata: 17240ec3486528f4785e0f75ce9650985485edb8
 
 docs:
   hello_world: |
@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 879
-extension_download_count_pretty: 879
+extension_download_count: 802
+extension_download_count_pretty: 802
 image: '/images/community_extensions/social_preview/preview_community_extension_servicenow.png'
 layout: community_extension_doc
 ---
