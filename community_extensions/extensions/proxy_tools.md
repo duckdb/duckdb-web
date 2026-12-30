@@ -27,8 +27,8 @@ docs:
     -- {'scheme': NULL, 'host': gw.example.com, 'port': 8080, 'username': bob, 'password': s3cret}
 
     -- One clean URL, with the login percent-encoded
-    SELECT proxy_url('1.2.3.4:8080:bob:p@ss');
-    -- http://bob:p%40ss@1.2.3.4:8080
+    SELECT proxy_url('192.0.2.1:8080:bob:p@ss');
+    -- http://bob:p%40ss@192.0.2.1:8080
 
     -- Clean a mixed list: one format, no duplicates, no junk
     SELECT DISTINCT proxy_url(line) AS url
@@ -57,8 +57,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 262
-extension_download_count_pretty: 262
+extension_download_count: 779
+extension_download_count_pretty: 779
 image: '/images/community_extensions/social_preview/preview_community_extension_proxy_tools.png'
 layout: community_extension_doc
 ---

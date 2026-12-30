@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: tresor
   description: "Your company login, your role's secrets: S3, Postgres, APIs and more from a secrets service, with nothing on the laptop."
-  version: "0.3.2"
+  version: "0.3.3"
   language: "C++"
   build: "cmake"
   license: "MIT"
@@ -19,8 +19,8 @@ extension:
 
 repo:
   github: "hugr-lab/tresor"
-  # v0.3.2 - the commit the tag v0.3.2 points at (a SHA rather than the tag name: a tag can be moved)
-  ref: 41e3b12182a6d0aa8dc63768850ebaf6a2838d15
+  # v0.3.3 - the commit the tag v0.3.3 points at (a SHA rather than the tag name: a tag can be moved)
+  ref: 84fbd2a9ab1673e4877c544c0b7f7307881e5dad
 
 docs:
   hello_world: |
@@ -76,8 +76,8 @@ docs:
 
 extension_star_count: 13
 extension_star_count_pretty: 13
-extension_download_count: 902
-extension_download_count_pretty: 902
+extension_download_count: 846
+extension_download_count_pretty: 846
 image: '/images/community_extensions/social_preview/preview_community_extension_tresor.png'
 layout: community_extension_doc
 ---

@@ -7,7 +7,7 @@ excerpt: |
 
 extension:
   name: sharepoint
-  version: 2026.11.22
+  version: 2026.12.25
   description: SharePoint and OneDrive in SQL -- files (sharepoint://), Excel workbooks, SharePoint lists, search and change feeds
   language: C++
   build: cmake
@@ -26,13 +26,13 @@ extension:
 
 repo:
   github: DataZooDE/duckdb-sharepoint
-  ref: 1a83d51252f26eed5070751c347f744568bb6ce5
+  ref: bd1e959b713f4e3a04cef21dbdb6e2fc3fe42102
   # ref builds against DuckDB 2.0 (v2.0.0 by default, v2.0.1 on dispatch) and
   # variegata against v1.5.6
   # (community-extensions scripts/build.py); a missing key falls back to ref.
   # One commit serves both lines (duckdb-compat), so at release both are the
   # same tagged SHA. No andium key: DuckDB 1.4.x is not supported.
-  variegata: 1a83d51252f26eed5070751c347f744568bb6ce5
+  variegata: bd1e959b713f4e3a04cef21dbdb6e2fc3fe42102
 
 docs:
   hello_world: |
@@ -98,8 +98,8 @@ docs:
 
 extension_star_count: 5
 extension_star_count_pretty: 5
-extension_download_count: 891
-extension_download_count_pretty: 891
+extension_download_count: 798
+extension_download_count_pretty: 798
 image: '/images/community_extensions/social_preview/preview_community_extension_sharepoint.png'
 layout: community_extension_doc
 ---

@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: quack_tunnel
   description: (Formerly erpl_tunnel.) Reach any TCP service from DuckDB through an SSH bastion, Tailscale or NetBird — and publish local ports back onto those networks.
-  version: 2026.12.20
+  version: 2026.12.25
   language: C++
   build: cmake
   license: BSL 1.1
@@ -24,9 +24,9 @@ extension:
 
 repo:
   github: DataZooDE/quack-tunnel
-  ref: 4d77f116ac0b9834d9f60174a1cc7c5952921fc4
+  ref: ad1a5025377c3c5aa63c2213523491ab405a23f5
   # ref builds against DuckDB 2.0, variegata against v1.5.6; one commit serves both.
-  variegata: 4d77f116ac0b9834d9f60174a1cc7c5952921fc4
+  variegata: ad1a5025377c3c5aa63c2213523491ab405a23f5
 
 docs:
   hello_world: |
@@ -42,8 +42,8 @@ docs:
 
 extension_star_count: 7
 extension_star_count_pretty: 7
-extension_download_count: 562
-extension_download_count_pretty: 562
+extension_download_count: 1551
+extension_download_count_pretty: 1.6k
 image: '/images/community_extensions/social_preview/preview_community_extension_quack_tunnel.png'
 layout: community_extension_doc
 ---

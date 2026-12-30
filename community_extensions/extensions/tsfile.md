@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: tsfile
   description: Query and write Apache TsFile table-model files from DuckDB
-  version: 0.1.0
+  version: 0.2.0
   language: C++
   build: cmake
   license: Apache-2.0
@@ -18,7 +18,8 @@ extension:
 
 repo:
   github: TimechoLab/tsfile-duckdb
-  ref: 9840c600fec9aefec3d9351d8ee27c643033b752
+  ref: f2931a9c97538bd1c2371127549371bef5ccbd3a
+  variegata: f2931a9c97538bd1c2371127549371bef5ccbd3a
 
 docs:
   hello_world: |
@@ -27,23 +28,24 @@ docs:
 
     SELECT time, device_id, temperature
     FROM read_tsfile('/data/measurements.tsfile', 'sensors')
-    WHERE time BETWEEN 1700000000000 AND 1700003600000;
+    WHERE time BETWEEN 1700000000000 AND 1700003600000
+      AND device_id = 'device-01'
+      AND temperature >= 25;
 
   extended_description: |
-    The TsFile extension exposes the read_tsfile(path, table_name) table
-    function for querying Apache TsFile table-model files and supports writing
-    query results with COPY ... TO ... (FORMAT TSFILE). It maps TsFile columns
-    to DuckDB types, pushes projections, time predicates, and TAG predicates
-    into the reader, and streams results in DuckDB vector-sized batches.
+    Use read_tsfile(path, table_name) to query one table in a local Apache
+    TsFile and COPY ... TO ... (FORMAT TSFILE) to write query results.
 
-    The initial release supports one local file and one table per scan.
-    Tree-model files, multi-file scans, automatic table discovery, parallel
-    scans, and FIELD predicate pushdown are not yet implemented.
+    The reader pushes down projections, time ranges, TAG filters and FIELD
+    value filters. A single scan can select a device, restrict the time
+    window and filter sensor readings by a threshold or a NULL check.
+    EXPLAIN shows the pushed predicates as Time Range, TAG Filter and
+    FIELD Filter. DuckDB evaluates any remaining conditions.
 
 extension_star_count: 6
 extension_star_count_pretty: 6
-extension_download_count: 851
-extension_download_count_pretty: 851
+extension_download_count: 809
+extension_download_count_pretty: 809
 image: '/images/community_extensions/social_preview/preview_community_extension_tsfile.png'
 layout: community_extension_doc
 ---
@@ -55,11 +57,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ❌ | ❌ |
-| Windows AMD64 | ✅ | ✅ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 
@@ -103,6 +105,8 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-This extension does not add any settings.
+|      name      |                       description                       | input_type | scope  | aliases | typed_value |
+|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
+| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 
