@@ -760,6 +760,7 @@ linksWithIcon(['externallink', 'downloadlink', 'videolink', 'podcastlink']).forE
 	
 	// SEARCH 
 	var resultSelected = null;
+	var searchOpener = null;
 	var searchOverlay = document.querySelector('.searchoverlay');
 	var searchInputs = function () { return document.querySelectorAll('.searchoverlay form input'); };
 	if( OSdatid == "macos" && document.querySelector('.sidenavigation') && !drillNav ){
@@ -767,13 +768,21 @@ linksWithIcon(['externallink', 'downloadlink', 'videolink', 'podcastlink']).forE
 		document.querySelectorAll('.opensearch .shortcut.mac').forEach(function (el) { Helpers.show(el); });
 	}
 	function setSearchOpen(open) {
-		document.querySelectorAll('.searchoverlay').forEach(function (el) { el.classList.toggle('active', open); });
+		document.querySelectorAll('.searchoverlay').forEach(function (el) {
+			el.classList.toggle('active', open);
+			el.toggleAttribute('inert', !open);
+		});
 		document.body.classList.toggle('search', open);
+		if (!open && searchOpener) {
+			searchOpener.focus();
+			searchOpener = null;
+		}
 	}
-	var toggleSearch = function(){
+	var toggleSearch = function(opener){
 		if (document.body.classList.contains('search')) {
 			setSearchOpen(false);
 		} else {
+			searchOpener = opener || document.activeElement;
 			setSearchOpen(true);
 			var input = searchInputs()[0];
 			if (input) input.focus();
@@ -827,7 +836,7 @@ linksWithIcon(['externallink', 'downloadlink', 'videolink', 'podcastlink']).forE
 	});
 
 	document.querySelectorAll('nav .search_icon, .opensearch').forEach(function (el) {
-		el.addEventListener('click', toggleSearch);
+		el.addEventListener('click', function () { toggleSearch(this); });
 	});
 	document.querySelectorAll('.searchoverlay').forEach(function (overlay) {
 		overlay.addEventListener('click', function (e) {
@@ -858,9 +867,13 @@ linksWithIcon(['externallink', 'downloadlink', 'videolink', 'podcastlink']).forE
 	document.querySelectorAll('.search_icon').forEach(function (icon) {
 		icon.addEventListener('click', function () {
 			const allHamburgers = Array.from(document.querySelectorAll('.hamburger'));
-			if (!allHamburgers.some(Helpers.isVisible)) return;
-			if (!allHamburgers.some(function (h) { return h.classList.contains('is-active'); })) return;
+			const activeHamburger = allHamburgers.find(function (h) {
+				return h.classList.contains('is-active') && Helpers.isVisible(h);
+			});
+			if (!activeHamburger) return;
 			if (document.body.classList.contains('search')) {
+				// The original search button is hidden when its mobile menu closes.
+				searchOpener = activeHamburger;
 				allHamburgers.forEach(function (h) {
 					h.classList.remove('is-active');
 					h.setAttribute('aria-expanded', 'false');
