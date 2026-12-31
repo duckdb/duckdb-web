@@ -13,6 +13,20 @@ title: Dot Commands
 
 Dot commands are available in the DuckDB CLI client. To use one of these commands, begin the line with a period (`.`) immediately followed by the name of the command you wish to execute. Additional arguments to the command are entered, space separated, after the command. If an argument must contain a space, either single or double quotes may be used to wrap that parameter. Dot commands must be entered on a single line, and no whitespace may occur before the period. No semicolon is required at the end of the line. To see available commands, use the `.help` command.
 
+## Running System Shell Commands
+
+Start a line with `!` at the DuckDB prompt to run the rest of the line in the system shell.
+For example, enter:
+
+```text
+!echo Hello from DuckDB
+```
+
+The CLI runs the command as soon as you press Enter.
+The shortcut also works in scripts loaded with `.read` and as a command passed to `-c`.
+Like `.shell` and `.system`, the shortcut is disabled in [safe mode]({% link docs/2.0/clients/cli/safe_mode.md %}).
+The shortcut was introduced after DuckDB 2.0.1.
+
 ## List of Dot Commands
 
 <!-- markdownlint-disable MD056 -->
