@@ -7,7 +7,7 @@ redirect_from:
 - /docs/current/clients/python/function
 - /docs/lts/clients/python/function
 - /docs/preview/clients/python/function
-title: Python Function API
+title: Python User-Defined Functions
 ---
 
 You can create a DuckDB user-defined function (UDF) from a Python function so it can be used in SQL queries.

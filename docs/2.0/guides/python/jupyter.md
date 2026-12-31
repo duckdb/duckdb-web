@@ -105,7 +105,7 @@ import pandas as pd
 # Import jupysql Jupyter extension to create SQL cells
 %load_ext sql
 ```
-Either connect to a new [in-memory DuckDB]({% link docs/2.0/clients/python/dbapi.md %}#in-memory-connection) or a file-backed database:
+Either connect to a new [in-memory DuckDB]({% link docs/2.0/clients/python/connection.md %}#in-memory-connection) or a file-backed database:
 
 ```sql
 %sql duckdb:///:memory:
@@ -115,7 +115,7 @@ Either connect to a new [in-memory DuckDB]({% link docs/2.0/clients/python/dbapi
 %sql duckdb:///path/to/file.db
 ```
 
-> The SQLAlchemy connection cannot share the [default connection]({% link docs/2.0/clients/python/dbapi.md %}#default-connection) of `duckdb.sql`: `duckdb:///:default:` fails with `Default connection fetching is only allowed without additional options`.
+> The SQLAlchemy connection cannot share the [default connection]({% link docs/2.0/clients/python/connection.md %}#default-connection) of `duckdb.sql`: `duckdb:///:default:` fails with `Default connection fetching is only allowed without additional options`.
 
 A failed statement aborts the open transaction of the SQLAlchemy connection. Later statements then fail with `Current transaction is aborted (please ROLLBACK)` until you run `%sql ROLLBACK`.
 
