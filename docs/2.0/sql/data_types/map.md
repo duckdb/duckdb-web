@@ -68,10 +68,44 @@ SELECT MAP {'key1': 5, 'key2': 43}['key1'];
 5
 ```
 
-If the key has the wrong data type, an error is thrown. If it has the correct data type but is merely not contained in the map, a `NULL` value is returned:
+A key must have the key type of the map or a type that is compatible with it. For example, an `INTEGER` key can be looked up with a `BIGINT` or with a string literal:
 
 ```sql
-SELECT MAP {'key1': 5, 'key2': 43}['key3'];
+SELECT MAP {1: 5, 2: 43}[1::BIGINT];
+```
+
+```text
+5
+```
+
+```sql
+SELECT MAP {1: 5, 2: 43}['1'];
+```
+
+```text
+5
+```
+
+If the key has an incompatible data type, a binder error is raised. For example, a key explicitly typed as `VARCHAR` is incompatible with an `INTEGER` key type:
+
+<!-- test:error -->
+
+```sql
+SELECT MAP {1: 5, 2: 43}['1'::VARCHAR];
+```
+
+A string literal that cannot be converted to the key type raises a conversion error:
+
+<!-- test:error -->
+
+```sql
+SELECT MAP {1: 5, 2: 43}['bad'];
+```
+
+If the key has a compatible type but is merely not contained in the map, a `NULL` value is returned:
+
+```sql
+SELECT MAP {1: 5, 2: 43}['3'];
 ```
 
 ```text
