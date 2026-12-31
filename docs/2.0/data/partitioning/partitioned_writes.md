@@ -40,23 +40,23 @@ When the `PARTITION_BY` clause is specified for the [`COPY` statement]({% link d
 orders
 ├── year=2021
 │    ├── month=1
-│    │   ├── data_1.parquet
-│    │   └── data_2.parquet
+│    │   ├── data_0.parquet
+│    │   └── data_1.parquet
 │    └── month=2
-│        └── data_1.parquet
+│        └── data_0.parquet
 └── year=2022
      ├── month=11
-     │   ├── data_1.parquet
-     │   └── data_2.parquet
+     │   ├── data_0.parquet
+     │   └── data_1.parquet
      └── month=12
-         └── data_1.parquet
+         └── data_0.parquet
 ```
 
 The values of the partitions are automatically extracted from the data. Note that it can be very expensive to write a larger number of partitions as many files will be created. The ideal partition count depends on how large your dataset is.
 
 To limit the maximum number of files the system can keep open before flushing to disk when writing using `PARTITION_BY`, use the `partitioned_write_max_open_files` configuration option (default: 100):
 
-```batch
+```sql
 SET partitioned_write_max_open_files = 10;
 ```
 

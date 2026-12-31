@@ -478,11 +478,17 @@ COPY (SELECT [1, 2, 3] AS num_list) TO 'numbers.json';
 --RETURNS: {"num_list":[1,2,3]}
 ```
 
-Sets the value of column `compression_type` to `gzip_explicit` and outputs the results to `compression.json.gz` with explicit compression:
+Sets the value of column `compression_type` to `gzip_explicit` and outputs the results to `explicit_compression.json` with explicit compression:
 
 ```sql
 COPY (SELECT 'gzip_explicit' AS compression_type) TO 'explicit_compression.json' (FORMAT json, COMPRESSION 'GZIP');
 -- RETURNS: {"compression_type":"gzip_explicit"}
+```
+
+`COMPRESSION 'GZIP'` compresses the file, but it does not change the file extension. Because the extension is `.json` rather than `.gz`, the compression is not detected automatically: explicitly set `compression = 'gzip'` when reading the file, otherwise `read_json_auto` parses the gzip-compressed bytes as JSON and fails with a malformed JSON error:
+
+```sql
+SELECT * FROM read_json_auto('explicit_compression.json', compression = 'gzip');
 ```
 
 Sets all values of single rows to be returned as nested arrays to `array_true.json`:
