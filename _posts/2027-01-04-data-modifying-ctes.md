@@ -204,7 +204,7 @@ new_load AS MATERIALIZED (
     SELECT nextval('load_id_seq') AS load_id
 ),
 latest_known AS (
-    SELECT id, max(updated_at) AS updated_at
+    SELECT id, arg_max(COLUMNS(* EXCLUDE (id, load_id, change)), updated_at)
     FROM earthquakes
     GROUP BY id
 ),
@@ -214,7 +214,13 @@ feed AS MATERIALIZED (
         CASE
             WHEN usgs.id IS NULL THEN NULL
             WHEN known.id IS NULL THEN 'new'
-            WHEN usgs.updated_at > known.updated_at THEN 'revised'
+            WHEN usgs.updated_at > known.updated_at
+                AND (usgs.occurred_at, usgs.magnitude, usgs.place, usgs.status,
+                     usgs.longitude, usgs.latitude, usgs.depth_km)
+                    IS DISTINCT FROM
+                    (known.occurred_at, known.magnitude, known.place, known.status,
+                     known.longitude, known.latitude, known.depth_km)
+                THEN 'revised'
         END AS change,
         usgs.*
     FROM new_load
@@ -244,9 +250,9 @@ WHERE change IS NOT NULL;
 To read it, start at the final `INSERT` and follow the CTEs it depends on:
 
 * The final `INSERT` loads the new and revised earthquakes from `feed`. [`BY NAME`](https://duckdb.org/docs/2.0/sql/statements/insert#insert-into--by-name) matches columns by name, so only the two columns that `earthquakes` lacks are excluded. Its row count is the number of earthquakes loaded.
-* `feed` classifies each earthquake: `new` if it is unknown, `revised` if its `updated_at` is later than the latest known one, and `NULL` otherwise. Older versions are ignored too, because the cached feed can occasionally serve a stale copy. The single row of a feed without earthquakes also gets `NULL`, because it has no `id`.
+* `feed` classifies each earthquake: `new` if it is unknown, `revised` if its `updated_at` is later than that of the latest known version *and* at least one collected column differs, and `NULL` otherwise. The USGS also revises properties that the macro doesn't read; such a revision would add a row that is identical to the previous one except for `updated_at`, so it is skipped. Older versions are ignored too, because the cached feed can occasionally serve a stale copy. The single row of a feed without earthquakes also gets `NULL`, because it has no `id`.
 * `feed` uses `new_load`, which takes the next sequence value. It is a separate one-row CTE because `nextval` returns a new value for every row: inside `feed`, each earthquake would get its own load ID.
-* `feed` also uses `latest_known`, which holds the latest staged `updated_at` of each event.
+* `feed` also uses `latest_known`, which holds the latest staged version of each event. [`arg_max`](https://duckdb.org/docs/2.0/sql/functions/aggregates#arg_maxarg-val) with a [`COLUMNS`](https://duckdb.org/docs/2.0/sql/expressions/star#columns-expression) expression takes every collected column from the row with the highest `updated_at`.
 * `log_written` writes the load log row with one aggregation over `feed`, using [`FILTER`](https://duckdb.org/docs/2.0/sql/query_syntax/filter) clauses for the counts per change. `count(id)` counts earthquakes rather than rows, so a feed without earthquakes gets an `event_count` of 0.
 
 `new_load`, `feed` and `log_written` are [`MATERIALIZED`](https://duckdb.org/docs/2.0/sql/query_syntax/with#cte-materialization), so each runs exactly once: one load ID, one read of the feed, one log row.
