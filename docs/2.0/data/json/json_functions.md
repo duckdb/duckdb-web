@@ -423,7 +423,7 @@ The following scalar functions compute, apply, and clean up JSON patches. They c
 | Function                                          | Description                                                                                                                                                                                                                                                                                  |
 | :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `json_deep_merge(json, patch[, ...])`             | Recursively merge one or more `patch` documents into `json`, applied left to right. Works like `json_merge_patch`, except that a JSON `null` value in a patch keeps the original value instead of deleting the key. A SQL `NULL` patch returns `NULL`, while a SQL `NULL` `json` is ignored. |
-| `json_merge_patch_diff(json_orig, json_modified)` | Return the minimal RFC 7396 merge patch such that `json_merge_patch(json_orig, patch)` equals `json_modified`. Deleted keys appear as `null`, changed and added keys appear with their new values, and unchanged keys are omitted. Nested objects are diffed recursively.                    |
+| `json_merge_patch_diff(json_orig, json_modified)` | Compute an RFC 7396 merge patch from the differences between two documents. Deleted keys appear as `null`, changed and added keys appear with their new values, and unchanged keys are omitted. Nested objects are diffed recursively.                                                       |
 | `json_normalize(json)`                            | Return `json` in a canonical form by recursively sorting the keys of every object, including objects nested inside arrays. The order of array elements is preserved and scalar values are returned unchanged.                                                                                |
 | `json_strip_nulls(json)`                          | Recursively remove all keys whose value is JSON `null`, including in objects nested inside arrays. `null` array elements are kept and scalar values are returned unchanged.                                                                                                                  |
 
@@ -448,6 +448,21 @@ SELECT json_merge_patch(
 
 ```text
 true
+```
+
+In an RFC 7396 object patch, a JSON `null` value deletes the key.
+For example, changing `{"a": 1}` to `{"a": null}` produces the patch `{"a":null}`.
+Applying it removes `a`, so the result differs from the modified document:
+
+```sql
+SELECT json_merge_patch(
+    '{"a": 1}',
+    json_merge_patch_diff('{"a": 1}', '{"a": null}')
+);
+```
+
+```text
+{}
 ```
 
 `json_deep_merge` treats JSON `null` values in the patch as “keep the original value”, while `json_merge_patch` deletes the key:
