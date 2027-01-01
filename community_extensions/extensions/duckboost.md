@@ -11,12 +11,12 @@ excerpt: |
 #   extensions/duckboost/docs/function_descriptions.csv
 # so the community “Added Functions” table is populated.
 #
-# duckboost 0.1.1 targets DuckDB 2.0.1 LTS. The catalog selects its own engine.
+# duckboost 0.2.2 targets DuckDB 2.0.1 LTS. The catalog selects its own engine.
 
 extension:
   name: duckboost
   description: SQL-native histogram GBDT in DuckDB with vendor dump import and plain-SQL export
-  version: 0.1.1
+  version: 0.2.2
   language: C++
   build: cmake
   license: MIT
@@ -27,47 +27,45 @@ extension:
 
 repo:
   github: JavOrraca/duckboost
-  # Peeled commit of the annotated v0.1.1 release tag.
-  ref: b0703a81cd335abbb7f232aa05faea402fe64be3
+  # Peeled commit of the annotated v0.2.2 release tag.
+  ref: 26eadce3c6d21a2b5ad1d26e95dddaa34ef1275b
 
 docs:
-  # Mirrors the Getting Started penguins first-model loop. Uses a public raw URL so the
-  # community catalog runner does not need a repo checkout (requires httpfs autoload).
+  # Keep the example data pinned to repo.ref so the split and scores are reproducible.
+  # The community catalog runner reads the CSV over HTTPS with httpfs.
   hello_world: |
     LOAD duckboost;
-    CREATE TABLE penguins AS
-    SELECT
-      body_mass_g::DOUBLE AS body_mass_g,
-      [bill_length_mm, bill_depth_mm, flipper_length_mm, (sex = 'male')::DOUBLE] AS features
+    CREATE TEMP TABLE birds AS
+    SELECT species, bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g
     FROM read_csv(
-      'https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv',
-      nullstr = 'NA'
+      'https://raw.githubusercontent.com/JavOrraca/duckboost/26eadce3c6d21a2b5ad1d26e95dddaa34ef1275b/data/penguins.csv',
+      nullstr = 'NA', hive_partitioning = false
     )
-    WHERE body_mass_g IS NOT NULL
-      AND bill_length_mm IS NOT NULL
-      AND sex IS NOT NULL;
-    CREATE TABLE models AS
-    SELECT duckboost_train(
-      body_mass_g, features,
-      MAP {
-        'backend': 'native',
-        'n_estimators': '40',
-        'max_depth': '3',
-        'learning_rate': '0.15',
-        'feature_names': 'bill_length_mm,bill_depth_mm,flipper_length_mm,male'
-      }
-    ) AS model
-    FROM penguins;
-    SELECT
-      round(body_mass_g, 0) AS body_mass_g,
-      round(duckboost_predict(model, features), 0) AS pred_g
-    FROM models, penguins
-    ORDER BY body_mass_g
-    LIMIT 5;
+    WHERE body_mass_g IS NOT NULL;
+
+    CREATE TEMP TABLE samples AS
+    FROM duckboost_initial_split('birds', prop := 0.8, strata := species, seed := 42);
+
+    CREATE TEMP VIEW measured AS
+    SELECT *, [bill_length_mm, bill_depth_mm, flipper_length_mm] AS features
+    FROM samples;
+
+    CREATE TEMP TABLE mass_fit AS
+    SELECT median(body_mass_g) AS guess,
+           duckboost_train(body_mass_g, features, MAP {
+             'task':'regression', 'n_estimators':'30', 'max_depth':'3',
+             'learning_rate':'0.1', 'seed':'42'
+           }) AS model
+    FROM measured WHERE split = 'train';
+
+    SELECT count(*) AS test_birds,
+           round(avg(abs(body_mass_g - guess)), 1) AS baseline_mae_g,
+           round(avg(abs(body_mass_g - duckboost_predict(model, features))), 1) AS model_mae_g
+    FROM measured CROSS JOIN mass_fit WHERE split = 'test';
   extended_description: |
     `duckboost` trains a dependency-free histogram GBDT inside DuckDB
     (`backend = 'native'`, alias `'reference'`), evaluates and inspects models in SQL,
-    imports XGBoost / LightGBM / CatBoost dumps, and exports orbital-style SQL
+    imports XGBoost / LightGBM / CatBoost dumps, and exports plain SQL
     (`duckboost_to_sql`) for inference without the extension.
 
     Save fitted categorical dictionaries and numeric imputation with named-column models.
@@ -77,14 +75,22 @@ docs:
     The [Getting Started](https://javorraca.github.io/duckboost/getting-started.html) page
     walks through the same Palmer penguins first model using the package CSV over HTTPS.
 
+    To try regression and classification with an agent, ask it to read
+    [AGENTS.md](https://javorraca.github.io/duckboost/AGENTS.md) and run the penguin examples. Run
+    `SELECT duckboost_agent_guide();` after loading duckboost to read the guide offline.
+
+    The [optional plugin](https://javorraca.github.io/duckboost/plugin.html) helps
+    prepare a file, compare validation errors and SQL sizes, and save one
+    query that scores new rows.
+
     Default community binaries ship the native trainer plus dump import.
     Optional in-process XGBoost / LightGBM training requires rebuilding with
     `DUCKBOOST_WITH_XGBOOST` / `DUCKBOOST_WITH_LIGHTGBM`. CatBoost is import-only.
 
-extension_star_count: 4
-extension_star_count_pretty: 4
-extension_download_count: 793
-extension_download_count_pretty: 793
+extension_star_count: 5
+extension_star_count_pretty: 5
+extension_download_count: 782
+extension_download_count_pretty: 782
 image: '/images/community_extensions/social_preview/preview_community_extension_duckboost.png'
 layout: community_extension_doc
 ---
@@ -124,34 +130,35 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|           function_name            | function_type |                                       description                                        | comment |                                             examples                                              |
-|------------------------------------|---------------|------------------------------------------------------------------------------------------|---------|---------------------------------------------------------------------------------------------------|
-| duckboost_backends                 | table         | List available GBDT backends and whether this binary can train them in-process           | NULL    | [SELECT * FROM duckboost_backends();]                                                             |
-| duckboost_build_info               | table         | Report compile-time duckboost build flags and linked trainers                            | NULL    | [SELECT * FROM duckboost_build_info();]                                                           |
-| duckboost_dummy                    | macro         | One-hot or reference-level dummy encode a categorical value against known levels         | NULL    | [duckboost_dummy(sex, ['female','male'])]                                                         |
-| duckboost_dummy_names              | macro         | Column names matching duckboost_dummy output for the given levels                        | NULL    | [duckboost_dummy_names('sex', ['female','male'])]                                                 |
-| duckboost_evaluate                 | scalar        | Per-row evaluation score for a model prediction vs label                                 | NULL    | [duckboost_evaluate(model, y, features)]                                                          |
-| duckboost_evaluate_agg             | aggregate     | Aggregate evaluation metric (rmse, auc, brier_score, ...) over labeled rows              | NULL    | [duckboost_evaluate_agg(model, y, features, MAP {'metric': 'rmse'})]                              |
-| duckboost_fit                      | table_macro   | Train a model from a table name (table macro wrapper around duckboost_train)             | NULL    | [FROM duckboost_fit('penguins', 'body_mass_g', 'features', options := MAP {'backend': 'native'})] |
-| duckboost_import                   | scalar        | Import an XGBoost, LightGBM, or CatBoost model dump into duckboost JSON                  | NULL    | [duckboost_import('xgboost', dump_json)]                                                          |
-| duckboost_importance               | table         | Feature importance table (gain, cover, frequency) for a trained model                    | NULL    | [SELECT * FROM duckboost_importance(model);]                                                      |
-| duckboost_initial_split            | table_macro   | Add a train/test split column by content-hash (optional strata)                          | NULL    | [FROM duckboost_initial_split('penguins', prop := 0.75)]                                          |
-| duckboost_initial_validation_split | table_macro   | Add train/validation/test split columns by content-hash (optional strata)                | NULL    | [FROM duckboost_initial_validation_split('penguins', prop := [0.6, 0.2])]                         |
-| duckboost_integer                  | macro         | Map a categorical value to its 1-based position in levels (0 if absent)                  | NULL    | [duckboost_integer(species, ['Adelie','Chinstrap','Gentoo'])]                                     |
-| duckboost_levels                   | macro         | Collect distinct categorical levels that appear at least min_count times                 | NULL    | [duckboost_levels(sex, min_count := 1)]                                                           |
-| duckboost_other                    | macro         | Collapse categorical values outside levels into a single other label                     | NULL    | [duckboost_other(island, ['Biscoe','Dream'], other := 'other')]                                   |
-| duckboost_predict                  | scalar        | Score one feature vector with a duckboost model                                          | NULL    | [duckboost_predict(model, features)]                                                              |
-| duckboost_predict_proba            | scalar        | Class probabilities (or single-element list for regression)                              | NULL    | [duckboost_predict_proba(model, features)]                                                        |
-| duckboost_score                    | table_macro   | Score every row of a table and append a prediction column                                | NULL    | [FROM duckboost_score(model, 'penguins', 'features')]                                             |
-| duckboost_to_sql                   | scalar        | Export a model as plain DuckDB SQL (DOUBLE literals) for inference without the extension | NULL    | [duckboost_to_sql(model, 'penguins', ['bill_length_mm','bill_depth_mm'])]                         |
-| duckboost_train                    | aggregate     | Train a histogram GBDT (native) or linked vendor trainer; returns model JSON             | NULL    | [duckboost_train(y, features, MAP {'backend': 'native', 'n_estimators': '40'})]                   |
-| duckboost_vfold                    | table_macro   | Assign cross-validation fold ids by content-hash (optional strata)                       | NULL    | [FROM duckboost_vfold('penguins', v := 5)]                                                        |
-| duckboost_train_raw                | aggregate     | Fit a named-column model with training-only preprocessing                                | NULL    | [duckboost_train_raw(y, struct_pack(plan := plan, tenure := tenure))]                             |
-| duckboost_predict_raw              | scalar        | Score a raw STRUCT by its fitted field names                                             | NULL    | [duckboost_predict_raw(model, struct_pack(tenure := tenure, plan := plan))]                       |
-| duckboost_to_sql_raw               | scalar        | Export fitted preprocessing and trees as a plain DuckDB query                            | NULL    | [duckboost_to_sql_raw(model, 'customers', MAP {'keep_columns':'id'})]                             |
-| duckboost_calibrate_interval       | aggregate     | Package three quantile models with a split-conformal correction                          | NULL    | [duckboost_calibrate_interval(q_lo, q_50, q_hi, 0.1, y, features)]                                |
-| duckboost_predict_interval         | scalar        | Return calibrated lower and upper bounds and the fitted median                           | NULL    | [duckboost_predict_interval(model, features)]                                                     |
-| duckboost_interval_to_sql          | scalar        | Export lower, median and upper predictions with optional identity columns                | NULL    | [duckboost_interval_to_sql(model, 'score', ['x'], ['id'])]                                        |
+|           function_name            | function_type |                                       description                                        | comment |                                                           examples                                                           |
+|------------------------------------|---------------|------------------------------------------------------------------------------------------|---------|------------------------------------------------------------------------------------------------------------------------------|
+| duckboost_agent_guide              | scalar        | Return the Markdown guide bundled with this build                                        | NULL    | [SELECT duckboost_agent_guide();]                                                                                            |
+| duckboost_backends                 | table         | List available GBDT backends and whether this binary can train them in-process           | NULL    | [SELECT * FROM duckboost_backends();]                                                                                        |
+| duckboost_build_info               | table         | Report compile-time duckboost build flags and linked trainers                            | NULL    | [SELECT * FROM duckboost_build_info();]                                                                                      |
+| duckboost_dummy                    | macro         | One-hot or reference-level dummy encode a categorical value against known levels         | NULL    | [duckboost_dummy(sex, ['female','male'])]                                                                                    |
+| duckboost_dummy_names              | macro         | Column names matching duckboost_dummy output for the given levels                        | NULL    | [duckboost_dummy_names('sex', ['female','male'])]                                                                            |
+| duckboost_evaluate                 | scalar        | Per-row evaluation score for a model prediction vs label                                 | NULL    | [duckboost_evaluate(model, y, features)]                                                                                     |
+| duckboost_evaluate_agg             | aggregate     | Aggregate evaluation metric (rmse, roc_auc_ovr, brier_score, ...) over labeled rows      | NULL    | [duckboost_evaluate_agg(model, y, features, MAP {'metric': 'rmse'})]                                                         |
+| duckboost_fit                      | table_macro   | Train a model from a table name (table macro wrapper around duckboost_train)             | NULL    | [FROM duckboost_fit('penguins', body_mass_g, features, options := MAP {'backend': 'native'})]                                |
+| duckboost_import                   | scalar        | Import an XGBoost, LightGBM, or CatBoost model dump into duckboost JSON                  | NULL    | [duckboost_import('xgboost', dump_json)]                                                                                     |
+| duckboost_importance               | table         | Feature importance table (gain, cover, frequency) for a trained model                    | NULL    | [SET VARIABLE trained_model = (SELECT model FROM models); SELECT * FROM duckboost_importance(getvariable('trained_model'));] |
+| duckboost_initial_split            | table_macro   | Add a train/test split column by content-hash (optional strata)                          | NULL    | [FROM duckboost_initial_split('penguins', prop := 0.75)]                                                                     |
+| duckboost_initial_validation_split | table_macro   | Add train/validation/test split columns by content-hash (optional strata)                | NULL    | [FROM duckboost_initial_validation_split('penguins', prop := [0.6, 0.2])]                                                    |
+| duckboost_integer                  | macro         | Map a categorical value to its 1-based position in levels (0 if absent)                  | NULL    | [duckboost_integer(species, ['Adelie','Chinstrap','Gentoo'])]                                                                |
+| duckboost_levels                   | macro         | Collect distinct categorical levels that appear at least min_count times                 | NULL    | [duckboost_levels(sex, min_count := 1)]                                                                                      |
+| duckboost_other                    | macro         | Collapse categorical values outside levels into a single other label                     | NULL    | [duckboost_other(island, ['Biscoe','Dream'], other := 'other')]                                                              |
+| duckboost_predict                  | scalar        | Score one feature vector with a duckboost model                                          | NULL    | [duckboost_predict(model, features)]                                                                                         |
+| duckboost_predict_proba            | scalar        | Class probabilities (or single-element list for regression)                              | NULL    | [duckboost_predict_proba(model, features)]                                                                                   |
+| duckboost_score                    | table_macro   | Score every row of a table and append a prediction column                                | NULL    | [FROM duckboost_score((SELECT model FROM models), 'penguins', features)]                                                     |
+| duckboost_to_sql                   | scalar        | Export a model as plain DuckDB SQL (DOUBLE literals) for inference without the extension | NULL    | [duckboost_to_sql(model, 'penguins', ['bill_length_mm','bill_depth_mm'])]                                                    |
+| duckboost_train                    | aggregate     | Train a histogram GBDT (native) or linked vendor trainer; returns model JSON             | NULL    | [duckboost_train(y, features, MAP {'backend': 'native', 'n_estimators': '40'})]                                              |
+| duckboost_vfold                    | table_macro   | Assign cross-validation fold ids by content-hash (optional strata)                       | NULL    | [FROM duckboost_vfold('penguins', v := 5)]                                                                                   |
+| duckboost_train_raw                | aggregate     | Fit a named-column model with training-only preprocessing                                | NULL    | [duckboost_train_raw(y, struct_pack(plan := plan, tenure := tenure))]                                                        |
+| duckboost_predict_raw              | scalar        | Score a raw STRUCT by its fitted field names                                             | NULL    | [duckboost_predict_raw(model, struct_pack(tenure := tenure, plan := plan))]                                                  |
+| duckboost_to_sql_raw               | scalar        | Export fitted preprocessing and trees as a plain DuckDB query                            | NULL    | [duckboost_to_sql_raw(model, 'customers', MAP {'keep_columns':'id'})]                                                        |
+| duckboost_calibrate_interval       | aggregate     | Package three quantile models with a split-conformal correction                          | NULL    | [duckboost_calibrate_interval(q_lo, q_50, q_hi, 0.1, y, features)]                                                           |
+| duckboost_predict_interval         | scalar        | Return calibrated lower and upper bounds and the fitted median                           | NULL    | [duckboost_predict_interval(model, features)]                                                                                |
+| duckboost_interval_to_sql          | scalar        | Export lower, median and upper predictions with optional identity columns                | NULL    | [duckboost_interval_to_sql(model, 'score', ['x'], ['id'])]                                                                   |
 
 ### Overloaded Functions
 

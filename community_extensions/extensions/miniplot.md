@@ -85,10 +85,10 @@ docs:
     confusion matrix, rolling band and wind rose charts.
     [SQL reference and examples](https://github.com/nkwork9999/miniplot/blob/02bc00cc711745d8b6aa1c2aa8e03b2dc4138279/docs/analytical_charts.md).
 
-extension_star_count: 26
-extension_star_count_pretty: 26
-extension_download_count: 967
-extension_download_count_pretty: 967
+extension_star_count: 27
+extension_star_count_pretty: 27
+extension_download_count: 876
+extension_download_count_pretty: 876
 image: '/images/community_extensions/social_preview/preview_community_extension_miniplot.png'
 layout: community_extension_doc
 ---

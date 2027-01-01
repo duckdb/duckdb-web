@@ -167,10 +167,10 @@ docs:
     Future versions may expose additional aspects of the parsed query structure.
     For more details and examples, visit the [extension repository](https://github.com/zacMode/duckdb_extension_parser_tools).
 
-extension_star_count: 29
-extension_star_count_pretty: 29
-extension_download_count: 3303
-extension_download_count_pretty: 3.3k
+extension_star_count: 30
+extension_star_count_pretty: 30
+extension_download_count: 2456
+extension_download_count_pretty: 2.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_parser_tools.png'
 layout: community_extension_doc
 ---

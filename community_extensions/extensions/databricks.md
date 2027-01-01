@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: databricks
   description: Read and write Databricks tables directly from DuckDB.
-  version: 0.2.0
+  version: 0.2.1
   language: C++
   build: cmake
   license: MIT
@@ -20,7 +20,7 @@ extension:
 
 repo:
   github: altertable-ai/duckdb-databricks
-  ref: b099492c4381dddf32358f34bc1dcbbbd78de393
+  ref: 6b287ac3cfc47536ddf53446dcebc6a1ffadeb56
   variegata: 272162459a35364c0cb5639b2bc035bb8591d826
 
 docs:
@@ -55,8 +55,8 @@ docs:
 
 extension_star_count: 4
 extension_star_count_pretty: 4
-extension_download_count: 1553
-extension_download_count_pretty: 1.6k
+extension_download_count: 4866
+extension_download_count_pretty: 4.9k
 image: '/images/community_extensions/social_preview/preview_community_extension_databricks.png'
 layout: community_extension_doc
 ---
@@ -119,16 +119,16 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|              name              |                              description                               | input_type | scope  | aliases | typed_value |
-|--------------------------------|------------------------------------------------------------------------|------------|--------|---------|-------------|
-| dbx_ca_cert                    | PEM bundle to trust, or 'system'                                       | VARCHAR    | GLOBAL | []      | system      |
-| dbx_debug_show_queries         | Print each statement text and id                                       | BOOLEAN    | GLOBAL | []      | false       |
-| dbx_filter_pushdown            | Push filters into Databricks SQL                                       | BOOLEAN    | GLOBAL | []      | true        |
-| dbx_http_retries               | Retries for HTTP 429, 503, and connection errors                       | UBIGINT    | GLOBAL | []      | 5           |
-| dbx_http_timeout_ms            | Per-request HTTP timeout in milliseconds                               | UBIGINT    | GLOBAL | []      | 60000       |
-| dbx_insert_max_statement_bytes | Maximum SQL text of one INSERT statement, at most 16 MiB               | UBIGINT    | GLOBAL | []      | 12582912    |
-| dbx_order_pushdown             | Push ORDER BY ... LIMIT into Databricks SQL                            | BOOLEAN    | GLOBAL | []      | true        |
-| dbx_statement_timeout_ms       | Cancel a statement still running after this many milliseconds. 0 waits | UBIGINT    | GLOBAL | []      | 0           |
-| temp_directory                 | Set the directory to which temporary files are written.                | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|              name              |                                        description                                         | input_type | scope  | aliases | typed_value |
+|--------------------------------|--------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| dbx_ca_cert                    | PEM bundle to trust, or 'system'                                                           | VARCHAR    | GLOBAL | []      | system      |
+| dbx_debug_show_queries         | Print each statement text and id                                                           | BOOLEAN    | GLOBAL | []      | false       |
+| dbx_filter_pushdown            | Push filters into Databricks SQL                                                           | BOOLEAN    | GLOBAL | []      | true        |
+| dbx_http_retries               | Retries for HTTP 429, 503, and connection errors, except where a statement could run twice | UBIGINT    | GLOBAL | []      | 5           |
+| dbx_http_timeout_ms            | Per-request HTTP timeout in milliseconds                                                   | UBIGINT    | GLOBAL | []      | 60000       |
+| dbx_insert_max_statement_bytes | Maximum SQL text of one INSERT statement, at most 16 MiB                                   | UBIGINT    | GLOBAL | []      | 12582912    |
+| dbx_order_pushdown             | Push LIMIT and ORDER BY ... LIMIT into Databricks SQL                                      | BOOLEAN    | GLOBAL | []      | true        |
+| dbx_statement_timeout_ms       | Cancel a statement still running after this many milliseconds. 0 waits                     | UBIGINT    | GLOBAL | []      | 0           |
+| temp_directory                 | Set the directory to which temporary files are written.                                    | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

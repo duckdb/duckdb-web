@@ -80,10 +80,10 @@ docs:
     for complete setup instructions.** For comprehensive usage examples, authentication methods, and 
     advanced features, visit the [extension repository](https://github.com/iqea-ai/duckdb-snowflake).
 
-extension_star_count: 69
-extension_star_count_pretty: 69
-extension_download_count: 22558
-extension_download_count_pretty: 22.6k
+extension_star_count: 70
+extension_star_count_pretty: 70
+extension_download_count: 22681
+extension_download_count_pretty: 22.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_snowflake.png'
 layout: community_extension_doc
 ---

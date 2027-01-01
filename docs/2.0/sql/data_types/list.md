@@ -7,16 +7,16 @@ redirect_from:
 - /docs/lts/sql/data_types/list
 - /docs/preview/sql/data_types/list
 tested: true
-title: List Type
+title: List Data Type
 ---
 
-A `LIST` column encodes lists of values. Fields in the column can have values with different lengths, but they must all have the same underlying type. `LIST`s are typically used to store arrays of numbers, but can contain any uniform data type, including other `LIST`s and `STRUCT`s.
+`LIST` is a [composite data type]({% link docs/2.0/sql/data_types/overview.md %}#nested--composite-types). A value of a `LIST` data type holds any number of _elements_. `LIST` elements are addressed by a 1-based _index_. A `LIST` data type declares the data type of its elements, but not their number. Therefore, different values of a `LIST` column can have different numbers of elements. The elements can be of any data type, including `LIST` and `STRUCT` data types.
 
-`LIST`s are similar to PostgreSQL's `ARRAY` type. DuckDB uses the `LIST` terminology, but some [`array_` functions]({% link docs/2.0/sql/functions/list.md %}) are provided for PostgreSQL compatibility.
+`LIST`s are similar to PostgreSQL's `ARRAY` data type. DuckDB uses the `LIST` terminology, but some [`array_` functions]({% link docs/2.0/sql/functions/list.md %}) are provided for PostgreSQL compatibility.
 
-See the [data types overview]({% link docs/2.0/sql/data_types/overview.md %}) for a comparison between nested data types.
+See the [comparison of composite data types]({% link docs/2.0/sql/data_types/overview.md %}#children).
 
-> For storing fixed-length lists, DuckDB uses the [`ARRAY` type]({% link docs/2.0/sql/data_types/array.md %}).
+> For storing lists with a fixed number of elements, DuckDB uses the [`ARRAY` data type]({% link docs/2.0/sql/data_types/array.md %}).
 
 ## Creating Lists
 
@@ -54,7 +54,7 @@ CREATE TABLE list_table (int_list INTEGER[], varchar_list VARCHAR[]);
 
 ## Retrieving from Lists
 
-Retrieving one or more values from a list can be accomplished using brackets and slicing notation, or through [list functions]({% link docs/2.0/sql/functions/list.md %}) like `list_extract`. Multiple equivalent functions are provided as aliases for compatibility with systems that refer to lists as arrays. For example, the function `array_slice`.
+Retrieving one or more elements from a list can be accomplished using brackets and slicing notation, or through [list functions]({% link docs/2.0/sql/functions/list.md %}) like `list_extract`. Multiple equivalent functions are provided as aliases for compatibility with systems that refer to lists as arrays. For example, the function `array_slice`.
 
 <div class="monospace_table"></div>
 

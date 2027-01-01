@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: turbovec
   description: "Compressed vector search for DuckDB — Google TurboQuant quantization, IVF indexing, rerank, ensembles, filtered search, cosine/L2/dot"
-  version: 0.4.1
+  version: 0.4.2
   language: Rust
   build: cargo
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: alitrack/duckdb_turbovec
-  ref: 2f0932a3275a76ea9adb6f7d0404a7b2cd467b07
+  ref: 13af79c013135abd7e7eb5853c86a54cb692ef98
   ref_next: 2f0932a3275a76ea9adb6f7d0404a7b2cd467b07
 
 docs:
@@ -91,8 +91,8 @@ docs:
 
 extension_star_count: 9
 extension_star_count_pretty: 9
-extension_download_count: 932
-extension_download_count_pretty: 932
+extension_download_count: 841
+extension_download_count_pretty: 841
 image: '/images/community_extensions/social_preview/preview_community_extension_turbovec.png'
 layout: community_extension_doc
 ---

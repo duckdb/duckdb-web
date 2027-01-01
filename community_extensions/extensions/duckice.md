@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: duckice
   description: Query versioned Icechunk forecast arrays with point, batch, bounding-box, and polygon reads
-  version: 0.3.0
+  version: 0.4.5
   language: C++
   build: cmake
   license: Apache-2.0
@@ -20,26 +20,38 @@ extension:
 
 repo:
   github: chorust/duckice
-  ref: 4c3a0d9a4281c022f211287eb8f27c17b32d1c20
-  variegata: 4c3a0d9a4281c022f211287eb8f27c17b32d1c20
+  ref: 9928d635f3d7eef807bf8db26ae51a9b5182e532
+  variegata: 9928d635f3d7eef807bf8db26ae51a9b5182e532
 
 docs:
   hello_world: |
     LOAD duckice;
     SELECT DISTINCT function_name
     FROM duckdb_functions()
-    WHERE function_name IN ('icechunk_catalog', 'icechunk_variables', 'read_icechunk', 'read_icechunk_regions')
+    WHERE function_name IN ('duckice_cache_stats', 'duckice_runtime_stats', 'icechunk_catalog', 'icechunk_variables', 'read_icechunk', 'read_icechunk_points', 'read_icechunk_regions')
     ORDER BY function_name;
   extended_description: |
     DuckIce is a read-only DuckDB extension for querying versioned Icechunk v2
-    forecast arrays over anonymous HTTPS. It supports single-point, batch-point,
-    bounding-box, and planar Polygon/MultiPolygon WKB reads, single-variable and
-    multi-variable wide tables, and explicit STAC catalog discovery via
-    `icechunk_catalog()` and `icechunk_variables()`.
+    forecast arrays over anonymous HTTPS, including 4D forecasts (such as NOAA
+    GFS) and 5D statistical forecasts (such as WeatherNext 3 via `statistic` /
+    `statistics`). It supports single-point, batch-point (`points` and
+    table-driven `read_icechunk_points()`), bounding-box, and planar
+    Polygon/MultiPolygon WKB reads, single-variable and multi-variable wide
+    tables with projection pushdown, per-query `execution_timeout_sec`, and
+    explicit STAC catalog discovery via `icechunk_catalog()` and
+    `icechunk_variables()`.
 
     The core reader is implemented in Rust and linked behind a narrow internal
     C ABI into the C++ DuckDB extension layer. External reads respect DuckDB's
-    `enable_external_access` setting.
+    `enable_external_access` setting, and `main` resolves the live branch tip
+    on every execution. Global options (`duckice_max_in_flight_requests`,
+    `duckice_request_timeout_sec`, `duckice_request_max_retries`) tune
+    concurrency, connect/response-header and streaming read-idle timeouts, and
+    bounded backoff retries across WN3 virtual and native layers; runtime
+    metrics are exposed via `duckice_runtime_stats()`. An opt-in bounded local
+    `.ditl` spatial-tile LRU cache (`duckice_cache_dir`, disabled by default)
+    and a bounded 32 MiB in-memory metadata cache (`duckice_meta_cache_bytes`)
+    accelerate repeated queries.
 
     DuckIce statically links GEOS 3.14.1 (LGPL-2.1) via `geos-src 0.2.4` and
     restricts the loadable extension's exported dynamic symbols to the DuckDB
@@ -50,8 +62,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 72
-extension_download_count_pretty: 72
+extension_download_count: 789
+extension_download_count_pretty: 789
 image: '/images/community_extensions/social_preview/preview_community_extension_duckice.png'
 layout: community_extension_doc
 ---
@@ -93,9 +105,13 @@ LOAD {{ page.extension.name }};
 
 |     function_name     | function_type | description | comment | examples |
 |-----------------------|---------------|-------------|---------|----------|
+| duckice_cache_stats   | table         | NULL        | NULL    |          |
+| duckice_clear_cache   | pragma        | NULL        | NULL    |          |
+| duckice_runtime_stats | table         | NULL        | NULL    |          |
 | icechunk_catalog      | table         | NULL        | NULL    |          |
 | icechunk_variables    | table         | NULL        | NULL    |          |
 | read_icechunk         | table         | NULL        | NULL    |          |
+| read_icechunk_points  | table         | NULL        | NULL    |          |
 | read_icechunk_regions | table         | NULL        | NULL    |          |
 
 ### Overloaded Functions
@@ -114,8 +130,14 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|      name      |                       description                       | input_type | scope  | aliases | typed_value |
-|----------------|---------------------------------------------------------|------------|--------|---------|-------------|
-| temp_directory | Set the directory to which temporary files are written. | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|              name              |                                                       description                                                       | input_type | scope  | aliases | typed_value |
+|--------------------------------|-------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| duckice_cache_dir              | Optional local filesystem directory for bounded .ditl spatial-tile LRU cache (empty disables disk I/O).                 | VARCHAR    | GLOBAL | []      |             |
+| duckice_cache_max_bytes        | Maximum disk budget in bytes for duckice_cache_dir (0 disables tile cache reads/writes).                                | UBIGINT    | GLOBAL | []      | 2147483648  |
+| duckice_max_in_flight_requests | Maximum concurrent HTTPS requests and WN3 layer tasks (range 1..=64).                                                   | UBIGINT    | GLOBAL | []      | 8           |
+| duckice_meta_cache_bytes       | Maximum in-memory immutable metadata cache budget in bytes (0 disables caching; max 268435456).                         | UBIGINT    | GLOBAL | []      | 33554432    |
+| duckice_request_max_retries    | Maximum retry attempts per WN3 layer stream on transient errors (range 0..=10; forced to 0 in measurement/test builds). | UBIGINT    | GLOBAL | []      | 2           |
+| duckice_request_timeout_sec    | Per-request connect/response-header and streaming read-idle timeout in seconds (range 1..=86400).                       | UBIGINT    | GLOBAL | []      | 120         |
+| temp_directory                 | Set the directory to which temporary files are written.                                                                 | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

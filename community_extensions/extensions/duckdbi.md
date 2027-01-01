@@ -56,10 +56,10 @@ docs:
     string literal. The `/api/query` endpoint executes SQL against the attached DuckDB database
     and returns JSON results to the browser frontend. No external server or setup required.
 
-extension_star_count: 5
-extension_star_count_pretty: 5
-extension_download_count: 829
-extension_download_count_pretty: 829
+extension_star_count: 6
+extension_star_count_pretty: 6
+extension_download_count: 803
+extension_download_count_pretty: 803
 image: '/images/community_extensions/social_preview/preview_community_extension_duckdbi.png'
 layout: community_extension_doc
 ---

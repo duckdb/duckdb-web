@@ -589,16 +589,17 @@ def set_canonical_function(function: DocFunction, function_data: list[DocFunctio
 def generate_docs_table(function_data: list[DocFunction]):
     table_str = "<!-- markdownlint-disable MD056 -->\n\n"
     table_str += "| Function | Description |\n|:--|:-------|\n"
+    anchors = get_record_anchors(function_data)
     for func in function_data:
         if not func.examples:
             print(f"WARNING (skipping): '{func.name}' - no example is available")
             continue
         func_title = get_function_title(func)
         if func.alias_of_obj:
-            anchor = get_anchor_from_title(get_function_title(func.alias_of_obj))
+            anchor = anchors[id(func.alias_of_obj)]
             func_description = f"Alias for `{func.alias_of_obj.name}`."
         else:
-            anchor = get_anchor_from_title(func_title)
+            anchor = anchors[id(func)]
             func_description = func.description
         table_str += f"| [`{func_title}`](#{anchor}) | {func_description} |\n"
     table_str += "\n<!-- markdownlint-enable MD056 -->\n"
@@ -645,6 +646,21 @@ def get_function_title(func: DocFunction):
             parameter_str = f"{', '.join(mandatory_args)}{''.join(f'[, {arg}]' for arg in optional_args)}"
         function_title = f"{func.name}({parameter_str})"
     return function_title
+
+
+def get_record_anchors(function_data: list[DocFunction]):
+    # Kramdown makes duplicate header IDs unique by appending -1, -2, ... in
+    # document order, e.g., for `struct.entry` and `struct[entry]`.
+    anchors = {}
+    seen = {}
+    for func in function_data:
+        if func.alias_of_obj:
+            continue
+        anchor = get_anchor_from_title(get_function_title(func))
+        count = seen.get(anchor, 0)
+        seen[anchor] = count + 1
+        anchors[id(func)] = anchor if count == 0 else f"{anchor}-{count}"
+    return anchors
 
 
 def get_anchor_from_title(title: str):

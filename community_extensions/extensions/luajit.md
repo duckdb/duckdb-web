@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: luajit
   description: "In-process LuaJIT UDFs for DuckDB — JIT-compiled, parallel (per-thread states), trusted sandbox, GROUP BY aggregates, LIST/STRUCT/MAP bridges, embedded Fennel compiler"
-  version: 0.32.7
+  version: 0.32.8
   language: C
   build: cmake
   license: MIT
@@ -18,7 +18,7 @@ extension:
 
 repo:
   github: alitrack/duckdb-luajit
-  ref: 95c65d34a4c2b159b760f8147b996ddd8bd15dee
+  ref: 1dd2960577572311c40de20b617d2e3dc1ac1428
   ref_next: 95c65d34a4c2b159b760f8147b996ddd8bd15dee
 
 docs:
@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 10
 extension_star_count_pretty: 10
-extension_download_count: 943
-extension_download_count_pretty: 943
+extension_download_count: 878
+extension_download_count_pretty: 878
 image: '/images/community_extensions/social_preview/preview_community_extension_luajit.png'
 layout: community_extension_doc
 ---

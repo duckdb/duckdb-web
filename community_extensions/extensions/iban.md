@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: iban
   description: Validate IBANs and extract their bank and branch identifiers
-  version: 0.1.0
+  version: 0.2.0
   language: Rust
   build: cargo
   license: MIT
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: ericqu/duckdb_iban
-  ref: 081160d928f5468ca79c056832cde439cd4f46fe
+  ref: 3354728556bf4feb1d662df284c66e7e3de8c422
 
 docs:
   hello_world: |
@@ -33,6 +33,13 @@ docs:
     - `iban_is_valid(iban)` returns a boolean.
     - `iban_bank_id(iban)` and `iban_branch_id(iban)` return the identifiers of a valid IBAN, or
       NULL when the IBAN is invalid or its country defines none.
+    - `iban_parse(iban)` returns all three in a struct, with the fields `is_valid`, `bank_id` and
+      `branch_id`. It validates each IBAN once, so it is faster than calling the three functions:
+
+    ```sql
+    SELECT iban, p.is_valid, p.bank_id, p.branch_id
+    FROM (SELECT iban, iban_parse(iban) AS p FROM payments);
+    ```
 
     IBANs are expected in electronic format (upper case, no spaces). Normalize other input first:
 
@@ -45,8 +52,8 @@ docs:
 
 extension_star_count: 0
 extension_star_count_pretty: 0
-extension_download_count: 73
-extension_download_count_pretty: 73
+extension_download_count: 782
+extension_download_count_pretty: 782
 image: '/images/community_extensions/social_preview/preview_community_extension_iban.png'
 layout: community_extension_doc
 ---
@@ -86,11 +93,12 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-| function_name  | function_type |                                                 description                                                  | comment |                     examples                      |
-|----------------|---------------|--------------------------------------------------------------------------------------------------------------|---------|---------------------------------------------------|
-| iban_bank_id   | scalar        | Bank identifier of a valid IBAN, NULL when the IBAN is invalid or its country defines none.                  | NULL    | [SELECT iban_bank_id('GB29NWBK60161331926819')]   |
-| iban_branch_id | scalar        | Branch identifier of a valid IBAN, NULL when the IBAN is invalid or its country defines none.                | NULL    | [SELECT iban_branch_id('GB29NWBK60161331926819')] |
-| iban_is_valid  | scalar        | Whether the text is a valid IBAN: country, length, structure and check digits, from the SWIFT IBAN registry. | NULL    | [SELECT iban_is_valid('DE44500105175407324931')]  |
+| function_name  | function_type |                                                   description                                                    | comment |                     examples                      |
+|----------------|---------------|------------------------------------------------------------------------------------------------------------------|---------|---------------------------------------------------|
+| iban_bank_id   | scalar        | Bank identifier of a valid IBAN, NULL when the IBAN is invalid or its country defines none.                      | NULL    | [SELECT iban_bank_id('GB29NWBK60161331926819')]   |
+| iban_branch_id | scalar        | Branch identifier of a valid IBAN, NULL when the IBAN is invalid or its country defines none.                    | NULL    | [SELECT iban_branch_id('GB29NWBK60161331926819')] |
+| iban_is_valid  | scalar        | Whether the text is a valid IBAN: country, length, structure and check digits, from the SWIFT IBAN registry.     | NULL    | [SELECT iban_is_valid('DE44500105175407324931')]  |
+| iban_parse     | scalar        | Validity, bank identifier and branch identifier of an IBAN in a struct, faster than calling the three functions. | NULL    | [SELECT iban_parse('GB29NWBK60161331926819')]     |
 
 ### Overloaded Functions
 
@@ -102,7 +110,9 @@ This extension does not add any function overloads.
 
 <div class="extension_types_table"></div>
 
-This extension does not add any types.
+| type_name | type_size | logical_type | type_category | internal |
+|-----------|----------:|--------------|---------------|----------|
+| STRUCT    | 0         | STRUCT       | COMPOSITE     | true     |
 
 ### Added Settings
 

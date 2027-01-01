@@ -7,16 +7,16 @@ redirect_from:
 - /docs/lts/sql/data_types/array
 - /docs/preview/sql/data_types/array
 tested: true
-title: Array Type
+title: Array Data Type
 ---
 
-An `ARRAY` column stores fixed-sized arrays. All fields in the column must have the same length and the same underlying type. Arrays are typically used to store arrays of numbers, but can contain any uniform data type, including `ARRAY`, [`LIST`]({% link docs/2.0/sql/data_types/list.md %}), and [`STRUCT`]({% link docs/2.0/sql/data_types/struct.md %}) types.
+`ARRAY` is a [composite data type]({% link docs/2.0/sql/data_types/overview.md %}#nested--composite-types). A value of an `ARRAY` data type holds a fixed number of _elements_. `ARRAY` elements are addressed by a 1-based _index_. An `ARRAY` data type declares the data type of its elements and their number. Therefore, all values of an `ARRAY` column have the same number of elements. The elements can be of any data type, including `ARRAY`, [`LIST`]({% link docs/2.0/sql/data_types/list.md %}), and [`STRUCT`]({% link docs/2.0/sql/data_types/struct.md %}) data types.
 
 Arrays can be used to store vectors such as [word embeddings](https://en.wikipedia.org/wiki/Word_embedding) or image embeddings.
 
-To store variable-length lists, use the [`LIST` type]({% link docs/2.0/sql/data_types/list.md %}). See the [data types overview]({% link docs/2.0/sql/data_types/overview.md %}) for a comparison between nested data types.
+To store lists with a variable number of elements, use the [`LIST` data type]({% link docs/2.0/sql/data_types/list.md %}). See the [comparison of composite data types]({% link docs/2.0/sql/data_types/overview.md %}#children).
 
-> The `ARRAY` type in PostgreSQL allows variable-length fields. DuckDB's `ARRAY` type is fixed-length.
+> The `ARRAY` data type in PostgreSQL allows a variable number of elements. In DuckDB, each `ARRAY` data type declares a fixed number of elements.
 
 ## Creating Arrays
 
@@ -28,13 +28,13 @@ Construct with the `array_value` function:
 SELECT array_value(1, 2, 3);
 ```
 
-You can always implicitly cast an array to a list (and use list functions, like `list_extract`, `[i]`):
+An array can always be implicitly cast to a list, so list functions and operators, such as `list_extract` and `[i]`, work on arrays:
 
 ```sql
 SELECT array_value(1, 2, 3)[2];
 ```
 
-You can cast from a list to an array (the dimensions have to match):
+A list can be cast to an array of the same length. Each element is cast to the element data type of the array:
 
 ```sql
 SELECT [3, 2, 1]::INTEGER[3];
@@ -52,18 +52,28 @@ Arrays can store structs:
 SELECT array_value({'a': 1, 'b': 2}, {'a': 3, 'b': 4});
 ```
 
-## Defining an Array Field
+## Declaring an Array Column
 
-Arrays can be created using the `⟨TYPE_NAME⟩[⟨LENGTH⟩]`{:.language-sql .highlight} syntax. For example, to create an array field for 3 integers, run:
+An `ARRAY` data type is declared using the `⟨TYPE_NAME⟩[⟨LENGTH⟩]`{:.language-sql .highlight} syntax. For example, `INTEGER[3]` declares an array of 3 integers:
 
 ```sql
 CREATE TABLE array_table (id INTEGER, arr INTEGER[3]);
 INSERT INTO array_table VALUES (10, [1, 2, 3]), (20, [4, 5, 6]);
 ```
 
-## Retrieving Values from Arrays
+## Accessing Arrays
 
-Retrieving one or more values from an array can be accomplished using brackets and slicing notation, or through [list functions]({% link docs/2.0/sql/functions/list.md %}#list_extractlist-index) like `list_extract` and `array_extract`. Using the example in [Defining an Array Field](#defining-an-array-field).
+The examples in this section use the table from [Declaring an Array Column](#declaring-an-array-column).
+
+### Extracting an Element
+
+These expressions extract a single element from an array:
+
+* The [index operator `[⟨index⟩]`]({% link docs/2.0/sql/functions/list.md %}#listindex), for example, `arr[1]`.
+* The [`list_extract` function]({% link docs/2.0/sql/functions/list.md %}#list_extractlist-index), for example, `list_extract(arr, 1)`.
+* The [`array_extract` function]({% link docs/2.0/sql/functions/list.md %}#array_extractlist-index), for example, `array_extract(arr, 1)`.
+
+The result is the value of the element. A negative index counts from the end of the array. An index outside the array returns `NULL`.
 
 The following queries for extracting the first element of an array are equivalent:
 
@@ -78,7 +88,15 @@ SELECT id, array_extract(arr, 1) AS element FROM array_table;
 | 10 | 1       |
 | 20 | 4       |
 
-Using the slicing notation returns a `LIST`:
+### Slicing
+
+These expressions extract a slice from an array:
+
+* The [slice operator `[⟨begin⟩:⟨end⟩]`]({% link docs/2.0/sql/functions/list.md %}#listbeginendstep), for example, `arr[1:2]`.
+* The [`list_slice` function]({% link docs/2.0/sql/functions/list.md %}#list_slicelist-begin-end), for example, `list_slice(arr, 1, 2)`.
+* The `array_slice` function, an alias of `list_slice`.
+
+The result is a `LIST` value, not an `ARRAY` value. It holds the elements from index `⟨begin⟩` through index `⟨end⟩`. A slice can be empty: for example, `arr[4:]` returns `[]`. See [slicing]({% link docs/2.0/sql/functions/list.md %}#slicing) for all arguments, including the step.
 
 ```sql
 SELECT id, arr[1:2] AS elements FROM array_table;
@@ -91,7 +109,7 @@ SELECT id, arr[1:2] AS elements FROM array_table;
 
 ## Functions
 
-All [`LIST` functions]({% link docs/2.0/sql/functions/list.md %}) work with the `ARRAY` type. Additionally, several `ARRAY`-native functions are also supported.
+All [`LIST` functions]({% link docs/2.0/sql/functions/list.md %}) work with the `ARRAY` data type. Additionally, several `ARRAY`-native functions are also supported.
 See the [`ARRAY` functions]({% link docs/2.0/sql/functions/array.md %}#array-native-functions).
 
 ## Examples

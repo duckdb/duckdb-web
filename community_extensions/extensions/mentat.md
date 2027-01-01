@@ -47,10 +47,10 @@ docs:
     available as an embedded Rust library and CLI (on SQLite) and a PostgreSQL
     extension (`pg_mentat`). Source: https://codeberg.org/gregburd/mentat
 
-extension_star_count: 2
-extension_star_count_pretty: 2
-extension_download_count: 778
-extension_download_count_pretty: 778
+extension_star_count: 4
+extension_star_count_pretty: 4
+extension_download_count: 712
+extension_download_count_pretty: 712
 image: '/images/community_extensions/social_preview/preview_community_extension_mentat.png'
 layout: community_extension_doc
 ---

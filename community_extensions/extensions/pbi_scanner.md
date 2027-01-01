@@ -7,10 +7,11 @@ excerpt: |
 
 docs:
   extended_description: |
-    Query Power BI Semantic Models from DuckDB using DAX via XMLA endpoint.
+    Query Power BI Semantic Models from DuckDB using DAX via XMLA or Power BI's Arrow streaming endpoint (plus local Power BI Desktop models on Windows).
 
-    - The `dax_query` function executes DAX and returns results as DuckDB tables.
+    - The `dax_query` function executes DAX and returns results as DuckDB tables, with automatic projection, filter, `LIMIT`, and `COUNT(*)` pushdowns into single-`EVALUATE` DAX queries.
     - `pbi_tables`, `pbi_columns`, `pbi_measures`, and `pbi_relationships` expose INFO.VIEW metadata results for model exploration.
+    - Optional session settings control transport (`pbi_scanner_transport = 'xmla' | 'arrow'`), DAX pushdowns (`pbi_scanner_dax_pushdown`), and parallel partitioned scans (`pbi_scanner_parallel_partitions`, `pbi_scanner_partition_column`). Append `?readonly` to `powerbi://` URLs to route to read-only scale-out replicas.
 
     The easiest way to get started is Azure CLI auth (`az login`) with `SET pbi_scanner_auth_mode = 'azure_cli'`, but Azure CLI is not required.
 
@@ -32,7 +33,7 @@ docs:
 extension:
   name: pbi_scanner
   description: DuckDB extension for querying Power BI Semantic Models with DAX.
-  version: '0.0.6'
+  version: '1.0.0'
   language: C++
   build: cmake
   license: MIT
@@ -42,12 +43,12 @@ extension:
 
 repo:
   github: crazy-treyn/pbi_scanner
-  ref: 2c6ad65522d7e0cde19b701ef7895a4c210a5910
+  ref: 73bdc706e589791322e5a6e53a1e56246484c88f
 
 extension_star_count: 16
 extension_star_count_pretty: 16
-extension_download_count: 1025
-extension_download_count_pretty: 1.0k
+extension_download_count: 880
+extension_download_count_pretty: 880
 image: '/images/community_extensions/social_preview/preview_community_extension_pbi_scanner.png'
 layout: community_extension_doc
 ---
@@ -111,10 +112,14 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|            name            |                                                                                     description                                                                                     | input_type | scope  | aliases | typed_value |
-|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
-| normalize_dax_column_names | When true, strip DAX square brackets and table qualifiers from dax_query and pbi_* metadata table function column names (default off; opt in via SET or normalize_dax_column_names) | BOOLEAN    | GLOBAL | []      | false       |
-| pbi_scanner_auth_mode      | Default auth mode for pbi_scanner table functions (access_token, azure_cli, service_principal)                                                                                      | VARCHAR    | GLOBAL | []      |             |
-| temp_directory             | Set the directory to which temporary files are written.                                                                                                                             | VARCHAR    | GLOBAL | []      | post.db.tmp |
+|              name               |                                                                                     description                                                                                     | input_type | scope  | aliases | typed_value |
+|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| normalize_dax_column_names      | When true, strip DAX square brackets and table qualifiers from dax_query and pbi_* metadata table function column names (default off; opt in via SET or normalize_dax_column_names) | BOOLEAN    | GLOBAL | []      | false       |
+| pbi_scanner_auth_mode           | Default auth mode for pbi_scanner table functions (access_token, azure_cli, service_principal)                                                                                      | VARCHAR    | GLOBAL | []      |             |
+| pbi_scanner_dax_pushdown        | Push DuckDB projections, filters, LIMIT, and COUNT(*) into single-EVALUATE DAX queries when provably safe (default true)                                                            | BOOLEAN    | GLOBAL | []      | true        |
+| pbi_scanner_parallel_partitions | Number of parallel partitioned DAX streams to execute concurrently (1..32, default 1)                                                                                               | BIGINT     | GLOBAL | []      | 1           |
+| pbi_scanner_partition_column    | Optional column name to slice on when pbi_scanner_parallel_partitions > 1 (default empty = auto-select)                                                                             | VARCHAR    | GLOBAL | []      |             |
+| pbi_scanner_transport           | Execution transport for Power BI DAX queries (xmla or arrow; default xmla)                                                                                                          | VARCHAR    | GLOBAL | []      | xmla        |
+| temp_directory                  | Set the directory to which temporary files are written.                                                                                                                             | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

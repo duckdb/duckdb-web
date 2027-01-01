@@ -46,8 +46,8 @@ docs:
 
 extension_star_count: 2
 extension_star_count_pretty: 2
-extension_download_count: 777
-extension_download_count_pretty: 777
+extension_download_count: 739
+extension_download_count_pretty: 739
 image: '/images/community_extensions/social_preview/preview_community_extension_duckwake.png'
 layout: community_extension_doc
 ---

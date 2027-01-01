@@ -7,7 +7,7 @@ excerpt: |
 
 extension:
   name: gdrive
-  version: 2026.11.22
+  version: 2026.12.25
   description: Google Drive in SQL -- files and Sheets (gdrive://, browser links; read and write a Sheet by tab or range), Drive's metadata, locks, versions, change feeds and permissions
   language: C++
   build: cmake
@@ -27,13 +27,13 @@ extension:
 
 repo:
   github: DataZooDE/duckdb-gdrive
-  ref: 2fa4817e82205b2db525378dd350cdc5943d4486
+  ref: 1edb89442dc73befb71e2d6c9b8f210a5177d667
   # ref builds against DuckDB 2.0 (v2.0.0 by default, v2.0.1 on dispatch) and
   # variegata against v1.5.6
   # (community-extensions scripts/build.py); a missing key falls back to ref.
   # One commit serves both lines (duckdb-compat), so at release both are the
   # same tagged SHA. No andium key: DuckDB 1.4.x is not supported.
-  variegata: 2fa4817e82205b2db525378dd350cdc5943d4486
+  variegata: 1edb89442dc73befb71e2d6c9b8f210a5177d667
 
 docs:
   hello_world: |
@@ -150,8 +150,8 @@ docs:
 
 extension_star_count: 10
 extension_star_count_pretty: 10
-extension_download_count: 957
-extension_download_count_pretty: 957
+extension_download_count: 928
+extension_download_count_pretty: 928
 image: '/images/community_extensions/social_preview/preview_community_extension_gdrive.png'
 layout: community_extension_doc
 ---
@@ -232,6 +232,7 @@ This extension does not add any types.
 | gdrive_block_size_bytes            | Block size for cached reads (default 16 MiB, 0 to disable and read exact ranges). Drive charges roughly the same for a 1 KB and a 16 MB request, so larger blocks trade bandwidth for far fewer round trips.                                                                                                                                                                      | UBIGINT    | GLOBAL | []      | 16777216    |
 | gdrive_debug_token_max_age_seconds | TESTING ONLY: treat access tokens as expiring after at most this many seconds (0 = their real lifetime).                                                                                                                                                                                                                                                                          | BIGINT     | GLOBAL | []      | 0           |
 | gdrive_docs_export_mime            | MIME type to export application/vnd.google-apps.document files as: 'text/plain' (default), 'text/markdown', 'text/html', 'application/pdf', 'application/rtf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' (docx), 'application/vnd.oasis.opendocument.text', 'application/epub+zip' or 'application/zip' (HTML). Sheets always export to text/csv. | VARCHAR    | GLOBAL | []      | text/plain  |
+| gdrive_heal_identical_duplicates   | A write to a name shared by byte-identical files keeps the oldest and trashes the others (default: true).                                                                                                                                                                                                                                                                         | BOOLEAN    | GLOBAL | []      | true        |
 | gdrive_immutable_prefixes          | Comma-separated gdrive:// path prefixes whose files are never overwritten in place (e.g. a DuckLake DATA_PATH). Skips the per-open metadata refresh for them. Matching is on whole path segments. Empty (the default) disables it. Declaring a prefix whose files ARE rewritten in place causes stale reads that cannot be detected.                                              | VARCHAR    | GLOBAL | []      |             |
 | gdrive_path_cache_entries          | Maximum path->file-id mappings to cache (default 4096, 0 for unbounded). Least-recently-used entries are dropped above this; a dropped mapping just costs one files.list per segment to rebuild.                                                                                                                                                                                  | UBIGINT    | GLOBAL | []      | 4096        |
 | gdrive_permanent_delete            | RemoveFile permanently deletes instead of moving to trash (default: false, trash).                                                                                                                                                                                                                                                                                                | BOOLEAN    | GLOBAL | []      | false       |

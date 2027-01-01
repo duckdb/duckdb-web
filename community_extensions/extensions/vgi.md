@@ -27,10 +27,10 @@ docs:
     or, once installed, loads the Query.Farm build. For more information, see the
     [documentation](https://query.farm/products/extensions/vgi/).
 
-extension_star_count: 16
-extension_star_count_pretty: 16
-extension_download_count: 793
-extension_download_count_pretty: 793
+extension_star_count: 17
+extension_star_count_pretty: 17
+extension_download_count: 803
+extension_download_count_pretty: 803
 image: '/images/community_extensions/social_preview/preview_community_extension_vgi.png'
 layout: community_extension_doc
 ---

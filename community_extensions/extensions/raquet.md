@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: raquet
   description: "Raster analytics on Raquet files with QUADBIN spatial indexing, raster ingestion, and PostGIS-style functions"
-  version: 0.3.0
+  version: 0.4.0
   language: C++
   build: cmake
   license: Apache-2.0
@@ -19,7 +19,7 @@ extension:
 
 repo:
   github: CartoDB/duckdb-raquet
-  ref: 1d900cbb7e4c021e441c44ed49384a6955191633
+  ref: df51f0e5754e0e03d4d9c2772379e20d46e7cc13
   variegata: 37bc15566f2ad89e039e1462aabc060d31bfbc60
 
 docs:
@@ -63,8 +63,8 @@ docs:
 
 extension_star_count: 16
 extension_star_count_pretty: 16
-extension_download_count: 1002
-extension_download_count_pretty: 1.0k
+extension_download_count: 926
+extension_download_count_pretty: 926
 image: '/images/community_extensions/social_preview/preview_community_extension_raquet.png'
 layout: community_extension_doc
 ---
@@ -76,10 +76,10 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ✅ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ✅ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ✅ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ✅ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ✅ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ✅ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ✅ | ✅ |
 | Windows AMD64 | ❌ | ❌ | ❌ | ❌ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
@@ -138,10 +138,10 @@ LOAD {{ page.extension.name }};
 | quadbin_to_tile              | scalar        | NULL        | NULL    |          |
 | quadbin_to_wkt               | scalar        | NULL        | NULL    |          |
 | raquet_decode_band           | scalar        | NULL        | NULL    |          |
-| raquet_merge_bands           | table         | NULL        | NULL    |          |
 | raquet_parse_metadata        | scalar        | NULL        | NULL    |          |
 | raquet_pixel                 | scalar        | NULL        | NULL    |          |
 | raquet_pixel_interleaved     | scalar        | NULL        | NULL    |          |
+| raquet_stack_bands           | table         | NULL        | NULL    |          |
 | raquet_validate_metadata     | scalar        | NULL        | NULL    |          |
 | read_raquet                  | table_macro   | NULL        | NULL    |          |
 | read_raquet_at               | table_macro   | NULL        | NULL    |          |

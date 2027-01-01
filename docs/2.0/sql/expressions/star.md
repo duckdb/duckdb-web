@@ -19,7 +19,7 @@ The `*` expression can be used in a `SELECT` statement to select all columns tha
 
 <!-- test:setup
 CREATE TABLE tbl (id INTEGER, col INTEGER, col1 INTEGER, col2 INTEGER);
-CREATE TABLE other_tbl (id INTEGER, other INTEGER);
+CREATE TABLE other_tbl (id INTEGER, col INTEGER);
 INSERT INTO tbl VALUES (1, 10, 1000, 2000);
 INSERT INTO other_tbl VALUES (1, 5);
 -->
@@ -113,6 +113,36 @@ The `NOT` variants of these operators are also supported to exclude columns that
 SELECT * NOT SIMILAR TO 'col.'
 FROM tbl;
 ```
+
+<!-- ref: duckdb/duckdb#19217 duckdb/duckdb-web#6231 -->
+
+On a qualified star, the operators match only the columns of that table:
+
+```sql
+SELECT tbl.* LIKE 'col%'
+FROM tbl
+JOIN other_tbl USING (id);
+```
+
+| col | col1 | col2 |
+|----:|-----:|-----:|
+| 10  | 1000 | 2000 |
+
+A [`COLUMNS` expression](#columns-expression) does not accept a star with a pattern matching operator: `COLUMNS(tbl.* LIKE 'col%')` raises a Binder Error.
+To apply an expression to the matched columns, filter them in a subquery and use `COLUMNS(*)` on its result:
+
+```sql
+SELECT sum(COLUMNS(*))
+FROM (
+    SELECT tbl.* LIKE 'col%'
+    FROM tbl
+    JOIN other_tbl USING (id)
+) AS matched;
+```
+
+| col | col1 | col2 |
+|----:|-----:|-----:|
+| 10  | 1000 | 2000 |
 
 ## `COLUMNS` Expression
 
@@ -290,6 +320,36 @@ SELECT COLUMNS(['id', 'number']) FROM numbers;
 | 1  | 10   |
 | 2  | 20   |
 | 3  | NULL |
+
+<!-- ref: duckdb/duckdb#19217 duckdb/duckdb-web#6231 -->
+
+A star can be used as the list of column names in a [list comprehension]({% link docs/2.0/sql/functions/list.md %}#list-comprehension).
+This allows selecting columns with the pattern matching operators inside a `COLUMNS` expression:
+
+```sql
+SELECT COLUMNS([c for c in (*) if c LIKE 'col%'])
+FROM tbl;
+```
+
+| col | col1 | col2 |
+|----:|-----:|-----:|
+| 10  | 1000 | 2000 |
+
+The star can have an `EXCLUDE` clause. A `REPLACE` clause raises a Binder Error.
+
+In a join, a name that occurs in both tables selects both columns:
+
+```sql
+SELECT COLUMNS([c for c in (*) if c LIKE 'col%'])
+FROM tbl
+JOIN other_tbl USING (id);
+```
+
+| col | col1 | col2 | col |
+|----:|-----:|-----:|----:|
+| 10  | 1000 | 2000 | 5   |
+
+To select matching columns from one table only, filter them in a subquery, as shown in [Column Filtering via Pattern Matching Operators](#column-filtering-via-pattern-matching-operators).
 
 ## Unpacking a `COLUMNS` Expression
 

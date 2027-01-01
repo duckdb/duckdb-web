@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: clickhouse_scanner
   description: Read and write ClickHouse tables directly from DuckDB.
-  version: 0.2.0
+  version: 0.2.1
   language: C++
   build: cmake
   license: MIT
@@ -20,7 +20,7 @@ extension:
 
 repo:
   github: altertable-ai/duckdb-clickhouse
-  ref: 762d0c75adddd51c6ab4687e7ab5241fd64d1423
+  ref: ccf1e4ca1abb477531e828bcec0949d21e57a4cd
   variegata: bb11b7ce640de14b9f7565f588bfd3cd08c99266
 
 docs:
@@ -60,8 +60,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 1845
-extension_download_count_pretty: 1.8k
+extension_download_count: 5235
+extension_download_count_pretty: 5.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_clickhouse_scanner.png'
 layout: community_extension_doc
 ---

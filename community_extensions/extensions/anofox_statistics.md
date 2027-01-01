@@ -16,13 +16,13 @@ extension:
   requires_toolchains: rust
 repo:
   github: DataZooDE/anofox-statistics
-  ref: 748a24549cf657697030d9b970ec073b42a77a5a
-  variegata: 748a24549cf657697030d9b970ec073b42a77a5a
+  ref: 1798392aa2e149b733cd637d0364d77822f66f5e
+  variegata: 1798392aa2e149b733cd637d0364d77822f66f5e
 
 extension_star_count: 20
 extension_star_count_pretty: 20
-extension_download_count: 2491
-extension_download_count_pretty: 2.5k
+extension_download_count: 1456
+extension_download_count_pretty: 1.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_statistics.png'
 layout: community_extension_doc
 ---
