@@ -12,7 +12,7 @@ tag: using-duckdb
 
 A recurring load should be traceable: which load added each row, what it read, and what it changed. Typically, each load gets an ID and a row in a separate load log table.
 
-In conventional SQL, this requires multiple statements: `INSERT`ing the log row, fetching its ID, enriching the data with the load ID, and finally, updating the log row with the outcome.
+In conventional SQL, this requires multiple statements: `INSERT`ing the log row, fetching its ID, adding that ID to each loaded row, and finally, updating the log row with the outcome.
 
 Wrapping these statements in a transaction already makes them all or nothing. Data-modifying CTEs let you express the dependent steps, including passing the load ID from one to the next, as a single statement.
 
@@ -54,7 +54,7 @@ The load and its log need to tell new events from those that are already known o
 
 ### What the Feed Looks Like
 
-Here's a snippet to illustrate what the feed looks like:
+An abridged response:
 
 ```json
 {
@@ -88,7 +88,7 @@ Here's a snippet to illustrate what the feed looks like:
 We want to collect:
 
 * `metadata`: from here, we only need `generated`.
-* `features` lists individual earthquake objects. We collect its `id` (which remains stable) and its longitude, latitude and depth in km. We also collect a few `properties`: `mag` (magnitude), `place`, `time`, `updated` (moment of revision) and its `status` (for reference, see the [ComCat docs](https://earthquake.usgs.gov/data/comcat/)).
+* `features`: one object per earthquake. From each, we collect the `id` (which remains stable) and its longitude, latitude and depth in km. We also collect a few `properties`: `mag` (magnitude), `place`, `time`, `updated` (moment of revision) and its `status` (for reference, see the [ComCat docs](https://earthquake.usgs.gov/data/comcat/)).
 
 ### Reading the Feed
 
@@ -204,7 +204,7 @@ new_load AS MATERIALIZED (
     SELECT nextval('load_id_seq') AS load_id
 ),
 latest_known AS (
-    SELECT id, arg_max(COLUMNS(* EXCLUDE (id, load_id, change)), updated_at)
+    SELECT id, arg_max_null(COLUMNS(* EXCLUDE (id, load_id, change)), updated_at)
     FROM earthquakes
     GROUP BY id
 ),
@@ -252,7 +252,7 @@ To read it, start at the final `INSERT` and follow the CTEs it depends on:
 * The final `INSERT` loads the new and revised earthquakes from `feed`. [`BY NAME`](https://duckdb.org/docs/2.0/sql/statements/insert#insert-into--by-name) matches columns by name, so only the two columns that `earthquakes` lacks are excluded. Its row count is the number of earthquakes loaded.
 * `feed` classifies each earthquake: `new` if it is unknown, `revised` if its `updated_at` is later than that of the latest known version *and* at least one collected column differs, and `NULL` otherwise. The USGS also revises properties that the macro doesn't read; such a revision would add a row that is identical to the previous one except for `updated_at`, so it is skipped. Older versions are ignored too, because the cached feed can occasionally serve a stale copy. The single row of a feed without earthquakes also gets `NULL`, because it has no `id`.
 * `feed` uses `new_load`, which takes the next sequence value. It is a separate one-row CTE because `nextval` returns a new value for every row: inside `feed`, each earthquake would get its own load ID.
-* `feed` also uses `latest_known`, which holds the latest staged version of each event. [`arg_max`](https://duckdb.org/docs/2.0/sql/functions/aggregates#arg_maxarg-val) with a [`COLUMNS`](https://duckdb.org/docs/2.0/sql/expressions/star#columns-expression) expression takes every collected column from the row with the highest `updated_at`.
+* `feed` also uses `latest_known`, which holds the latest staged version of each event. [`arg_max_null`](https://duckdb.org/docs/2.0/sql/functions/aggregates#arg_max_nullarg-val) with a [`COLUMNS`](https://duckdb.org/docs/2.0/sql/expressions/star#columns-expression) expression takes every collected column from the row with the highest `updated_at`, including `NULL` values; plain `arg_max` would skip them and take such a column from an older version.
 * `log_written` writes the load log row with one aggregation over `feed`, using [`FILTER`](https://duckdb.org/docs/2.0/sql/query_syntax/filter) clauses for the counts per change. `count(id)` counts earthquakes rather than rows, so a feed without earthquakes gets an `event_count` of 0.
 
 `new_load`, `feed` and `log_written` are [`MATERIALIZED`](https://duckdb.org/docs/2.0/sql/query_syntax/with#cte-materialization), so each runs exactly once: one load ID, one read of the feed, one log row.
@@ -272,7 +272,7 @@ Constraint Error:
 Violates foreign key constraint because key "load_id: 1" does not exist in the referenced table
 ```
 
-Classifying the events in `feed` is what allows this order: the load log row needs the counts, and `feed` has them before anything is inserted. The counts and the loaded rows also come from the same `change` column, so they always agree. And `earthquakes` is scanned only once.
+This order works because events are classified before anything is written: the load log row needs the counts, and `feed` has them before anything is inserted. The counts and the loaded rows also come from the same `change` column, so they always agree. And `earthquakes` is scanned only once.
 
 ### Loads That Find Nothing
 
@@ -380,7 +380,7 @@ log_written AS MATERIALIZED (
 )
 ```
 
-`earthquakes` remains the record of known versions.
+The Parquet files are a copy; `earthquakes` remains the record of known versions.
 
 * [Partitioning](https://duckdb.org/docs/2.0/data/partitioning/partitioned_writes) by `load_id` gives each load its own `load_id=…` directory.
 * `APPEND` lets later loads write into the existing directory, under unique file names. Without it, the second load fails with `Directory "earthquakes_staging" is not empty!`.
