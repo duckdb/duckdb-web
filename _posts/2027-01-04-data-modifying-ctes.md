@@ -14,7 +14,7 @@ A recurring load should be traceable: which load added each row, what it read, a
 
 In conventional SQL, this requires multiple statements: `INSERT`ing the log row, fetching its ID, enriching the data with the load ID, and finally, updating the log row with the outcome.
 
-Data-modifying CTEs let you express these steps in a single statement. The load still consists of several actions, but the statement ties them together: either all of them succeed or none do.
+Wrapping these statements in a transaction already makes them all or nothing. Data-modifying CTEs let you express the dependent steps, including passing the load ID from one to the next, as a single statement.
 
 Data-modifying CTEs are new in DuckDB 2.0. The feature was inspired by [PostgreSQL](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-MODIFYING), which has supported it since version 9.1.
 
@@ -310,7 +310,7 @@ The first eight of 24 hourly loads of the live feed, starting on 30 December 202
 
 In these loads, most found nothing new. Load 6 ran eight hours after load 5 and found five new events.
 
-Every version is kept, so revisions are easy to inspect, including when each version was superseded:
+Every distinct version is kept, so revisions are easy to inspect, including when each version was superseded:
 
 ```sql
 SELECT
@@ -328,7 +328,7 @@ In all 24 loads, no revision changed a collected column, so this query returned 
 
 ### All or Nothing
 
-Because it's just one statement, all actions necessarily run in the same transaction: if any part fails, nothing is loaded and nothing is logged. A failed load leaves no log row, only a gap in the load IDs. To record failures, have the client log them in a separate transaction.
+Because it's just one statement, all actions necessarily run in the same transaction: if any part fails, nothing is loaded and nothing is logged. A failed load leaves no log row. If it failed after taking its load ID, it also leaves a gap in the IDs; a feed that can't be read at all fails before that. To record failures, have the client log them in a separate transaction.
 
 ### Rejecting Bad Input
 
@@ -401,7 +401,7 @@ For the first four loads:
 * **Only `COPY ... TO`.** `COPY ... FROM` [cannot be a CTE body](https://duckdb.org/docs/2.0/sql/statements/copy#copy--to) (`Parser Error: COPY FROM cannot be used as a CTE body`). Read data with a table function such as `read_json`, [`read_csv`](https://duckdb.org/docs/2.0/data/csv/overview) or [`read_parquet`](https://duckdb.org/docs/2.0/data/parquet/overview) instead. DDL statements are rejected too.
 * **Top-level `WITH` only.** A data-modifying CTE cannot appear in a subquery, and `INSERT INTO t WITH ... SELECT` is rejected; write `WITH ... INSERT INTO t` (`Binder Error: WITH clause containing a data-modifying statement must be at the top level`).
 * **Not recursive, not in views.** In a view, the modification would run on every query of the view.
-* **No subqueries as table function arguments.** A computed URL has to be prepared beforehand, in a [variable](https://duckdb.org/docs/2.0/sql/statements/set_variable) or a prepared statement parameter (`Binder Error: Table function cannot contain subqueries`).
+* **No subqueries as table function arguments.** This is a general DuckDB restriction, not one of data-modifying CTEs, but it affects this pattern: a computed URL has to be prepared beforehand, in a [variable](https://duckdb.org/docs/2.0/sql/statements/set_variable) or a prepared statement parameter (`Binder Error: Table function cannot contain subqueries`).
 * **One database per transaction.** DuckDB [writes to a single attached database per transaction](https://duckdb.org/docs/2.0/sql/statements/attach#transactional-semantics), so the load log and the staged tables share a database. Files written with `COPY ... TO` don't count.
 * **Files and sequences are not transactional.** A failed load rolls back the tables, but its files and its sequence value remain. A per-load directory without a matching load log row is such a leftover.
 
