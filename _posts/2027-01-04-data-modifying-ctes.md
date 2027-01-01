@@ -295,7 +295,20 @@ FROM load_log
 ORDER BY load_id;
 ```
 
-⚠ *Result table from several live loads.*
+The first eight of 24 hourly loads of the live feed, starting on 30 December 2026 at 22:04 UTC:
+
+| load_id | event_count | new_event_count | revised_event_count | outcome        |
+|--------:|------------:|----------------:|--------------------:|----------------|
+|       1 |          11 |              11 |                   0 | staged changes |
+|       2 |          12 |               1 |                   0 | staged changes |
+|       3 |          11 |               0 |                   0 | no changes     |
+|       4 |          11 |               0 |                   0 | no changes     |
+|       5 |          11 |               0 |                   0 | no changes     |
+|       6 |          13 |               5 |                   0 | staged changes |
+|       7 |          13 |               0 |                   0 | no changes     |
+|       8 |          14 |               1 |                   0 | staged changes |
+
+In these loads, most found nothing new. Load 6 ran eight hours after load 5 and found five new events.
 
 Every version is kept, so revisions are easy to inspect, including when each version was superseded:
 
@@ -311,7 +324,7 @@ WHERE id IN (FROM earthquakes SELECT id WHERE change = 'revised')
 ORDER BY id, updated_at;
 ```
 
-⚠ *Result table from live loads, if any event was revised between them.*
+In all 24 loads, no revision changed a collected column, so this query returned no rows.
 
 ### All or Nothing
 
@@ -374,7 +387,14 @@ log_written AS MATERIALIZED (
 * `RETURN_FILES` makes `COPY` return one row with `Count` and `Files`, which `log_written` joins with `feed`.
 * A load that finds nothing new writes no file and logs an empty `files` list.
 
-⚠ *Result table of `load_log` from live loads.*
+For the first four loads:
+
+| load_id | event_count | new_event_count | revised_event_count | files                                                                         |
+|--------:|------------:|----------------:|--------------------:|-------------------------------------------------------------------------------|
+|       1 |          11 |              11 |                   0 | [earthquakes_staging/load_id=1/6852d253-a5fe-446e-8909-0b5d9953a0e1.parquet] |
+|       2 |          12 |               1 |                   0 | [earthquakes_staging/load_id=2/ba9a4bc3-19d0-4884-8801-410013276cb2.parquet] |
+|       3 |          11 |               0 |                   0 | []                                                                            |
+|       4 |          11 |               0 |                   0 | []                                                                            |
 
 ## Limitations
 
