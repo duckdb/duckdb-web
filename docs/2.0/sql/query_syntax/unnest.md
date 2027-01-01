@@ -133,6 +133,27 @@ Using `unnest` on a list emits one row per list entry. Regular scalar expression
 
 Empty and `NULL` lists both unnest to zero rows.
 
+To keep rows with empty or `NULL` lists, use `LEFT JOIN` with `ON true`.
+Add `WITH ORDINALITY` to see the position of each list element:
+
+```sql
+SELECT t.id, u.item, u.ordinality
+FROM (VALUES (1, [10, 20]), (2, []), (3, NULL), (4, [NULL])) AS t(id, items)
+LEFT JOIN unnest(t.items) WITH ORDINALITY AS u(item, ordinality) ON true
+ORDER BY t.id, u.ordinality;
+```
+
+| id | item | ordinality |
+|---:|-----:|-----------:|
+|  1 |   10 |          1 |
+|  1 |   20 |          2 |
+|  2 | NULL |       NULL |
+|  3 | NULL |       NULL |
+|  4 | NULL |          1 |
+
+For IDs 2 and 3, the join produces a `NULL` position because there are no elements.
+For ID 4, the list contains a single `NULL` element, so its position is `1`.
+
 #### Unnesting Structs
 
 Unnesting a struct, generating two columns (a, b):
