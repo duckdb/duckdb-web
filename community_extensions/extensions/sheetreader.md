@@ -70,10 +70,10 @@ docs:
     }
     ```
 
-extension_star_count: 60
-extension_star_count_pretty: 60
-extension_download_count: 795
-extension_download_count_pretty: 795
+extension_star_count: 61
+extension_star_count_pretty: 61
+extension_download_count: 810
+extension_download_count_pretty: 810
 image: '/images/community_extensions/social_preview/preview_community_extension_sheetreader.png'
 layout: community_extension_doc
 ---

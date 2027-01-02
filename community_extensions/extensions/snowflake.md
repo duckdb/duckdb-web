@@ -82,8 +82,8 @@ docs:
 
 extension_star_count: 70
 extension_star_count_pretty: 70
-extension_download_count: 22681
-extension_download_count_pretty: 22.7k
+extension_download_count: 19190
+extension_download_count_pretty: 19.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_snowflake.png'
 layout: community_extension_doc
 ---

@@ -11,6 +11,7 @@ extension:
   language: C++
   build: cmake
   license: BSL 1.1
+  excluded_platforms: "wasm_threads"
   maintainers:
     - sipemu
   requires_toolchains: rust
@@ -21,7 +22,7 @@ repo:
 
 extension_star_count: 20
 extension_star_count_pretty: 20
-extension_download_count: 1456
+extension_download_count: 1490
 extension_download_count_pretty: 1.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_anofox_statistics.png'
 layout: community_extension_doc

@@ -48,10 +48,10 @@ docs:
     
     For more information, like API references and usage examples, visit the project's [GitHub repository](https://github.com/CogitatorTech/infera).
 
-extension_star_count: 138
-extension_star_count_pretty: 138
-extension_download_count: 887
-extension_download_count_pretty: 887
+extension_star_count: 139
+extension_star_count_pretty: 139
+extension_download_count: 960
+extension_download_count_pretty: 960
 image: '/images/community_extensions/social_preview/preview_community_extension_infera.png'
 layout: community_extension_doc
 ---

@@ -75,8 +75,8 @@ docs:
 
 extension_star_count: 175
 extension_star_count_pretty: 175
-extension_download_count: 105565
-extension_download_count_pretty: 105.6k
+extension_download_count: 74790
+extension_download_count_pretty: 74.8k
 image: '/images/community_extensions/social_preview/preview_community_extension_bigquery.png'
 layout: community_extension_doc
 ---

@@ -327,10 +327,10 @@ docs:
     > This extension is experimental and actively being developed. See the repository for the latest updates and examples.
 
 
-extension_star_count: 18
-extension_star_count_pretty: 18
-extension_download_count: 1583
-extension_download_count_pretty: 1.6k
+extension_star_count: 19
+extension_star_count_pretty: 19
+extension_download_count: 1470
+extension_download_count_pretty: 1.5k
 image: '/images/community_extensions/social_preview/preview_community_extension_fakeit.png'
 layout: community_extension_doc
 ---

@@ -56,10 +56,10 @@ docs:
     All protobuf scalar types, enums, oneofs, maps, and nested messages are
     supported.
 
-extension_star_count: 1
-extension_star_count_pretty: 1
-extension_download_count: 899
-extension_download_count_pretty: 899
+extension_star_count: 2
+extension_star_count_pretty: 2
+extension_download_count: 850
+extension_download_count_pretty: 850
 image: '/images/community_extensions/social_preview/preview_community_extension_protoduck.png'
 layout: community_extension_doc
 ---

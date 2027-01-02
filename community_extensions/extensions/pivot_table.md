@@ -30,8 +30,8 @@ docs:
 
 extension_star_count: 23
 extension_star_count_pretty: 23
-extension_download_count: 867
-extension_download_count_pretty: 867
+extension_download_count: 950
+extension_download_count_pretty: 950
 image: '/images/community_extensions/social_preview/preview_community_extension_pivot_table.png'
 layout: community_extension_doc
 ---

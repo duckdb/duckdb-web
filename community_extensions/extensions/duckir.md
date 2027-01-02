@@ -64,10 +64,10 @@ docs:
 
     See our [documentation](https://github.com/cwida/DuckIR) for maintenance, persistence, out-of-core search, and the known limitations.
 
-extension_star_count: 85
-extension_star_count_pretty: 85
-extension_download_count: 4115
-extension_download_count_pretty: 4.1k
+extension_star_count: 87
+extension_star_count_pretty: 87
+extension_download_count: 3810
+extension_download_count_pretty: 3.8k
 image: '/images/community_extensions/social_preview/preview_community_extension_duckir.png'
 layout: community_extension_doc
 ---

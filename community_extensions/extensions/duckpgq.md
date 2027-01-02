@@ -68,8 +68,8 @@ docs:
 
 extension_star_count: 525
 extension_star_count_pretty: 525
-extension_download_count: 10798
-extension_download_count_pretty: 10.8k
+extension_download_count: 10440
+extension_download_count_pretty: 10.4k
 image: '/images/community_extensions/social_preview/preview_community_extension_duckpgq.png'
 layout: community_extension_doc
 ---
