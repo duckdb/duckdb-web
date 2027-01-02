@@ -49,10 +49,10 @@ repo:
   ref: dfc77480cf1035f95c447b3a50725ea782d9370b
   variegata: c1022cee7c834461ca717d18c11862e83bdf8b93
 
-extension_star_count: 16
-extension_star_count_pretty: 16
-extension_download_count: 876
-extension_download_count_pretty: 876
+extension_star_count: 17
+extension_star_count_pretty: 17
+extension_download_count: 1000
+extension_download_count_pretty: 1.0k
 image: '/images/community_extensions/social_preview/preview_community_extension_quickjs.png'
 layout: community_extension_doc
 ---

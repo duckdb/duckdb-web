@@ -228,8 +228,8 @@ docs:
 
 extension_star_count: 34
 extension_star_count_pretty: 34
-extension_download_count: 839
-extension_download_count_pretty: 839
+extension_download_count: 950
+extension_download_count_pretty: 950
 image: '/images/community_extensions/social_preview/preview_community_extension_gpudb.png'
 layout: community_extension_doc
 ---

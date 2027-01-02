@@ -66,8 +66,8 @@ docs:
 
 extension_star_count: 83
 extension_star_count_pretty: 83
-extension_download_count: 27366
-extension_download_count_pretty: 27.4k
+extension_download_count: 30630
+extension_download_count_pretty: 30.6k
 image: '/images/community_extensions/social_preview/preview_community_extension_rusty_sheet.png'
 layout: community_extension_doc
 ---

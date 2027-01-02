@@ -56,8 +56,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 762
-extension_download_count_pretty: 762
+extension_download_count: 770
+extension_download_count_pretty: 770
 image: '/images/community_extensions/social_preview/preview_community_extension_altertable.png'
 layout: community_extension_doc
 ---
@@ -69,11 +69,11 @@ This table covers all DuckDB releases that have not reached [end-of-life](https:
 
 | Platform | 1.5.5 | 1.5.6 | 2.0.0 | 2.0.1 |
 | :--- | :---: | :---: | :---: | :---: |
-| Linux AMD64 | ✅ | ✅ | ❌ | ❌ |
-| Linux ARM64 | ✅ | ✅ | ❌ | ❌ |
+| Linux AMD64 | ✅ | ✅ | ❌ | ✅ |
+| Linux ARM64 | ✅ | ✅ | ❌ | ✅ |
 | macOS AMD64 | ✅ | ✅ | ❌ | ❌ |
-| macOS ARM64 | ✅ | ✅ | ❌ | ❌ |
-| Windows AMD64 | ✅ | ✅ | ❌ | ❌ |
+| macOS ARM64 | ✅ | ✅ | ❌ | ✅ |
+| Windows AMD64 | ✅ | ✅ | ❌ | ✅ |
 | Windows ARM64 | ❌ | ❌ | ❌ | ❌ |
 | WebAssembly | ❌ | ❌ | ❌ | ❌ |
 
@@ -97,12 +97,14 @@ LOAD {{ page.extension.name }};
 
 <div class="extension_functions_table"></div>
 
-|      function_name       | function_type |                                             description                                             | comment |                                         examples                                          |
-|--------------------------|---------------|-----------------------------------------------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------|
-| altertable_query         | table         | Execute a SELECT query on an attached Altertable database and return the results as a DuckDB table. | NULL    | [SELECT * FROM altertable_query('db', 'SELECT id, name FROM users WHERE active = true');] |
-| altertable_execute       | table         | Execute a remote DDL or DML statement on an attached Altertable database.                           | NULL    | [CALL altertable_execute('db', 'CREATE TABLE my_table (id INTEGER, name VARCHAR)');]      |
-| altertable_scan          | table         | NULL                                                                                                | NULL    | NULL                                                                                      |
-| altertable_scan_pushdown | table         | NULL                                                                                                | NULL    | NULL                                                                                      |
+|       function_name        | function_type |                                             description                                             | comment |                                         examples                                          |
+|----------------------------|---------------|-----------------------------------------------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------|
+| altertable_query           | table         | Execute a SELECT query on an attached Altertable database and return the results as a DuckDB table. | NULL    | [SELECT * FROM altertable_query('db', 'SELECT id, name FROM users WHERE active = true');] |
+| altertable_execute         | table         | Execute a remote DDL or DML statement on an attached Altertable database.                           | NULL    | [CALL altertable_execute('db', 'CREATE TABLE my_table (id INTEGER, name VARCHAR)');]      |
+| altertable_execute_by_name | table         | NULL                                                                                                | NULL    | NULL                                                                                      |
+| altertable_scan            | table         | NULL                                                                                                | NULL    | NULL                                                                                      |
+| altertable_scan_pushdown   | table         | NULL                                                                                                | NULL    | NULL                                                                                      |
+| altertable_query_by_name   | table         | NULL                                                                                                | NULL    | NULL                                                                                      |
 
 ### Overloaded Functions
 
@@ -120,9 +122,10 @@ This extension does not add any types.
 
 <div class="extension_settings_table"></div>
 
-|             name              |                                   description                                    | input_type | scope  | aliases |
-|-------------------------------|----------------------------------------------------------------------------------|------------|--------|---------|
-| altertable_connection_cache   | Whether to reuse pooled Arrow Flight SQL connections between DuckDB transactions | BOOLEAN    | GLOBAL | []      |
-| altertable_debug_show_queries | DEBUG SETTING: print all queries sent to Altertable to stdout                    | BOOLEAN    | GLOBAL | []      |
+|             name              |                                   description                                    | input_type | scope  | aliases | typed_value |
+|-------------------------------|----------------------------------------------------------------------------------|------------|--------|---------|-------------|
+| altertable_connection_cache   | Whether to reuse pooled Arrow Flight SQL connections between DuckDB transactions | BOOLEAN    | GLOBAL | []      | true        |
+| altertable_debug_show_queries | DEBUG SETTING: print all queries sent to Altertable to stdout                    | BOOLEAN    | GLOBAL | []      | false       |
+| temp_directory                | Set the directory to which temporary files are written.                          | VARCHAR    | GLOBAL | []      | post.db.tmp |
 
 

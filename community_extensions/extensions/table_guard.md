@@ -76,8 +76,8 @@ docs:
     | Wildcard `*` | `mydb.*.patients` | Match any value for that component |
 extension_star_count: 3
 extension_star_count_pretty: 3
-extension_download_count: 993
-extension_download_count_pretty: 993
+extension_download_count: 1230
+extension_download_count_pretty: 1.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_table_guard.png'
 layout: community_extension_doc
 ---

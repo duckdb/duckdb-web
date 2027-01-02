@@ -50,8 +50,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: 742
-extension_download_count_pretty: 742
+extension_download_count: 750
+extension_download_count_pretty: 750
 image: '/images/community_extensions/social_preview/preview_community_extension_pinyin.png'
 layout: community_extension_doc
 ---

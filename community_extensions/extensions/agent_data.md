@@ -123,10 +123,10 @@ docs:
 
     For full documentation, see the [GitHub repository](https://github.com/axsaucedo/duckdb-claude-ext).
 
-extension_star_count: 31
-extension_star_count_pretty: 31
-extension_download_count: 797
-extension_download_count_pretty: 797
+extension_star_count: 32
+extension_star_count_pretty: 32
+extension_download_count: 690
+extension_download_count_pretty: 690
 image: '/images/community_extensions/social_preview/preview_community_extension_agent_data.png'
 layout: community_extension_doc
 ---

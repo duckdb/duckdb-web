@@ -8,7 +8,7 @@ excerpt: |
 extension:
   name: tsql
   description: "T-SQL for DuckDB: SQL Server queries DuckDB as a linked server, and DuckDB runs T-SQL."
-  version: "0.1.0"
+  version: "0.1.2"
   language: "C++"
   build: "cmake"
   licence: "BUSL-1.1"
@@ -19,8 +19,8 @@ extension:
 
 repo:
   github: "hugr-lab/duckdb-tsql"
-  # v0.1.0 - the commit the tag v0.1.0 points at (a SHA rather than the tag name: a tag can be moved)
-  ref: 3154b9972856dbaf87e9dcd1244541a781c746ea
+  # v0.1.2 - the commit the tag v0.1.2 points at (a SHA rather than the tag name: a tag can be moved)
+  ref: bf8b66e64d3c9f7b745a990bcd0366eb1a228a18
 
 docs:
   hello_world: |
@@ -28,9 +28,9 @@ docs:
     LOAD tsql;
     -- T-SQL in DuckDB: TOP, ISNULL, [names], + for text
     CREATE TABLE orders AS SELECT i AS id, 'north' AS region, i * 1.5 AS amount FROM range(1, 11) t(i);
-    TSQL 'SELECT TOP 3 [id], ISNULL(region, ''?'') + ''-1'' AS area, amount FROM dbo.orders ORDER BY amount DESC';
+    TSQL 'SELECT TOP 3 [id], ISNULL(region, ''?'') + ''-1'' AS area, amount FROM main.orders ORDER BY amount DESC';
     -- what the T-SQL becomes
-    SELECT tsql_transpile('SELECT TOP 3 [id] FROM dbo.orders ORDER BY amount DESC');
+    SELECT tsql_transpile('SELECT TOP 3 [id] FROM main.orders ORDER BY amount DESC');
 
   extended_description: |
     tsql lets SQL Server read and write what DuckDB can open: Iceberg, DuckLake, Parquet files on S3, Delta (reading).
@@ -52,13 +52,13 @@ docs:
 
     ```sql
     SELECT c.name, SUM(o.amount) AS total
-    FROM dbo.customers c JOIN DUCK.lake.dbo.orders o ON o.customer_id = c.id
+    FROM dbo.customers c JOIN DUCK.lake.main.orders o ON o.customer_id = c.id
     GROUP BY c.name;
     ```
 
     SQL Server can hand DuckDB filters, joins and aggregates over its tables. `OPENQUERY` and `EXEC ... AT` send a
-    whole statement, in T-SQL or, after the word `QUACK`, in DuckDB's own SQL. Tested with SQL Server 2019, 2022 and
-    2025. `sqlcmd` and Microsoft's ODBC driver connect to DuckDB directly.
+    whole statement, in T-SQL or, after the word `QUACK`, in DuckDB's own SQL; after `ATOMIC` a text runs whole or not at
+    all. Tested with SQL Server 2019, 2022 and 2025. `sqlcmd` and Microsoft's ODBC driver connect to DuckDB directly.
 
     **Limits.** `INSERT` from SQL Server goes through `EXEC ... AT`, not through a four-part name. There are no
     distributed transactions. Batch logic such as `DECLARE` and `IF`, and stored procedures, are not supported yet. SSMS
@@ -70,8 +70,8 @@ docs:
 
 extension_star_count: 1
 extension_star_count_pretty: 1
-extension_download_count: null
-extension_download_count_pretty: n/a
+extension_download_count: 220
+extension_download_count_pretty: 220
 image: '/images/community_extensions/social_preview/preview_community_extension_tsql.png'
 layout: community_extension_doc
 ---
@@ -119,6 +119,7 @@ LOAD {{ page.extension.name }};
 | tsql_average_int     | scalar        | NULL        | NULL    |          |
 | tsql_avg             | scalar        | NULL        | NULL    |          |
 | tsql_bytes           | scalar        | NULL        | NULL    |          |
+| tsql_charindex       | scalar        | NULL        | NULL    |          |
 | tsql_connections     | table         | NULL        | NULL    |          |
 | tsql_count           | scalar        | NULL        | NULL    |          |
 | tsql_date_text       | scalar        | NULL        | NULL    |          |
@@ -136,6 +137,7 @@ LOAD {{ page.extension.name }};
 | tsql_serve           | table         | NULL        | NULL    |          |
 | tsql_soundex         | scalar        | NULL        | NULL    |          |
 | tsql_stop            | table         | NULL        | NULL    |          |
+| tsql_stuff           | scalar        | NULL        | NULL    |          |
 | tsql_sum             | scalar        | NULL        | NULL    |          |
 | tsql_text            | scalar        | NULL        | NULL    |          |
 | tsql_time            | scalar        | NULL        | NULL    |          |
@@ -185,16 +187,19 @@ This extension does not add any function overloads.
 
 <div class="extension_settings_table"></div>
 
-|           name            |                                                       description                                                       | input_type | scope  | aliases |  typed_value  |
-|---------------------------|-------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|---------------|
-| active_grammar_extensions | The grammar extensions used by the parser.                                                                              | VARCHAR[]  | LOCAL  | []      | [shell, tsql] |
-| temp_directory            | Set the directory to which temporary files are written.                                                                 | VARCHAR    | GLOBAL | []      | post.db.tmp   |
-| tsql_answer_piece_size    | Rows of an answer a TDS door encodes and sends at once, about. A door reads it when it starts                           | VARCHAR    | GLOBAL | []      | 1MB           |
-| tsql_certificate_refresh  | Seconds after which a TDS door looks again for a renewed certificate, 0 for never. A door reads it when it starts       | UBIGINT    | GLOBAL | []      | 60            |
-| tsql_login_timeout        | Seconds a client of a TDS door has to sign in. A door reads it when it starts                                           | UBIGINT    | GLOBAL | []      | 15            |
-| tsql_max_connections      | Clients a TDS door serves at once. A door reads it when it starts                                                       | UBIGINT    | GLOBAL | []      | 1000          |
-| tsql_max_request_size     | The largest request a TDS door takes from a client. A door reads it when it starts                                      | VARCHAR    | GLOBAL | []      | 64MB          |
-| tsql_send_buffer_size     | Packets a TDS door encrypts and sends at once, one at least. A door reads it when it starts                             | VARCHAR    | GLOBAL | []      | 64KB          |
-| tsql_token_timeout        | Seconds a client of a TDS door has to get a token, when it signs in by one and has none. A door reads it when it starts | UBIGINT    | GLOBAL | []      | 300           |
+|            name             |                                                       description                                                       | input_type | scope  | aliases |  typed_value  |
+|-----------------------------|-------------------------------------------------------------------------------------------------------------------------|------------|--------|---------|---------------|
+| active_grammar_extensions   | The grammar extensions used by the parser.                                                                              | VARCHAR[]  | LOCAL  | []      | [shell, tsql] |
+| temp_directory              | Set the directory to which temporary files are written.                                                                 | VARCHAR    | GLOBAL | []      | post.db.tmp   |
+| tsql_answer_piece_size      | Rows of an answer a TDS door encodes and sends at once, about. A door reads it when it starts                           | VARCHAR    | GLOBAL | []      | 1MB           |
+| tsql_certificate_refresh    | Seconds after which a TDS door looks again for a renewed certificate, 0 for never. A door reads it when it starts       | UBIGINT    | GLOBAL | []      | 60            |
+| tsql_login_timeout          | Seconds a client of a TDS door has to sign in. A door reads it when it starts                                           | UBIGINT    | GLOBAL | []      | 15            |
+| tsql_max_connections        | Clients a TDS door serves at once. A door reads it when it starts                                                       | UBIGINT    | GLOBAL | []      | 1000          |
+| tsql_max_logins             | Clients that may sign in to a TDS door at once, others wait. A door reads it when it starts                             | UBIGINT    | GLOBAL | []      | 100           |
+| tsql_max_logins_per_address | Clients of one address that may sign in to a TDS door at once, 0 for no limit. A door reads it when it starts           | UBIGINT    | GLOBAL | []      | 0             |
+| tsql_max_request_size       | The largest request a TDS door takes from a client. A door reads it when it starts                                      | VARCHAR    | GLOBAL | []      | 64MB          |
+| tsql_max_token_waits        | Clients of a TDS door that may get a token at once, 0 for half of tsql_max_connections. A door reads it when it starts  | UBIGINT    | GLOBAL | []      | 0             |
+| tsql_send_buffer_size       | Packets a TDS door encrypts and sends at once, one at least. A door reads it when it starts                             | VARCHAR    | GLOBAL | []      | 64KB          |
+| tsql_token_timeout          | Seconds a client of a TDS door has to get a token, when it signs in by one and has none. A door reads it when it starts | UBIGINT    | GLOBAL | []      | 300           |
 
 

@@ -294,10 +294,10 @@ docs:
     SELECT * FROM polyglot_diff('SELECT a FROM t', 'SELECT b FROM t', 'generic');
     ```
 
-extension_star_count: 51
-extension_star_count_pretty: 51
-extension_download_count: 2091
-extension_download_count_pretty: 2.1k
+extension_star_count: 52
+extension_star_count_pretty: 52
+extension_download_count: 1720
+extension_download_count_pretty: 1.7k
 image: '/images/community_extensions/social_preview/preview_community_extension_polyglot.png'
 layout: community_extension_doc
 ---

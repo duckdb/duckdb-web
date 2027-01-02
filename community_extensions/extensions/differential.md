@@ -234,10 +234,10 @@ docs:
     [repository](https://github.com/tobilg/duckdb-differential) for the SQL reference, the
     lifecycle guide, branch merging and the storage format.
 
-extension_star_count: 52
-extension_star_count_pretty: 52
-extension_download_count: 826
-extension_download_count_pretty: 826
+extension_star_count: 53
+extension_star_count_pretty: 53
+extension_download_count: 710
+extension_download_count_pretty: 710
 image: '/images/community_extensions/social_preview/preview_community_extension_differential.png'
 layout: community_extension_doc
 ---

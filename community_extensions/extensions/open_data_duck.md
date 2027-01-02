@@ -48,10 +48,10 @@ docs:
     Project documentation and pre-community unsigned builds are available at
     https://github.com/nikmarch/open-data-duck.
 
-extension_star_count: 2
-extension_star_count_pretty: 2
-extension_download_count: 730
-extension_download_count_pretty: 730
+extension_star_count: 3
+extension_star_count_pretty: 3
+extension_download_count: 760
+extension_download_count_pretty: 760
 image: '/images/community_extensions/social_preview/preview_community_extension_open_data_duck.png'
 layout: community_extension_doc
 ---

@@ -73,8 +73,8 @@ docs:
 
 extension_star_count: {"message":"Not Found","documentation_url":"https://docs.github.com/rest","status":"404"}
 extension_star_count_pretty: n/a
-extension_download_count: 1493
-extension_download_count_pretty: 1.5k
+extension_download_count: 1220
+extension_download_count_pretty: 1.2k
 image: '/images/community_extensions/social_preview/preview_community_extension_llm_prices.png'
 layout: community_extension_doc
 ---
